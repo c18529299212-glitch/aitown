@@ -17,7 +17,11 @@ jobs:
         with:
           node-version: 24
       - name: Set up pnpm
-        run: npm install --global pnpm@11.25.0
+        run: |
+          npm install --global pnpm@11.25.0
+          printf '%s\n' 'allowBuilds:' '  esbuild: true' '  workerd: true' > pnpm-workspace.yaml
+          pnpm install --frozen-lockfile
+          pnpm exec wrangler --version
       - name: Build
         run: node build.mjs
       - name: Generate production config
