@@ -5,7 +5,11 @@ const topicPages=[
  {key:'usage-resets/',short:['额度重置','Usage resets'],title:['ChatGPT、Codex 等 AI 工具额度重置时间与进度','ChatGPT, Codex & AI Usage Limit Resets'],
   summary:['查询 ChatGPT、Codex、Claude、Gemini 和 Grok 的额度刷新周期。按太平洋时间查月历，对照北京时间、厂商原帖与第三方记录，分清预告、启动和完成。','Check reset times for ChatGPT, Codex, Claude, Gemini and Grok. Compare Pacific and Beijing times, provider announcements and tracker reports.']},
  {key:'subscriptions/',short:['订阅对比','Subscriptions'],title:['ChatGPT、Claude、Gemini 和 Grok 订阅价格对比','ChatGPT vs Claude vs Gemini vs Grok subscription prices'],
-  summary:['查看四家 AI 订阅的个人月费和年费、团队席位价、企业报价，再按相同用量比较 API 成本。','Compare monthly and annual personal prices, team seats and enterprise quotes from four providers. Check API costs for the same workload below.']}
+  summary:['查看四家 AI 订阅的个人月费和年费、团队席位价、企业报价，再按相同用量比较 API 成本。','Compare monthly and annual personal prices, team seats and enterprise quotes from four providers. Check API costs for the same workload below.']},
+ {key:'advertise/',short:['广告合作','Advertise'],title:['在 Aitown 投放广告与赞助','Advertise and sponsor on Aitown'],
+  summary:['Aitown 的读者是正在比较模型、订阅价格和 API 成本的开发者与 AI 重度用户。赞助位包括日报冠名、榜单固定位和订阅对比页推荐位，全部明确标注。','Aitown readers are developers and AI power users comparing models, subscription prices and API costs. Sponsorships include the daily briefing, rankings placement and the subscription comparison page, always clearly labeled.']},
+ {key:'about/',short:['关于','About'],title:['关于 Aitown','About Aitown'],
+  summary:['Aitown 是双语 AI 情报站：早晚报、GitHub 与模型榜单、订阅价格对比、额度重置日历和 API 成本计算器，价格与重置时间均链接官方来源并标注核查日期。','Aitown is a bilingual AI intelligence site: daily briefings, GitHub and model rankings, subscription price comparison, usage-reset calendar and an API cost calculator. Prices and reset times link to official sources with verification dates.']}
 ]
 function caseGuides(id){
  if(id==='deepseek-image-search'||id==='model-studio-december-cutoff')return ['api-cost/']
@@ -27,9 +31,9 @@ function topicPage(item,d,en){
  const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
- const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):subscriptionGuide(ctx)
+ const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):subscriptionGuide(ctx)
  const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
-  resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:lang('官网价格核对 · ','Prices checked · ')+planChecked
+  resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
  const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
  const heading=`<nav class="tg-tabs" aria-label="${lang('专题','Guides')}">${nav}</nav>
   <div class="tg-hero"><div class="tg-stamp">${meta}</div><h1>${headline}</h1><p>${resets?lang('先查账户的下次刷新时间，再看临时重置进度。公告适用范围和你的剩余额度可能不同。','Check your account’s next reset first. A temporary reset may cover only certain plans or limits.'):item.summary[i]}</p></div>`
@@ -39,6 +43,19 @@ function topicPage(item,d,en){
  const caseList=item.key==='subscriptions/'?'<details id="cases"><summary>'+caseTitle+'</summary>'+cases+'</details>':'<h2>'+caseTitle+'</h2>'+cases
  const body=content+(cases?'<section class="tg-cases">'+caseList+'</section>':'')+`<div class="tg-next"><b>${lang('相关专题','Related guides')}</b>${extra}<a href="${prefix}">${lang('阅读目录','All stories')}</a></div>`
  return {title:item.title[i],summary:item.summary[i],heading,body}
+}
+
+function advertiseGuide({lang:t,prefix}){
+ const mail='<a href="mailto:ads@aitown.work">ads@aitown.work</a>'
+ return `<section class="tg-faq"><h2>${t('为什么在 Aitown 投放','Why sponsor Aitown')}</h2><p>${t('读者来这里做购买决定：比较 ChatGPT、Claude、Gemini、Grok 的订阅价格，试算 API 成本，查额度重置时间。双语内容同时触达英文与中文 AI 用户，适合海外工具触达中文市场，也适合中国 AI 产品出海。','Readers come here to decide what to buy: comparing ChatGPT, Claude, Gemini and Grok subscription prices, estimating API costs and checking usage-reset times. Bilingual coverage reaches English and Chinese AI users, for overseas tools entering the Chinese market and Chinese AI products going global.')}</p></section>
+ <section class="tg-faq"><h2>${t('赞助形式','Sponsorship options')}</h2><p>${t('日报冠名：早晚报顶部位置，标识加简短介绍加链接。','Daily briefing sponsor: top placement in the morning/evening briefing with logo, short intro and link.')}</p><p>${t('榜单固定位：GitHub 与模型榜单页固定展示一周。','Rankings placement: fixed slot on the GitHub and model ranking pages for one week.')}</p><p>${t('订阅对比页推荐位：在价格对比页的推荐位置展示，明确标注赞助。','Comparison page placement: featured slot on the subscription price comparison page, clearly labeled as sponsored.')}</p><p>${t('工具收录：AI 工具目录收录与置顶，适合新品发布。','Tool listing: AI tool directory listing and highlighting, suited to product launches.')}</p></section>
+ <section class="tg-faq"><h2>${t('价格与联系','Rates and contact')}</h2><p>${t('起步价：日报主赞助位 50 美元/期起，周包有折扣。流量增长后价格上调，早期赞助商续订锁定当前价。','Introductory rates: main briefing slot from $50 per issue, weekly packages discounted. Rates rise as traffic grows; early sponsors lock in current pricing for renewals.')}</p><p>${t('联系邮箱','Contact')}: ${mail}。${t('请写明产品、目标用户和期望日期，两个工作日内回复。','Tell us your product, target audience and preferred dates. We reply within two business days.')}</p><p>${t('所有赞助与联盟链接都会明确标注，不影响榜单与价格核查的独立性。','All sponsored and affiliate links are clearly labeled and never affect rankings or price verification.')}</p></section>`
+}
+function aboutGuide({lang:t,prefix}){
+ const mail='<a href="mailto:ads@aitown.work">ads@aitown.work</a>'
+ return `<section class="tg-faq"><h2>${t('Aitown 是什么','What Aitown is')}</h2><p>${t('Aitown 跟踪 AI 新闻、模型排名、开源项目和订阅价格，中英文双语，每日更新。早晚两期日报、GitHub 与语言模型榜单、订阅套餐对比、额度重置日历、API 成本计算器，都在这里。','Aitown tracks AI news, model rankings, open-source projects and subscription pricing in English and Chinese, updated daily: morning and evening briefings, GitHub and language-model rankings, subscription plan comparison, a usage-reset calendar and an API cost calculator.')}</p></section>
+ <section class="tg-faq"><h2>${t('数据原则','How we handle data')}</h2><p>${t('每个价格和重置时间都链接官方来源并标注核查日期；第三方观测与官方公告分开呈现；赞助与联盟链接明确标注，不影响排名。','Every price and reset time links to its official source with a verification date. Third-party observations are shown separately from official announcements. Sponsored and affiliate links are labeled and never affect rankings.')}</p></section>
+ <section class="tg-faq"><h2>${t('联系','Contact')}</h2><p>${mail}</p><p><a href="${prefix}advertise/">${t('广告与赞助合作','Advertising and sponsorship')}</a></p></section>`
 }
 function guideQuestions(t,rows){
  return `<section class="tg-faq"><h2>${t('常见问题','Common questions')}</h2>${rows.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`

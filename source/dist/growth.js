@@ -21,7 +21,7 @@ function navigationLinks(){
  if(onServer()){
   const prefix=en?'/en/':'/zh/'
   if(d.arena?.models?.length)footer.push([prefix+'api-cost/',t('API 调用成本','API costs')])
-  footer.push([prefix+'usage-resets/',t('重置时间','Reset times')],[prefix+'subscriptions/',t('订阅价格','Plan pricing')])
+  footer.push([prefix+'usage-resets/',t('重置时间','Reset times')],[prefix+'subscriptions/',t('订阅价格','Plan pricing')],[prefix+'advertise/',t('广告合作','Advertise')],[prefix+'about/',t('关于','About')])
  }
  if(onServer())footer.push(['/'+t('zh','en')+'/',t('阅读目录','Reading index')],['/feed-'+t('zh','en')+'.xml','RSS'])
  if(!siteOptions.reader)footer.push(['#studio',links.studio])
