@@ -1,0 +1,73 @@
+{
+  "zh": {
+    "title": "蚂蚁开源 Ling-3.3-flash，百灵托管接口支持图文，暂不接收视频",
+    "summary": "同一款模型，能传什么取决于从哪里调用。开源模型卡列出了视频能力，百灵平台目前只接收文字和图片。团队还公布了新版处理长文档的测试结果。",
+    "sections": [
+      [
+        "公开权重与平台入口",
+        "12 月 26 日，蚂蚁百灵团队发布 Ling-3.3-flash，按 MIT 许可开放模型权重。它沿用上一代的混合专家规模，共 5600 亿个参数，每处理一个词元激活其中 250 亿个。原生上下文窗口可容纳 100 万个词元，适合把多份材料放在一起比对。"
+      ],
+      [
+        "视频要看接入方式",
+        "模型卡列出文字、图像和视频三类输入。百灵平台的说明范围更窄，开发者通过 Chat Completions 或 Messages 可以提交截图和文字，暂时无法让托管的 3.3 直接分析视频。要在同一平台处理原片，官方列出的选择包括 Ling-3.2-flash。"
+      ],
+      [
+        "一份文档算不算完成",
+        "团队在 GDP.pdf 评测中统计一项任务的所有要求能否同时满足。上一代 Ling-3.2-flash 的达标率为 24.8%，新版为 38.0%，相差 13.2 个百分点。若任务同时要求找出差异、给出页码和说明理由，只答对其中两项就无法达标。这项指标无法预测单个金额字段的识别准确率。"
+      ],
+      [
+        "编辑试例 · 给报价单留一道错题",
+        "以下方案未经实测。把带页码的模拟报价截图和订单系统导出的文本配对，故意让某行的币种不同。要求模型列出行号、原页、两边的币种和税率，缺少依据时留空。复核员分别统计漏报和错引，金额仍由公式重算。如果要核对叉车从举升到落地的动作顺序，两张截图之间的过程也得看原片。"
+      ]
+    ],
+    "alt": "工业相机对准带有机械零件图的纸页，示意模型对照图片与文档。"
+  },
+  "en": {
+    "title": "Ant releases Ling-3.3-flash with text and image input on its hosted API",
+    "summary": "The open model lists video among its inputs. Ant’s hosted service currently accepts text and still images. The team also reported how often the model met every requirement in a document task.",
+    "sections": [
+      [
+        "What Ant released",
+        "On December 26, Ant’s Ling team released the weights for Ling-3.3-flash under the MIT license. The mixture-of-experts model has the same parameter count as its predecessor. It activates 25 billion of its 560 billion parameters per token. Its native one-million-token context window lets a user compare several documents in a single request."
+      ],
+      [
+        "Where video works",
+        "The model card lists text, images and video. On Ant’s platform, developers can send text and screenshots through Chat Completions or Messages, but the hosted 3.3 model cannot yet analyze a video directly. Ant lists Ling-3.2-flash as an option for teams that need to send footage to the same platform."
+      ],
+      [
+        "What counts as a complete answer",
+        "On GDP.pdf, the team measured how often a response satisfied every requirement of a task. The share rose from 24.8% for Ling-3.2-flash to 38.0% for its successor, a gain of 13.2 percentage points. A task might require identifying a discrepancy, citing its page and explaining it. Getting two of those right would fall short. The result says little about accuracy on a single price field."
+      ],
+      [
+        "A proposed test with a deliberate mismatch",
+        "Aitown has not run this test. Pair numbered screenshots of a mock quotation with text from an order system. Change one currency code. Ask for the line, page, currencies and tax rates from both records, leaving unsupported fields blank. Count missed mismatches and wrong citations separately, then recalculate the amounts with formulas. For a forklift motion check, review the original footage as well. Two stills can miss what happens between lift and touchdown."
+      ]
+    ],
+    "alt": "An industrial camera aimed at a printed component drawing illustrates visual document review."
+  },
+  "source": "inclusionAI · Ant Group",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "百灵更新日志",
+      "Ling changelog",
+      "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/"
+    ],
+    [
+      "团队发布说明",
+      "Team announcement",
+      "https://developer.ant-ling.com/zh-CN/blogs/ling-3.3-flash"
+    ],
+    [
+      "模型卡与权重",
+      "Model card and weights",
+      "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+    ],
+    [
+      "百灵平台输入说明",
+      "Hosted input support",
+      "https://developer.ant-ling.com/zh-CN/docs/models/ling/"
+    ]
+  ],
+  "audit": "直读更新日志、模型卡、平台输入说明，循更新日志链接重开发布说明成功。GDP.pdf 为模型卡全要求达标比例。两处 AutomationBench-AA 和 Terminal-Bench-Science 基线不一致，均未采用。未测模型。"
+}

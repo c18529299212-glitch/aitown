@@ -1,0 +1,70 @@
+{
+  "number": "09",
+  "source": "GitHub",
+  "date": "2026-12-22T08:48:39Z",
+  "links": [
+    [
+      "Agent-Reach 仓库",
+      "Agent-Reach repository",
+      "https://github.com/Panniantong/Agent-Reach"
+    ],
+    [
+      "1.6.3 发布说明",
+      "1.6.3 release",
+      "https://github.com/Panniantong/Agent-Reach/releases/tag/v1.6.3"
+    ],
+    [
+      "GitHub 实时榜",
+      "Live GitHub chart",
+      "https://github.com/trending"
+    ]
+  ],
+  "zh": {
+    "title": "Agent-Reach 从播放列表里读单条视频，怎样确认字幕没串片？",
+    "summary": "同一辆搬运车有两段演示，解说词只差一个型号。先把字幕和视频编号配成一对，再用原声与画面检查时间点。",
+    "credit": "Aitown 据 Panniantong/Agent-Reach 的项目说明和 2026 年 12 月 22 日 08:48 UTC 发布的 1.6.3 整理。",
+    "alt": "剪辑屏幕里是一辆黄色搬运车，下方有音轨和字幕块。",
+    "sections": [
+      [
+        "单条链接为什么会读到一整张列表",
+        "从 YouTube 播放列表复制的网址可以同时携带视频编号和列表信息。1.6.3 在读取视频和字幕时都限定到指定单片，减少展开整张列表引起的超时和错配。单独给出一个列表仍不能告诉剪辑人员应选哪条素材。"
+      ],
+      [
+        "字幕轨道也有优先顺序",
+        "工具先看元数据，再下载选中的一条轨道。优先考虑人工字幕和原声自动字幕，在默认语言列表下还会参考视频原声语言，机器翻译靠后。减少优先请求翻译有助于降低触发限流的机会，但人工字幕也可能来自旧稿。"
+      ],
+      [
+        "在分镜表里留两个时间",
+        "对有权处理的搬运车演示片，先列出视频编号、轨道语言和型号。再分列“解说提到举升”和“货物实际离地”的时间，逐帧复查放下动作。若原声提前半秒，直接按字幕剪会漏掉动作。分别统计串片、型号错误和时间差，保留原设备画面。"
+      ],
+      [
+        "读到内容还要核来源",
+        "同版还修正了网页读取把上游报告的 404 或 410 当作成功内容的情形。仓库采用 MIT 许可，部分平台需要登录，外部托管服务可能另计费。Aitown 未下载视频或实测字幕，工具许可也不授予素材使用权。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Agent-Reach can isolate a playlist video. Do its captions match the clip?",
+    "summary": "Two clips of a warehouse vehicle might differ by a single model digit. Pair each caption track with a video ID before checking its timing against sound and picture.",
+    "credit": "Aitown checked Panniantong/Agent-Reach and its 1.6.3 release of December 22, 2026 at 08:48 UTC.",
+    "alt": "A video editor shows a yellow warehouse cart above an audio waveform and caption blocks.",
+    "sections": [
+      [
+        "When one link points to a whole list",
+        "A URL copied from a YouTube playlist can carry both a video ID and list information. Version 1.6.3 limits video and caption requests to the specified clip, reducing timeouts and mix-ups from expanding the list. A playlist address alone still leaves the intended cut ambiguous."
+      ],
+      [
+        "Track selection comes next",
+        "The tool reads metadata before downloading one track. It favors manual captions and automatic captions in the spoken language. With the default language list it also considers the original language before machine translation. Fewer translation requests may reduce rate limiting. Even a human transcript can come from an older script."
+      ],
+      [
+        "Keep two times on the shot list",
+        "For an authorized demo, log the video ID, track language and model. Record when the narrator says “lift” and when the load visibly leaves the floor. Step through the set-down as well. A half-second lead in narration could cut off the action. Track wrong clips, model errors and timing offsets separately and preserve the original footage."
+      ],
+      [
+        "Verify what came back",
+        "The same release stops treating reported 404 or 410 target responses as successful reads. The project uses MIT. Some platforms require sign-in and external hosted services may charge separately. Aitown downloaded no video and tested no captions. Permission to use software does not grant rights to footage."
+      ]
+    ]
+  }
+}

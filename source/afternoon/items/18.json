@@ -1,0 +1,70 @@
+{
+  "number": "18",
+  "source": "Context Mode",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "2.2.25 变更",
+      "Changes in 2.2.25",
+      "https://github.com/mksglu/context-mode/releases/tag/v2.2.25"
+    ],
+    [
+      "仓库说明",
+      "Repository",
+      "https://github.com/mksglu/context-mode"
+    ],
+    [
+      "Elastic License 2.0 全文",
+      "Elastic License 2.0",
+      "https://github.com/mksglu/context-mode/blob/main/LICENSE"
+    ]
+  ],
+  "zh": {
+    "title": "Context Mode 2.2.25 让历史索引也遵守当前读取限制",
+    "summary": "项目收紧权限之后，搜索和恢复会话也要遵守新限制。维护者仍需单独检查本机保留了哪些日志，以及何时清理。",
+    "credit": "mksglu/context-mode · GitHub 正式版 2.2.25，页面显示 25 Dec 15:39，未标时区",
+    "alt": "存储抽屉里一排硬盘盒中，有一个带锁的红灯槽位。",
+    "sections": [
+      [
+        "为什么历史输出也需要权限检查",
+        "Context Mode 把较长的工具输出保存在本地，后续从索引选取片段交给模型。今天把某个日志设为不可读，昨天建立的索引仍可能存有它的内容。2.2.25 在 ctx_search 和 ctx_resume 中按当前 Read 禁止规则过滤，并拒绝点名检索被禁止的文件。"
+      ],
+      [
+        "相邻目录不自动属于项目",
+        "工具路径收窄到当前工作树和已登记的其他工作树。Windows 按真实路径归并重复登记。对网址建立索引时，WebFetch 的禁止或询问规则也适用于重定向的每一步。维护者可先对照项目清单确认哪些路径确有读取需要。"
+      ],
+      [
+        "可检索范围与数据留存",
+        "过滤检索结果不能证明本地记录已经删除。还要核查数据库、备份和清理策略。项目按 Elastic License 2.0 发布，向第三方提供可使用其大部分功能的托管或代管服务受到限制。减少返回字节数也不能直接推算订阅额度节省比例。"
+      ],
+      [
+        "编辑回归 · 两份虚构日志，未实测",
+        "给两份无敏感信息的构建日志放入不同标记，建索引后限制其中一份。检查搜索和恢复结果均不含受限标记，同时仍能找到允许日志里的错误行。记录误命中、漏检和返回字节数，另查本机保留状态。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Context Mode 2.2.25 applies current read rules to older indexed files",
+    "summary": "Search and session recovery now respect tightened read restrictions. Maintainers still need to inspect which logs remain on disk and when those records are removed.",
+    "credit": "mksglu/context-mode · GitHub release 2.2.25, displayed as 25 Dec 15:39 without a time zone",
+    "alt": "A red light marks a locked slot in a drawer of storage drives.",
+    "sections": [
+      [
+        "Why old results matter",
+        "Context Mode stores long tool outputs locally and retrieves excerpts for the model. A log restricted today might already be in yesterday’s index. Version 2.2.25 filters ctx_search and ctx_resume using current Read denials and refuses a search explicitly naming a denied file."
+      ],
+      [
+        "Which paths belong to a project",
+        "Tools are scoped to the current working tree and registered worktrees. Windows removes duplicate registrations by real path. URL indexing applies WebFetch deny and ask rules at each redirect. Compare the registered roots with the projects the team actually needs to read."
+      ],
+      [
+        "Retention and licensing",
+        "Filtering results does not establish deletion. Check local storage, backups and cleanup settings. Elastic License 2.0 restricts offering a hosted or managed service that exposes a substantial set of the software’s features to third parties. Bytes omitted from a response do not predict subscription savings."
+      ],
+      [
+        "Two synthetic logs · Untested",
+        "Index two harmless build logs with distinct markers, then restrict one. Check that search and resume omit the restricted marker while still returning the error in the allowed log. Count false matches, misses and bytes returned. Verify local retention separately."
+      ]
+    ]
+  }
+}

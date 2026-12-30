@@ -1,0 +1,86 @@
+{
+  "zh": {
+    "title": "Claude Code Action 让下一步测试读懂代码审查意见",
+    "summary": "开发者可以约定一份 JSON 格式，让工作流拿到可复核的行号、输入和预期结果。审查被跳过时，后续步骤还要识别空结果。",
+    "sections": [
+      [
+        "把意见变成测试能用的材料",
+        "维护者在 GitHub 的合并请求里收到一句“折扣计算可能有误”，还得追问什么输入会出错。Anthropic 的 Claude Code Action 可以围绕合并请求或议题工作。团队可以把审查范围缩到定价模块，要求每条意见都带一组能重现问题的输入。"
+      ],
+      [
+        "接力靠一个输出字段",
+        "在 claude_args 中通过 --json-schema 规定行号、输入金额和预期结果等字段及类型。Action 依据这个定义校验格式，把各字段装进名为 structured_output 的一段 JSON 字符串。下一步解析它，把具体输入交给仓库已有的测试程序，检查模型给出的预期值是否成立。"
+      ],
+      [
+        "空结果也要有去处",
+        "使用说明提醒，Action 跳过运行时，structured_output 可能为空。后续流程应当区分“没有执行”“执行后未发现问题”和“有待复核的结果”。否则一份从未审过的变更，也可能在报表里显示成没有问题。"
+      ],
+      [
+        "编辑验收样例 · 未实测",
+        "假设三行报价各为 0.05 美元，按总额打九折，再按十进制四舍五入到分。正确应付为 0.14 美元。若代码把每行折后价分别舍入再求和，就会得到 0.15 美元。让审查结果指出变更行和这组输入，再用固定测试核对两条计算路径。维护者还要检查原业务规则究竟要求在哪一步舍入。"
+      ],
+      [
+        "什么时候值得接入",
+        "团队已有可靠的金额测试、但常为补齐复现步骤来回沟通时，可以比较接入前后的复现用时和误报数。Action 在 GitHub 工作流的运行器上执行，模型请求仍会发往配置的提供商。项目采用 MIT 许可，运行器和模型用量可能产生费用。先核对发送范围和预算，保留人工合并审批。"
+      ]
+    ],
+    "alt": "蓝色托盘里的电路板经过检测镜头，传送带旁是带放大镜的复核台。"
+  },
+  "en": {
+    "title": "Claude Code Action hands review findings to the next test",
+    "summary": "A JSON schema can give a workflow a line number, inputs and an expected result to check. The next step also needs to recognize when the review never ran.",
+    "sections": [
+      [
+        "Give the test something to work with",
+        "“The discount calculation may be wrong” leaves a pull request author guessing what would trigger the error. Anthropic’s Claude Code Action works with GitHub pull requests and issues. A team could limit a review to its pricing module and ask for a reproducible input with every finding."
+      ],
+      [
+        "One field carries the handoff",
+        "Use --json-schema in claude_args to specify fields and types for the line number, input amounts and expected result. The action checks the format against that schema and returns one JSON string in structured_output. A later step can parse it and send the inputs to existing repository tests to check the model’s proposed result."
+      ],
+      [
+        "Give a skipped review its own status",
+        "The usage guide warns that structured_output can be empty when the action skips a run. Keep three outcomes distinct in the next step. A review may never have run, it may have found nothing, or it may have returned findings for inspection. Without this distinction, an unreviewed change could appear clean on a report."
+      ],
+      [
+        "An untested check from the editors",
+        "Suppose a quote contains three lines at $0.05 each. Apply a 10% discount to the total, then round half up to cents. The amount due is $0.14. Rounding each discounted line first gives $0.15. Ask the review to identify the changed line and these inputs, then test the two calculations with a fixed case. A maintainer must still check where the business rule requires rounding."
+      ],
+      [
+        "When to try it",
+        "A team with reliable pricing tests that spends time chasing reproduction steps could compare time to reproduce and false alarms before and after adoption. The action runs on a GitHub workflow runner. Model requests go to the configured provider. The code is MIT-licensed, while runner and model use may incur charges. Review the data sent and budget first, and leave merge approval with a person."
+      ]
+    ],
+    "alt": "A circuit board in a blue tray passes beneath an inspection camera, next to a bench with a magnifying lamp."
+  },
+  "source": "Anthropic",
+  "date": "",
+  "links": [
+    [
+      "官方仓库",
+      "Official repository",
+      "https://github.com/anthropics/claude-code-action"
+    ],
+    [
+      "结构化输出说明",
+      "Structured output guide",
+      "https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md#structured-outputs"
+    ],
+    [
+      "发布记录",
+      "Release history",
+      "https://github.com/anthropics/claude-code-action/releases"
+    ],
+    [
+      "MIT 许可",
+      "MIT license",
+      "https://github.com/anthropics/claude-code-action/blob/main/LICENSE"
+    ],
+    [
+      "GitHub 日榜",
+      "GitHub Trending",
+      "https://github.com/trending"
+    ]
+  ],
+  "audit": "已读官方仓库、结构化输出说明、MIT 许可、发布表及 v1.0.298 页。GitHub 全语言日榜北京时间约 20:08 快照第 6，10,848 星，stars today 251，回查相同。首次选编，功能首发日未见可靠标注，不借 12 月 12 日版本日期或选编日充当功能发布日期。未运行工作流。"
+}

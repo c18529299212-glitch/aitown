@@ -1,0 +1,65 @@
+{
+  "number": "02",
+  "source": "Google",
+  "date": "2026-01-20",
+  "links": [
+    [
+      "产品调整公告",
+      "Product announcement",
+      "https://programmablesearchengine.googleblog.com/2026/01/updates-to-our-web-search-products.html"
+    ],
+    [
+      "JSON API 文档",
+      "JSON API documentation",
+      "https://developers.google.com/custom-search/v1/overview"
+    ]
+  ],
+  "zh": {
+    "title": "Google 自定义搜索 JSON API 将于 1 月 1 日停服，哪些搜索框还能用？",
+    "summary": "只查一个网站的机器人也可能要改。先确认谁取得搜索结果，再看查询覆盖多少个域名。",
+    "credit": "Aitown 据 Google 2026 年 1 月 20 日公告及 12 月 16 日更新的接口文档整理，12 月 27 日复核。",
+    "alt": "零件库里的屏幕显示轴承检索结果，桌上放着实物。",
+    "sections": [
+      [
+        "同一个搜索框，两条调用路径",
+        "顾客在备件页输入型号，可能由网页内的 Search Element 直接展示结果，也可能由后端调用 Custom Search JSON API，把网址和摘要送进检索助手。两者在页面上看起来很像。查网站配置和请求记录，往往比看界面更容易分清。"
+      ],
+      [
+        "50 个域名的界线在哪里",
+        "JSON API 已停止接收新客户，现有客户须在 2027 年 1 月 1 日前迁出。即使只检索一个域名也在范围内。Search Element 若只搜索指定网站，最多 50 个域名仍可继续使用。全网模式或超过 50 个域名的旧配置则须在同一期限前迁移。"
+      ],
+      [
+        "替代方案要交付什么",
+        "Google 建议有限域名的接口用户评估 Vertex AI Search，全网需求可另行咨询。若下游程序需要结构化结果，还要核对返回字段、分页和错误处理。公告没有列出停服钟点或时区，也没有宣布普通 Google 搜索或通用 Gemini API 停止使用。"
+      ],
+      [
+        "用版本号检验备件搜索",
+        "设想工程师用 20 个公开的搬运车型号做测试，逐个标出正确的原厂手册和版号。比较两套结果的前五条中有多少次出现正确版本，再记录死链、重复页和等待时间。若旧版排第一，检索成功仍可能让人选错配件。此为未实测方案，未开通服务。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Google’s Custom Search JSON API closes January 1. Which search boxes can stay?",
+    "summary": "Even a bot that searches a single site may need a change. Identify what retrieves the results before counting domains.",
+    "credit": "Aitown checked Google’s January 20 announcement and December 16 documentation on December 27, 2026.",
+    "alt": "A physical bearing sits below a parts search screen.",
+    "sections": [
+      [
+        "Follow a query past the search box",
+        "A parts lookup can display results through an embedded Search Element. Another site may pass the same query to a server that fetches links and snippets from the Custom Search JSON API for an assistant. The boxes can look identical. Check the integration settings and a request log."
+      ],
+      [
+        "Where the 50-domain limit applies",
+        "Google has closed the JSON API to new customers. Existing customers must move by January 1, 2027, even for one domain. A Search Element restricted to a list of up to 50 domains can stay. Existing whole-web configurations and those covering more than 50 domains need an alternative by the same deadline."
+      ],
+      [
+        "What must the replacement return?",
+        "Google points API customers with limited domains to Vertex AI Search and invites inquiries about full-web access. Software consuming structured results still needs compatible fields, pagination and error handling. Google gives no cutoff hour or time zone here. Ordinary Google Search and the general Gemini API are outside this notice."
+      ],
+      [
+        "Test the manual revision",
+        "For an untested trial, pair 20 public vehicle model numbers with the correct manufacturer manuals and revisions. Count queries with the right revision in the top five, then compare dead links, duplicates and response times. A top-ranked obsolete manual can still lead to a wrong part. Aitown activated no service."
+      ]
+    ]
+  }
+}

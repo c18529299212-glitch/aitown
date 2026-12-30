@@ -1,0 +1,65 @@
+{
+  "number": "06",
+  "source": "Tencent Cloud",
+  "date": "2026-06-04",
+  "links": [
+    [
+      "旧版停更与下线说明",
+      "Legacy endpoint notice",
+      "https://cloud.tencent.com/document/product/1759/105560"
+    ],
+    [
+      "新版请求与事件定义",
+      "New request and event reference",
+      "https://cloud.tencent.com/document/product/1759/129365"
+    ]
+  ],
+  "zh": {
+    "title": "腾讯云旧对话接口年底下线，客服页面要能撤回旧答案",
+    "summary": "新版连接成功后，服务器仍可能整段改写已经显示的内容。只会追加文字的客户端，可能把同一张报价的两个金额都留给客户。",
+    "credit": "腾讯云智能体开发平台 · 旧版文档更新于 2026 年 6 月 4 日，新版更新于 9 月 18 日",
+    "alt": "交换机上并排接入的两根青色线缆，端口指示灯亮起。",
+    "sections": [
+      [
+        "连接方式保留，地址有变",
+        "旧版文档标明接口已停更，计划于 2026 年 12 月 31 日下线，未列具体钟点或时区。两版都用 Socket.IO v4，连接路径从 /v1/qbot/chat/conn/ 变为 /adp/v2/chat/conn/。重连要重新取得一次性连接凭据。"
+      ],
+      [
+        "收到请求和完成回答要分开",
+        "旧版 send、reply 流程改用 request 发出请求。request_ack 表示请求确认，回答完成另有 response.completed。客户端也要处理直接返回的错误，不能把每次确认都记成一次成功答复。"
+      ],
+      [
+        "增量模式也能整段替换",
+        "text.delta 到来时追加新片段，text.replace 则需要用新正文覆盖此前的回答。即使明确请求增量，后台发现需要修订时仍会发送替换事件。把当前正文和事件记录分开保存，排查时才能还原先后顺序。"
+      ],
+      [
+        "编辑测试 · 一次改价，未实测",
+        "隔离环境中让模拟报价先显示 120，再替换为 110，中间模拟一次断线。检查最终只有 110，来源、订单号和完成事件仍能对应，订单只记一次。再分别回放拦截和超时，核对页面没有误报成功。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Tencent Cloud retires a chat endpoint. Can your client replace a reply?",
+    "summary": "The new service can revise text already on screen. A client that only appends incoming text could show a customer two prices for the same quote.",
+    "credit": "Tencent Cloud Agent Development Platform · Legacy guide updated June 4, 2026 and new guide September 18",
+    "alt": "Two turquoise cables connect to adjacent ports on a switch.",
+    "sections": [
+      [
+        "What changes at connection time",
+        "The legacy guide schedules retirement for December 31, 2026 without specifying a time or zone. Both versions use Socket.IO v4. The path changes from /v1/qbot/chat/conn/ to /adp/v2/chat/conn/. Obtain a fresh single-use connection credential on reconnect."
+      ],
+      [
+        "An acknowledgement is only the start",
+        "Replace the old send and reply flow with a request event. A request_ack acknowledges the request. A separate response.completed signals completion. Handle direct errors too, or a report that counts acknowledgements will overstate successful answers."
+      ],
+      [
+        "Replacement can interrupt streaming",
+        "Append a text.delta fragment. For text.replace, overwrite the answer so far with the replacement. The server can send a correction even when incremental delivery is requested. Keeping the event history separate from displayed text makes the sequence easier to reconstruct."
+      ],
+      [
+        "A price correction · Untested",
+        "In a sandbox, show 120, interrupt the connection and replace the quote with 110. Verify that only 110 remains, that the source and completion match the order, and that the order appears once. Replay a blocked request and a timeout to check that neither looks successful."
+      ]
+    ]
+  }
+}

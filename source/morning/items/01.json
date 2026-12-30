@@ -1,0 +1,93 @@
+{
+  "number": "01",
+  "source": "Tibo Sottiaux",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "Plus 进展与下轮预告",
+      "Plus update and next reset",
+      "https://x.com/thsottiaux/status/2136995950824673692"
+    ],
+    [
+      "第二轮原预告",
+      "Second reset announcement",
+      "https://x.com/thsottiaux/status/2136595292728484104"
+    ],
+    [
+      "每日重置提议",
+      "Daily reset proposal",
+      "https://x.com/thsottiaux/status/2136713824992731588"
+    ],
+    [
+      "OpenAI 自动重置规则",
+      "OpenAI reset guide",
+      "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
+    ],
+    [
+      "节日 GPU 负载评论",
+      "Holiday GPU demand",
+      "https://x.com/thsottiaux/status/2137032230476333092"
+    ],
+    [
+      "OpenAI 系统状态",
+      "OpenAI status",
+      "https://status.openai.com/"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "本轮 Plus 已完成，原预计时间已过",
+        "第二轮原定北京时间 12 月 27 日 08:00 前生效。当天 09:21，Sottiaux 说 Plus 的重置一度卡住，现在已经完成。这两个时间相差 81 分钟，前者是原定时限，后者是发帖时间。无法据此计算任何一位用户等了多久。"
+      ],
+      [
+        "下轮仍是预告",
+        "发帖时美西仍是 12 月 26 日 17:21。他说的次日下午 4 点为 12 月 27 日 16:00 PST，换算到北京是 12 月 28 日 08:00。帖子没有列明地区、套餐或将刷新的五小时及每周用量窗口。此前关于连续几天重置的回复仍是提议，不能据此排出此后每天的任务。"
+      ],
+      [
+        "11:46 的补充只谈负载",
+        "北京时间 12 月 27 日 11:46，Sottiaux 说假期需求正考验 GPU 集群。他没有披露利用率或排队时长，也没有把此前 Plus 的延迟归因于负载，下一轮预告未变。核对时 OpenAI 状态页未报系统故障，汇总状态无法说明单个账户的余额。复核任务时可分列请求时间、首次返回时间和用量提示，区分响应慢与额度耗尽。"
+      ],
+      [
+        "去哪里查自己的变化",
+        "OpenAI 的 Codex 帮助页说明，自动重置可以只影响选定账户的部分限额，无需手动兑换，也不会增加能留到以后使用的重置次数。先在设置的用量页分别查看短周期和每周余量、下次常规刷新时间。单凭余额变化无法判定是哪轮活动起了作用。"
+      ],
+      [
+        "编辑示例 · 三份模拟报价，未经实测",
+        "若要复核一批单据，先用三份虚构报价测试。记录每份的币种、合计和最后完成的行号，遇到限制就保存断点。人工对照三份原件，再按实际剩余量决定下一批大小，避免预告尚未兑现就排入整夜任务。"
+      ]
+    ],
+    "title": "Codex 负责人称 Plus 重置延迟已解决，下一轮预计在 28 日早上 8 点前生效",
+    "summary": "同一条帖子说了两件事。Tibo Sottiaux 确认本轮 Plus 重置完成，又给出下一轮的预计时间。哪些套餐和用量窗口会受益，还有待确认。",
+    "alt": "机架中抽出的服务器托盘露出铜质冷却管和一排风扇。",
+    "credit": "OpenAI Codex 负责人 Tibo Sottiaux · 2026 年 12 月 27 日 09:21 北京时间"
+  },
+  "en": {
+    "sections": [
+      [
+        "What the 81-minute gap tells us",
+        "The second reset was expected by 08:00 in Beijing on December 27. At 09:21, Sottiaux said a delay affecting Plus had been resolved. The 81 minutes separate the original deadline from his post. They tell us nothing about the wait for an individual account."
+      ],
+      [
+        "How to read “tomorrow”",
+        "It was still December 26 at 5:21 p.m. on the US West Coast. The next deadline, December 27 at 4 p.m. PST, falls at 08:00 on December 28 in Beijing. The post names no regions, plans, five-hour limits or weekly limits for that round. An earlier suggestion of several daily resets leaves the rest of the schedule open."
+      ],
+      [
+        "The 11:46 post concerned capacity",
+        "At 11:46 Beijing time on December 27, Sottiaux said holiday demand was testing the GPU fleet. He gave no utilization or queue figures, drew no link to the earlier Plus delay and left the forecast unchanged. OpenAI’s status page reported no active incident when checked. Aggregate status cannot show an individual balance. Log request time, first response and usage notices separately to distinguish latency from an exhausted limit."
+      ],
+      [
+        "Check each window separately",
+        "OpenAI’s Codex guide says an automatic reset may apply to selected limits on selected accounts. It needs no redemption and adds nothing to the bank of resets you can use later. Check the short and weekly windows in Settings under Usage, along with the next scheduled refresh. A change in the balance alone cannot identify the cause."
+      ],
+      [
+        "A small batch check · Untested",
+        "Before scheduling an overnight review, try three fictional quotes. Record the currency, total and last row completed on each one. Save a checkpoint if a limit intervenes. Compare the results with all three originals and size the next batch against the usage actually available."
+      ]
+    ],
+    "title": "Codex lead says the delayed Plus reset is complete and another is expected by 8 a.m. Beijing time on December 28",
+    "summary": "Tibo Sottiaux reported that the delayed Plus reset had finished. He also gave a deadline for another holiday reset, without naming the plans or usage windows it would cover.",
+    "alt": "A server tray reveals copper cooling lines and a row of fans.",
+    "credit": "Tibo Sottiaux, head of Codex at OpenAI · December 27, 2026, 09:21 Beijing time"
+  }
+}

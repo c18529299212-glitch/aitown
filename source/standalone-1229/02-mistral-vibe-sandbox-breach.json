@@ -1,0 +1,141 @@
+{
+  "number": "02",
+  "id": "hn-51091536",
+  "slug": "news/hn-51091536-t35xxx-gcgam",
+  "url": "https://news.ycombinator.com/item?id=51091536",
+  "original": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+  "amendmentSource": "Signalist/reports/mistral-am03-minimal-amendment-2026-12-29/manifest.json (6f5c39af5e2837fc9076a97ef81041cda8183b1acfbcddb71b5c5d09fa0cbe21)",
+  "parentItemBase": "Signalist/reports/home-standalone-2026-12-29-r2/items/02-mistral-vibe-sandbox-breach.json (manifest fec702a41da33f0dbda205100fd3ee9c64038b7607cb916ab3d779dcd8244334)",
+  "sourceBatch": "2026-12-29-08/r4:am-03 (minimal source-alignment update; original r3/r4 image paths and hashes unchanged)",
+  "source": "Hacker News",
+  "channel": "hn",
+  "kind": "community",
+  "date": "2026-12-28T18:06:20Z",
+  "dateNote": "Per Cyberattaque.org (Dec 27, 11:42:45 UTC; citing an obtained copy of the customer email) and The Next Web (Dec 28, 08:57:36 UTC): affected temporary Vibe sandboxes were created on Nov 3–4, 2026 (active during the intrusion), and Mistral emailed affected customers on Dec 24, 2026—a 50–51 day (roughly seven-week) interval from sandbox creation to email notification. Discovery date remains undisclosed (NOT 'discovery to notification'). The Hacker News (Dec 28, 04:34:56 UTC) reported 'in an email last week' without giving Dec 24 or 50–51 days, and is cited only for technical/forensic details plus its secondary citations of AFP and Bloomberg. AFP, Reuters, and Bloomberg were cited via The Hacker News and The Next Web and were not directly read. TechRadar Pro (Dec 28, 16:15:46 UTC) verified as derivative rewrite ('according to Cyberattaque.org', 'Via The Hacker News') containing a discovery-date conflation error and excluded as independent evidence. HN 51091536 opened Dec 28, 18:06:20 UTC (Dec 29, 02:06 CST). Direct fetches of BleepingComputer and Le Figaro returned HTTP 403 and were not bypassed or relied upon.",
+  "checked": "2026-12-29",
+  "links": [
+    [
+      "HN 讨论（51091536）",
+      "HN discussion (51091536)",
+      "https://news.ycombinator.com/item?id=51091536"
+    ],
+    [
+      "Cyberattaque.org 报道（12 月 27 日，已核 HTTP 200；称取得客户邮件副本）",
+      "Cyberattaque.org report (Dec 27, HTTP 200; cites obtained copy of customer email)",
+      "https://www.cyberattaque.org/cyberattaque-mistral-ai-confirme-une-intrusion-dans-vibe/"
+    ],
+    [
+      "The Next Web 报道（12 月 28 日，已核 HTTP 200）",
+      "The Next Web report (Dec 28, HTTP 200)",
+      "https://thenextweb.com/news/mistral-vibe-sandbox-security-incident"
+    ],
+    [
+      "The Hacker News 报道（12 月 28 日，已核 HTTP 200；未载具体 24 日）",
+      "The Hacker News report (Dec 28, HTTP 200; technical details only, does not state Dec 24)",
+      "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+    ],
+    [
+      "Mistral Vibe 沙箱环境文档（已核 HTTP 200）",
+      "Mistral Vibe sandbox environment docs (HTTP 200)",
+      "https://docs.mistral.ai/vibe/code/web/sandbox-environment"
+    ],
+    [
+      "Mistral GitHub 仓库权限文档（已核 HTTP 200）",
+      "Mistral GitHub repositories & permissions docs (HTTP 200)",
+      "https://docs.mistral.ai/vibe/code/web/github-repositories-permissions"
+    ],
+    [
+      "Mistral 安全公告入口（跳转至安全更新日志，无独立公告）",
+      "Mistral security advisories URL (redirects to security release notes; no standalone breach advisory)",
+      "https://docs.mistral.ai/resources/security-advisories"
+    ],
+    [
+      "GitHub 组织审计日志官方文档（已核 HTTP 200）",
+      "GitHub organization audit log docs (HTTP 200 verified)",
+      "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+    ],
+    [
+      "GitHub 个人安全日志官方文档（已核 HTTP 200）",
+      "GitHub personal security log docs (HTTP 200 verified)",
+      "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log"
+    ]
+  ],
+  "art": {
+    "status": "reused_r3_r4_unchanged",
+    "reviewNote": "Image paths and SHA-256 hashes preserved unchanged from 2026-12-29-08/r3 (and byte-identical r4 72ace9a2, where decision-r4.json recorded art: pass for the sealed morning bundle). Site .webp derivatives and site-bundle integration remain pending.",
+    "recommended": {
+      "sourceBatch": "2026-12-29-08/r3",
+      "id": "am-03",
+      "original": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-03.png",
+      "originalSHA256": "c8310463fb723681f951c6baeeee4db36a2bdc6bf67844b96db2965bede1fc04",
+      "files": {
+        "jpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-03.jpg",
+          "sha256": "4a45a6d837166e0175d7454e8e0523270854d73bac4e85c274b00a3c6fbe9661"
+        },
+        "largeJpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-03-large.jpg",
+          "sha256": "9455520079554b6f97fb9169fb19e7fa99a5f6bc93da474fe527a5ca77eefe6b"
+        },
+        "smallJpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-03-small.jpg",
+          "sha256": "a571a332a2e747c180c1e65c215c9e15d20f2677c462c9958481c996931b8ad0"
+        }
+      },
+      "altZh": "深色拉丝金属台面上，一排无标志金属钥匙牌旁放着微微发光的半透明磨砂玻璃沙箱立方体。",
+      "altEn": "Unbranded anodized metal key tags arranged beside a softly glowing frosted-glass sandbox cube on dark brushed steel.",
+      "pendingSiteDerivatives": [
+        ".webp",
+        "-small.webp"
+      ]
+    }
+  },
+  "en": {
+    "title": "Media Reports: Mistral AI Emailed Users Dec 24 Over Nov 3–4 Vibe Sandbox Intrusion",
+    "summary": "Cyberattaque.org and The Next Web report Mistral emailed affected users on Dec 24 over temporary Vibe sandboxes created Nov 3–4—a 50–51 day (~7-week) gap from sandbox creation, with discovery date undisclosed.",
+    "credit": "Cyberattaque.org (Dec 27, 2026, 11:42 UTC; citing an obtained copy of the Dec 24 customer email) and The Next Web (Dec 28, 08:57 UTC); The Hacker News (Dec 28, 04:34 UTC; technical details and secondary AFP/Bloomberg citations only, without stating Dec 24); HN 51091536 opened Dec 28, 18:06 UTC (Dec 29, 02:06 CST). AFP, Reuters, and Bloomberg reports are cited via The Hacker News and The Next Web and were not directly read; direct fetches of BleepingComputer and Le Figaro returned HTTP 403 (not bypassed or relied on); TechRadar Pro (Dec 28, 16:15 UTC) verified as derivative and excluded. Verified against Mistral and GitHub docs on Dec 29; customer email itself not directly inspected.",
+    "alt": "Unbranded anodized metal key tags arranged beside a softly glowing frosted-glass sandbox cube on dark brushed steel.",
+    "sections": [
+      [
+        "Nov 3–4 sandbox creation to Dec 24 customer emails: 50–51 days, discovery date undisclosed",
+        "According to French cybersecurity outlet Cyberattaque.org (published December 27 at 11:42 UTC, citing an obtained copy of Mistral's customer notice) and corroborating reporting by The Next Web (December 28 at 08:57 UTC), Mistral AI emailed affected customers on December 24, 2026 to notify them that an unidentified third party accessed a limited number of temporary Vibe cloud sandboxes created on November 3 and 4, 2026 and active during the intrusion. Between 50 and 51 days (roughly seven weeks) separate sandbox creation on November 3–4 from the December 24 customer emails—not the time from attack discovery to notification, as Mistral has not disclosed when its teams detected the intrusion or how the intruder gained entry. Nothing shared with Vibe after November 4 was affected. In secondary wire citations carried by The Hacker News (December 28 at 04:34 UTC, which does not state December 24) and The Next Web—citing AFP and Reuters reports not directly read by Aitown—Mistral said it contained access within hours, revoked stolen 'system credentials,' and shut down affected sandboxes; The Hacker News also cites a Bloomberg report (not directly read) noting an independent investigation with relevant authorities. Mistral has not published an official public breach advisory: as of December 29, its security advisories URL redirects to general security release notes with no standalone Vibe incident notice."
+      ],
+      [
+        "What lived inside a Vibe sandbox—and why GitHub logs stay quiet",
+        "Vibe Code (coding agent) and Vibe Work (office assistant) execute tasks inside isolated, ephemeral cloud workspaces that are deleted when a session ends. Depending on the workflow, an active sandbox created on November 3–4 could have held source code cloned from GitHub repositories, uploaded files, session histories, and API keys or other secrets placed into the environment. Mistral's GitHub permissions documentation notes that coding sandboxes receive a token scoped to the narrower of the user's permissions and the Mistral GitHub App's grants. As The Hacker News noted in its December 28 technical breakdown, once code is cloned into a sandbox, reading files already sitting in that workspace generates no new GitHub API request—meaning a clean GitHub history cannot rule out that cloned source code was viewed or copied. In the customer email excerpt reported by Cyberattaque.org and The Hacker News, Mistral stated it could not confirm precisely what data was present in each sandbox or what was actually copied."
+      ],
+      [
+        "Why the 50–51 day gap from sandbox creation complicates forensics",
+        "Because 50–51 days (roughly seven weeks) elapsed between November 3–4 sandbox creation and the December 24 customer emails, the shortest platform audit windows had already closed before recipients were notified. GitHub's official organization audit log documentation (verified HTTP 200) states that Git events—such as cloning and pushing—are retained for seven days, so November 3–4 Git entries expired by mid-November unless an organization streamed or exported logs externally. Longer trails may still be intact: non-Git organization audit events are retained for 180 days in the web interface and up to seven months via API, and GitHub's personal security log documentation (verified HTTP 200) states personal logs retain 90 days of account activity. Mistral has not publicly disclosed how many customers were impacted, when the intrusion was discovered, or whether any customer secrets or GitHub tokens were confirmed exfiltrated; as of reporting, no public evidence showed a stolen token being abused."
+      ],
+      [
+        "Aitown check · Untested",
+        "Aitown did not directly inspect Mistral's original customer notice email, AFP/Reuters/Bloomberg wire reports, or Vibe sandboxes, and did not rely on or bypass HTTP 403 pages (BleepingComputer, Le Figaro) or derivative rewrites (TechRadar Pro). Teams that ran Vibe Code or Vibe Work tasks in sandboxes created on November 3–4 should first inventory which repositories, uploaded files, and external services those sessions touched. Because shutting down a sandbox does not invalidate third-party secrets that passed through it, rotate any potentially exposed API keys, tokens, and passwords at each issuing service, audit post-November 4 activity there, prune unnecessary Mistral GitHub App repository grants, and export remaining 90-day personal and 180-day/7-month organization audit logs before retention windows close."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "媒体报道：Mistral AI 于 12 月 24 日邮件通知 11 月 3–4 日 Vibe 云沙箱入侵",
+    "summary": "据 Cyberattaque.org 与 The Next Web 报道，受影响临时 Vibe 沙箱创建于 11 月 3–4 日，客户邮件通知发出于 12 月 24 日，两者相隔 50–51 天（约七周），发现时间未公开。",
+    "credit": "据 Cyberattaque.org（2026 年 12 月 27 日 11:42 UTC，称取得 12 月 24 日客户邮件副本）与 The Next Web（12 月 28 日 08:57 UTC）报道；The Hacker News（12 月 28 日 04:34 UTC，仅用于技术机制及其对法新社/彭博社的转引，未载 12 月 24 日）；HN 51091536 始于 12 月 28 日 18:06 UTC（北京时间 29 日 02:06）。法新社、路透社与彭博社相关表述均经 The Hacker News 与 The Next Web 转引，未直读原文；BleepingComputer 与 Le Figaro 直连均返回 HTTP 403（未绕过、未依赖），TechRadar Pro（12 月 28 日 16:15 UTC）已核实属转引未作独立依据；12 月 29 日核对 Mistral 与 GitHub 官方文档，未直接查验客户原邮件。",
+    "alt": "深色拉丝金属台面上，一排无标志金属钥匙牌旁放着微微发光的半透明磨砂玻璃沙箱立方体。",
+    "sections": [
+      [
+        "11 月 3–4 日建沙箱至 12 月 24 日发邮件相隔 50–51 天，发现日未公开",
+        "据法国安全媒体 Cyberattaque.org（12 月 27 日 11:42 UTC 刊发，称取得了 Mistral 客户通知邮件副本）及 The Next Web（12 月 28 日 08:57 UTC）报道，Mistral AI 于 2026 年 12 月 24 日向受影响客户发出邮件，披露不明第三方曾访问数量有限、于 2026 年 11 月 3 日和 4 日创建且在入侵期间处于活跃状态的临时 Vibe 云沙箱。从 11 月 3–4 日受影响沙箱创建到 12 月 24 日发出客户邮件，两者相隔 50 至 51 天（约七周）——这一间隔并非“从发现攻击到通知客户”，因为 Mistral 尚未公开团队何时发现入侵，也未公布攻击入口。11 月 4 日之后提交给 Vibe 的内容不受影响。另据 The Hacker News（12 月 28 日 04:34 UTC，该文未写 12 月 24 日具体日期）与 The Next Web 分别转引法新社、路透社报道（两家通讯社原文均未直读），Mistral 表示在数小时内遏制了访问、撤销失窃的“系统凭证”并下线所有受影响沙箱；The Hacker News 另转引彭博社报道（未直读原文）称，Mistral 回应已与相关部门开展独立调查。需注意，Mistral 并未发布官方公开安全公告：截至 12 月 29 日核对，其安全公告网址仍跳转至通用安全更新日志，无此次 Vibe 事件的独立公告。"
+      ],
+      [
+        "沙箱里可能放了什么，以及为何 GitHub 日志查不到本地读取",
+        "Mistral 的 Vibe Code 编程助手和 Vibe Work 办公助手都在临时隔离的云端工作区中运行，会话结束后环境即被销毁。按任务类型不同，11 月 3–4 日创建并处于活跃状态的沙箱中可能存有从 GitHub 克隆的源代码、用户上传的文件、会话上下文与历史记录，以及环境中使用或写入的 API 密钥。Mistral 官方权限文档说明，编程沙箱会使用受用户自身权限与 Mistral GitHub App 授权交集限制的令牌来克隆代码与提交变更。正如 The Hacker News 在 12 月 28 日技术拆解中指出，一旦代码已经克隆进沙箱，读取工作区内已有文件不会向 GitHub 发出新请求，因此 GitHub 历史记录干净并不能排除副本被查阅或复制的可能。Cyberattaque.org 与 The Hacker News 引述的客户邮件片段亦显示，Mistral 称无法精确确认每个沙箱中当时存在哪些数据或实际有哪些内容被复制。"
+      ],
+      [
+        "50–51 天建箱至通知间隔如何影响事后溯源",
+        "受影响沙箱于 11 月 3–4 日创建，而客户在 50–51 天（约七周）后的 12 月 24 日才收到邮件，此时部分平台最短的日志保留窗口已经关闭。GitHub 组织审计日志官方文档（已直读 HTTP 200 核实）写明，克隆、推送等 Git 事件默认仅保留 7 天，这意味着除非团队此前已将日志外流或归档，否则 11 月 3–4 日的 Git 事件早在 11 月中旬便已滚出。仍有更长窗口可供抢救：非 Git 类组织审计事件在网页端保留 180 天、通过 API 最长可查 7 个月；GitHub 个人安全日志官方文档（已直读 HTTP 200 核实）则写明保留最近 90 天的账户操作。目前 Mistral 尚未公开受影响客户数量、入侵发现时间，也未确认是否有客户密钥或 GitHub 令牌被窃取；截至报道发布，公开记录中尚未出现失窃令牌被滥用或仓库被篡改的证据。"
+      ],
+      [
+        "编辑核对建议 · 未实测",
+        "本编辑部未直接查验 Mistral 客户原始邮件、法新社/路透社/彭博社原文或 Vibe 沙箱，且未依赖或绕过直连 HTTP 403 页面（BleepingComputer、Le Figaro），亦未采信属转引且混淆发现日的 TechRadar Pro 报道。凡在 11 月 3–4 日创建并运行过 Vibe Code 或 Vibe Work 沙箱的团队，应先梳理这两天涉及的仓库、上传文件和外部服务清单。销毁沙箱并不能让曾进入其中的第三方密钥自动失效，须到各签发服务侧逐一轮换可能暴露的 API 密钥、令牌与口令并检查 11 月 4 日之后的异常调用；同时在 GitHub 账户设置中收紧不再需要的 Mistral GitHub App 仓库授权，并在保留期截止前导出剩余的 90 天个人日志及 180 天/7 个月组织审计日志。"
+      ]
+    ]
+  }
+}

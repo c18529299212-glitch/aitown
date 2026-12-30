@@ -1,0 +1,58 @@
+{
+  "zh": {
+    "title": "Orca 1.4.323 把已读消息和待处理请求分开计数",
+    "summary": "打开通知可以消掉普通未读数。遇到仍需人来决定的请求，提示会保留。新版也能置顶常用机器人，查看 Claude 子任务进度。",
+    "sections": [
+      [
+        "通知读过了，决定还没做",
+        "12 月 25 日的 Orca 更新把最新通知排在未读列表前面。打开一条普通消息时，消息仍留在视野里，计数随之减少。需要操作的请求则继续计数。机器人列表中的橙色数字表示还有多少请求待处理，点击文件夹旁的数字就能查看其中一项，不必先展开整个目录。"
+      ],
+      [
+        "把常用会话放在手边",
+        "在主窗口里，机器人、群聊和文件夹都可通过菜单置顶，再拖动排序。在手机上需要更新移动应用，长按首页条目即可置顶。手机上的设置只在那部手机生效，跨设备交接时，最好把待办和责任人写清楚。"
+      ],
+      [
+        "查看子任务做到了哪一步",
+        "在 Claude Chat 里打开子智能体，可以查看它收到的指令、执行步骤和回答。使用 ultramode 时还能跟踪各项进度。Codex 聊天改为在后台加载大截图，目标是让滚动更流畅。这项变化针对图片加载，无法据此判断远程连接或账户额度问题是否已解决。"
+      ],
+      [
+        "演练一次交接（编辑示例，未实测）",
+        "准备一条“报表已生成”的模拟通知和一条“请确认差异”的请求。负责人依次读完两条，暂不做决定。请接班同事只看待处理列表，指出还需确认的事项，再对照原请求。能找到正确的请求、也能分清谁负责处理，才说明这套提醒适合交班。"
+      ]
+    ],
+    "alt": "一枚圆形磁铁把橙色待办卡固定在工作板上，浅色卡片已收进下方托盘。"
+  },
+  "en": {
+    "title": "Orca 1.4.323 keeps action requests visible after you read them",
+    "summary": "Reading a routine update reduces the unread count. A request that still needs a decision stays flagged. The release also adds pinned bots and progress tracking for Claude subagents.",
+    "sections": [
+      [
+        "Read and still awaiting a decision",
+        "Orca’s December 25 update puts the newest notifications first in Unreads. Open a routine message and its count drops while the message stays in view. A request that needs action still counts. Orange badges in Bots show how many requests remain. Click a folder’s number to inspect one without opening the whole folder."
+      ],
+      [
+        "Keep frequent conversations close",
+        "Use the main window’s menu to pin a bot, group chat or folder, then drag to reorder. On a phone, update the mobile app and press and hold an item on Home. That pin applies only to that phone. When handing off across devices, spell out the outstanding task and its owner."
+      ],
+      [
+        "Check the steps behind a result",
+        "In Claude Chat, open a subagent to inspect its instructions, steps and answer. In ultramode, you can follow each subagent’s progress as it works. Codex chats now load large screenshots in the background for smoother scrolling. This change addresses image loading and gives no evidence of a fix for remote connections or account limits."
+      ],
+      [
+        "Try a handoff (editorial example, untested)",
+        "Prepare a mock progress message saying a report is ready and a request to confirm a discrepancy. Have the owner read both and defer the decision. Ask the next person on shift to identify what remains from the pending list alone, then compare their answer with the original request. A useful handoff makes both the decision and the person responsible clear."
+      ]
+    ],
+    "alt": "A round magnet holds an orange task card on a board above a tray of pale cards."
+  },
+  "source": "Stably / Orca",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "1.4.323 发布说明",
+      "1.4.323 release notes",
+      "https://github.com/stablyai/orca/releases/tag/v1.4.323"
+    ]
+  ],
+  "audit": "已读 stablyai/orca 1.4.323 发布说明 Bots and Activity、Claude and chat、Performance 及 Mobile and emulators。发布日期取 GitHub 页面，不提炼为北京时间。未运行客户端，未作跨设备测试。"
+}

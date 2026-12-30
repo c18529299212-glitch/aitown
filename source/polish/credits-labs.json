@@ -1,0 +1,79 @@
+{
+  "058": {
+    "author": [
+      "OpenAI"
+    ],
+    "published": "2026-12-23",
+    "evidence": "OpenAI 报告页首标 12 月 23 日，正文结束后、脚注前的 Author 栏明确署名 OpenAI。"
+  },
+  "087": {
+    "author": [
+      "Tianchi Liu"
+    ],
+    "others": true,
+    "published": "2026-12-10",
+    "evidence": "Hugging Face 上的 QVAC 团队文章标 12 月 10 日，页首列八个作者账号，第一位为 Tianchi Liu。"
+  },
+  "088": {
+    "author": [
+      "Olesia Krizhevich"
+    ],
+    "others": true,
+    "published": "2026-12-10",
+    "evidence": "Hugging Face 的 Phonon 文章标 12 月 10 日，页首列五位作者，第一位为 Olesia Krizhevich。"
+  },
+  "089": {
+    "author": [
+      "Nico Perony",
+      "Andres Marafioti"
+    ],
+    "published": "2026-12-10",
+    "evidence": "Hugging Face 的 Color 文章标 12 月 10 日，页首依次列 Nico Perony、Andres Marafioti。"
+  },
+  "091": {
+    "author": [
+      "NVIDIA Writers"
+    ],
+    "published": "2026-12-08",
+    "evidence": "NVIDIA 的 Perplexity Computer 报道在标题下标出 12 月 8 日，署名 NVIDIA Writers。"
+  },
+  "094": {
+    "author": [
+      "NVIDIA Writers"
+    ],
+    "published": "2026-12-07",
+    "evidence": "NVIDIA 的美国制造业报道在标题下标出 12 月 7 日，署名 NVIDIA Writers。"
+  },
+  "096": {
+    "joint": true,
+    "author": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "published": "2026-12-05",
+    "evidence": "Anthropic 原页标 12 月 5 日，标题明确列出联合声明的两家发布机构，按原题顺序录入。OpenAI 同日刊发的声明也列出双方。无个人署名。"
+  },
+  "097": {
+    "author": [
+      "NVIDIA Writers"
+    ],
+    "published": "2026-12-03",
+    "evidence": "NVIDIA 报道在标题下标出 12 月 3 日，署名 NVIDIA Writers。Gilad Shainer 是发言人。"
+  },
+  "111": {
+    "author": [
+      "Doug Burger"
+    ],
+    "others": true,
+    "published": "2026-11-17",
+    "evidence": "微软研究院节目页标 11 月 17 日，By 栏依次列 Doug Burger、Ava Amini、Eric Horvitz、Dr. Eric Topol。开场文字稿也确认 Doug Burger 为主持人。"
+  },
+  "114": {
+    "author": [
+      "Alex Lavaee",
+      "Matthai Philipose"
+    ],
+    "published": "2026-11-05",
+    "evidence": "微软研究院 PDD Kit 原文标 11 月 5 日，By 栏依次列 Alex Lavaee、Matthai Philipose。"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "number": "10",
+  "source": "TRAE Lite",
+  "date": "2026-11-27",
+  "links": [
+    [
+      "11 月补充公告",
+      "November clarification",
+      "https://docs.coze.cn/enterprise-plan-adjustment-notice"
+    ],
+    [
+      "10 月原公告",
+      "October notice",
+      "https://docs.coze.cn/enterprise-plan-discontinuation-notice"
+    ],
+    [
+      "企业网址迁移",
+      "Enterprise web transition",
+      "https://docs.coze.cn/coze-brand-upgrade-for-team-and-enterprise"
+    ]
+  ],
+  "zh": {
+    "title": "扣子更名后，旧套餐和登录链接分两次过渡",
+    "summary": "旧火山引擎套餐要在年底前处理，企业旧网址跳转过渡至 1 月 7 日。要判断哪项影响自己，先找订单，再查用户从哪里登录。",
+    "credit": "TRAE 轻量版 · 2026 年 10 月 29 日原公告、11 月 27 日补充公告及企业更名说明",
+    "alt": "一深一浅两张门禁卡倚在写字楼闸机读卡器前。",
+    "sections": [
+      [
+        "先找购买渠道和日期",
+        "11 月补充公告把旧版范围限定为 2026 年 1 月 19 日之前通过火山引擎购买的旧个人进阶、企业和团队套餐。需要继续使用的客户按公告在 12 月 31 日前办理退旧订新。未及时办理的，未用部分将在该日后退回火山引擎账户，不会自动转成新套餐。"
+      ],
+      [
+        "现行企业版还有自己的续订窗口",
+        "企业标准版和旗舰版从 11 月 30 日起停止向新用户销售。已购客户在 2027 年 12 月 31 日前仍可续费、重新订购和增购席位。公告提到的 2027 年第一季度升级还在计划中。"
+      ],
+      [
+        "旧网址停止跳转会影响谁",
+        "12 月 11 日起，扣子更名为 TRAE 轻量版，官网由 coze.cn 转到 lite.trae.cn。过渡期到 2027 年 1 月 7 日，结束后旧网址不再跳转，未公告切换钟点。企业需检查单点登录、嵌入页面和 SDK 脚本。已部署服务和当前 API 调用地址不因这次更名改变。"
+      ],
+      [
+        "编辑演练 · 两份模拟订单，未实测",
+        "取一份 1 月初的火山引擎旧订单和一份现行企业订单，分别标注渠道、版本和续订资格。再用测试账号从内网门户进入，检查工作区、嵌入头像和知识库答案。财务另核退款去向，演练不实际下单或退订。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Coze’s move to TRAE Lite puts legacy plans and web links on different schedules",
+    "summary": "Legacy Volcengine orders face a December deadline. Web redirects run through a separate transition ending January 7. Check the original order and the links employees use to sign in.",
+    "credit": "TRAE Lite · October 29, 2026 notice, November 27 supplement and enterprise renaming guide",
+    "alt": "A dark access card and a translucent one lean against an office turnstile reader.",
+    "sections": [
+      [
+        "Start with the invoice",
+        "The November clarification covers legacy personal Advanced, enterprise and team plans bought through Volcengine before January 19, 2026. To continue, affected customers are asked to cancel and reorder before December 31. Otherwise the unused portion goes back to the Volcengine account after that date. There is no automatic replacement plan."
+      ],
+      [
+        "Existing enterprise customers",
+        "New sales of the current enterprise Standard and Flagship plans stopped on November 30. Existing customers can still renew, reorder or add seats before December 31, 2027. The first-quarter 2027 upgrade remains a plan."
+      ],
+      [
+        "Where redirects matter",
+        "On December 11, Coze became TRAE Lite and its homepage moved from coze.cn to lite.trae.cn. Redirects stop after the transition ending January 7, 2027. No cutoff hour is listed. Check single sign-on, embedded pages and SDK scripts. The rename leaves deployed services and existing API addresses intact."
+      ],
+      [
+        "A two-order exercise · Untested",
+        "Classify a fictional early-January Volcengine purchase and a current enterprise order by channel, plan and renewal rights. Use a test login from an intranet portal to check the workspace, embedded avatar and knowledge answer. Trace the refund destination on paper without placing or cancelling orders."
+      ]
+    ]
+  }
+}

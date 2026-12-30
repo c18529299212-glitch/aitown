@@ -1,0 +1,97 @@
+[
+  {
+    "release": "integrated-1226",
+    "version": "212a8a36-b5ee-40ea-91b6-aa54b088ec1a",
+    "timestamp": "2026-12-26T10:34:10Z",
+    "articles": [
+      "news/business-plugin-credits-yf9ep9-1czmcts",
+      "news/chatgpt-ads-bid-transition-1daizf7-1miidzo",
+      "news/deepseek-image-search-16fu22e-13plvqh",
+      "news/hn-51049713-t0k4ax-1bfhxoq",
+      "news/hn-51054983-t10rm2-1g45xa3",
+      "news/hn-51056597-t11ynb-1g6stp0",
+      "news/hn-51058031-t134rk-1g9fc5h",
+      "news/model-studio-december-cutoff-o2a0f-xxchl2",
+      "news/monthly-plus-pro-credits-1swib3d-1fj4t2s",
+      "news/sholto-douglas-163rmpr-qbrc2g"
+    ]
+  },
+  {
+    "release": "night-live-1226",
+    "version": "f4be2aff-0e73-4eb4-9741-7d04938f2c1b",
+    "timestamp": "2026-12-26T13:14:29Z",
+    "articles": [
+      "news/business-winback-credits-kgdwj2-1jmpidd",
+      "news/china-token-volume-november-cp66d-puloss",
+      "news/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-ev-8jtj7l-gvigg",
+      "news/hunyuan-workbuddy-token-plan-wws8tu-ncdsl3",
+      "news/ling-33-flash-1gfozbo-j5yaqj",
+      "news/ling-ming-december-retirements-8djuta-1cxcs8n",
+      "news/rsibench-held-out-results-2flf4q-1vg9fix",
+      "news/ultrafast-62-rates-1k3q5ty-16a8h7v",
+      "news/youll-need-to-update-your-phone-more-often-now-14hjof1-7w1a4m"
+    ]
+  },
+  {
+    "release": "midday-live-1227",
+    "version": "d5179c9e-8e01-4301-90cf-38aa0f2248dc",
+    "timestamp": "2026-12-27T04:30:27Z",
+    "articles": [
+      "news/codex-plus-dec27-1q8wkcq-r6f5qv",
+      "news/goodfire-2-1u7hj0c-6b8iwz",
+      "news/google-student-dec31-x587qw-zs4mdn",
+      "news/hn-51053076-t0zxxi-1g2qfdb",
+      "news/hn-51060903-t1i02f-1ku5big",
+      "news/hn-51060978-t1i08l-1ku5c82",
+      "news/hn-51061116-t1ih5c-1kvekbl",
+      "news/hn-51062875-t1j9gv-1kwtc98",
+      "news/hn-51063812-t1jwb5-1ky5iaa",
+      "news/hn-51066065-t1lngk-1l234rx",
+      "news/hn-51068225-t1mytk-1l4s84p",
+      "news/hn-51069464-t1nndw-1l655nl",
+      "news/hn-51069669-t1novf-1l65w54",
+      "news/microsoft-sync-agents-vn0tqd-v091t0",
+      "news/nda-training-data-1qbjw9-bhw9bq",
+      "news/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-socia-1bwl6yo-2p0vw3",
+      "news/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-p-1iuig5d-996w02",
+      "news/tiansheng-one-8jhve2-whr3q7"
+    ]
+  },
+  {
+    "release": "global-1227",
+    "version": "5aeb200b-45b8-4782-8219-233c178282f2",
+    "timestamp": "2026-12-27T09:02:38Z",
+    "articles": [
+      "news/antigravity-apps-hosting-x5gsy6-1669ao3",
+      "news/ark-bot-api-sunset-1txwyqw-8tkpr5",
+      "news/bailian-token-plan-intro-mdq8lw-2ordnf",
+      "news/gemini-flash-january-rates-aklg3b-2d5rp4",
+      "news/hn-51070142-t21mtn-1ppejks",
+      "news/hn-51070459-t21p2s-1ppfnep",
+      "news/hn-51071424-t22bzl-1pqrtqm",
+      "news/kimi-prize-expiry-1an3pwc-lhsh11",
+      "news/qwen-work-referral-credit-j1z3f9-a221xi",
+      "news/robotics-er-streaming-prices-tl3w0b-zp90o0",
+      "news/sk-hynix-eight-high-hbm4e-sydrlk-2bf8dn",
+      "news/tc260-office-label-drafts-2jovk1-gynr6",
+      "news/tencent-adp-chat-retirement-avr6q1-1a3pblc",
+      "news/trae-lite-transition-1yq5a3z-sffn0q",
+      "news/ubtech-production-milestone-ejszpf-n8adt0",
+      "news/worldflow-motion-7lx8a5-18nannm"
+    ]
+  },
+  {
+    "release": "am-r4-calendar-live-1228",
+    "version": "c20fc66b-fc95-4e31-908b-9424ef645b32",
+    "timestamp": "2026-12-28T09:23:48Z",
+    "articles": [
+      "news/ark-plan-retirements-z4zxmz-11zutje",
+      "news/kimi-code-delegation-qgzh1h-16gsxkk",
+      "news/mercor-caption-judges-1akktb5-1yb7pv8",
+      "news/perplexity-checkpoint-retirement-1lcjx0w-12hc4z3",
+      "news/perplexity-coding-offer-1bfipxt-v5br5k",
+      "news/seedance-flash-discount-1pqbbzv-7iudcg",
+      "news/self-serve-fine-tuning-closed-15wvaru-zavpb7"
+    ]
+  }
+]

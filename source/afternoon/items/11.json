@@ -1,0 +1,75 @@
+{
+  "number": "11",
+  "source": "Google Antigravity",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "部署文档与资格",
+      "Deployment eligibility",
+      "https://antigravity.google/docs/apps/"
+    ],
+    [
+      "Starter Tier 限制",
+      "Starter Tier limits",
+      "https://docs.cloud.google.com/docs/starter-tier"
+    ],
+    [
+      "虚拟壁炉教程",
+      "Virtual fireplace tutorial",
+      "https://antigravity.google/blog/holiday-virtual-fireplace-with-antigravity-apps/"
+    ],
+    [
+      "Varun Mohan 原帖",
+      "Varun Mohan’s post",
+      "https://x.com/_mohansolo/status/2136898716070227969"
+    ]
+  ],
+  "zh": {
+    "title": "Antigravity 可以远程部署应用，十个免付费名额怎么分？",
+    "summary": "部署入口看个人订阅和运行位置，免绑卡托管另查 Google Cloud 资格。多个工具可能占用同一个项目的名额。",
+    "credit": "Google 的 Timothy Jordan · 2026 年 12 月 24 日教程。Varun Mohan · 北京时间 12 月 27 日 02:55 发帖",
+    "alt": "手机和笔记本电脑同时显示同一座燃烧的壁炉。",
+    "sections": [
+      [
+        "从壁炉示例到可访问的网址",
+        "Google 在 12 月 24 日已用虚拟壁炉演示这条路径。27 日 Varun Mohan 又介绍了从远程智能体直接部署的能力。应用可通过 Cloud Run 获得 HTTPS 链接，也可按需接入数据存储和 Google 登录。分享前仍要检查访问权限。"
+      ],
+      [
+        "先看会话在哪里运行",
+        "产品文档限定个人 Google AI Pro 或 Ultra 账号，并要求使用同一个人账号连接 Google Cloud。在应用、网页、移动端或 CLI 中选择远程会话才有部署入口。本地会话、Free、Plus、工作和学校账号均不在文档列明的支持范围内。"
+      ],
+      [
+        "十个名额按项目共享",
+        "Starter Tier 还取决于地区、账号活动和是否曾有付费 Cloud Billing 账号。一个合格账号对应一个托管项目，Antigravity 和 AI Studio 等工具合计最多十个在线服务，限一个支持区域，每项最多一个实例。标准计费项目可能收费。"
+      ],
+      [
+        "编辑试例 · 纸上报价工具，未实测",
+        "假设同一项目在 AI Studio 已有八个服务，Antigravity 已有一个，剩余名额最多一个。用两行虚构商品先打折再计税，对照手算核对舍入和打印分页，并列出允许查看链接的账号。本例没有连接云项目或部署应用。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Who can deploy from Antigravity, and what counts toward the ten-app limit?",
+    "summary": "Deployment depends on the subscription and where the agent runs. Card-free hosting has a second eligibility check, and several tools draw on the same project.",
+    "credit": "Google’s Timothy Jordan · December 24, 2026 tutorial. Varun Mohan · December 27 at 02:55 Beijing time",
+    "alt": "A phone and laptop display the same glowing fireplace.",
+    "sections": [
+      [
+        "From a fireplace to a live URL",
+        "Google demonstrated the workflow with a virtual fireplace on December 24. Varun Mohan highlighted direct deployment from Remote Agents on December 27. Cloud Run supplies an HTTPS address, with data storage and Google sign-in available as needed. Check access before sharing the link."
+      ],
+      [
+        "First check the runtime",
+        "The guide requires a personal Google AI Pro or Ultra account and the same identity for Google Cloud. Choose a remote session in the app, on the web, on mobile or in the CLI. The guide excludes local sessions, Free, Plus, work and school accounts."
+      ],
+      [
+        "Ten across the project",
+        "Starter Tier also considers region, account activity and any current or previous paid Cloud Billing account. One eligible account gets one managed project. Antigravity, AI Studio and other supported tools share up to ten live services in one supported region, with one instance per service at most. Standard billed projects can incur charges."
+      ],
+      [
+        "A quote calculator on paper · Untested",
+        "Eight AI Studio services and one Antigravity service in the same project leave room for at most one more. Sketch a calculator that discounts two fictional items before tax. Check rounding and print breaks by hand and list who may view the result. No cloud connection or deployment was made."
+      ]
+    ]
+  }
+}

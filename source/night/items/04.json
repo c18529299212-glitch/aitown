@@ -1,0 +1,70 @@
+{
+  "number": "04",
+  "source": "WIRED",
+  "date": "2026-12-27T11:00:00Z",
+  "links": [
+    [
+      "WIRED 报道",
+      "WIRED feature",
+      "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/"
+    ],
+    [
+      "cli-cad 源码",
+      "cli-cad source",
+      "https://github.com/andrewimm/cli-cad"
+    ],
+    [
+      "0.1.2 版本说明",
+      "0.1.2 release",
+      "https://github.com/andrewimm/cli-cad/releases/tag/v0.1.2"
+    ]
+  ],
+  "zh": {
+    "title": "从钥匙扣到 cli-cad，AI 画出的零件该量哪里？",
+    "summary": "一个小挂件能看出造型是否讨喜。换成需要插合的零件，设计师还得把“插得进去”和“放得稳”分别写成可以检查的条件。",
+    "credit": "Aitown 编译自 Paresh Dave 在 WIRED 的报道（2026 年 12 月 27 日 11:00 UTC），并核对 Andrew Imm 的项目及发布记录。",
+    "alt": "橙色打印标签座和钥匙圈旁放着卡尺，后方是打印机。",
+    "sections": [
+      [
+        "钥匙扣先于命令行工具",
+        "WIRED 记录了 Andrew Imm 给孩子班上做万圣节小礼物的过程。他先让 ChatGPT 画出形状，再在 Fusion 中调整边缘和凹槽，印了约 20 个小挂件。金属圈仍需另买，表面光洁度也有差距。后来他才借助 Claude Code 开发 cli-cad。"
+      ],
+      [
+        "留下能复查的设计参数",
+        "cli-cad 用 Python 脚本驱动 Open CASCADE 构建实体。设计者可测量几何尺寸，导出 STEP 供工程人员复核，或准备 STL、3MF 供打印。若卡片换了厚度，改一项参数再量一遍，比从渲染图猜测间隙可靠。"
+      ],
+      [
+        "一个标签座，两种间隙",
+        "假设展台卡片厚 2 毫米，试做 2.2 和 2.4 毫米两种槽宽。若卡片居中，两侧各留 0.1 或 0.2 毫米。保持底座外形一致，先查最薄处壁厚，再由设计师批准试印。用卡尺测实物，分别记录插合、晃动、返工时间和耗材。"
+      ],
+      [
+        "一批礼物能说明多少",
+        "仓库采用 Apache-2.0，0.1.2 已于 11 月 11 日发布（UTC）。支持 macOS 和 Linux，Windows 需借助 WSL2，内置切片命令依赖 Bambu Studio。Aitown 未试印。钥匙扣的经历没有测试后来的工具，也无法估算承重能力、量产良率或成本。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "From keychains to cli-cad, which dimensions matter before a print?",
+    "summary": "A keychain can win people over on looks. For a slotted part, a designer has to check two different things. Will the card go in, and will it stay upright?",
+    "credit": "Aitown reviewed Paresh Dave’s WIRED story of December 27, 2026 at 11:00 UTC alongside Andrew Imm’s code and release notes.",
+    "alt": "Calipers lie beside an orange slotted stand and key ring near a 3D printer.",
+    "sections": [
+      [
+        "The keychains came first",
+        "Andrew Imm made Halloween gifts for his child’s class. WIRED describes how he used ChatGPT to sketch the shape, refined recesses and edges in Fusion and printed about 20 charms. He still bought the rings, and the finish was less smooth than a factory product. His work on cli-cad with Claude Code came later."
+      ],
+      [
+        "Keep the parameters behind the shape",
+        "A Python script drives Open CASCADE to build a solid. Designers can measure it, export STEP for engineering review or prepare STL and 3MF files for printing. When card stock changes, revising a thickness parameter and measuring the resulting slot gives the next reviewer something concrete to check."
+      ],
+      [
+        "Two clearances for a display stand",
+        "For a hypothetical 2 mm card, compare slots of 2.2 and 2.4 mm. A centered card leaves 0.1 or 0.2 mm per side. Keep the base size fixed and check the thinnest wall before a designer approves a trial print. Measure the samples with calipers and log fit, wobble, rework time and material used."
+      ],
+      [
+        "Limits of the example",
+        "Version 0.1.2 dates to November 11 UTC. The Apache-2.0 project runs on macOS and Linux, points Windows users to WSL2 and requires Bambu Studio for its slicing command. Aitown did no printing. The gifts offer no test of the later tool or evidence of load capacity, production yield or cost."
+      ]
+    ]
+  }
+}

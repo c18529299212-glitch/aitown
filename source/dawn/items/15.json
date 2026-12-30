@@ -1,0 +1,75 @@
+{
+  "number": "15",
+  "source": "Hacker News",
+  "date": "2026-12-27T21:24:28Z",
+  "links": [
+    [
+      "HN 讨论",
+      "HN discussion",
+      "https://news.ycombinator.com/item?id=51078365"
+    ],
+    [
+      "讨论所引原文（本轮未重取）",
+      "Submitted article — wealth edition (not re-fetched)",
+      "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028"
+    ],
+    [
+      "Apollo 机构版",
+      "Apollo institutional edition (verified)",
+      "https://www.apollo.com/institutional/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028"
+    ],
+    [
+      "Epoch AI 数据中心资料",
+      "Epoch AI data centers",
+      "https://epoch.ai/data/ai-data-centers"
+    ]
+  ],
+  "zh": {
+    "title": "美国大型 AI 数据中心算力 2028 年增至五倍多？区分约 5.7 倍累计交付与约 3.4 倍装机",
+    "summary": "阿波罗报告预计 2026 至 2028 年美国大型人工智能数据中心累计交付算力增至约 5.7 倍，装机能力增至约 3.4 倍。本文从投运时点拆解两种口径的差异。",
+    "credit": "Torsten Slok，Apollo《The Daily Spark》，2026 年 12 月 27 日。HN 讨论始于北京时间 28 日 05:24。",
+    "alt": "已有冷却设备的数据中心与旁边在建的机房。",
+    "sections": [
+      [
+        "投运时点拉开了两种增速的差距",
+        "假设两座数据中心在年末都装有 100 张等效加速卡，一座在 1 月启用，另一座在年中启用。按持续满负荷计算，前者全年交付约 100 卡年，后者约 50 卡年。正是这种投运时点差异，解释了阿波罗报告对 2026 至 2028 年美国大型人工智能数据中心的预测中，为何累计交付算力的增速约为 5.7 倍，明显高于装机能力约为 3.4 倍。\n\n由于 HN 讨论所引的 Apollo wealth 版页面本轮未重取，下文所有数据仅依据已核验的 Apollo 机构版存档。"
+      ],
+      [
+        "“增至五倍多”衡量的是累计交付量",
+        "依据 Epoch AI 数据中心资料与项目投运计划，已核验的 Apollo 机构版预计 2026 至 2028 年美国大型人工智能数据中心累计交付的计算量将从约 1，300 万升至 7，400 万 H100 等效卡年。“H100 等效卡年”把不同硬件折算到统一算力刻度并计入运行时间。74 除以 13 约为 5.7 倍，这正是标题所指的“增至五倍多”。"
+      ],
+      [
+        "装机能力回答的是另一个时点问题",
+        "在同一份已核验的 Apollo 机构版中，2026 至 2028 年装机能力预计从约 1，700 万张升至 5，800 万张 H100 等效卡，58 除以 17 约为 3.4 倍。由于累计交付算力（H100 等效卡年）与装机能力（H100 等效卡）单位不同，读者应分别查看各自的增长倍数约 5.7 倍与约 3.4 倍，不要跨单位直接比较净增量。"
+      ],
+      [
+        "影响结论的预测边界",
+        "建设或投运延期会立即削减运行时间与累计交付算力，即便年末装机能力最终追平。两个指标都不是美国设施中实际安装的 H100 物理卡数量。等效算力规模或累计加速卡年的增长，不意味着用电量或算力价格会按比例变化。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Large US AI Data Centers by 2028: ~5.7x Cumulative Compute vs. ~3.4x Capacity",
+    "summary": "Apollo projects large US AI data centers to hit ~5.7x cumulative compute and ~3.4x installed capacity from 2026 to 2028—split by commissioning timing.",
+    "credit": "Torsten Slok, Apollo’s The Daily Spark, December 27, 2026. HN discussion opened at 21:24 UTC that day.",
+    "alt": "Data center cooling equipment beside a building under construction.",
+    "sections": [
+      [
+        "Commissioning timing drives the gap",
+        "Imagine two data centers that both finish the year with 100 equivalent accelerators installed. One opens in January and the other opens halfway through the year. At constant full utilization, the first delivers roughly 100 accelerator-years of compute while the second delivers roughly 50. That timing gap sits at the heart of Apollo’s 2026–2028 projection for large US AI data centers, where cumulative delivered compute grows much faster (~5.7x) than year-end installed capacity (~3.4x).\n\nBecause the HN-submitted Apollo wealth edition was not re-fetched during this review, all figures below are based solely on the verified Apollo institutional edition."
+      ],
+      [
+        "What the “more than quintuple” headline actually measures",
+        "Drawing on Epoch AI data centers records and project schedules, the verified Apollo institutional edition projects cumulative compute delivered at large US AI data centers rising from about 13 million to 74 million H100-equivalent years between 2026 and 2028. Because an H100-equivalent year normalizes different hardware onto a common scale and incorporates operating time, dividing 74 by 13 yields roughly 5.7x—the figure behind the headline claim."
+      ],
+      [
+        "Installed capacity is a separate, point-in-time metric",
+        "In the same verified Apollo institutional edition, projected installed capacity at large US AI data centers grows from about 17 million to 58 million H100-equivalent units between 2026 and 2028, or roughly 3.4x (58 divided by 17). Because cumulative delivered compute (H100-equivalent years) and installed capacity (H100-equivalent units) are measured in different units, each figure should be read by its own growth multiple (~5.7x vs. ~3.4x)."
+      ],
+      [
+        "Projection limits that affect the conclusion",
+        "Construction or commissioning delays immediately reduce operating time—and cumulative delivered compute—even if year-end installed capacity eventually catches up. Neither metric equals the physical count of H100 GPUs installed in US facilities. Growth in equivalent compute capacity or delivered accelerator-years does not imply a proportional change in electricity consumption or compute pricing."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "number": "09",
+  "source": "Volcengine",
+  "date": "2026-12-22",
+  "links": [
+    [
+      "方舟模型价目",
+      "Ark price list",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+    ],
+    [
+      "视频任务计费",
+      "Video task billing",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/create-video-generation-task-api"
+    ],
+    [
+      "分辨率与样片限制",
+      "Resolution and draft limits",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/seedance-2-5-and-2-6"
+    ]
+  ],
+  "zh": {
+    "title": "Seedance 2.6 Flash 八折，个人与企业截止日相差 17 天",
+    "summary": "方舟个人用户优惠至 1 月 14 日结束，企业至 1 月 31 日。含视频输入的词元单价比较低，总价仍要看输入长度。",
+    "credit": "火山方舟视频任务文档及价目，活动始于 2026 年 12 月 22 日，北京时间。",
+    "alt": "摄影机对准仓库通道里的搬运车。",
+    "sections": [
+      [
+        "时间边界",
+        "活动从北京时间 12 月 22 日 21:00 开始。个人截止时间写作 2027 年 1 月 14 日 24:00，即 15 日零点。企业为 1 月 31 日 24:00，即 2 月 1 日零点。预算跨过这两个节点时要分开计算。"
+      ],
+      [
+        "哪些任务按八折",
+        "这次折扣覆盖 Flash 支持的 480p、720p 和 1080p。标准版另有价目，Flash 也不支持 Draft 样片流程。按 720p 每百万词元计算，无视频输入原价 28 元，优惠后 22.40 元。含视频输入从 17 元降至 13.60 元。"
+      ],
+      [
+        "单价低，总额也会低吗",
+        "假设两种任务分别计入 10 万和 20 万词元。前者无视频输入，费用为 2.24 元。后者含视频输入，费用为 2.72 元。这里假设的是账单词元量，实际计量随输入和输出而变。"
+      ],
+      [
+        "编辑预算 · 未实测",
+        "给仓库空镜做两份离线预算，分别估词元、重试和最终能用的秒数。用含返工的总额除以通过复核的秒数。车架尺寸和举升路径保留实拍，逐帧核对。未提交生成任务。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Seedance 2.6 Flash discounts end 17 days earlier for individuals",
+    "summary": "Ark’s individual discount ends January 14 and the business offer ends January 31. Video input lowers the token rate but can raise the total bill.",
+    "credit": "Volcengine Ark video documentation and rates. Offer started December 22, 2026, Beijing time.",
+    "alt": "A cinema camera points down a warehouse aisle toward a pallet vehicle.",
+    "sections": [
+      [
+        "Where the dates change",
+        "The offer began December 22 at 21:00 Beijing time. For individuals, January 14, 2027 at 24:00 means the start of January 15. For businesses, January 31 at 24:00 is the start of February 1. Split budgets that cross a boundary."
+      ],
+      [
+        "Which jobs get 20% off",
+        "The offer covers Flash at 480p, 720p and 1080p. The standard version has separate pricing. Flash lacks Draft mode. At 720p, the price per million tokens falls from CNY 28 to 22.40 without video input and from CNY 17 to 13.60 with it."
+      ],
+      [
+        "A lower rate can cost more",
+        "Suppose the two jobs use 100,000 and 200,000 billable tokens respectively. The first costs CNY 2.24 without video input. The second costs CNY 2.72 with it. These are hypothetical token totals. Actual metering depends on both inputs and outputs."
+      ],
+      [
+        "Aitown budget · Untested",
+        "Estimate tokens, retries and usable seconds for two ways to create an empty warehouse shot. Divide total cost including revisions by approved seconds. Keep real footage for frame dimensions and lifting paths and inspect each frame. No generation job was submitted."
+      ]
+    ]
+  }
+}

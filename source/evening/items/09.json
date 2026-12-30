@@ -1,0 +1,71 @@
+{
+  "zh": {
+    "title": "ChatGPT Pro 用 Ultrafast，为什么会看到 6 倍和 3 倍？",
+    "summary": "在支持的两款 GPT-6.2 选项上，Ultrafast 按标准速度的 6 倍消耗套餐额度。符合条件的点数支付暂按 3 倍计，优惠到太平洋时间 2027 年 2 月 28 日。",
+    "alt": "透明变速箱里相互啮合的大小齿轮和换挡杆",
+    "sections": [
+      [
+        "先确认选中的是哪款模型",
+        "Pro 200 和 Pro 500 可在 ChatGPT 选择支持 Ultrafast 的 GPT-6.2 Sol Work，在 Codex 中它叫 GPT-6.2 Sol。Pro 500 还可在提供该选项时使用 GPT-6.2 Astra。合并对话中的默认 Sol 使用标准速度。GPT-6.3 Astra 在支持的环境可选 Fast，没有 Ultrafast。"
+      ],
+      [
+        "套餐用量和点数分开算",
+        "在上述两款 GPT-6.2 模型上，套餐内用量按同一模型 Standard 的 6 倍消耗。内含用量到限后，符合条件且使用点数支付的请求按标准点数费率的 3 倍计，至太平洋时间 2027 年 2 月 28 日结束，3 月 1 日起恢复为 6 倍。该优惠只改变点数费率，不会触发额度重置。"
+      ],
+      [
+        "别把旧模型的 8 倍套过来",
+        "在 Pro 500 上，GPT-6 Astra 和 GPT-6.1 Sol 的 Ultrafast 按 8 倍消耗套餐用量，符合条件的点数支付按 6 倍计。模型名中的小版本会改变适用规则。选择更高推理强度也会影响实际用量，速度和推理强度要分别记录。"
+      ],
+      [
+        "Aitown 算例 · 同一任务要几分",
+        "假设一次 GPT-6.2 Sol 构建在标准速度下消耗 4 点，其余条件相同。若全部用点数支付，优惠期内估算为 12 点，恢复后为 24 点。这是虚构账例，未经实测。套餐剩余百分比无法直接换算成点数，扣费倍率也不能预测任务会快几倍。"
+      ],
+      [
+        "复核一次构建",
+        "在设置的用量页确认剩余额度、重置时间和点数记录。选两次输入相近、模型和推理档一致的历史任务，分列实际扣点、完成时间和返工次数。若大部分时间耗在下载和测试上，模型更快给出回复对整个任务的帮助可能很小。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Why ChatGPT Pro shows both 6× and 3× for Ultrafast",
+    "summary": "On two eligible GPT-6.2 options, Ultrafast draws on included usage at 6× Standard. Eligible credit-paid work runs at 3× through February 28, 2027, Pacific time.",
+    "alt": "Two interlocking gears and a shift lever in a transparent gearbox",
+    "sections": [
+      [
+        "Check the exact model first",
+        "Pro 200 and Pro 500 offer Ultrafast on GPT-6.2 Sol Work in ChatGPT, called GPT-6.2 Sol in Codex. Pro 500 also supports GPT-6.2 Astra where available. The default Sol option in a combined chat runs at Standard speed. GPT-6.3 Astra supports Fast where offered and has no Ultrafast option."
+      ],
+      [
+        "Which balance paid for the task?",
+        "On those two GPT-6.2 options, Ultrafast consumes included usage at six times the same model’s Standard rate. After that allowance runs out, eligible work paid with credits costs three times the Standard credit rate through February 28, 2027. The rate returns to six times on March 1, Pacific time. This promotion changes credit pricing without resetting the allowance."
+      ],
+      [
+        "Where the 8× figure comes from",
+        "For GPT-6 Astra and GPT-6.1 Sol on Pro 500, Ultrafast uses included allowance at 8× Standard and eligible purchased credits at 6×. Even the minor version matters. Higher reasoning effort can also affect usage, so record effort and speed separately."
+      ],
+      [
+        "Aitown example · A four-credit build",
+        "Assume a GPT-6.2 Sol build costs four credits at Standard. Holding the workload fixed and paying entirely with credits, the estimate is 12 credits during the offer and 24 after it. This fictional calculation has not been tested. The percentage left in a plan cannot be converted directly to credits, and a billing multiplier does not predict elapsed time."
+      ],
+      [
+        "Check a completed build",
+        "Open Usage in settings to review the remaining allowance, reset time and credit history. Compare two past jobs with similar inputs, model and reasoning effort. Record credits spent, completion time and rework separately. If downloads and tests dominate the run, faster replies may save little time overall."
+      ]
+    ]
+  },
+  "source": "OpenAI",
+  "date": "",
+  "links": [
+    [
+      "用量指南",
+      "Usage guide",
+      "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex"
+    ],
+    [
+      "个人与商务版费率表",
+      "Plus, Pro and Business rate card",
+      "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business"
+    ]
+  ],
+  "audit": "已直接核对两份 OpenAI 帮助中心的 Ultrafast 段落，按同模型 Standard 和实际支付来源区分。仅显示相对更新时间。费率表已作午间赠点稿主来源，此处作补充链接。"
+}

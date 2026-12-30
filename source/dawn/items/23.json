@@ -1,0 +1,70 @@
+{
+  "number": "23",
+  "source": "langchain-ai/langchain",
+  "date": "2026-12-26T22:43:08Z",
+  "links": [
+    [
+      "仓库及许可",
+      "Repository and license",
+      "https://github.com/langchain-ai/langchain"
+    ],
+    [
+      "Python 核心包 1.9.7",
+      "Python core 1.9.7",
+      "https://github.com/langchain-ai/langchain/releases/tag/langchain-core==1.9.7"
+    ],
+    [
+      "合并请求 39916",
+      "Pull request 39916",
+      "https://github.com/langchain-ai/langchain/pull/39916"
+    ]
+  ],
+  "zh": {
+    "title": "LangChain Core 修复读取无字段工具参数时的异常",
+    "summary": "Python 核心包 1.9.7 读取某些外部 JSON Schema 字典时会给出空参数表。修复集中在 BaseTool.args。",
+    "credit": "LangChain，2026 年 12 月 26 日 22:43 UTC 发布，北京时间 27 日 06:43。合并请求作者 sydney-runkle。",
+    "alt": "金属工具盘里的空方槽和旁边的适配件。",
+    "sections": [
+      [
+        "错误可能发生在调用之前",
+        "接入外部工具时，应用经常先枚举工具能接收的字段，再构造表单或告诉模型如何调用。若输入描述是字典形式的 JSON Schema，且没有 properties 键，旧路径在读取参数表时就可能抛出 KeyError。"
+      ],
+      [
+        "补丁的范围",
+        "合并请求 39916 让 BaseTool.args 在这条路径缺键时返回空字典。普通 Pydantic 输入路径不属于这项修复。维护团队应先确认运行环境里的 langchain-core 版本，顶层包名不能说明实际加载了哪个核心版本。"
+      ],
+      [
+        "空表还有两种可能",
+        "工具或许确实不需要参数，也可能是上游导出时漏了字段。只看工具能否出现在菜单里无法分辨。对照服务方定义和必填要求，保留后端校验。仓库采用 MIT 许可。"
+      ],
+      [
+        "开发演练 · 未实测",
+        "模拟两个只读工具，一个返回汇率表日期，另一个要求币种。检查前者能被列出且参数为空，后者仍显示币种，并在缺值时拒绝。记录枚举和调用两个阶段的错误，防止空表掩盖格式问题。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "LangChain Core fixes an error when a tool schema omits properties",
+    "summary": "Python package langchain-core 1.9.7 returns an empty argument map for certain external JSON Schema dictionaries. The change concerns BaseTool.args.",
+    "credit": "LangChain, released December 26, 2026 at 22:43 UTC, or December 27 at 06:43 in Beijing. Pull request by sydney-runkle.",
+    "alt": "An empty square recess beside fitted adapters in a tool tray.",
+    "sections": [
+      [
+        "An error before execution",
+        "Applications often inspect a tool’s fields to build a form or describe its arguments to a model. With an external JSON Schema dictionary lacking the properties key, the earlier lookup could raise KeyError while simply listing arguments."
+      ],
+      [
+        "Scope of the patch",
+        "Pull request 39916 supplies an empty dictionary for a missing key on this path. The usual Pydantic input path lies outside this change. Check the installed langchain-core version directly. The top-level package name alone does not identify the loaded core."
+      ],
+      [
+        "Two meanings of an empty map",
+        "A tool may genuinely take no inputs, or an exporter may have omitted a field. Both can appear in a menu. Compare the upstream contract and required inputs and retain backend validation. The repository uses MIT."
+      ],
+      [
+        "Developer trial · Untested",
+        "Mock a read-only rate-table date lookup and another lookup requiring currency. Verify the first lists no arguments while the second still exposes currency and rejects missing values. Log discovery and execution failures separately to catch malformed descriptions."
+      ]
+    ]
+  }
+}

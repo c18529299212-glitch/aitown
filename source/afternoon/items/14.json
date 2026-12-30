@@ -1,0 +1,73 @@
+{
+  "number": "14",
+  "source": "TC260",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "秘书处通知与四份附件",
+      "Notice and four attachments",
+      "https://www.tc260.org.cn/tc260/tzgg/202612/04ae3d2f4f764f3db3b5380b6ddd810f.shtml"
+    ],
+    [
+      "辅助办公草案第 6、7 节（PDF）",
+      "Office draft, sections 6 and 7 (PDF)",
+      "https://www.tc260.org.cn/tc260/tzgg/202612/04ae3d2f4f764f3db3b5380b6ddd810f/files/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%A0%87%E5%87%86%E5%AE%9E%E8%B7%B5%E6%8C%87%E5%8D%97%E2%80%94%E2%80%94%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%94%9F%E6%88%90%E5%90%88%E6%88%90%E5%86%85%E5%AE%B9%E6%A0%87%E8%AF%86%E6%96%B9%E6%B3%95%20%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E8%BE%85%E5%8A%A9%E5%8A%9E%E5%85%AC.pdf.pdf"
+    ]
+  ],
+  "zh": {
+    "title": "四项 AI 标识与检测指南征求意见，通知中的反馈日期待核",
+    "summary": "辅助办公草案把全文生成和辅助编辑分开讨论。通知所列反馈日期早于发布日期，现有文本无法确定有效截止日。",
+    "credit": "全国网络安全标准化技术委员会秘书处 · 2026 年 12 月 25 日，网安秘字〔2026〕142 号",
+    "alt": "打印机吐出一张纸，紫色侧光显出纸面上的几何纹样。",
+    "sections": [
+      [
+        "四份文件分别管什么",
+        "前三份实践指南讨论终端智能助手、智能对话和辅助办公中的生成合成内容标识。第四份讨论如何评估生成合成内容检测技术。秘书处参照现有标识办法和 GB 45438-2025 编制这些文本，目前均处于征求意见阶段。"
+      ],
+      [
+        "生成一篇和润色一篇",
+        "辅助办公草案第 7 节提出，用户给出指令后由 AI 完成全部内容时，在生成界面持续显示生成提示。根据用户已有材料润色、总结或分析数据时，在相关交互区周边提示 AI 参与。判断时要看输入和创作过程，同名功能也可能有不同用法。"
+      ],
+      [
+        "文件离开界面之后",
+        "第 6 节另谈未经用户编辑、直接下载导出的 AI 生成合成文本文件，提出在元数据中加入隐式标识。屏幕提示和文件元数据要分别检查。这一条不能单独用来判定所有编辑后文件的处理方式。"
+      ],
+      [
+        "反馈日期仍有矛盾",
+        "通知标注 2026 年 12 月 25 日发布，正文却要求在 2026 年 1 月 7 日前反馈。截至 12 月 27 日核对，尚未查到秘书处更正。有效期限有待确认，不能据此安排倒计时或认定草案已经生效。"
+      ],
+      [
+        "编辑试例 · 两份虚构文档，未实测",
+        "一份从空白生成，另一份只润色已有段落。分别保存交互、预览、直接下载和人工编辑后导出的样本，记录可见提示与元数据。由产品和法务共同判断适用条件，不据草案改动客户文件。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "China seeks comment on four AI labeling and detection drafts with an unresolved deadline",
+    "summary": "The office software draft distinguishes generation from assistance. The date printed for comments predates publication, leaving the actual deadline uncertain.",
+    "credit": "Secretariat of China’s National Technical Committee 260 on Cybersecurity · Notice 142, December 25, 2026",
+    "alt": "Violet light reveals a geometric mark on a page leaving a printer.",
+    "sections": [
+      [
+        "What the four documents cover",
+        "Three guides address labeling in device assistants, conversational systems and office software. The fourth covers evaluation of detection technology. The secretariat draws on existing labeling measures and GB 45438-2025. All four texts are consultation drafts."
+      ],
+      [
+        "Drafting versus revising",
+        "Section 7 proposes a persistent generation notice where AI produces the whole result from a prompt. For polishing existing prose, summarizing a document or analyzing user data, it describes indicating AI involvement near the interaction. Inputs and the user’s role matter even when the feature has the same name."
+      ],
+      [
+        "After the file leaves the interface",
+        "Section 6 separately proposes an implicit metadata label for AI-generated text files downloaded or exported directly without user edits. Check the screen and the resulting file independently. This passage alone does not settle how every edited file should be handled."
+      ],
+      [
+        "The date conflict",
+        "The notice is dated December 25, 2026 but asks for comments before January 7, 2026. No correction from the secretariat was found by December 27. The effective deadline remains unclear. The notice gives no basis for a countdown or for treating the drafts as adopted."
+      ],
+      [
+        "Two fictional documents · Untested",
+        "Generate one from scratch and polish a paragraph in the other. Keep samples of the interaction, preview, direct download and export after editing. Log visible notices and metadata for product and legal review. Leave customer files untouched."
+      ]
+    ]
+  }
+}

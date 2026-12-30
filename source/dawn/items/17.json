@@ -1,0 +1,75 @@
+{
+  "number": "17",
+  "source": "Graphify-Labs/graphify",
+  "date": "2026-12-27T21:28:55Z",
+  "links": [
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/Graphify-Labs/graphify"
+    ],
+    [
+      "0.9.136 发布说明",
+      "0.9.136 release",
+      "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.136"
+    ],
+    [
+      "Apache-2.0 文件",
+      "Apache-2.0 file",
+      "https://github.com/Graphify-Labs/graphify/blob/v8/LICENSE"
+    ],
+    [
+      "MIT 文件",
+      "MIT file",
+      "https://github.com/Graphify-Labs/graphify/blob/v8/LICENSE-MIT"
+    ]
+  ],
+  "zh": {
+    "title": "Graphify 能回看旧版本里的一条调用关系",
+    "summary": "0.9.136 可选记录依赖历史。一条调用关系消失后，仍能查它在哪些版本有效，以及当时哪行源码支持这一判断。",
+    "credit": "Graphify-Labs 于 2026 年 12 月 27 日 21:28 UTC 发布，北京时间 28 日 05:28。",
+    "alt": "多层透明板上刻着略有不同的关联网络。",
+    "sections": [
+      [
+        "给当前图加上时间",
+        "Graphify 把代码和文档里的关系整理成图。构建时加 --history，工具会在 graph.json 旁将每次重建的变化追加到 graphify-out/history.json。原来的图文件和默认工作方式仍可用。"
+      ],
+      [
+        "三个问题分开问",
+        "valid time（有效时间）回答某个调用何时存在，transaction time（记录时间）回答工具何时看到它；按提交顺序查询则适合提交日期乱序或碰撞的仓库。被移除的关系保留旧区间，还可配合 as-of、at-commit、neighbors、timeline、stats、ingest 及 export-sqlite --store 等命令查询（发布说明称 SQLite 子集邻接查询快约 44 倍，系作者自称，未经本站实测）。"
+      ],
+      [
+        "证据行从哪里来",
+        "graphify history cite <selector> [--at-commit <sha>] 默认读取工作区文件，加 --at-commit 时从 Git 读取对应提交的 blob。历史记录本身不含源码，缺失的 Git 对象或没有记录的历史无法自动补齐。仓库同时列有 Apache-2.0（主分支 LICENSE）和 MIT（LICENSE-MIT）文件，使用前核实适用版本与具体文件。"
+      ],
+      [
+        "编辑演练 · 未实测",
+        "选择两个已记录的报价程序版本，先列税率函数的调用路径增删，再取回旧版本行号。若发现舍入步骤换了位置，用同一份含小数的模拟订单复算。区分直接提取和推断的边，动态调用还要人工查。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Graphify can trace a dependency back to a recorded commit",
+    "summary": "Version 0.9.136 can keep dependency history. After a call disappears, a developer can check its recorded lifetime and retrieve the source line that supported it.",
+    "credit": "Graphify-Labs, December 27, 2026 at 21:28 UTC, or December 28 at 05:28 in Beijing.",
+    "alt": "Layered clear plates carry slightly different dependency networks.",
+    "sections": [
+      [
+        "Add a time dimension",
+        "Graphify maps relationships in code and documents. With --history, rebuilds append changes to graphify-out/history.json beside graph.json. Existing graphs and the default workflow still work."
+      ],
+      [
+        "Three different questions",
+        "Valid time describes when a relationship held, transaction time (record time) describes when the tool observed it, and git commit order stays correct when commit dates collide or arrive out of order. Removed relationships retain their prior intervals. Companion commands include as-of, at-commit, neighbors, timeline, stats, ingest and export-sqlite --store (the release notes claim ~44x faster subset neighbors queries, which is author-reported and not tested by Aitown)."
+      ],
+      [
+        "Where the evidence lives",
+        "graphify history cite <selector> [--at-commit <sha>] reads source lines from the working tree by default, or from that commit's git blob with --at-commit. The history file stores no source text, so missing Git objects and uncaptured history leave gaps. Check the applicable version and files against the repository’s Apache-2.0 (LICENSE) and MIT (LICENSE-MIT) texts."
+      ],
+      [
+        "Aitown exercise · Untested",
+        "Compare callers of a tax function in two recorded quote-service revisions. Retrieve old line references and replay a decimal-valued mock order if rounding moved. Separate extracted edges from inferred ones and inspect dynamic calls manually."
+      ]
+    ]
+  }
+}

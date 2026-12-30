@@ -1,0 +1,60 @@
+{
+  "number": "10",
+  "source": "OpenAI",
+  "date": "2026-12-15",
+  "links": [
+    [
+      "OpenAI 弃用及微调说明",
+      "OpenAI deprecations and fine-tuning update",
+      "https://developers.openai.com/api/docs/deprecations"
+    ]
+  ],
+  "zh": {
+    "title": "OpenAI 提前关闭自助微调，旧模型还能用多久？",
+    "summary": "自助微调 API 和控制台标签页已于 12 月 15 日关闭。已有模型的推理期限取决于基座，任务历史则已无法查询。",
+    "credit": "OpenAI 开发者弃用文档，2026 年 12 月 15 日生效，12 月 28 日复核。",
+    "alt": "防护罩内的机械臂与仍在检测零件的相机。",
+    "sections": [
+      [
+        "旧日历要改哪一项",
+        "原计划到 2027 年 1 月 6 日才停止新建任务。OpenAI 现已把自助微调接口和控制台对应标签页的关闭日改为 2026 年 12 月 15 日。还在排队等元旦后重新训练的团队，需要重排计划。"
+      ],
+      [
+        "哪些调用会返回 410",
+        "文档列出 /v1/fine_tuning 下的任务、检查点权限、独立评分器及训练限额等接口。旧脚本若反复请求任务列表，HTTP 410 表示该入口已撤下。把失败转交维护人处理，持续重试无法找回任务历史。"
+      ],
+      [
+        "分开清点模型和文件",
+        "既有访问权限保留。仍可用的微调模型能推理到对应基座关闭，不能给全部部署填同一天。若事先保存了文件编号，可尝试取回仍可用且有权保留的训练、验证和结果文件。编号也不保证文件仍在。"
+      ],
+      [
+        "编辑演练 · 未实测",
+        "给报价分类服务列一张迁移表，逐项登记模型、基座、退役日、文件编号和调用旧接口的定时任务。用有标准答案的匿名报价对比新旧分类错误，单列误报高价订单的比例。缺少备份时先标明缺口。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "OpenAI closed self-serve fine-tuning early. How long can existing models run?",
+    "summary": "The API and dashboard tab closed December 15. Existing models can still serve requests until their base models shut down. Job history is gone.",
+    "credit": "OpenAI developer deprecations, effective December 15, 2026. Rechecked December 28.",
+    "alt": "An idle arm behind a guard beside an active inspection camera.",
+    "sections": [
+      [
+        "Which calendar entry changed",
+        "The earlier schedule allowed new jobs until January 6, 2027. The revised notice places the shutdown of self-serve training and its dashboard tab on December 15, 2026. Teams planning a training run after New Year need another route."
+      ],
+      [
+        "Where to expect 410",
+        "OpenAI lists job, checkpoint permission, standalone grader and training limit endpoints under /v1/fine_tuning. For a script polling the retired job list, HTTP 410 signals that the endpoint is gone. Alert the maintainer. Retrying will not restore job history."
+      ],
+      [
+        "Inventory models and files separately",
+        "Existing access persists. An available fine-tuned model can run until its own base model shuts down. Check each deployment separately. Saved file IDs may allow retrieval of available training, validation and result files you are authorized to keep. An ID alone guarantees no recovery."
+      ],
+      [
+        "Aitown exercise · Untested",
+        "Map a quote classifier’s deployed models to base models, retirement dates, saved file IDs and scheduled jobs calling retired endpoints. Compare replacement classifications on labeled anonymous quotes. Track false high-value flags separately and document missing backups."
+      ]
+    ]
+  }
+}

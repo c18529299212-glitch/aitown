@@ -1,0 +1,63 @@
+{
+  "zh": {
+    "title": "vLLM 0.36.0 可从内存解码视频，实测提速来自解码器升级",
+    "summary": "vLLM 的 NVIDIA 视频后端可直接读取请求中的字节。贡献者在 H100 上测到吞吐上升，但去掉临时文件本身没有带来加速。迁移还要检查接口和启动参数。",
+    "sections": [
+      [
+        "视频如何到达解码器",
+        "12 月 25 日发布的 0.36.0 为 NVIDIA、AMD ROCm 和 Intel XPU 增加了 Qwen4 MoE 支持。视频处理是另一项独立改动。旧版 PyNvVideoCodec 重用解码器时要求传入文件路径，服务得先把视频写成临时文件。升级到 3.0.0 或更高版本后，这个后端可直接接收内存里的视频数据。"
+      ],
+      [
+        "每秒 2.08 个请求是怎么测的",
+        "贡献者用 Qwen3-VL-8B、4 个 API 服务进程和 32 路并发视频请求测试，全程未启用 CUDA 多进程服务（MPS）。H100 上吞吐从每秒 1.19 个请求增至 2.08 个，GB300 从 2.10 增至 4.42。贡献者把增益归于新版解码器，单独省去临时文件的对照没有提速。这组数据也没有衡量单段视频的回答质量。"
+      ],
+      [
+        "迁移先查三项行为变化",
+        "Rust 前端移除了 gRPC Render 服务，依赖它的客户端需要调整。媒体地址经重试仍无法访问时，服务返回 HTTP 422，调用方应检查错误处理。专家并行负载均衡（EPLB）与 LoRA 同时开启会导致启动失败。部分使用 FP8 KV 缓存和 FlashAttention 4 的 Hopper 配置，第一次利用前缀缓存做预填充时还可能触发一次编译。"
+      ],
+      [
+        "对照一段搬运车录像（编辑示例，未实测）",
+        "推理团队可用同一段获准使用的自动导引车录像，标出货叉举升和货物落地的时间。固定模型、采样帧率和并发量，在新旧环境分别记录首次请求时间、稳定吞吐和最慢 5% 请求的延迟分界值。再对照人工标注检查漏帧和时间码偏差。若车队要实时告警，尾部延迟比批量吞吐更值得优先核对。"
+      ]
+    ],
+    "alt": "低矮的黄色搬运车在仓库货架间举起托盘，前景工业摄像机正在记录作业。"
+  },
+  "en": {
+    "title": "vLLM 0.36.0 decodes video from memory as a codec upgrade lifts throughput in tests",
+    "summary": "The NVIDIA video backend can read request bytes directly. A contributor measured higher throughput on H100 and found that removing temporary files alone made no difference. Teams upgrading should also review client calls and startup settings.",
+    "sections": [
+      [
+        "How the decoder receives a clip",
+        "The December 25 release adds Qwen4 MoE support on NVIDIA, AMD ROCm and Intel XPU. A separate change concerns video. Reusing a decoder in the older PyNvVideoCodec backend required a file path, so the server first wrote each clip to disk. With version 3.0.0 or later, this backend can accept the video bytes directly from memory."
+      ],
+      [
+        "What the 2.08 requests per second figure measures",
+        "The contributor ran Qwen3-VL-8B with four API servers and 32 concurrent video requests, leaving CUDA Multi-Process Service (MPS) off. H100 throughput rose from 1.19 to 2.08 requests per second. On GB300 it rose from 2.10 to 4.42. The contributor credits the decoder upgrade. Removing temporary files in isolation had no measurable effect. The test did not measure the quality of the answer for each clip."
+      ],
+      [
+        "Three migration checks",
+        "The Rust frontend removed its gRPC Render service, so clients that used it need changes. Unreachable media URLs now return HTTP 422 after retries. Check how clients handle that response. Enabling expert parallel load balancing (EPLB) alongside LoRA now stops startup. Some Hopper setups using FP8 KV cache and FlashAttention 4 may also compile once on their first prefix-cached prefill."
+      ],
+      [
+        "A warehouse video trial (editorial example, untested)",
+        "Mark when the forks rise and when the load touches down in an authorized recording of an automated guided vehicle. Hold the model, frame sampling rate and concurrency constant. Compare first-request time, sustained throughput and 95th-percentile latency across the two environments. Check missing frames and timestamp errors against the manual labels. For live fleet alerts, start with tail latency."
+      ]
+    ],
+    "alt": "An industrial camera records a low yellow warehouse vehicle lifting a pallet between storage racks."
+  },
+  "source": "vLLM / brandonpelfrey",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "0.36.0 发布说明",
+      "0.36.0 release notes",
+      "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+    ],
+    [
+      "内存解码及性能对照",
+      "In-memory decoding and benchmark",
+      "https://github.com/vllm-project/vllm/pull/74096"
+    ]
+  ],
+  "audit": "已读 0.36.0 发布页的模型、依赖、API 和兼容性部分与 #74096 完整测试条件。吞吐为贡献者数据，未运行模型或显卡测试。日期取 GitHub 原日。"
+}

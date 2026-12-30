@@ -1,0 +1,17 @@
+{
+  "name": "aitown-reader",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "cd source && node reader-build.mjs --no-analytics && node preview-local.mjs",
+    "test": "cd source && node reset-feed.mjs && node reset-calendar-test.mjs && node subscriptions-test.mjs && node reader-build.mjs --no-analytics && node reader-test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

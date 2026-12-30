@@ -1,0 +1,81 @@
+{
+  "zh": {
+    "title": "Ling-Harness 如何在长任务中保住最初的验收要求",
+    "summary": "终端助手会在压缩长对话时保留任务原文。另行启用独立复核后，开发者还能看到哪些要求有测试支撑、哪些尚未检查。",
+    "sections": [
+      [
+        "一段日志挤掉了什么",
+        "修一个跨文件的错误，助手可能先读完几千行日志，再经历几轮修改。等到测试变绿，最初那句“保留旧接口”还在它能看到的上下文里吗？inclusionAI 基于 pi 开发的 Ling-Harness 会固定任务描述，压缩工具输出时保留头尾。若同一命令不断给出相同结果，系统可以拦下重复尝试。"
+      ],
+      [
+        "让第二个助手从原题开始",
+        "启用 verification-v2 后，复核助手在独立的只读上下文里拿到原始请求、变更和基准版本。它自行设计检查，列出发现、测试结果和没能检查的部分。工具还会核对引用和部分命令结果。开发者可以顺着证据查回去，合并决定仍由人做。"
+      ],
+      [
+        "编辑试题 · 未实测",
+        "在隔离的示例库里放一条失败测试，约定金额以十进制四舍五入到分，单价 0.335 元，买 3 件，整行应收 1.01 元。若先舍入单价就会得到 1.02 元。把“不改旧接口”写进原始要求，请助手先复现，再交补丁和修复前后的测试记录。"
+      ],
+      [
+        "怎样判断复核值不值得",
+        "再给旧接口加一条由维护者保留的测试。比较开关复核前后，谁发现了接口变化，有无修改不相关文件，二次检查多花多少时间。能指出哪条要求缺证据，才有助于接手下一班排查。只有一行可复现的小改动，直接补回归测试就可能足够。"
+      ],
+      [
+        "试用前的权限边界",
+        "12 月 24 日发布的首版 v1.0.0 为 macOS、Linux 和 Windows 提供 x64 与 arm64 包，内含运行时。项目采用 MIT 许可。主进程能按启动者权限读写文件、执行命令和访问网络，复核角色的只读限制只覆盖那次检查。试用时应限定目录和可用数据，单独核算模型调用费用。"
+      ]
+    ],
+    "alt": "台灯下并排摆放着两台终端，右屏的绿色记录间有一行橙色标记。"
+  },
+  "en": {
+    "title": "How Ling-Harness keeps the original brief in view on long coding jobs",
+    "summary": "The terminal agent preserves the task across context compactions. An optional reviewer can report which requirements have test evidence and which it could not check.",
+    "sections": [
+      [
+        "What survives a long log?",
+        "A coding agent reads thousands of lines, edits several files and finally gets a passing test. Can it still see the instruction to keep the old interface intact? Built by inclusionAI on pi, Ling-Harness anchors the task statement and retains both ends of tool output during compaction. It can interrupt a command that keeps returning the same result."
+      ],
+      [
+        "A second reading of the assignment",
+        "With verification-v2 enabled, a reviewer gets the request, changes and base revision in a separate read-only context. It chooses checks and reports findings, test results and gaps. The harness checks citations and can repeat commands to corroborate results. A maintainer can follow the evidence and decide whether to merge."
+      ],
+      [
+        "An untested exercise from the editors",
+        "Seed an isolated sample repository with a failing test. A line of three units at ¥0.335 each should total ¥1.01 under decimal half-up rounding to cents at the line level. Rounding each unit first gives ¥1.02. Require compatibility with the previous interface, then ask for a reproduction, patch and before-and-after test results."
+      ],
+      [
+        "What would justify a second review?",
+        "Keep a separate compatibility test. Compare runs with and without the reviewer for interface changes caught, unrelated edits and time spent. A report that identifies an untested requirement gives the next developer somewhere to start. For a small, reproducible change, a regression test alone may suffice."
+      ],
+      [
+        "Where permissions apply",
+        "The December 24 debut, v1.0.0, bundles a runtime for x64 and arm64 on macOS, Linux and Windows. The project uses the MIT license. The main process can edit files, run commands and access the network with the permissions of its launcher. Read-only review covers just that check. Limit the data and directories available during a trial and account for model charges separately."
+      ]
+    ],
+    "alt": "Two terminals sit side by side under a desk lamp, with one amber line among green entries on the right screen."
+  },
+  "source": "inclusionAI / Ling-Harness",
+  "date": "2026-12-24",
+  "links": [
+    [
+      "仓库与使用说明",
+      "Repository and usage",
+      "https://github.com/inclusionAI/Ling-Harness"
+    ],
+    [
+      "首版 v1.0.0",
+      "First release, v1.0.0",
+      "https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0"
+    ],
+    [
+      "独立复核机制，第 5.5 节",
+      "Verification, section 5.5",
+      "https://github.com/inclusionAI/Ling-Harness/blob/main/docs/lingcode.md"
+    ],
+    [
+      "MIT 许可",
+      "MIT license",
+      "https://github.com/inclusionAI/Ling-Harness/blob/main/LICENSE"
+    ]
+  ],
+  "audit": "已读仓库、首版说明、docs/lingcode.md 第 5.5 节与许可。项目快照 66 星、7 次复刻，未据此推断日增。首发采信 GitHub 12 月 24 日，无时区换算。百灵博客本次未能直读，未用其 26 日介绍时间代替首发日。算例为编辑设计，未安装或运行。"
+}

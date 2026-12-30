@@ -1,0 +1,132 @@
+{
+  "zh": {
+    "title": "Open Code Review 1.15.3 接入 DeepSeek Harness，可先预览审查范围",
+    "summary": "开发者可以先查哪些文件会送审，再启动分析。正在审查的文件还没覆盖到旧问题时，报告会保留未审状态。",
+    "sections": [
+      [
+        "审查前先看文件范围",
+        "1.15.3 把 ocr_review 和 /ocr-review 带到 DeepSeek Harness。这里的 OCR 指 Open Code Review。工具在当前会话目录运行，可先预览工作区的改动或指定提交范围，再另行发起分析。负责审查的是 OCR 自己配置的模型。项目采用 Apache-2.0 许可，模型服务费用另算。"
+      ],
+      [
+        "没有匹配到的旧问题去了哪里",
+        "上次发现的问题在进行中的审查里暂时没有对应项，可能只是相关文件还没轮到。新版把这类问题暂列未审，等审查完成后再判断。并发调用按请求号匹配响应，早期记录缺少编号时仍可能无法区分同一文件的多次请求。"
+      ],
+      [
+        "作者演示和编辑试例",
+        "集成作者称，在临时仓库中只选一个文件，模型指出了刻意放入的算术错误及行号。编辑另拟一例，未实测。把单价舍入和无关文案同时改动，先预览，再只审报价逻辑。对照差异核查文件、行号及未审项，补跑金额测试，由人决定是否合并。"
+      ],
+      [
+        "此前版本 · Open Code Review 1.15.2 在排队结束后再查一次词元预算",
+        "一组文件刚排上队时预算还够，轮到它时，前一组可能已经用完余额。阿里在 1.15.2 增加第二次核对，并调整了项目自身的代码审查工作流。"
+      ],
+      [
+        "为什么入队时查一次还不够",
+        "假设只有一个执行位。第二组文件通过了预算检查，却要等第一组完成。按修复说明，旧流程可能在预算耗尽后仍发出第二组的首次模型请求。12 月 25 日发布的 1.15.2 会在执行位空出时沿用原先的用量估算，再与最新余额比较。"
+      ],
+      [
+        "预算不足的文件要单独查",
+        "如果余额不够，服务释放执行位，把剩余文件标为因预算不足而失败，分类为 budget。已在运行的组仍可完成最后一轮提交，因此这项限制有弹性。看报告时应同时核对完成数和失败分类，只看问题数量会漏掉尚未审查的文件。新版还可设置 SDK 重试上限，保存的扫描会话会记录 Git 分支。"
+      ],
+      [
+        "关掉变更后会发生什么",
+        "项目在自己的 GitHub 工作流里增加了收尾处理。拉取请求（PR）关闭或合并后，关闭事件进入同一组任务，取消尚未结束的检查，并跳过新的审查。它依赖 GitHub 按工作流过滤条件投递事件。使用自建流程的团队应确认是否有同样的处理，已消耗的用量也不会退回。"
+      ],
+      [
+        "用一个执行位做两次演练（编辑示例，未实测）",
+        "在离线测试里用模拟服务记录调用。先让第一组耗尽预算，核对第二组是否在发出请求前停下，并列出所有未审文件。再给足预算，在排队时模拟 PR 关闭，检查旧任务状态、分支和关闭后有无新评论。把跳过、取消和完成分栏，才能看清审查覆盖率。"
+      ]
+    ],
+    "alt": "放大镜下的屏幕用红绿两色标出代码差异。",
+    "credit": "Alibaba / Open Code Review · GitHub 正式版 1.15.3，页面显示 27 Dec 05:03，未标时区"
+  },
+  "en": {
+    "title": "Open Code Review 1.15.3 adds scope previews in DeepSeek Harness",
+    "summary": "Developers can inspect the file list before starting analysis. Earlier findings that have yet to be matched stay pending while the review runs.",
+    "sections": [
+      [
+        "Preview the files first",
+        "Version 1.15.3 adds ocr_review and /ocr-review to DeepSeek Harness. OCR here stands for Open Code Review. It runs in the session directory. Preview workspace changes or a revision range, then request a separate analysis. OCR uses its own configured model. The project is Apache-2.0 licensed. Model charges are separate."
+      ],
+      [
+        "Where unmatched findings go",
+        "An earlier finding may disappear from a running comparison simply because its file is still in the queue. Unmatched findings stay pending until the review finishes. Concurrent responses are linked by request number. Older records without that field can leave multiple requests for the same file ambiguous."
+      ],
+      [
+        "Author demonstration and a separate trial",
+        "The integration author reports that a single-file review in a disposable repository located a planted arithmetic error at the correct line. In a separate untested exercise, change both rounding logic and unrelated copy. Preview both, review only pricing, then check files, line numbers and omissions against the diff. Run amount tests and leave the merge to a reviewer."
+      ],
+      [
+        "Previously · Open Code Review 1.15.2 checks the token budget again after a queue wait",
+        "A review group can afford to enter the queue and run out of tokens before it gets a worker. Alibaba added a second check in 1.15.2 and updated the project’s own review workflows."
+      ],
+      [
+        "Why a single check can miss a budget change",
+        "Imagine a single worker. A second group of files passes the budget check while the first still occupies the worker. According to the fix description, the second group could issue its first model request even after the first had spent the remaining budget. The December 25 release compares the same estimate with current usage when a worker becomes available."
+      ],
+      [
+        "Account for files left unreviewed",
+        "If the group no longer fits, the service frees the worker and marks remaining files as failed under the budget classification. Active groups retain a final submission round, so the limit is soft. Check completion counts and failure categories alongside findings to spot gaps in coverage. The SDK retry limit is now configurable, and saved scan sessions record the Git branch."
+      ],
+      [
+        "What happens when a change closes",
+        "The project updated its own GitHub workflows. When a pull request (PR) closes or merges, the close event joins the same group of runs, cancelling outstanding checks and skipping a new review. This depends on GitHub delivering the event under the workflow’s filters. Teams with custom workflows should verify their own handling. Cancellation cannot recover usage already incurred."
+      ],
+      [
+        "Two single-worker trials (editorial example, untested)",
+        "Use a mock service to count requests offline. First, let one group exhaust the budget. Check that the next group stops before sending a request and lists every unreviewed file. Then restore ample budget and simulate a PR closing during a wait. Check the previous run’s status, the branch and any comments after closure. Separate skipped, cancelled and completed work to measure coverage."
+      ]
+    ],
+    "alt": "A magnifying lens enlarges red and green changes on a code display.",
+    "credit": "Alibaba / Open Code Review · GitHub release 1.15.3, displayed as 27 Dec 05:03 without a time zone"
+  },
+  "source": "Alibaba / Open Code Review",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "1.15.3 发布说明",
+      "1.15.3 release",
+      "https://github.com/alibaba/open-code-review/releases/tag/v1.15.3"
+    ],
+    [
+      "DeepSeek Harness 集成",
+      "DeepSeek Harness integration",
+      "https://github.com/alibaba/open-code-review/pull/2466"
+    ],
+    [
+      "未完成的审查",
+      "Unfinished reviews",
+      "https://github.com/alibaba/open-code-review/pull/2430"
+    ],
+    [
+      "并发请求关联",
+      "Matching concurrent requests",
+      "https://github.com/alibaba/open-code-review/pull/2377"
+    ],
+    [
+      "仓库与许可",
+      "Repository and license",
+      "https://github.com/alibaba/open-code-review"
+    ],
+    [
+      "1.15.2 发布说明",
+      "1.15.2 release notes",
+      "https://github.com/alibaba/open-code-review/releases/tag/v1.15.2"
+    ],
+    [
+      "排队后复核预算",
+      "Budget recheck",
+      "https://github.com/alibaba/open-code-review/pull/2444"
+    ],
+    [
+      "取消剩余检查",
+      "Cancelling outstanding checks",
+      "https://github.com/alibaba/open-code-review/pull/2441"
+    ],
+    [
+      "PR 关闭后的审查",
+      "Ending reviews on PR closure",
+      "https://github.com/alibaba/open-code-review/pull/2435"
+    ]
+  ],
+  "audit": "已核正式版、2466、2430、2377 和仓库许可，保留 1.15.2 说明与出处。"
+}

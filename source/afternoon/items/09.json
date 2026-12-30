@@ -1,0 +1,70 @@
+{
+  "number": "09",
+  "source": "Qwen Work",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "个人首月优惠",
+      "First-month terms",
+      "https://help.aliyun.com/zh/qwenwork/personal-double11-offer"
+    ],
+    [
+      "邀请资格与入账",
+      "Referral eligibility and posting",
+      "https://help.aliyun.com/zh/qwenwork/cn-activity-share-benefit"
+    ],
+    [
+      "标准模式规则",
+      "Standard mode terms",
+      "https://help.aliyun.com/zh/qwenwork/cn-activity-standard"
+    ]
+  ],
+  "zh": {
+    "title": "千问办公邀请活动年底截止，奖励积分从到账日算起",
+    "summary": "好友完成任务、平台核验和奖励入账可能跨月。首月优惠另有精确截止时间，标准模式文字免扣暂未公布结束日。",
+    "credit": "阿里云千问办公 · 三份个人版活动规则，2026 年 12 月 27 日核对",
+    "alt": "两部手机之间放着一枚金色筹码，屏幕上各有一圈进度标记。",
+    "sections": [
+      [
+        "首购看付款记录",
+        "北京时间 2026 年 11 月 1 日至 12 月 31 日 23:59:59，从未付费订阅过千问办公的账号，首次购买个人标准版或高级版月付、连续包月首月可享一次特惠。每人一次，名额有限，年包和企业版不适用。"
+      ],
+      [
+        "哪些邀请才算数",
+        "邀请人需要曾在电脑客户端发起任务或开通过订阅。好友此前须未在电脑端成功发过任务、未开通过订阅，并经邀请入口首次成功发出任务或绑定电商店铺。活动暂列至 12 月 31 日，可能调整，未注明时分。"
+      ],
+      [
+        "入账之后才开始计时",
+        "每成功邀请 1 位符合条件的好友，邀请人可获 200 积分。本期最多计 10 人，邀请人累计最多可获 2,000 积分。规则写明通过核验后在好友满足条件起 7 个工作日内发放，到账后一个月内有效。个人订阅的标准模式文字免扣另行公告结束时间，图片和音视频仍可能消耗基础积分。"
+      ],
+      [
+        "编辑算例 · 跨月邀请，未实测",
+        "假设发出 12 份邀请，11 人合格，待核奖励封顶为 2,000 分。台账按好友列任务日、核验结果、到账日和过期日。月底只把实际到账且仍有效的部分计入可用量。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Qwen Work referral credits last a month from the day they arrive",
+    "summary": "A friend can qualify in one month and the reward can arrive in the next. The first-month discount has a separate cutoff. Standard text use has no announced end date for its credit waiver.",
+    "credit": "Qwen Work personal promotions · Three Alibaba Cloud notices checked December 27, 2026",
+    "alt": "A gold token lies between two phones showing circular progress indicators.",
+    "sections": [
+      [
+        "The first purchase",
+        "From November 1 through December 31, 2026 at 23:59:59 Beijing time, accounts with no prior paid subscription can qualify for a discounted first month of personal Standard or Advanced, including monthly renewal plans. Places are limited to one per person. Annual and enterprise orders are excluded."
+      ],
+      [
+        "Which referrals count",
+        "The inviter needs a previous PC task or membership. The friend must have no successful PC task or prior subscription, enter through the invitation and send a first successful PC task or link an online store. The stated December 31 end date can change and carries no exact hour."
+      ],
+      [
+        "When the clock starts",
+        "The inviter earns 200 credits for each qualifying referral, up to 2,000 credits for ten referrals. After eligibility checks, credits are due within seven working days of qualification and last one month from posting. The Standard mode text waiver for individual subscribers has a separate end notice still to come. Images, audio and video can consume base credits."
+      ],
+      [
+        "A month-end ledger · Untested",
+        "If 11 of 12 invitations qualify, the pending award caps at 2,000 credits. Record the qualifying action, verification, posting and expiry for each friend. Count only posted, unexpired credits toward month-end availability."
+      ]
+    ]
+  }
+}

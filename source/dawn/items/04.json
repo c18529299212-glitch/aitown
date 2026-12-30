@@ -1,0 +1,65 @@
+{
+  "number": "04",
+  "source": "Stably",
+  "date": "2026-12-27T09:30:20Z",
+  "links": [
+    [
+      "1.4.324 发布说明",
+      "1.4.324 release notes",
+      "https://github.com/stablyai/orca/releases/tag/v1.4.324"
+    ],
+    [
+      "Orca 仓库",
+      "Orca repository",
+      "https://github.com/stablyai/orca"
+    ]
+  ],
+  "zh": {
+    "title": "Orca 1.4.324 可把 GitHub 任务交给 Bot，触限时保留 Codex 草稿",
+    "summary": "项目负责人能把问题链接和备注带到新聊天。终端触限时，尚未发出的文字也有了专门的保护。",
+    "credit": "Stably 于 2026 年 12 月 27 日 09:30 UTC 发布 1.4.324。",
+    "alt": "两只机械夹爪交接一张蓝色卡片。",
+    "sections": [
+      [
+        "从任务行开始",
+        "在 Tasks 找到 GitHub issue、拉取请求或项目行，打开 Start 旁边的菜单，选择 Send to bot，指定 Bot 并附注。新聊天会带上链接。负责人仍需核实目标 Bot 能否访问对应仓库，以及允许它执行哪几步。"
+      ],
+      [
+        "草稿与额度分开",
+        "Codex 终端在触及使用上限时保留未发草稿。继续任务时可以直接选可用账号。先检查账号和工作区是否仍获项目授权。更新没有承诺刷新额度，也没有说明另一款桌面客户端的远程连接已修复。"
+      ],
+      [
+        "平台差异",
+        "表格单元格粘贴进 Markdown 编辑器后可以继续按表格编辑。Windows ARM64 暂留在 1.4.323。Android 10 及以上设备若要保存工作区视频，还需要更新移动端。"
+      ],
+      [
+        "编辑验收 · 未实测",
+        "准备一张虚构工单，附三行含币种、小数和空值的报价。隔离演练时核对目标、链接、备注与每行列数，特别看 10.00 是否变成 10。若自然遇到用量上限，仅检查草稿是否完整，演练停在发送之前。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Orca 1.4.324 sends GitHub tasks to bots and keeps Codex drafts at usage limits",
+    "summary": "A project lead can carry a task link and note into a new chat. A separate terminal fix protects text waiting to be sent.",
+    "credit": "Stably released 1.4.324 on December 27, 2026 at 09:30 UTC.",
+    "alt": "Two grippers exchange a blue card.",
+    "sections": [
+      [
+        "From a task row",
+        "Open the menu beside Start on a GitHub issue, pull request or project row in Tasks. Choose Send to bot, select a bot and add a note. The new chat carries the link. Check repository access and set the limits of the assignment before handing over."
+      ],
+      [
+        "What survives a usage limit",
+        "The Codex terminal keeps unsent drafts at a usage limit. Resuming offers a choice of available accounts. Verify that the account and workspace are authorized for the project. The release promises neither a quota refresh nor a remote connection fix for a separate desktop client."
+      ],
+      [
+        "Platform details",
+        "Pasted spreadsheet cells become an editable table in the Markdown editor. Windows ARM64 remains on 1.4.323. Saving workspace videos on Android 10 or later also requires a mobile app update."
+      ],
+      [
+        "Aitown check · Untested",
+        "Pair a dummy ticket with three quote rows containing currencies, decimals and a blank. In an isolated rehearsal, check the target, link, note and column count. Look for 10.00 turning into 10. If a limit occurs naturally, check draft integrity and stop before sending."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "number": "01",
+  "source": "Anthropic",
+  "date": "2026-12-27T12:13:28Z",
+  "links": [
+    [
+      "事件记录",
+      "Incident timeline",
+      "https://status.claude.com/incidents/vvbkfxvwkx5m"
+    ],
+    [
+      "Claude 服务状态",
+      "Claude status",
+      "https://status.claude.com/"
+    ]
+  ],
+  "zh": {
+    "title": "Claude 云端会话恢复响应，哪些文件需要复查？",
+    "summary": "如果你在北京时间 12 月 27 日 18:54 至 19:30 用过网页版 Claude Code 或 Cowork，先保留旧会话。少数会话里的文件可能缺失或受损，范围包括后来写入的文件。",
+    "credit": "Aitown 据 Anthropic 事件记录编译。12 月 27 日 12:13 UTC（北京 20:13）更新时仍在监测。",
+    "alt": "笔记本电脑显示两组文件夹，桌上连接着一块便携硬盘。",
+    "sections": [
+      [
+        "先看会话活跃时间",
+        "Anthropic 在 11:21 UTC 开始调查部分已有会话无响应的问题。11:37 通报上游云服务恢复中，多数会话已能工作。12:13 的更新把检查范围进一步缩小到那 36 分钟内活跃的会话，起点比首次通报早了 27 分钟。"
+      ],
+      [
+        "为什么还要留下旧会话",
+        "官方建议检查文件，换到新会话继续工作。删除或归档旧会话会一并移除其中保存的副本。即使下午创建的会话到了晚上还在正常回复，也要检查它是否在风险时段内用过，尤其要检查后来才保存的版本。"
+      ],
+      [
+        "一张对账表可以怎样查",
+        "假设 ERP 同事在旧会话修改了月末对账表。可以先另存现有副本，再从本地导出或版本库找出最近一次确认过的文件。逐张核对工作表名称、记录数和求和公式，尤其看末行新增的订单是否落在公式范围内。文件能打开，合计也可能少一行。"
+      ],
+      [
+        "有差异时先暂停回写",
+        "把缺页、差异行和待确认的版本交给负责人，核清订单后再回写。Aitown 未实测，这种比对无法找回从未保存的改动。通报只涉及上述云端会话，不能据此判断本地终端、API 或账户额度发生变化。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Claude sessions are responding again. Which files should you check?",
+    "summary": "Keep the old session if you used Claude Code on the web or Cowork from 10:54 to 11:30 UTC on December 27. A small share of those sessions may have missing or damaged files, including later writes.",
+    "credit": "Aitown reviewed Anthropic’s December 27 incident log. Monitoring continued at 12:13 UTC (20:13 Beijing time).",
+    "alt": "A portable drive sits beside a laptop displaying two sets of folders.",
+    "sections": [
+      [
+        "Check when the session was active",
+        "Anthropic began investigating stalled sessions at 11:21 UTC. By 11:37, most were working as the upstream cloud service recovered. The 12:13 update narrowed the file check to sessions active in a 36-minute window that began 27 minutes before the investigation was announced."
+      ],
+      [
+        "Why the old session matters",
+        "Anthropic recommends checking the files and moving work to a fresh session. Deleting or archiving the old one removes its saved copies. A session opened well before the incident could still have been active during it. Include work saved after the window closed in your review."
+      ],
+      [
+        "A reconciliation check",
+        "Suppose an ERP analyst edited a month-end workbook. Preserve a separate copy and compare it with the last verified export or committed version. Check sheet names, row counts and formulas. A workbook can open normally even when the sum misses an order added at the bottom."
+      ],
+      [
+        "Hold any disputed entries",
+        "List missing sheets, disputed rows and competing versions for the owner before writing orders back. This untested example cannot recover unsaved edits. The advisory covers the named cloud sessions. It offers no evidence of changes to local terminals, API access or account allowances."
+      ]
+    ]
+  }
+}

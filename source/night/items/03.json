@@ -1,0 +1,70 @@
+{
+  "number": "03",
+  "source": "Microsoft",
+  "date": "2026-12-14",
+  "links": [
+    [
+      "定时提示管理",
+      "Managing scheduled prompts",
+      "https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts"
+    ],
+    [
+      "环境迁移",
+      "Environment changes",
+      "https://learn.microsoft.com/en-us/copilot/microsoft-365/scheduled-prompts-environment"
+    ],
+    [
+      "旧清单的范围",
+      "Inventory coverage",
+      "https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts-inventory"
+    ]
+  ],
+  "zh": {
+    "title": "Copilot 旧定时提示要在 1 月 25 日前重建，原清单随后看不到新任务",
+    "summary": "仍在 Power Platform 上运行的计划需要用户重建。旧清单从 1 月 26 日起无法说明新计划是否在跑。",
+    "credit": "Aitown 于 2026 年 12 月 27 日交叉核对 Microsoft Learn 管理、环境和清单三份说明。管理页标注 12 月 14 日更新。",
+    "alt": "桌历上一排蓝色标记，旁边摆着时钟和键盘。",
+    "sections": [
+      [
+        "两个日期分别管什么",
+        "Microsoft 现行正文将旧版定时提示的退役日列为 2027 年 1 月 25 日，此后旧计划停止运行。1 月 26 日是原清单不显示新任务的起点。搜索摘要里残留的年底日期已不适合排期。文档没有标明切换时区或这次改期的确切公布时间。"
+      ],
+      [
+        "谁来把计划搬过去",
+        "新任务在 Microsoft 365 合规边界内处理和保存数据，不再使用旧 Power Platform 环境。微软说管理员无需为此更改策略，用户仍须在退役前重建要保留的计划。先前的答复仍可在 Copilot 聊天记录里查看。"
+      ],
+      [
+        "先数一数正在运行的任务",
+        "新体验每人最多有 10 个活动计划，计划总数最多 50 个。若同一人负责 8 份日报和 3 份周报，即使总数远未到 50，全部启用也会超出活动上限。迁移前可先找出重复报表，逐项确认负责人和交付时间。"
+      ],
+      [
+        "用上周的数据查一次重跑",
+        "假设周报按本地周一零点分账，在测试环境用脱敏样本重建一条，关闭实际投递。核对周日最后一单和周一第一单、金额合计及触发次数。负责人确认新任务已按时产出，再安排切换。该示例未经实测，旧清单中没有记录也不能证明停跑。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Recreate legacy Copilot prompts before January 25 and check the new tasks separately",
+    "summary": "Users must recreate schedules that still rely on Power Platform. From January 26, the legacy inventory cannot tell administrators whether the new tasks are running.",
+    "credit": "Aitown checked three Microsoft Learn pages on December 27, 2026. The management page is dated December 14.",
+    "alt": "Blue markers line a desk calendar beside a clock and keyboard.",
+    "sections": [
+      [
+        "Two dates for two different checks",
+        "Microsoft lists January 25, 2027 as the retirement date. Legacy schedules will stop running after that date. January 26 marks the inventory change. Older year-end dates in search snippets are unreliable for planning. The documents give neither a precise switchover time zone nor a date for announcing the revision."
+      ],
+      [
+        "Who recreates a schedule?",
+        "The new tasks process and store data within the Microsoft 365 compliance boundary and leave the Power Platform environment behind. Microsoft requires no administrative policy change for this transition. Users still need to recreate the schedules they want to keep. Earlier responses remain in Copilot chat history."
+      ],
+      [
+        "Count active tasks first",
+        "Each user can have up to 10 active schedules and 50 in total. Eight daily reports and three weekly reports would exceed the active limit if one person enabled them all. Review overlapping reports, ownership and delivery times before rebuilding."
+      ],
+      [
+        "Replay last week’s report",
+        "For an untested rehearsal, rebuild one Monday report with anonymized data and delivery disabled. Check Sunday’s last order, Monday’s first, the total and the number of runs against the owner’s time zone. Confirm a timely output before switching. An empty legacy inventory alone cannot prove the task stopped."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+#mail-page{display:grid;grid-template-columns:minmax(310px,1fr) minmax(0,1.7fr);align-items:start;gap:24px}
+#mail-page .box{margin:0;padding:clamp(18px,2vw,30px)}
+#mail-page .mail-settings{background:radial-gradient(ellipse at 100% 0,#0d3a40aa,transparent 60%),var(--surface)}
+#mail-page .mail-logo{display:inline-grid;place-items:center;width:52px;height:52px;background:#14535055;color:var(--accent);border:1px solid #236c69;border-radius:15px;margin-bottom:15px}
+#mail-page h1{font-size:1.55rem;line-height:1.3;margin:0 0 18px}
+#mail-status,#mail-result{font-size:.94rem;line-height:1.6;color:#edcc8d;margin:12px 0}
+#mail-status.mail-ready,#mail-result{color:var(--accent)}
+#mail-page #mail-form{display:grid;gap:15px;margin-top:18px}
+#mail-form label{display:grid;gap:7px;font-size:.94rem}
+#mail-form fieldset{border:0;margin:0;min-width:0;display:grid;gap:16px;padding:0}
+#mail-form select,#mail-form input[type=email]{min-width:0;width:100%;font:inherit;font-size:1rem;background:#0a121a;padding:11px 13px;color:var(--ink);border:1px solid #394653;border-radius:10px;outline-offset:3px}
+#mail-form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#83dcd3 50%),linear-gradient(135deg,#83dcd3 50%,transparent 50%);background-position:calc(100% - 21px) 51%,calc(100% - 15px) 51%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+#mail-form .mail-check{display:flex;align-items:flex-start;gap:10px;color:var(--note);font-size:.875rem;cursor:pointer}
+#mail-form .mail-check input{width:17px;height:17px;flex:none;margin:3px 0;accent-color:var(--accent)}
+#mail-form input:focus-visible{outline:2px solid var(--accent)}
+#mail-page .mail-primary{padding:13px 20px;color:#06241f;background:var(--accent);border-radius:10px;font-weight:650;width:100%}
+#mail-page .mail-primary:hover:not(:disabled){background:#9bfde9}
+#mail-page .mail-primary[hidden]{display:none}
+#mail-page button:disabled,#mail-page fieldset:disabled input{opacity:.52;cursor:not-allowed}
+#mail-page details{padding:16px 0;margin:18px 0;border-block:1px solid var(--line);font-size:.93rem}
+#mail-page summary{cursor:pointer}
+#mail-page details p,.mail-settings>p{margin:12px 0;color:var(--note)}
+#mail-page .mail-back,#mail-save{color:var(--accent);font-size:.94rem}
+#mail-save{border:1px solid #295d59;padding:6px 12px;border-radius:8px}
+#mail-hint{color:var(--note);margin:10px 0 16px;font-size:.875rem}
+#mail-frame{width:100%;height:min(76vh,900px);min-height:415px;border:1px solid var(--line);border-radius:12px;vertical-align:top;background:#091016}
+@media(max-width:800px){#mail-page{grid-template-columns:minmax(0,1fr);gap:18px}#mail-frame{height:70vh}}

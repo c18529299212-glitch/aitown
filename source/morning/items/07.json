@@ -1,0 +1,83 @@
+{
+  "number": "07",
+  "source": "OpenDataLab",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "4.5.6 坐标与升级",
+      "4.5.6 coordinates and upgrades",
+      "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.6-released"
+    ],
+    [
+      "4.5.5 Mac 修复",
+      "4.5.5 Mac fix",
+      "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.5-released"
+    ],
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/opendatalab/MinerU"
+    ],
+    [
+      "许可附加条件",
+      "License terms",
+      "https://github.com/opendatalab/MinerU/blob/master/LICENSE.md"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "表题和脚注何时会进来",
+        "4.5.6 把 Middle JSON 升至 2.1。图、表和算法等视觉块的顶层 bbox 会覆盖主体，以及同页已关联且带坐标的标题和脚注。下一页的说明或没有建立关联的文字不会因为离得近就自动进入外框。"
+      ],
+      [
+        "只裁表格时怎么改",
+        "直接处理 PDF 或 OFD 解析结果的脚本，只取主体应读取 block.body.bbox。Content List V1/V2、Structured Content 和 Doclib 截图仍用主体框。先查下游实际读取的格式，再决定是否需要改代码。"
+      ],
+      [
+        "旧文件还能不能用",
+        "SDK、服务端和 WebUI 要配套升级，docvortex 版本须至少为 0.10.0 且低于 0.11。Doclib 能读取受支持的旧缓存。若单独保存了旧 Middle JSON，找回 Model JSON 2.0 和相关素材重新生成，或重新解析源文件。"
+      ],
+      [
+        "Mac 卡顿由前一版修复",
+        "4.5.5 处理了部分 Apple 芯片 Mac 在 MPS 配合 safetensors 0.8.x 时首次加载版面模型挂起的问题，也让 Doclib 跟踪移动过的文件夹。12 月 27 日北京时间约 10:49，项目在 GitHub 全语言日榜第 14，86,272 星，榜示当日新增 51 星。下方历史稿保留此前版本的试验和许可条件。"
+      ],
+      [
+        "编辑示例 · 一页两张图（未实测）",
+        "输入一份表下写着“未税”的模拟 PDF。外框生成带脚注的审核图，主体框生成识别图。逐一检查脚注归属、首末行、币种和小数点，再把两个裁片都链接到原页。边界变大本身无法证明识别率提高。"
+      ]
+    ],
+    "title": "MinerU 4.5.6 改了图表边界，裁图脚本该读哪个坐标",
+    "summary": "同一份报价，审核员需要看到“未税”脚注，识别程序可能只要单元格。Middle JSON 2.1 给这两种用途提供了不同的坐标。",
+    "alt": "平板扫描仪上，两枚红色直角定位片框住表格主体。",
+    "credit": "OpenDataLab · 2026 年 12 月 26 日发布 4.5.5 和 4.5.6，日期按 GitHub 页面"
+  },
+  "en": {
+    "sections": [
+      [
+        "What the outer box includes",
+        "Version 4.5.6 moves Middle JSON to 2.1. The top-level bbox for visual blocks such as figures, tables and algorithms includes the body plus linked captions and footnotes with coordinates on that page. Proximity alone does not bring an unrelated note or a note on another page inside."
+      ],
+      [
+        "Which readers need an edit",
+        "For a body-only crop from PDF or OFD output, read block.body.bbox. Content List V1 and V2, Structured Content and Doclib screenshots still use the body. Identify which format feeds the cropper before changing it."
+      ],
+      [
+        "What to keep for migration",
+        "Upgrade the SDK, server and WebUI together. Use docvortex from 0.10.0 up to but excluding 0.11. Doclib can read supported older caches. For standalone legacy Middle JSON, regenerate from Model JSON 2.0 and its assets or parse the original document again."
+      ],
+      [
+        "A separate Mac fix",
+        "Version 4.5.5 addresses a first-load hang with MPS and safetensors 0.8.x on Apple silicon and lets Doclib track moved folders. Around 10:49 Beijing time on December 27, MinerU ranked 14th on GitHub’s daily all-language chart with 86,272 stars and 51 marked for the day. The earlier guide below covers prior tests and licensing conditions."
+      ],
+      [
+        "Two outputs from one page · Untested",
+        "Use a mock PDF with a linked “tax excluded” footnote. Save an outer crop for review and a body crop for recognition. Inspect the note, first and last rows, currencies and decimals. Link both crops to the page. A larger box alone establishes no gain in recognition accuracy."
+      ]
+    ],
+    "title": "MinerU 4.5.6 changes which box to crop around a table",
+    "summary": "A reviewer may need the note that says a quote excludes tax. A recognition tool may need only the cells. Middle JSON 2.1 separates those two crops.",
+    "alt": "Red corner guides frame the body of a table on a flatbed scanner.",
+    "credit": "OpenDataLab · GitHub dates both 4.5.5 and 4.5.6 to December 26, 2026"
+  }
+}

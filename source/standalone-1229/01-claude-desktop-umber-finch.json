@@ -1,0 +1,131 @@
+{
+  "number": "01",
+  "id": "claude-desktop-umber-finch",
+  "slug": "news/claude-desktop-umber-finch-11pjotl-bvy7r8",
+  "url": "https://github.com/LayoutXML/Umber-Finch-check",
+  "mergedFrom": [
+    "2026-12-28-20/r2:pm-01 (https://twitter.com/addyosmani/status/2137276318526148657)",
+    "2026-12-29-08/r3:am-02 (https://github.com/LayoutXML/Umber-Finch-check)"
+  ],
+  "source": "Hacker News · GitHub",
+  "channel": "hn",
+  "kind": "community",
+  "date": "2026-12-28T20:36:56Z",
+  "dateNote": "Umber Finch builds shipped Dec 15–28, 2026 (per README installer checks); Addy Osmani X post Dec 27, 2026; HN #1 (51080837) Dec 28 02:32 UTC; Umber-Finch-check repo created Dec 28 20:20:34 UTC (Dec 29 04:20 CST), HN #2 (51093851) Dec 28 20:36:56 UTC (Dec 29 04:36 CST), latest repo push Dec 29 02:07:53 UTC (10:07 CST).",
+  "checked": "2026-12-29",
+  "links": [
+    [
+      "本地日志核查脚本（GitHub）",
+      "Local log checker (GitHub)",
+      "https://github.com/LayoutXML/Umber-Finch-check"
+    ],
+    [
+      "Addy Osmani X 原回应（oEmbed 已核）",
+      "Addy Osmani on X (verified via oEmbed)",
+      "https://twitter.com/addyosmani/status/2137276318526148657"
+    ],
+    [
+      "HN 讨论：核查脚本（51093851）",
+      "HN discussion: log checker (51093851)",
+      "https://news.ycombinator.com/item?id=51093851"
+    ],
+    [
+      "HN 讨论：反滥用测试争议（51080837）",
+      "HN discussion: anti-abuse test (51080837)",
+      "https://news.ycombinator.com/item?id=51080837"
+    ],
+    [
+      "LiteLoaderCC 披露报告",
+      "LiteLoaderCC disclosure report",
+      "https://github.com/LiteLoaderCC/claude-risk-control-report"
+    ]
+  ],
+  "art": {
+    "status": "approved_existing_reusable",
+    "recommended": {
+      "sourceBatch": "2026-12-29-08/r3 (byte-identical to r2 approved)",
+      "id": "am-02",
+      "original": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-02.png",
+      "originalSHA256": "5512d9e90ed7127ec48d144cce792919fa6b6d607ed34ea1cea711289105976d",
+      "files": {
+        "jpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-02.jpg",
+          "sha256": "60a726ff6544685fddfa6702ddb47c8e3feb55ef5c3653fe9a26226ba34c419f"
+        },
+        "largeJpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-02-large.jpg",
+          "sha256": "d55a163270757634047328d9315310efc1e140a34a6f5d230180d986e6496519"
+        },
+        "smallJpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-02-small.jpg",
+          "sha256": "e6e169c5090dbdbf9515852c2a80f672be1d82ccdf6f85935fb64076d9ce1db2"
+        }
+      },
+      "altZh": "胡桃木工作台上放着无标志银色笔记本电脑、黄铜放大镜与琥珀色半透明隐私膜。",
+      "altEn": "An unbranded matte silver laptop beside a brass magnifying lens and amber privacy film on a walnut bench.",
+      "pendingSiteDerivatives": [
+        ".webp",
+        "-small.webp"
+      ]
+    },
+    "alternateApproved": {
+      "sourceBatch": "2026-12-28-20/r2",
+      "id": "pm-01",
+      "livePath": "/art/news/late-1228-pm-01-large.jpg",
+      "original": "Signalist/newsroom/local/manuscripts/2026-12-28-20/r2/art/pm-01.png",
+      "originalSHA256": "d488e8b89a0b034bdd7295477fe2be6534122f30e84aa7839a3d8ee0b0f5184c",
+      "largeJpgSHA256": "dfbceab10b45adee0809378cec5c9d81218ae6c41f1d1a6bdfd2a7e794b9fda5",
+      "altZh": "安静办公室内，合起的笔记本电脑靠着一块半透明隔板。",
+      "altEn": "A closed laptop beside a translucent divider in an office.",
+      "note": "Already bound to 2026-12-28-pm briefing item 1; prefer am-02 for the merged standalone article to match the Dec 29 follow-up URL and avoid reusing the pm-01 plate."
+    }
+  },
+  "en": {
+    "title": "Claude Desktop's Umber Finch Check: Anthropic's Response and a Local Log Audit Tool",
+    "summary": "Anthropic engineer Addy Osmani confirmed a discontinued Claude Desktop anti-abuse test and denied chat reading; a new offline script checks local logs for traces.",
+    "credit": "Addy Osmani on X, December 27, 2026 (HN 51080837 on Dec 28, 02:32 UTC); LayoutXML/Umber-Finch-check created Dec 28, 20:20 UTC (Dec 29, 04:20 CST; HN 51093851 at 20:36 UTC, pushed Dec 29, 02:07 UTC). Aitown read the X oEmbed, README, and script source on Dec 29 without executing the tool or reverse-engineering Claude Desktop.",
+    "alt": "An unbranded matte silver laptop beside a brass magnifying lens and amber privacy film on a walnut bench.",
+    "sections": [
+      [
+        "Two days of backlash, now one timeline",
+        "After community researchers in LiteLoaderCC reported finding an encrypted device-inspection module called Umber Finch inside Claude Desktop, Hacker News erupted on December 28 around a thread framing the check as a trojan (2,978 points and 784 comments at recheck). Responding on X on December 27 (verified via X oEmbed), Anthropic engineer Addy Osmani said the feature was a policy-enforcement test on some accounts designed to catch account farms and unauthorized resellers. He stated it did not read user chats and that Anthropic has turned the test off, adding the company would share more if it decides to bring such a mechanism back. On December 28 at 20:20 UTC (December 29, 04:20 CST), developer Rokas published LayoutXML/Umber-Finch-check on GitHub (855 HN points, 213 stars at Dec 29 recheck), giving users an offline way to inspect whether the module ever activated on their machine."
+      ],
+      [
+        "Which builds carried the module, and what the script inspects",
+        "According to the Umber-Finch-check README—which cites installer analyses and inspects app.asar JavaScript across six macOS builds—the module shipped between December 15 and December 28, 2026 across four version series: 19.28495.x, 19.39161.0 through 19.39161.7, 19.56994.x, and 20.3155.0 through 20.3155.1. It was removed in 19.39161.8 and 20.3155.2, and installing an affected build does not by itself mean the check ran. A read-only inspection of the 253-line Python 3.9+ script confirms it imports no networking or subprocess libraries. It scans Claude Desktop's local data directories on macOS, Windows, and Linux for four progression markers: umber-finch.json (written when the account flag is enabled before the first server request), the log line '[umber-finch] worker forked' (module started after receiving a server key), umber-finch-2.json (macOS Apple attestation step), and umber-finch-3.json (saved after the server accepts a report), alongside the latest cached value of remote switch 4002574122 in fcache."
+      ],
+      [
+        "What an empty check cannot prove—and repo limits",
+        "A 'no trace' result does not prove the module never ran. Log rotation or manual cleanup can erase older entries, and the README notes the server did not always request the values stored in the second and third record files. The script itself only assesses log coverage by checking whether other Claude Desktop helper workers logged similar 'worker forked' lines during the same period. It also cannot reveal what fields any submitted report contained. At the repository level, LayoutXML/Umber-Finch-check has no declared open-source license and no formal release tag; its author states he read the macOS app.asar code without running the older builds, has not tested the tool on a live Linux machine, and cannot independently verify user-submitted issue reports."
+      ],
+      [
+        "Aitown check · Untested",
+        "Aitown did not run umber_finch_check.py or reverse-engineer Claude Desktop binaries. Teams evaluating exposure should first verify whether desktop clients have updated to 19.39161.8 or 20.3155.2 (or newer) and watch for any formal Anthropic disclosure of collected signals. If you decide to inspect local logs on a test machine, read the 253-line script in full before running it, back up existing Claude log folders first, and never upload raw umber-finch*.json files to public issue trackers—the README warns those records can contain keys and a hash of your account ID."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Claude Desktop 隐藏检测追踪：Anthropic 回应与本地日志自查工具梳理",
+    "summary": "Anthropic 工程师证实已关闭面向部分账户的 Claude Desktop 反滥用测试并称未读对话；社区新出的离线脚本可排查本机日志痕迹，但无痕迹不等于未触发。",
+    "credit": "Addy Osmani 于 2026 年 12 月 27 日在 X 回应（HN 51080837 始于 12 月 28 日 02:32 UTC）；LayoutXML/Umber-Finch-check 创建于 12 月 28 日 20:20 UTC（北京时间 29 日 04:20，HN 51093851 始于 20:36 UTC，仓库最新推送 29 日 02:07 UTC）。Aitown 于 12 月 29 日核对 X 嵌入原文、仓库说明与脚本源码，未运行脚本，未逆向客户端。",
+    "alt": "胡桃木工作台上放着无标志银色笔记本电脑、黄铜放大镜与琥珀色半透明隐私膜。",
+    "sections": [
+      [
+        "两天争议合为一条时间线",
+        "社区研究者 LiteLoaderCC 披露 Claude Desktop 内置名为 Umber Finch 的加密设备检测模块后，Hacker News 在 12 月 28 日围绕“木马”指控爆发讨论（复核时 2,978 分、784 条评论）。经 X 官方嵌入接口核对，Anthropic 工程师 Addy Osmani 于 12 月 27 日回应称，这只是针对部分账户的反滥用测试，用于识别违规养号和转售访问，不会读取用户对话，且测试已经关闭；若未来决定正式启用，会进一步说明工作原理。12 月 28 日 20:20 UTC（北京时间 12 月 29 日 04:20），开发者 Rokas 在 GitHub 创建并公开离线工具 LayoutXML/Umber-Finch-check（复核时 HN 855 分、GitHub 213 星），让用户不必联网即可排查本机是否留有模块运行痕迹。"
+      ],
+      [
+        "涉及哪些版本，脚本究竟查了什么",
+        "根据仓库 README（引用安装包核查并分析 6 个 macOS 版本的 app.asar 代码），该模块随 2026 年 12 月 15 日至 28 日发布的四个版本系列分发：19.28495.x、19.39161.0 至 19.39161.7、19.56994.x，以及 20.3155.0 和 20.3155.1，并在 19.39161.8 与 20.3155.2 中移除。安装过这些版本本身并不代表检测一定执行过。Aitown 只读核对了 253 行 Python 3.9+ 源码，确认未导入网络或子进程模块。脚本只读取 macOS、Windows 和 Linux 上 Claude Desktop 的本地数据目录，按四步追踪进展：umber-finch.json（账户开关开启后、首次请求服务器前写入）、日志中的“[umber-finch] worker forked”（收到服务器密钥并启动模块）、umber-finch-2.json（macOS 端 Apple 证明步骤）以及 umber-finch-3.json（服务器接收报告后保存），同时展示 fcache 中远程开关 4002574122 的最新缓存值。"
+      ],
+      [
+        "“未发现痕迹”不能证明什么，以及项目边界",
+        "脚本输出 no trace 并不构成“从未运行”的铁证。系统日志会定期轮转，记录文件也可能被清理，而且服务器并非每次都会请求写入第二、第三个记录文件。脚本只能通过对照同期其他辅助进程是否留下类似“worker forked”日志，来估算当前日志覆盖是否充分，也无法还原任何已上报内容的具体字段。仓库层面，Umber-Finch-check 尚未声明开源许可证，也没有正式 Release；作者明确说明自己仅阅读了 6 个 macOS 安装包代码，未实际运行旧版观察生成过程，未在真实 Linux 设备上测试，亦无法独立核验他人在 Issue 中提交的检测结果。"
+      ],
+      [
+        "编辑核对建议 · 未实测",
+        "本编辑部未运行 umber_finch_check.py，也未独立逆向 Claude Desktop 二进制文件。使用 Claude Desktop 的团队可先核查桌面端是否已升级至 19.39161.8、20.3155.2 或更新版本，并关注 Anthropic 是否发布正式采集字段说明。如计划在受控测试机排查历史日志，请先通读全部 253 行源码并备份原日志目录，切勿将原始 umber-finch*.json 文件直接贴到公开 Issue——作者提示这些文件可能包含密钥及账户 ID 哈希。"
+      ]
+    ]
+  }
+}

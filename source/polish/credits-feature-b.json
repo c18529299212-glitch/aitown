@@ -1,0 +1,434 @@
+{
+  "p055": {
+    "author": [
+      "The Lyria Team"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "DeepMind 原链接转至 Google 同题原文，页首署名为 The Lyria Team。Flow Music 的两名作者只署在配套说明。"
+  },
+  "p056": {
+    "author": [
+      "Anika Ahluwalia"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "Google Flow 预览公告的作者栏列 Anika Ahluwalia，Google Labs 产品经理。"
+  },
+  "p057": {
+    "author": [
+      "Google DeepMind Science team"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "Google 同题原文标明 Google DeepMind Science team，本文选取量子存储案例。"
+  },
+  "p058": {
+    "author": [
+      "Google DeepMind Science team"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "Google 博客标题下列 Google DeepMind Science team，本文选取开源科研软件案例。"
+  },
+  "p059": {
+    "author": [
+      "Paull Young",
+      "Felipe Oviedo"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "GitHub Blog 列 Paull Young 和 Felipe Oviedo，第一位名字以双 l 结尾。"
+  },
+  "p060": {
+    "author": [
+      "Antonio Tiene"
+    ],
+    "others": true,
+    "published": "2026-12-15",
+    "evidence": "Hugging Face 的 Multiverse Computing 团队文列五位作者，首位为 Antonio Tiene。"
+  },
+  "p061": {
+    "author": [
+      "Matthew Peroni"
+    ],
+    "others": true,
+    "published": "2026-12-15",
+    "evidence": "Hugging Face 的 IBM Research 文章列四位作者，首位为 Matthew Peroni。"
+  },
+  "p062": {
+    "author": [
+      "Felix Yu",
+      "Sarah McCarthy"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "Google 同题公告的两位署名和 r1 复审一致，Google Cloud 文档另核题量。"
+  },
+  "p063": {
+    "author": [
+      "Joshua (Xenova)"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "Hugging Face 原文显示名 Joshua，账号 Xenova。"
+  },
+  "p064": {
+    "author": [
+      "Olesia Krizhevich"
+    ],
+    "others": true,
+    "published": "2026-12-15",
+    "evidence": "Hugging Face 原文列六位作者，首位为 Olesia Krizhevich。"
+  },
+  "p065": {
+    "author": [
+      "Mark Russinovich"
+    ],
+    "others": false,
+    "published": "2026-12-14",
+    "evidence": "Microsoft Research 题下作者栏列 Mark Russinovich。"
+  },
+  "p066": {
+    "author": [
+      "Joey Conway"
+    ],
+    "others": false,
+    "published": "2026-12-14",
+    "evidence": "NVIDIA Blog 的 Nemotron Labs 专栏题下署名 Joey Conway。"
+  },
+  "p067": {
+    "author": [
+      "The Energy Grids Team"
+    ],
+    "others": false,
+    "published": "2026-12-11",
+    "evidence": "DeepMind 原文研究栏目署名 The Energy Grids Team。"
+  },
+  "p068": {
+    "published": "2026-12-10",
+    "evidence": "Microsoft Research 综述页首标 12 月 10 日，稿源时间为 12 月 11 日 02:00:19 UTC。未见综述作者，论文作者不作综述署名。"
+  },
+  "p069": {
+    "author": [
+      "Ben Burtenshaw",
+      "Kashif Rasul"
+    ],
+    "others": false,
+    "published": "2026-12-11",
+    "evidence": "Hugging Face 原文作者栏列 ben burtenshaw 与 Kashif Rasul，首位按通常姓名大小写呈现。"
+  },
+  "p070": {
+    "author": [
+      "Mathieu Morlon"
+    ],
+    "others": false,
+    "published": "2026-12-11",
+    "evidence": "Hugging Face 原文作者栏列 Mathieu Morlon，账号 glutamatt。"
+  },
+  "p071": {
+    "author": [
+      "Parisa Haghani",
+      "Anton Beckerman"
+    ],
+    "others": false,
+    "published": "2026-12-10",
+    "evidence": "DeepMind 转至 Google 同题文章，作者栏列 Parisa Haghani 和 Anton Beckerman。"
+  },
+  "p072": {
+    "author": [
+      "AlphaFold Kinome team"
+    ],
+    "others": false,
+    "published": "2026-12-10",
+    "evidence": "DeepMind 原文以 AlphaFold Kinome team 署名。"
+  },
+  "p073": {
+    "author": [
+      "Stevie Bonifield"
+    ],
+    "others": false,
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-23 06:54 GMT+8，换为 UTC 与稿源一致，精确到分钟。原告 Julia Angwin 是当事人。金额据报道摘要，程序另核律师公告和法院命令。",
+    "published": "2026-12-22",
+    "publishedUtc": "22:54"
+  },
+  "p074": {
+    "author": [
+      "Sarah Perez"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "TechCrunch 的 Friend 报道题下署名 Sarah Perez，日期按 PST。"
+  },
+  "p075": {
+    "author": [
+      "Amanda Silberling"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "TechCrunch 报道题下署名 Amanda Silberling，日期按 PST。"
+  },
+  "p076": {
+    "author": [
+      "Robert Hart"
+    ],
+    "others": false,
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-23 03:43 GMT+8，换为 UTC 与稿源一致，精确到分钟。报道仅引摘要。评审要求另据克雷数学研究所规则及更新。",
+    "published": "2026-12-22",
+    "publishedUtc": "19:43"
+  },
+  "p077": {
+    "author": [
+      "Sarah Perez"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "TechCrunch 的 Devin 报道题下署名 Sarah Perez，日期按 PST。"
+  },
+  "p078": {
+    "author": [
+      "Sarah Perez"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "TechCrunch 的 Muse 报道题下署名 Sarah Perez，日期按 PST。"
+  },
+  "p079": {
+    "author": [
+      "Tim Fernholz"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "TechCrunch 的 Daybreak 报道题下署名 Tim Fernholz，日期按 PST。"
+  },
+  "p080": {
+    "author": [
+      "Hayden Field"
+    ],
+    "others": false,
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-22 03:00 GMT+8，换为 UTC 与稿源一致，精确到分钟。争议据报道摘要，适用范围据 Anthropic 两份公告。",
+    "published": "2026-12-21",
+    "publishedUtc": "19:00"
+  },
+  "p081": {
+    "author": [
+      "Caroline Haskins"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "WIRED 年终评论题首列 Caroline Haskins。"
+  },
+  "p082": {
+    "author": [
+      "Molly Taft"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "WIRED 数据中心评论题首列 Molly Taft。"
+  },
+  "p083": {
+    "author": [
+      "Cyrus Farivar"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "Ars Technica 报道的作者行列 Cyrus Farivar。"
+  },
+  "p084": {
+    "author": [
+      "Jeremy Hsu"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "Ars Technica 报道的作者行列 Jeremy Hsu。"
+  },
+  "p085": {
+    "author": [
+      "Richard MacManus"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "Latent Space 标题下署名 Richard MacManus，Ken Wong 为受访者。"
+  },
+  "p086": {
+    "author": [
+      "Emily Mullin"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "Ars Technica 作者栏为 Emily Mullin, Wired.com，属 WIRED 稿件。"
+  },
+  "p087": {
+    "author": [
+      "Latent.Space"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "节目页署名栏显示 Latent.Space，Mike Cannon-Brookes 是嘉宾。"
+  },
+  "p088": {
+    "author": [
+      "swyx"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "issueDate": "2026-12-17",
+    "evidence": "Latent Space 页首列 swyx .ai、Dec 17，导语标 2026 年 12 月 17 日期。稿源为 12 月 18 日 03:39:31 UTC。"
+  },
+  "p089": {
+    "published": "2026-12-17",
+    "evidence": "OpenAI PerfectTed 客户案例页首标 12 月 17 日，未见个人署名。"
+  },
+  "p090": {
+    "published": "2026-12-16",
+    "evidence": "OpenAI 德国电信案例页首标 12 月 16 日，未见个人署名。"
+  },
+  "p091": {
+    "author": [
+      "Simon Willison"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "Simon Willison 博文末尾列作者和发表日，案例另核 Datasette 演示文字稿。"
+  },
+  "p092": {
+    "author": [
+      "Nilay Patel",
+      "Nick Statt",
+      "Greg Ott"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-21 23:00 GMT+8，换为 UTC 与稿源一致，精确到分钟。主会话用内置浏览器直读 The Verge 节目作者行及对谈文字。原文标 12 月 21 日 23:00 GMT+8。",
+    "publishedUtc": "15:00"
+  },
+  "p093": {
+    "author": [
+      "Jess Weatherbed"
+    ],
+    "others": false,
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-21 22:00 GMT+8，换为 UTC 与稿源一致，精确到分钟。首个助手的称谓来自报道摘要，流程另核 Amazon 公告。",
+    "published": "2026-12-21",
+    "publishedUtc": "14:00"
+  },
+  "p094": {
+    "author": [
+      "Will Knight"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "WIRED 的 Atlas 950 现场报道署名 Will Knight。"
+  },
+  "p095": {
+    "author": [
+      "Reece Rogers"
+    ],
+    "others": false,
+    "published": "2026-12-20",
+    "evidence": "WIRED 的 Skydive 体验文署名 Reece Rogers。"
+  },
+  "p096": {
+    "author": [
+      "Richard MacManus"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "Latent Space 年度开发趋势文章署名 Richard MacManus。"
+  },
+  "p097": {
+    "author": [
+      "Simon Willison"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "作者发布记录注明 Simon Willison 和原文日，另核插件 0.1a0 标签页。"
+  },
+  "p098": {
+    "author": [
+      "Simon Willison"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "作者发布记录注明 Simon Willison 和原文日，另核通用接口 0.1a0 标签页。"
+  },
+  "p099": {
+    "author": [
+      "Sarah Perez"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "TechCrunch 撤稿报道题下署名 Sarah Perez，日期按 PST。"
+  },
+  "p100": {
+    "author": [
+      "Russell Brandom"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "TechCrunch 3D Builds 报道题下署名 Russell Brandom，日期按 PST。"
+  },
+  "p101": {
+    "author": [
+      "Rebecca Bellan"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "TechCrunch 报道题下署名 Rebecca Bellan，Neel Nanda 为报道当事人。"
+  },
+  "p102": {
+    "author": [
+      "Tim Fernholz"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "TechCrunch 的 Voyager 报道题下署名 Tim Fernholz，日期按 PST。"
+  },
+  "p103": {
+    "author": [
+      "Elizabeth Lopatto"
+    ],
+    "others": false,
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-21 20:00 GMT+8，换为 UTC 与稿源一致，精确到分钟。观点限于公开摘要。Meta 和 OpenAI 案例由本站补充。",
+    "published": "2026-12-21",
+    "publishedUtc": "12:00"
+  },
+  "p104": {
+    "author": [
+      "Richard Lawler"
+    ],
+    "others": false,
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-21 10:03 GMT+8，换为 UTC 与稿源一致，精确到分钟。题意据原题和摘要。12 月 23 日后续据 OpenAI 实验复盘。",
+    "published": "2026-12-21",
+    "publishedUtc": "02:03"
+  },
+  "p105": {
+    "author": [
+      "Lily Hay Newman",
+      "Matt Burgess"
+    ],
+    "others": false,
+    "published": "2026-12-19",
+    "evidence": "WIRED 边检资料报道列 Lily Hay Newman、Matt Burgess 两位作者。"
+  },
+  "p106": {
+    "author": [
+      "Ryan Whitwam"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "Ars Technica 同址检索摘录列 Ryan Whitwam 和 12 月 18 日。Koray Kavukcuoglu 为 Google 公告作者，23 日更新仅属该公告。"
+  },
+  "p107": {
+    "published": "2026-12-16",
+    "evidence": "OpenAI Brex 案例页首标 12 月 16 日，Eileen Filmus 是受访者，未见个人署名。"
+  },
+  "p108": {
+    "author": [
+      "Hemanth Asirvatham",
+      "Elliott Mokski"
+    ],
+    "others": false,
+    "published": "2026-12-15",
+    "evidence": "OpenAI 文章标题下署名 Hemanth Asirvatham 与 Elliott Mokski。"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "number": "08",
+  "source": "Alibaba Cloud",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "北京地域个人套餐",
+      "Personal plans in Beijing",
+      "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview"
+    ],
+    [
+      "交互与退订限制",
+      "Use and cancellation rules",
+      "https://docs.agent.bailian.aliyun.com/zh/token-plan/token-plan-faq"
+    ],
+    [
+      "用量与结转",
+      "Usage and rollover",
+      "https://help.aliyun.com/zh/model-studio/token-plan-usage-quota"
+    ]
+  ],
+  "zh": {
+    "title": "百炼新客半价到元旦零点，个人版不支持无人值守跑批",
+    "summary": "北京地域 Lite 和 Essential 的首购价、月额度刷新日和模型时段折扣各有条件。给自动化任务做预算，还要先核对使用方式。",
+    "credit": "阿里云百炼北京地域个人版价目、用量与常见问题 · 2026 年 12 月 27 日核对",
+    "alt": "绿色回车键旁放着一叠透明筹码。",
+    "sections": [
+      [
+        "谁能用首购价",
+        "至北京时间 2027 年 1 月 1 日 00:00，Lite 月标价 39 元，新客价 19.50 元，月额度 20,000 Credits。Essential 对应 79 元、39.50 元和 45,000 Credits。同一用户全部关联账号都未买过个人版才有资格，每人一次。"
+      ],
+      [
+        "用量按订阅月计算",
+        "每个订阅月刷新，剩余额度不结转。所有可用额度耗尽后，扣点调用会被阻断，系统不会自动切到按量计费。指定千问与 DeepSeek 模型另有时段系数，不能从新客优惠截止日推断这些系数何时改变。"
+      ],
+      [
+        "工具能连接，任务仍要符合条件",
+        "常见问题限定在编程和智能体工具中交互使用，排除自动脚本、自建应用后端和非交互批量调用。个人版暂不支持退订。关闭自动续费只处理下一个周期。"
+      ],
+      [
+        "编辑示例 · 两行模拟报价，未实测",
+        "在允许的工具中手动输入两行虚构报价，一行混用币种，另一行漏填数量。请助手列出原行号和异常，人工比对原表、扣点记录与刷新日。若改成每晚核验 ERP 数据，应另查允许自动化的服务及计价。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Alibaba Cloud’s half-price personal offer ends at midnight on January 1",
+    "summary": "Lite and Essential have a purchase deadline in Beijing, a subscription reset date and separate model discounts. An unattended job falls outside the personal plan’s permitted uses.",
+    "credit": "Alibaba Cloud Model Studio personal plans in Beijing · Pricing, usage and FAQ checked December 27, 2026",
+    "alt": "A stack of translucent chips sits beside a green return key.",
+    "sections": [
+      [
+        "Which customers qualify",
+        "Through the start of January 1, 2027 Beijing time, Lite lists at CNY 39 monthly, with a CNY 19.50 introductory price and 20,000 monthly credits. Essential lists at CNY 79, with CNY 39.50 and 45,000 credits. The offer applies once per person with no earlier personal purchase across linked accounts."
+      ],
+      [
+        "Follow the subscription month",
+        "Unused credits expire at each subscription-month boundary. When all available balances run out, metered calls stop without switching to pay-as-you-go billing. Time-based multipliers for certain Qwen and DeepSeek models have their own terms. The introductory deadline does not set their duration."
+      ],
+      [
+        "The task matters as much as the tool",
+        "The FAQ permits interactive work in coding and agent tools. It excludes automated scripts, custom backends and unattended batches. Personal plans currently cannot be cancelled mid-term. Disabling renewal concerns the next period."
+      ],
+      [
+        "A two-line quote · Untested",
+        "Enter two invented lines interactively, one mixing currencies and one missing a quantity. Ask for row numbers and exceptions. Compare the results with the source, credit deductions and renewal date. Price a nightly ERP reconciliation separately on a service that permits automation."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "number": "06",
+  "source": "Donald Trump · AP",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "总统表态",
+      "Presidential statement",
+      "https://truthsocial.com/@realDonaldTrump/posts/117860386332225859"
+    ],
+    [
+      "美联社后续报道",
+      "AP follow-up",
+      "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d"
+    ],
+    [
+      "美联社此前报道",
+      "Earlier AP report",
+      "https://apnews.com/article/315ba62255081296ea4ecfecb404d7b1"
+    ],
+    [
+      "国会呈交记录",
+      "Congressional calendar",
+      "https://www.govinfo.gov/content/pkg/CCAL-119hcal-2026-12-24/html/CCAL-119hcal-2026-12-24-pt13.htm"
+    ],
+    [
+      "宪法第一条第七款",
+      "Article I, Section 7",
+      "https://www.archives.gov/founding-docs/constitution-transcript"
+    ],
+    [
+      "送交文本",
+      "Enrolled bill",
+      "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+    ]
+  ],
+  "zh": {
+    "title": "特朗普改口称不会签署芯片出口法案，但会让程序继续",
+    "summary": "美国总统改变了此前的签字意向。美联社预计 S.6088 将于 1 月 1 日成法，早班核查时仍未确认正式法律文号。",
+    "credit": "Donald Trump 12 月 27 日表态。美联社更新于 2026 年 12 月 27 日 21:54 UTC，北京时间 28 日 05:54。",
+    "alt": "芯片托盘、带帽钢笔与文件，远处是港口。",
+    "sections": [
+      [
+        "12 月 27 日的变化",
+        "美联社 24 日报道特朗普准备签署。他 27 日在 Truth Social 说，现有权力足够，新法案会影响中美关系和农业贸易。他同时表示会让程序继续。有关经济影响是他的判断，未据此认定已有订单取消。"
+      ],
+      [
+        "为何还要查正式记录",
+        "国会日程记载，两院通过后，法案于 12 月 21 日呈交总统。美国宪法第一条第七款规定，呈交后十天内未退回的法案通常会成为法律，星期日除外。若国会休会导致无法退回，则另有例外。美联社的 1 月 1 日是预期节点，仍应查后续正式记录。"
+      ],
+      [
+        "谁需要准备资料",
+        "送交文本涉及特定集成电路的出口、再出口和境内转移，判断范围还要看收货实体及最终母公司总部等信息。当前仅更新表态，未核实正式签署或否决文件，不能据此判断某一笔交易是否需要许可。"
+      ],
+      [
+        "编辑示例 · 未实测",
+        "给一份虚构采购单加四列，分别填料号、供货地、最终用户、最终母公司所在地。母公司一栏空白时标为待查，附送交文本和后续执行文件供合规人员核对。不要让采购程序自动放行或拒单。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Trump says he will let the chip export bill proceed without his signature",
+    "summary": "The US president reversed his stated intent to sign S.6088. AP expects it to become law on January 1. A public law number remained unverified at review.",
+    "credit": "Donald Trump, December 27. AP update at 21:54 UTC on December 27, 2026, or 05:54 the next day in Beijing.",
+    "alt": "A processor tray and capped pen rest on paperwork near a port.",
+    "sections": [
+      [
+        "What changed on December 27",
+        "AP reported on December 24 that Trump intended to sign. On Truth Social three days later he argued that existing powers were sufficient and raised concerns about relations with China and farm trade. He said he would let the bill proceed. His remarks alone cannot establish that any order was canceled."
+      ],
+      [
+        "Why the official record matters",
+        "The congressional calendar records presentment on December 21 after passage by both chambers. Under Article I, Section 7, a bill generally becomes law if it is not returned within ten days, excluding Sundays. An adjournment that prevents return creates an exception. January 1 is AP’s projection, pending the formal record."
+      ],
+      [
+        "Who should gather records",
+        "The enrolled text covers certain chip exports, reexports and in-country transfers. Entity location and the headquarters of the ultimate parent can matter. We verified a statement, with no signed act or veto document established here. A shipment needs its own licensing assessment."
+      ],
+      [
+        "Aitown example · Untested",
+        "Add part number, supply location, end user and ultimate parent location to a mock purchase order. Flag a missing parent entry and give the compliance team the bill and any subsequent implementing documents. Keep approval and rejection out of the automated check."
+      ]
+    ]
+  }
+}

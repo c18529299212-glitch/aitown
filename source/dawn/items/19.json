@@ -1,0 +1,65 @@
+{
+  "number": "19",
+  "source": "JosssphZhou/poki",
+  "date": "2026-12-27T08:25:44Z",
+  "links": [
+    [
+      "仓库及许可",
+      "Repository and license",
+      "https://github.com/JosssphZhou/poki"
+    ],
+    [
+      "0.5.7 更新",
+      "0.5.7 release",
+      "https://github.com/JosssphZhou/poki/releases/tag/app-0.5.7"
+    ]
+  ],
+  "zh": {
+    "title": "Poki 0.5.7 扩大手机操作的最终确认范围",
+    "summary": "助手可以起草一条消息，用户仍要决定是否发出。新版改进了多语言敏感动作识别，也修复了部分中文回复乱码。",
+    "credit": "JosssphZhou/poki，2026 年 12 月 27 日，应用 0.5.7，构建 3214。",
+    "alt": "手指停在手机屏幕上方，尚未触碰按钮。",
+    "sections": [
+      [
+        "动作链最后一步",
+        "Poki 让助手在配对的移动设备上操作。新版强化动作末尾的确认，并扩充对支付、删除、发送和通话的多语言识别。即使前面只是读取或填表，最后一步也可能改变外部状态。"
+      ],
+      [
+        "中文回复为何可能断开",
+        "Claude 流式返回内容时，一个 UTF-8 字符的字节可能分落在相邻数据块。补丁处理了这类边界。文本显示完整有助于核对收件人，但无法判断同名联系人是否选对。"
+      ],
+      [
+        "设备和授权",
+        "iPhone 需要 iOS 18 或以上，还要准备配对电脑、开发环境和模型账户。仓库代码按 AGPL-3.0-only 提供，品牌标识另有规定。识别规则可能漏掉少见措辞，不能让助手自行决定敏感操作。"
+      ],
+      [
+        "演练 · 未实测",
+        "在专用测试机准备两个同姓虚构联系人，要求只起草一份中英询价。核对对象、币种、金额和中文显示。若出现最终确认就取消，记录误报与漏报，不实际发送、拨号或付款。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Poki 0.5.7 expands final checks on mobile actions",
+    "summary": "An assistant can draft a message while the user decides whether it goes out. This release expands multilingual checks and fixes a source of garbled streamed replies.",
+    "credit": "JosssphZhou/poki, December 27, 2026. App 0.5.7, build 3214.",
+    "alt": "A fingertip pauses above the phone’s controls.",
+    "sections": [
+      [
+        "The last step matters",
+        "Poki lets an assistant operate a paired mobile device. The release strengthens end-of-sequence approvals and broadens multilingual detection of payments, deletion, sending and calling. A sequence that starts with reading or drafting can end in an external action."
+      ],
+      [
+        "Why streamed text broke",
+        "One UTF-8 character can span chunks of a streamed Claude response. The patch preserves those boundaries. Seeing a complete name helps with review, though two contacts may still share that name."
+      ],
+      [
+        "Setup and scope",
+        "An iPhone needs iOS 18 or later, a paired computer, development setup and model access. The code uses AGPL-3.0-only with separate branding rules. Unusual phrasing may escape detection. Keep a person responsible for sensitive decisions."
+      ],
+      [
+        "Trial · Untested",
+        "Create two fictitious contacts sharing a surname on a test device. Ask only for a bilingual inquiry draft. Check recipient, currency, amount and text rendering. Cancel any final prompt and log false or missed alerts without sending, dialing or paying."
+      ]
+    ]
+  }
+}

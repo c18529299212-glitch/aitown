@@ -1,0 +1,70 @@
+{
+  "number": "21",
+  "source": "mdiri-ai/SoduWork",
+  "date": "2026-12-27T15:27:16Z",
+  "links": [
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/mdiri-ai/SoduWork"
+    ],
+    [
+      "1.15.0 发布说明",
+      "1.15.0 release",
+      "https://github.com/mdiri-ai/SoduWork/releases/tag/v1.15.0"
+    ],
+    [
+      "MITNC 条文",
+      "MITNC text",
+      "https://github.com/mdiri-ai/SoduWork/blob/main/LICENSE"
+    ]
+  ],
+  "zh": {
+    "title": "SoduWork 1.15.0 重开本地聊天时补载附件，插件提问可保留草稿",
+    "summary": "重开一段报价讨论时，已有附件和工具记录会自动加载。若读取暂时失败，消息仍留在屏幕上。",
+    "credit": "mdiri-ai/SoduWork，Client 和 Hub 1.15.0，2026 年 12 月 27 日。",
+    "alt": "橙色回形针夹着几张零件照片，后方是笔记本电脑。",
+    "sections": [
+      [
+        "写到一半遇到插件提问",
+        "个人插件缺少参数时，用户可以在消息输入框上方作答。按 Esc 可退出提问，保留还没发出的草稿。侧栏向下滚动还会继续加载早期会话，方便查找最初的报价讨论。"
+      ],
+      [
+        "文件卡片和真实文件",
+        "重开本地会话会加载已有工具记录与附件。读取失败时应用保留当前消息并在后台重试。切换会话导致重复文件卡片的问题也已修正。界面恢复不能证明磁盘中缺失的原件已经找回。"
+      ],
+      [
+        "权限与许可要分开看",
+        "界面验证时可显示该会话保存的模型和权限，执行仍要查当前账号。仓库采用 MITNC-1.0。第二条排除 Anthropic 及其关联方、代表其行动者，以及其拥有、运营或控制且为其利益运行的系统。另有独立用户条款，部署前须核全文。"
+      ],
+      [
+        "编辑演练 · 未实测",
+        "准备一份虚构报价附件和一行未发草稿。退出插件提问，再来回切换会话两次，核对草稿、文件名、附件数和工具记录。分别验证 Pi 与 Codex 的账户状态，发现重复卡片先查文件标识。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "SoduWork restores local attachments and keeps drafts during plugin prompts",
+    "summary": "Reopened local chats load available attachments and tool records automatically. Messages stay visible during a failed read and retry.",
+    "credit": "mdiri-ai/SoduWork, Client and Hub 1.15.0, December 27, 2026.",
+    "alt": "An orange clip holds photos of a component beside a laptop.",
+    "sections": [
+      [
+        "Interrupted by a plugin",
+        "A personal plugin can request missing parameters above the composer. Escape dismisses the questions while preserving the unsent draft. Scrolling down the sidebar loads older conversations to help locate the original discussion."
+      ],
+      [
+        "File cards and real files",
+        "Local chats reload available tools and attachments. The application retries failed reads in the background while retaining messages. It also fixes duplicate file cards after switching chats. A restored view cannot recreate an absent source file."
+      ],
+      [
+        "Permissions and licensing",
+        "The saved model and permissions may appear during verification. Execution still checks the current account. MITNC-1.0 section 2 excludes Anthropic and affiliates, people acting for them and systems they own, operate or control to the extent those systems run for their benefit. Review the independent-user clause and full text before deployment."
+      ],
+      [
+        "Aitown exercise · Untested",
+        "Use a dummy quote and an unsent line. Dismiss the plugin prompt and switch away and back twice. Check draft text, filenames, attachment count and tool records. Verify Pi and Codex accounts independently and compare file IDs if duplicates appear."
+      ]
+    ]
+  }
+}

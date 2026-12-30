@@ -1,0 +1,75 @@
+{
+  "number": "08",
+  "source": "Hacker News",
+  "date": "2026-12-27T09:16:39Z",
+  "links": [
+    [
+      "读者讨论",
+      "Reader discussion",
+      "https://news.ycombinator.com/item?id=51072023"
+    ],
+    [
+      "Nippon.com 原文",
+      "Nippon.com feature",
+      "https://www.nippon.com/en/articles/-/58275"
+    ],
+    [
+      "三省堂榜单",
+      "Sanseido selection",
+      "https://dictionary.sanseido-publ.co.jp/shingo/2026/best10/"
+    ],
+    [
+      "出版社发布稿",
+      "Publisher announcement",
+      "https://prtimes.jp/main/html/rd/p/000000159.000014647.html"
+    ]
+  ],
+  "zh": {
+    "title": "“ギュられる”得了三省堂年度新语大奖，为什么有人从没听过？",
+    "summary": "有人用这个日语动词形容工作被 AI 接手，也有人只想说某项技能被超过了。翻成“失业”会遗漏后一种意思。",
+    "credit": "Aitown 据三省堂 12 月 1 日发布稿、Nippon.com 编辑部 12 月 17 日文章和 DeepLogin 于 2026 年 12 月 27 日 09:16 UTC 发起的 Hacker News 讨论整理。",
+    "alt": "窗边摊开的厚辞典夹着红色书签，后方是电脑。",
+    "sections": [
+      [
+        "一个被动词尾带来的变化",
+        "“ギュ”取自日语对 singularity 的音译，后面接上被动形式。说“这行会不会被 AI 超过”，讲的是担心未来的处境。把这句话写成某人已经失业，连事情是否发生都变了。"
+      ],
+      [
+        "辞书编辑为何选它",
+        "三省堂把这个词选为自家 2026 年度新语第一名，发布稿提到社交平台上的用法。Nippon.com 还举了另一家出版社小学馆的选择，一种表示疲惫的词尾。即便在同一年，辞书编辑也能从不同的语言现象中选出代表。"
+      ],
+      [
+        "在东京没听过，能说明什么？",
+        "有 Hacker News 读者说自己在东京的社交圈里没听过这个词，另有人追问个人经验能代表多少人。北京时间 20:02:33，帖子有 132 分、83 条评论。讨论聚集的是愿意点进这一标题的读者，没有统计日本人口中的使用频率。"
+      ],
+      [
+        "把“超过”落到一项工作",
+        "以询价回复为例，将虚构询盘分给人工起草和 AI 辅助起草两组，交同一位编辑盲审。记录初稿时间、漏报的价格、误译的术语和最后修订分钟数。初稿省下的时间，可能在校对环节又花掉了。这项未实测的小实验不能推算岗位变化。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Why some readers have never heard Sanseido’s winning word for being overtaken by AI",
+    "summary": "The Japanese verb gyurareru can describe a task being taken over or a skill being surpassed. Translating it as losing a job leaves out part of its meaning.",
+    "credit": "Aitown reviewed Sanseido’s December 1 release, a December 17 feature by Nippon.com Staff and the Hacker News thread submitted by DeepLogin at 09:16 UTC on December 27, 2026.",
+    "alt": "An open dictionary with red tabs sits by a window in front of a computer.",
+    "sections": [
+      [
+        "A passive ending changes the question",
+        "The first sound comes from the Japanese rendering of singularity and takes a passive ending. Someone wondering whether AI might overtake a profession is voicing a concern. Reporting that the speaker has already lost a job changes both the event and the tense."
+      ],
+      [
+        "What the editors picked",
+        "Sanseido put the verb first in its 2026 new-word selection and cited uses on social media. Nippon.com also reports that another publisher, Shogakukan, picked a suffix conveying fatigue. Different dictionary teams can single out different features of the same year’s language."
+      ],
+      [
+        "What can one Tokyo conversation tell us?",
+        "A commenter said the term was unfamiliar in their Tokyo circles. Other readers questioned how far such observations travel. At 20:02:33 Beijing time the thread had 132 points and 83 comments. Those readers chose to open the thread. Their comments cannot establish usage across Japan."
+      ],
+      [
+        "Measure the task people have in mind",
+        "Try two sets of replies to matched fictional inquiries, one drafted manually and one with AI assistance. Have the same editor review them blind. Track drafting time, missing prices, terminology errors and minutes spent revising. Faster drafting may lead to more checking. This untested exercise cannot measure job losses."
+      ]
+    ]
+  }
+}

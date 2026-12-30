@@ -1,0 +1,497 @@
+{
+  "012": {
+    "author": [
+      "Elizabeth Lopatto"
+    ],
+    "others": false,
+    "published": "2026-12-25",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-25 20:00 GMT+8，换为 UTC 与稿源一致，精确到分钟。",
+    "publishedUtc": "12:00"
+  },
+  "016": {
+    "author": [
+      "Dominic Preston"
+    ],
+    "others": false,
+    "published": "2026-12-24",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-25 02:00 GMT+8，换为 UTC 与稿源一致，精确到分钟。系统更新条件另据 Rabbit 官方说明。",
+    "publishedUtc": "18:00"
+  },
+  "022": {
+    "author": [
+      "Dominic Preston"
+    ],
+    "others": false,
+    "published": "2026-12-24",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-24 21:08 GMT+8，换为 UTC 与稿源一致，精确到分钟。",
+    "publishedUtc": "13:08"
+  },
+  "023": {
+    "author": [
+      "Georgina Torbet"
+    ],
+    "others": false,
+    "published": "2026-12-24",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-24 20:00 GMT+8，换为 UTC 与稿源一致，精确到分钟。",
+    "publishedUtc": "12:00"
+  },
+  "027": {
+    "author": [
+      "Dominic Preston"
+    ],
+    "others": false,
+    "published": "2026-12-24",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-24 18:50 GMT+8，换为 UTC 与稿源一致，精确到分钟。OpenAI 的复盘发布于 23 日。",
+    "publishedUtc": "10:50"
+  },
+  "028": {
+    "author": [
+      "swyx"
+    ],
+    "others": false,
+    "published": "2026-12-24",
+    "issueDate": "2026-12-23",
+    "evidence": "Latent Space 的 AINews 副题标明 23 日，swyx 署名下的刊发日期为 24 日。"
+  },
+  "044": {
+    "author": [
+      "Emma Roth"
+    ],
+    "others": false,
+    "published": "2026-12-23",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-24 00:07 GMT+8，换为 UTC 与稿源一致，精确到分钟。METR 的原报告发布于 22 日。",
+    "publishedUtc": "16:07"
+  },
+  "046": {
+    "author": [
+      "Robert Hart"
+    ],
+    "others": false,
+    "published": "2026-12-23",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-23 23:13 GMT+8，换为 UTC 与稿源一致，精确到分钟。",
+    "publishedUtc": "15:13"
+  },
+  "049": {
+    "author": [
+      "Jess Weatherbed"
+    ],
+    "others": false,
+    "published": "2026-12-23",
+    "evidence": "内置浏览器已核署名。原页显示 2026-12-23 22:03 GMT+8，换为 UTC 与稿源一致，精确到分钟。",
+    "publishedUtc": "14:03"
+  },
+  "p001": {
+    "author": [
+      "Amiee Flynn-Curran"
+    ],
+    "others": false,
+    "published": "2026-12-23",
+    "evidence": "WIRED 评论页署名及日期栏，保留作者名字 Amiee 的拼法。"
+  },
+  "p002": {
+    "author": [
+      "Isabella Ward"
+    ],
+    "others": false,
+    "published": "2026-12-23",
+    "evidence": "WIRED 采访稿署名及日期栏。"
+  },
+  "p003": {
+    "author": [
+      "Simon Willison"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "作者博客文末列出发帖人和 12 月 22 日的时间戳。"
+  },
+  "p004": {
+    "author": [
+      "Lily Hay Newman"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "WIRED 报道署名及日期栏。"
+  },
+  "p005": {
+    "author": [
+      "Ashley Belanger"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "Ars Technica 报道标题下的作者和刊发时间。"
+  },
+  "p006": {
+    "author": [
+      "Dwarkesh Patel"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "节目文字页署名为 Dwarkesh Patel，Sergey Levine 是受访者。"
+  },
+  "p007": {
+    "author": [
+      "Tobias Tschuemperlin"
+    ],
+    "others": false,
+    "published": "2026-12-22",
+    "evidence": "GitHub 博客作者栏与日期。"
+  },
+  "p008": {
+    "author": [
+      "swyx"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "issueDate": "2026-12-21",
+    "evidence": "Latent Space 的 AINews 副题及作者行日期同为 21 日，对应稿源 UTC 22 日 03:18。"
+  },
+  "p009": {
+    "author": [
+      "Paresh Dave"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "WIRED 报道署名及日期栏。"
+  },
+  "p010": {
+    "author": [
+      "Cyrus Farivar"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "Ars Technica 报道标题下的作者和刊发时间。"
+  },
+  "p011": {
+    "author": [
+      "Nate Anderson"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "Ars Technica 文章标题下的署名和刊发时间。"
+  },
+  "p012": {
+    "author": [
+      "Jeremy Hsu"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "Ars Technica 报道标题下的作者和刊发时间。"
+  },
+  "p013": {
+    "author": [
+      "Basil Chatha"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "Latent Space 文字稿的作者为 Basil Chatha，Jared Friedman 是嘉宾。"
+  },
+  "p014": {
+    "author": [
+      "Oluwaseun Doherty"
+    ],
+    "others": true,
+    "published": "2026-12-21",
+    "evidence": "Hugging Face 上的 NVIDIA 文章共五人署名，列首位作者。"
+  },
+  "p015": {
+    "author": [
+      "Ashley Wolf"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "GitHub 博客作者栏与日期。"
+  },
+  "p016": {
+    "author": [
+      "Molly McHugh-Johnson"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "Google 博客标题下的署名和刊发日。"
+  },
+  "p017": {
+    "author": [
+      "Latent.Space"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "播客页标题下署名 Latent.Space，另在简介中列主持人 Basil Chatha。"
+  },
+  "p018": {
+    "published": "2026-12-21",
+    "evidence": "OpenAI 研究发布索引列 12 月 21 日，Voyager 介绍页未见独立作者栏。"
+  },
+  "p019": {
+    "author": [
+      "Ashley Belanger"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "Ars Technica 报道标题下的作者和刊发时间。"
+  },
+  "p020": {
+    "author": [
+      "John Semley"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "WIRED 署名及本版日期。编者注称影评原刊于 10 月纽约电影节期间，12 月为院线上映前更新版。"
+  },
+  "p021": {
+    "author": [
+      "OpenAI"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "OpenAI 官网页尾 Author 栏明确署名，论文研究者另列。"
+  },
+  "p022": {
+    "author": [
+      "OpenAI"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "OpenAI 官网页尾 Author 栏列 OpenAI。"
+  },
+  "p023": {
+    "published": "2026-12-21",
+    "evidence": "Anthropic 公告的 Published 栏可核实日期，未见单独作者署名。"
+  },
+  "p024": {
+    "published": "2026-12-21",
+    "evidence": "Anthropic 研究页有发布日期及 Alignment 团队标签，未把团队分类当作作者署名。"
+  },
+  "p025": {
+    "published": "2026-12-21",
+    "evidence": "Anthropic 政策页的 Published 栏可核实日期，未见单独作者署名。"
+  },
+  "p026": {
+    "published": "2026-12-21",
+    "evidence": "OpenAI 的 Hebbia 客户案例页有日期，未见独立作者栏，不将受访者计作作者。"
+  },
+  "p027": {
+    "author": [
+      "OpenAI"
+    ],
+    "others": false,
+    "published": "2026-12-21",
+    "evidence": "OpenAI 官网页尾 Author 栏列 OpenAI。"
+  },
+  "p028": {
+    "author": [
+      "Lex Fridman Team"
+    ],
+    "others": false,
+    "published": "2026-12-20",
+    "evidence": "Lex Fridman 节目页文末注明 20 日由 Lex Fridman Team 发布。"
+  },
+  "p029": {
+    "author": [
+      "swyx"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "issueDate": "2026-12-18",
+    "evidence": "Latent Space 的 AINews 副题及作者行日期同为 18 日，对应稿源 UTC 19 日 06:17。"
+  },
+  "p030": {
+    "author": [
+      "James Manyika",
+      "Koray Kavukcuoglu",
+      "Demis Hassabis"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "Google 年度回顾标题下的三位联合署名作者及刊发日。"
+  },
+  "p031": {
+    "published": "2026-12-18",
+    "evidence": "OpenAI 研究页标明日期，未见独立作者栏，未将论文作者转作网页署名。"
+  },
+  "p032": {
+    "author": [
+      "Andrew Chen",
+      "Ethan Kay"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "OpenAI 博文作者栏列两名作者，按网页次序保留。"
+  },
+  "p033": {
+    "author": [
+      "OpenAI"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "OpenAI 官网页尾 Author 栏列 OpenAI。"
+  },
+  "p034": {
+    "author": [
+      "OpenAI"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "OpenAI 官网页尾 Author 栏列 OpenAI。"
+  },
+  "p035": {
+    "published": "2026-12-18",
+    "evidence": "OpenAI 的 Abundance 客户案例页标明日期，未见独立作者栏。"
+  },
+  "p036": {
+    "author": [
+      "OpenAI"
+    ],
+    "others": false,
+    "published": "2026-12-18",
+    "evidence": "OpenAI 官网页尾 Author 栏列 OpenAI。"
+  },
+  "p037": {
+    "author": [
+      "Younes B"
+    ],
+    "others": true,
+    "published": "2026-12-18",
+    "evidence": "Hugging Face 博文列六名作者，按显示名保留首位作者。"
+  },
+  "p038": {
+    "author": [
+      "Cami Williams"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "GitHub 博客作者栏与日期。"
+  },
+  "p039": {
+    "author": [
+      "Christopher Clark",
+      "Kyle Wiggers"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "Hugging Face 上的 Ai2 文章作者栏列两人，按网页次序保留。"
+  },
+  "p040": {
+    "author": [
+      "Abraham Daniels",
+      "Kate Soule",
+      "Luis A Lastras"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "Hugging Face 上的 IBM Granite 文章列三名作者和发布日期。"
+  },
+  "p041": {
+    "author": [
+      "NVIDIA Writers"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "NVIDIA 博客在日期后的署名栏列 NVIDIA Writers。"
+  },
+  "p042": {
+    "author": [
+      "OpenAI"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "OpenAI 官网页尾署名为 OpenAI，Global Affairs 为栏目。"
+  },
+  "p043": {
+    "author": [
+      "Pranav Palleti",
+      "Shanfeng Zhang"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "Google 博客标题下的两名作者及刊发日。"
+  },
+  "p044": {
+    "author": [
+      "Barine Tee"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "Google 博客标题下的署名及刊发日。"
+  },
+  "p045": {
+    "author": [
+      "Mira Lane",
+      "Amit Sood"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "Google 博客标题下的两名作者及刊发日。"
+  },
+  "p046": {
+    "published": "2026-12-17",
+    "updated": "2026-12-18",
+    "evidence": "Anthropic 页首标明 17 日发布，另有 18 日更新。Science 是团队标签，未见独立作者栏。"
+  },
+  "p047": {
+    "author": [
+      "Avijit Ghosh",
+      "Irene Solaiman"
+    ],
+    "others": false,
+    "published": "2026-12-17",
+    "evidence": "Hugging Face 博文作者栏列两名作者，按原顺序保留。"
+  },
+  "p048": {
+    "author": [
+      "Loubna Ben Allal"
+    ],
+    "others": true,
+    "published": "2026-12-17",
+    "evidence": "Hugging Face 的 SmolSwarm 博文列六名作者，保留首位作者。"
+  },
+  "p049": {
+    "author": [
+      "Slav Petrov",
+      "Tara Sainath"
+    ],
+    "others": false,
+    "published": "2026-12-16",
+    "evidence": "DeepMind 链接所指 Google 博客标题下列两位作者。"
+  },
+  "p050": {
+    "author": [
+      "Ronnie Geraghty",
+      "Kay Venkatrajan"
+    ],
+    "others": false,
+    "published": "2026-12-16",
+    "evidence": "GitHub 博客作者栏列两名作者和发布日期。"
+  },
+  "p051": {
+    "author": [
+      "Raluca Ada Popa"
+    ],
+    "others": false,
+    "published": "2026-12-16",
+    "evidence": "DeepMind 索引指向与 p052 相同的 Google 博客原文，署名与日期取自该原文。"
+  },
+  "p052": {
+    "author": [
+      "Raluca Ada Popa"
+    ],
+    "others": false,
+    "published": "2026-12-16",
+    "evidence": "Google 博客标题下的署名和刊发日，与 DeepMind 索引所指文章相同。"
+  },
+  "p053": {
+    "author": [
+      "Ian Reynolds"
+    ],
+    "others": true,
+    "published": "2026-12-16",
+    "evidence": "Hugging Face 的备忘录页列四名作者，保留首位作者。"
+  },
+  "p054": {
+    "author": [
+      "Simon Brandeis"
+    ],
+    "others": true,
+    "published": "2026-12-16",
+    "evidence": "Hugging Face 的 Tokenizers 博文列四名作者，保留首位作者。"
+  }
+}

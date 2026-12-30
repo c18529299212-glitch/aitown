@@ -1,0 +1,51 @@
+{
+  "number": "11",
+  "source": "Google",
+  "date": "2026-01-20",
+  "links": [
+    [
+      "产品调整公告",
+      "Product announcement",
+      "https://programmablesearchengine.googleblog.com/2026/01/updates-to-our-web-search-products.html"
+    ],
+    [
+      "组件帮助",
+      "Search Element help",
+      "https://support.google.com/programmable-search/answer/12397162?hl=en"
+    ],
+    [
+      "支持社区（索引）",
+      "Support discussion (indexed)",
+      "https://support.google.com/programmable-search/thread/480035948/pse-jan-1-deadline?hl=en"
+    ],
+    [
+      "接口文档",
+      "JSON API documentation",
+      "https://developers.google.com/custom-search/v1/overview"
+    ]
+  ],
+  "zh": {
+    "title": "Google 自定义搜索 JSON API 将于 1 月 1 日停服，哪些搜索框还能用？",
+    "summary": "只查一个网站的机器人也可能要改。先确认谁取得搜索结果，再看查询覆盖多少个域名。",
+    "credit": "Google 2026 年 1 月 20 日公告及 12 月 16 日接口文档。Aitown 12 月 28 日补核组件帮助和社区回复索引。",
+    "alt": "放大镜下是一排带彩色索引的资料。",
+    "sections": [
+      [
+        "12 月 28 日补核 · 两个日期指什么",
+        "组件帮助仍写已有全网搜索可用至 2027 年 1 月 1 日。支持社区索引中，社区经理 Deepak 12 月 3 日提到 1 月 20 日弃用全网模式，18 日又建议 1 月 1 日前完成迁移。直接打开讨论未见完整回帖。按较早日期准备，尚无依据把 1 月 20 日当成 JSON API 延期。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Google’s Custom Search JSON API closes January 1. Which search boxes can stay?",
+    "summary": "Even a bot that searches a single site may need a change. Identify what retrieves the results before counting domains.",
+    "credit": "Google’s January 20 announcement and December 16 API documentation. Aitown checked widget help and indexed replies on December 28, 2026.",
+    "alt": "A magnifier over a row of color-tabbed references.",
+    "sections": [
+      [
+        "December 28 check · Two dates",
+        "Widget help still gives January 1, 2027 for existing full-web search. In indexed replies, community manager Deepak mentioned January 20 for retiring full-web mode on December 3, then recommended migrating by January 1 on December 18. The full replies did not load directly. Plan for the earlier date. No JSON API extension was verified."
+      ]
+    ]
+  }
+}

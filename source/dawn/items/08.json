@@ -1,0 +1,80 @@
+{
+  "number": "08",
+  "source": "Volcengine · Kimi",
+  "date": "2026-12-23",
+  "links": [
+    [
+      "Agent Plan 活动",
+      "Agent Plan offer",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-discount"
+    ],
+    [
+      "上架记录",
+      "Release log",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-release"
+    ],
+    [
+      "套餐与输入限制",
+      "Plan and input limits",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-plan-overview"
+    ],
+    [
+      "Coding Plan 对照",
+      "Coding Plan terms",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/coding-plan-personal-model-discount"
+    ],
+    [
+      "Kimi API 价目",
+      "Kimi API pricing",
+      "https://platform.kimi.com/docs/pricing/chat"
+    ]
+  ],
+  "zh": {
+    "title": "方舟个人套餐加入 Kimi K3.2 Flash，0.75 系数怎样算？",
+    "summary": "方舟 Agent Plan 个人版把该型号的资源抵扣系数从 1 调至 0.75，至 1 月 5 日。Coding Plan 和 Kimi 直连 API 各有说明。",
+    "credit": "火山方舟 2026 年 12 月 23 日上架及活动记录，12 月 28 日核对。下附 Kimi 12 月 25 日周报。",
+    "alt": "监视器里的仓储车画面与旁边的仪表。",
+    "sections": [
+      [
+        "先认套餐再读数字",
+        "方舟在 12 月 23 日列出该型号，个人 Agent Plan 支持文本、图片和视频输入，接入仍受套餐限制。活动从当天 00:00 开始，到 2027 年 1 月 5 日 23:59:59 结束，页面没有写明截止时区。"
+      ],
+      [
+        "抵扣示例",
+        "活动表的折扣用字和数值不一致，这里采用原系数 1 与活动系数 0.75。若其余计量因素相同，原本按 100 个单位折算的部分现在计 75。视频长度、输出量或重试改变时，实际扣量也会变。"
+      ],
+      [
+        "不能照搬到其他渠道",
+        "Coding Plan 只说可用量相当。两页都把 GLM-5.4 活动延至 1 月 31 日 23:59:59。活动不调整每周刷新。Kimi 的直连价目仍把 K3.2 Flash 标作暂未上线 API 开放平台，方舟上架也无法证明权重开放。"
+      ],
+      [
+        "编辑方案 · 未实测",
+        "取自有仓储车片段，请模型列出转向、停车、举升各自的起止时刻及不确定区间。剪辑师逐帧核对偏差，另记套餐扣量。最后用通过复核的片段数来比较效率，不能按系数直接推算可处理几段视频。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Kimi K3.2 Flash on Ark plans. What does a 0.75 multiplier buy?",
+    "summary": "Ark’s personal Agent Plan applies a 0.75 usage multiplier through January 5, down from 1. Coding Plan and Kimi’s direct API have separate terms.",
+    "credit": "Volcengine Ark listing and offer dated December 23, 2026, checked December 28. Kimi’s December 25 weekly report follows.",
+    "alt": "A meter beside a display showing a warehouse vehicle.",
+    "sections": [
+      [
+        "Identify the plan first",
+        "Ark listed the model on December 23. Personal Agent Plan accepts text, images and video through permitted clients. The offer runs from 00:00 that day through January 5, 2027 at 23:59:59. The page does not specify a cutoff timezone."
+      ],
+      [
+        "A worked example",
+        "The wording of the discount conflicts with the numeric coefficients. Using the listed 1 and 0.75, a component previously charged as 100 units would count as 75 with all other factors fixed. Longer clips, extra output or retries change the total."
+      ],
+      [
+        "Where the comparison ends",
+        "Coding Plan describes comparable usage. Both pages extend the GLM-5.4 offer through January 31 at 23:59:59. Weekly refresh rules stay in place. Kimi’s pricing page still lists K3.2 Flash as unavailable on its public API. Availability on Ark says nothing about a weights release."
+      ],
+      [
+        "Aitown plan · Untested",
+        "Use owned footage of a warehouse vehicle. Ask for the start and end of each turn, stop and lift, plus uncertain intervals. Check timing frame by frame and log usage separately. Compare the number of accepted clips instead of predicting clip counts from the multiplier."
+      ]
+    ]
+  }
+}

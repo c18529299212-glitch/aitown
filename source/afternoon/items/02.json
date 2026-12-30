@@ -1,0 +1,65 @@
+{
+  "number": "02",
+  "source": "Kimi",
+  "date": "2026-12-02",
+  "links": [
+    [
+      "12 月活动规则",
+      "December campaign rules",
+      "https://www.kimi.com/activities/invite/rule"
+    ],
+    [
+      "9 月版帮助说明",
+      "Help page based on September rules",
+      "https://www.kimi.com/help/kimi-blackboard/moon-companion-plan"
+    ]
+  ],
+  "zh": {
+    "title": "Kimi 登月同行奖品何时过期？看抽奖的那一分钟",
+    "summary": "同样抽到“一年会员等值额度”，有人只能用到今年底，有人可用到明年六月底。区分这两笔奖励，要查活动版本和抽奖时刻。",
+    "credit": "Kimi《登月同行计划》个人版规则 · 2026 年 12 月 2 日发布并执行，时间均为北京时间",
+    "alt": "金属抽奖筒下方，两枚不同颜色的奖球落入分开的滑槽。",
+    "sections": [
+      [
+        "谁能获得抽奖机会",
+        "12 月 2 日起施行的规则面向个人版。好友通过邀请入口建立关联，并在 24 小时内成功支付会员订阅，双方各获一次机会。同一好友的同类任务只认首次有效邀请，后续续费不会再送一次。"
+      ],
+      [
+        "奖品大小和有效期分别查",
+        "五档奖品折合 Go 会员 3 天、7 天、15 天、1 个月或 1 年的用量。本期在 2026 年 12 月 10 日零点前抽中的奖品有效至 12 月 31 日。从零点起抽中的有效至 2027 年 6 月 30 日。额度用完即止，抽到大奖也不会延长付费订阅。"
+      ],
+      [
+        "为什么帮助页只写年底",
+        "帮助页注明依据 9 月 20 日版规则。旧期拿到的抽奖机会和奖品仍按旧规处理。新奖品自动发放，多笔额度中先扣最早过期的部分。非会员可在 Kimi Work 桌面端使用。遇到日期不一致，先看“我的奖品”里的记录。"
+      ],
+      [
+        "编辑示例 · 两笔模拟记录，未实测",
+        "把同一期的两次中奖时间填成 12 月 9 日 23:59 和 10 日 00:00。第一笔应列今年底，第二笔应列明年六月底。逐笔补录剩余额度，另查订阅续期日。开发平台的 API 余额不计入这张表。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "A minute can change a Kimi prize’s expiry by six months",
+    "summary": "Two winners of a year’s worth of Kimi Go usage can have very different deadlines. The applicable campaign and the time of the draw determine which date to use.",
+    "credit": "Kimi personal referral rules · Published and effective December 2, 2026. All times are Beijing time.",
+    "alt": "Two prize capsules sit in separate chutes below a metal raffle drum.",
+    "sections": [
+      [
+        "How a draw is earned",
+        "Under the December 2 rules, a friend must follow the referral and pay for a membership within 24 hours of linking accounts. Each person gets one draw. Only the first qualifying referral for that friend and task counts. Renewals earn no further draws."
+      ],
+      [
+        "What the prize buys",
+        "The five amounts correspond to 3, 7 or 15 days, one month or one year of Go usage. For this campaign, prizes drawn before midnight at the start of December 10, 2026 expire on December 31. Draws from that instant expire on June 30, 2027. Usage can run out earlier. Even the largest prize adds no time to a paid subscription."
+      ],
+      [
+        "Why the help page says December",
+        "The help page cites the September 20 rules. Earlier draws and prizes retain their own terms. New winnings post automatically and the balance expiring soonest is used first. Nonmembers can use the desktop Kimi Work app. Check My Prizes to resolve a discrepancy."
+      ],
+      [
+        "Two sample prize records · Untested",
+        "Enter two fictional wins in this campaign at 23:59 on December 9 and 00:00 on December 10. Assign the first to year-end and the second to the end of June. Reconcile each remaining balance and check the subscription renewal separately. Leave the API account out of the ledger."
+      ]
+    ]
+  }
+}

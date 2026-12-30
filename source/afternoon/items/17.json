@@ -1,0 +1,75 @@
+{
+  "number": "17",
+  "source": "OpenClaw",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "正式发布页",
+      "GitHub release",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.12.21"
+    ],
+    [
+      "版本说明",
+      "Release notes",
+      "https://docs.openclaw.ai/releases/2026.12.21"
+    ],
+    [
+      "故障投递规则",
+      "Delivery and repair",
+      "https://docs.openclaw.ai/automation/cron-jobs/delivery"
+    ],
+    [
+      "项目与许可",
+      "Repository and license",
+      "https://github.com/openclaw/openclaw"
+    ]
+  ],
+  "zh": {
+    "title": "OpenClaw 定时报告能先交付完整部分，失败项单独报修",
+    "summary": "订单读到了，退款查询却超时。定时任务可以交付订单部分，同时向创建任务的会话报告退款检查失败。恢复要靠后续自动运行明确验证。",
+    "credit": "openclaw/openclaw · GitHub 版本 2026.12.21，页面显示 25 Dec 23:17，未标时区",
+    "alt": "三层文件输出盘中两层有纸和绿灯，空的一层亮着黄灯。",
+    "sections": [
+      [
+        "脚本先要知道哪里失败",
+        "2026.12.21 是版本号，GitHub 发布页显示日期为 12 月 25 日。这个 MIT 项目允许符合条件的任务在正常结果之外返回 checks，逐项使用稳定标识并以 requestRepair 说明故障。脚本还要保留检查点。旧程序若把 checks 用于其他含义，升级前应改名或适配。"
+      ],
+      [
+        "什么情况下回到原会话",
+        "任务须有创建会话，且不能关闭失败告警。明确指定故障渠道、收件人或账号会走直接告警。若失败前可能已经改动外部状态，系统会警告，不能假设它会自动再做一次。外部服务权限与计费另查。"
+      ],
+      [
+        "成功运行也可能还有未结项",
+        "报修被接受后，重复报告同一项会保持安静。后续自动运行要用同一标识明确返回 verified 为真，才能解除该项。每个任务最多跟踪 32 个未解决的检查。调用返回成功却出现空表的情况，要由业务逻辑主动识别。"
+      ],
+      [
+        "编辑试例 · 退款漏数，未实测",
+        "准备 100 条模拟订单和 3 笔退款。首轮让退款读取超时，报告只列订单并标明净额待核。次轮按退款编号去重，逐笔关联订单，确认三笔齐全、无重复投递，再由财务复算净额并核对检查状态。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "OpenClaw can deliver a partial report and flag a failed check for repair",
+    "summary": "If orders load but refunds time out, an automation can deliver the orders and ask the originating chat to investigate refunds. A later automatic run must explicitly confirm recovery.",
+    "credit": "openclaw/openclaw · Version 2026.12.21, displayed on GitHub as 25 Dec 23:17 without a time zone",
+    "alt": "Two output trays hold reports beside green lights. The empty tray has an amber light.",
+    "sections": [
+      [
+        "The script has to detect the failure",
+        "The version string is 2026.12.21. GitHub displays December 25 as the release date. Eligible jobs in this MIT project can return checks alongside healthy results, using a stable ID and requestRepair for each problem. Preserve the checkpoint. Migrate scripts that already use checks for another purpose."
+      ],
+      [
+        "When the originating chat is involved",
+        "The job needs an originating conversation and failure alerts enabled. An explicit failure channel, recipient or account routes the alert directly. If a failed run may already have changed external state, expect a warning rather than an automatic replay. External permissions and charges remain separate."
+      ],
+      [
+        "A successful run can leave work open",
+        "After a repair request is accepted, repeated reports stay quiet until an automatic run returns verified as true for the same ID. A job can track up to 32 unresolved checks. Business logic still has to detect a suspiciously empty table behind a successful response."
+      ],
+      [
+        "A missing refund feed · Untested",
+        "Prepare 100 fictional orders and three refunds. Force a refund timeout and withhold the net total in the first report. On the next run, deduplicate by refund ID and match each entry to its order. Verify that all three arrived once, have finance recalculate the net and inspect the check status."
+      ]
+    ]
+  }
+}

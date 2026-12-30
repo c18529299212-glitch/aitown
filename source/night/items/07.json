@@ -1,0 +1,70 @@
+{
+  "number": "07",
+  "source": "inclusionAI",
+  "date": "2026-12-22T06:10:45Z",
+  "links": [
+    [
+      "许可原文",
+      "License text",
+      "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/LICENSE"
+    ],
+    [
+      "许可提交记录",
+      "License history",
+      "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/commits/main/LICENSE"
+    ],
+    [
+      "南华早报报道线索",
+      "SCMP coverage",
+      "https://www.scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models"
+    ]
+  ],
+  "zh": {
+    "title": "RefineICL-2 的“No Claude”条款限制谁？先分清检查点和适配器",
+    "summary": "同一个项目中，模型检查点、技术报告与 TabArena 适配器适用的条款有区别。除了文件路径，还要确认谁会收到材料，以及拿到后能做什么。",
+    "credit": "Aitown 于 2026 年 12 月 27 日复核 inclusionAI 的许可原文和提交记录。12 月 22 日 04:17 UTC 引入 MITNC-1.0，06:10 UTC 的更新涉及单独采用 MIT 许可的 TabArena 适配器。《南华早报》报道仅作线索。",
+    "alt": "两盒存储介质、一个小适配器和带索引的报告分别摆在桌面上。",
+    "sections": [
+      [
+        "先把文件拆开列",
+        "12 月 22 日 04:17 UTC，提交 f91ddf9 将 MITNC-1.0 用于 RefineICL-2 的原创代码、两个模型检查点、技术报告、文档和作者自己的评测结果。当天 06:10 UTC，提交 8fa511b 单独列明 integrations/tabarena/ 下的新适配器采用 MIT 许可。第三方数据、代码和参考结果各有来源条款。"
+      ],
+      [
+        "条款怎样界定受限方",
+        "第 2(a) 节列出 Anthropic、继受方和受让方，以及按控制关系界定的关联方。代表 Anthropic 或其关联方行事、或按其指示行事的雇员、承包商和代理人等也在列。第 2(a)(iii) 节对系统另有两项同时适用的条件。爬虫、训练流程、评测工具、模型或服务等须由 Anthropic 或其关联方拥有、运营或控制，且仅在为 Anthropic 或其关联方利益运行的范围内，才属于条款所称的受限方。"
+      ],
+      [
+        "独立用户选择工具后还要看什么",
+        "第 2(c) 节保留独立第三方为自身且与 Anthropic 无关的目的选用工具的空间，同时限制向受限方转授、转移或明知而提供相关材料。选用工具本身没有赋予 Anthropic 留存、训练、蒸馏或评测这些材料的权利。仅凭一个人使用 Claude，无法判断一次具体传输是否符合条件。"
+      ],
+      [
+        "把一次评测画成文件清单",
+        "假设 ERP 团队想评估表格模型，可把适配器、权重、报告和拟生成的输出分行列出，记录版本、接收方、保留期限及各自的许可依据。特别标出远端服务会收到什么，由法务复核未确定的部分。Aitown 未上传文件或实测，此处只梳理文本。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Who does RefineICL-2’s No Claude clause cover? Start with the files",
+    "summary": "The checkpoints and technical report carry different terms from the TabArena adapter. A review needs a list of recipients and permitted uses alongside the file paths.",
+    "credit": "Aitown checked inclusionAI’s license and commit history on December 27, 2026. On December 22, the 04:17 UTC commit introduced MITNC-1.0. The 06:10 UTC update covered the separately MIT-licensed TabArena adapter. SCMP coverage prompted this review.",
+    "alt": "Two storage cartridges, a small adapter and tabbed reports lie separately on a desk.",
+    "sections": [
+      [
+        "Separate the files",
+        "At 04:17 UTC on December 22, commit f91ddf9 applied MITNC-1.0 to the original RefineICL-2 code, both checkpoints, the technical report, documentation and the authors’ evaluation results. At 06:10 UTC, commit 8fa511b identified the new adapter in integrations/tabarena/ as separately licensed under MIT. Third-party datasets, code and reference results retain their respective terms."
+      ],
+      [
+        "How the text defines excluded parties",
+        "Section 2(a) names Anthropic, its successors and assigns, and affiliates defined by control. It also covers employees, contractors and agents acting for or at the direction of Anthropic or its affiliates. Under Section 2(a)(iii), a crawler, training pipeline, evaluation tool, model or service must be owned, operated or controlled by Anthropic or its affiliates. It qualifies as an excluded party only to the extent that it operates for the benefit of Anthropic or its affiliates."
+      ],
+      [
+        "What an independent user should check",
+        "Section 2(c) lets independent licensees choose tools for their own non-Anthropic purposes. It also restricts sublicensing, transferring or knowingly supplying covered work to excluded parties. Choosing a tool grants Anthropic no right to retain the material or use it for training, distillation or evaluation. A tool name alone cannot settle how a transfer is treated."
+      ],
+      [
+        "Inventory one evaluation",
+        "For a proposed ERP evaluation, list the adapter, weights, report and proposed outputs separately. Record versions, recipients, retention and the basis for each proposed use. Flag anything sent to a remote service for legal review. This is a reading of the text. Aitown uploaded no material and ran no evaluation."
+      ]
+    ]
+  }
+}

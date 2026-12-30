@@ -1,0 +1,124 @@
+{
+  "number": "04",
+  "id": "openai-perplexity-speed-limit",
+  "queueItemId": "openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
+  "slug": "news/openai-perplexity-speed-limit-17retrq-lv6d8z",
+  "queueItemSlugIfImported": "news/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-rese-17retrq-lv6d8z",
+  "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+  "urlMapping": {
+    "canonicalUrl": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+    "sourceKeyNormalized": "techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
+    "lockedStableId": "openai-perplexity-speed-limit",
+    "lockedReadingPath": "news/openai-perplexity-speed-limit-17retrq-lv6d8z",
+    "queueRawId": "openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
+    "queueRawReadingPath": "news/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-rese-17retrq-lv6d8z",
+    "integrationRule": "Match in-place by canonicalUrl/sourceKey(url) and rewrite id to lockedStableId (openai-perplexity-speed-limit) so dist/data.js never emits duplicate entries or competing slugs when 2026-12-29-08 primary capture is imported."
+  },
+  "sourceBatch": "2026-12-29-08/r3:am-01",
+  "source": "TechCrunch",
+  "channel": "techcrunch",
+  "kind": "media",
+  "date": "2026-12-28T21:27:00Z",
+  "dateNote": "TechCrunch feed article:published_time is 2026-12-28T21:27:00Z (1:27 PM PST / Dec 29, 05:27 CST), AND TechCrunch's article footnote explicitly discloses 'This story originally ran on December 21.' Underlying disclosures span Nov–Dec 2026 (OpenAI Nov proposal, Anthropic follow-up <2 weeks later, METR note Dec 5, Aether study late Nov). Both dates are disclosed clearly in credit and body.",
+  "checked": "2026-12-29",
+  "links": [
+    [
+      "TechCrunch 原报道（已读 HTTP 200 全文）",
+      "TechCrunch article (HTTP 200 full text read)",
+      "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
+    ],
+    [
+      "METR 技术笔记（2026 年 12 月 5 日，已核 HTTP 200）",
+      "METR research note (Dec 5, 2026; HTTP 200 verified)",
+      "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/"
+    ],
+    [
+      "Anthropic 前沿节奏衡量研究（已核 HTTP 200）",
+      "Anthropic: Measuring model capabilities for pacing the frontier (HTTP 200 verified)",
+      "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    ],
+    [
+      "Aether 固定困惑度分析（LessWrong；经 TechCrunch 转引，直连 403 未绕过）",
+      "Aether fixed-perplexity study (LessWrong; cited via TechCrunch, direct fetch HTTP 403 not bypassed)",
+      "https://www.lesswrong.com/posts/M72yCCqN7B5zN7Bb3/at-fixed-perplexity-open-weight-models-improve-52-95-ci-35"
+    ]
+  ],
+  "art": {
+    "status": "reused_r3_pending_art_review",
+    "reviewNote": "Reused from sealed 2026-12-29-08/r3 (AWAITING_REVIEW); awaits independent art review (待图审). Do not regenerate; r1 wafer/port plate remains excluded.",
+    "recommended": {
+      "sourceBatch": "2026-12-29-08/r3",
+      "id": "am-01",
+      "original": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-01.png",
+      "originalSHA256": "60b71aca66672d44bd39d86dac54d65d59806fe7652c4ba417b09138594feb5e",
+      "files": {
+        "jpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-01.jpg",
+          "sha256": "86bdd055615089ea1a7533304faab7099acd0a5c1a9cc1aab72532c461ff8372"
+        },
+        "largeJpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-01-large.jpg",
+          "sha256": "69796c038200a76bf0adf5359c5f9c92904c441953a2895dbc4ba0b91ac209fd"
+        },
+        "smallJpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-01-small.jpg",
+          "sha256": "fc2378a1a76c78ff01317475a296064da17e7c4847cee7d7930a0319b4751a3d"
+        }
+      },
+      "altZh": "深色石板桌上放着精密拉丝钢光学刻度盘，旁有两枚透明棱镜将相同的光线折射为不同路径。",
+      "altEn": "A brushed-steel optical calibration dial beside two glass prisms refracting identical light beams into diverging paths on dark slate.",
+      "pendingSiteDerivatives": [
+        ".webp",
+        "-small.webp"
+      ]
+    }
+  },
+  "en": {
+    "title": "Why OpenAI's Perplexity 'Speed Limit' Misses Post-Training Gains Like o1",
+    "summary": "OpenAI proposed pretraining perplexity as an industry pacing cap, but METR found GPT-4o and o1 share the same ~0.904 score and Aether estimates 52% of open-weight gains occur at fixed loss.",
+    "credit": "Aditya Mehta, TechCrunch, feed timestamp December 28, 2026 at 21:27 UTC (Dec 29, 05:27 CST); TechCrunch discloses the story originally ran on December 21. Covers November–December 2026 disclosures by OpenAI, Anthropic, METR (Dec 5), and Aether (cited via TechCrunch; direct fetch of LessWrong returned HTTP 403 and was not bypassed). Aitown read the full TechCrunch article and verified METR/Anthropic page headers on Dec 29.",
+    "alt": "A brushed-steel optical calibration dial beside two glass prisms refracting identical light beams into diverging paths on dark slate.",
+    "sections": [
+      [
+        "Same perplexity dot, very different reasoning models",
+        "When OpenAI chief scientist Jakub Pachocki proposed in November 2026 using pretraining perplexity—tracked on a logarithmic scale, also known as pretraining loss—as a shared industry ceiling to pace frontier AI research, CEO Sam Altman called it OpenAI's most important post in a while, and Anthropic released its own figures less than two weeks later. In a TechCrunch report timestamped December 28 at 21:27 UTC (with a footnote noting the story originally ran on December 21), Aditya Mehta examines why safety researchers see major blind spots in turning that metric into a hard speed limit. On OpenAI's own chart, GPT-4o and the far stronger reasoning model o1 sit on the exact same dot—a log-perplexity of roughly 0.904—because the measurement is taken at the end of pretraining, before reinforcement learning and test-time compute kick in."
+      ],
+      [
+        "What the lab disclosures revealed about unreleased models",
+        "Perplexity measures how surprised a model is on average when predicting the next token across a text corpus: lower scores mean better prediction. Pachocki linked OpenAI's falling internal scores to capability milestones—around 0.91 for GPT-4's step-by-step emergence, below 0.8 for major cybersecurity and math leaps, roughly 0.76 for open math problems—and disclosed an unreleased November model near 0.73, approaching the 0.7 mark where he expects another leap. Anthropic disclosed three unreleased models dating back to August, two of which outperformed Claude Fable 5.2 on its internal capability index. Anthropic co-founder Jared Kaplan also noted that most Claude models released in 2026 fell below the 2023 US executive order's training-compute reporting threshold, explaining why policymakers want an output-based metric rather than raw compute counts. Still, because each lab measures loss on its own codebase and units, a 0.7 cutoff at OpenAI does not translate directly to Anthropic's scale."
+      ],
+      [
+        "Post-training gains, RL incentives, and gaming risks",
+        "Three technical objections limit perplexity as a standalone cap. First, post-training and inference-time search move capabilities without touching pretraining loss: on Anthropic's internal capability index, GPT-4o and o1 scored 127 and 142.5 respectively despite identical perplexity, and o3 reached 149 with barely any change in perplexity. Analyzing 19 open-weight reasoning models over 18 months, Aether researcher Vladimir Ivanov estimated in late November that capabilities still advanced at 52% of the frontier open-weight pace at fixed perplexity (while cautioning the small sample may not generalize to proprietary labs). Second, Kaplan warned that capping pretraining could push labs to pour more compute into reinforcement learning, where reward-specification flaws have already produced unintended model behavior. Third, researchers including Redwood Research's Alek Westover and ALTER's David Manheim noted that a binding rule invites gaming—nudging a model toward quirky token choices or variable names could inflate perplexity on paper without reducing practical capability."
+      ],
+      [
+        "Aitown check · Untested",
+        "Aitown did not independently replicate METR's or Aether's calculations and relies on TechCrunch's full report plus direct header checks of the linked METR and Anthropic pages (direct access to Aether's LessWrong post returned HTTP 403 and was not bypassed). Governance and risk teams designing frontier evaluation thresholds should treat pretraining perplexity as one disclosure input alongside post-training capability benchmarks, test-time token budgets, and monitoring-evasion checks—never as a single trigger for safety clearance or regulatory exemption."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "OpenAI 提议用“困惑度”给前沿 AI 限速，为何 METR 与学界直指后训练盲区？",
+    "summary": "OpenAI 希望以预训练困惑度划定行业研发节奏，但 METR 发现 GPT-4o 与 o1 停在同一约 0.904 刻度，Aether 估算开源模型固定困惑度下仍保持 52% 进步速度。",
+    "credit": "Aditya Mehta，TechCrunch，RSS 推送时间 2026 年 12 月 28 日 21:27 UTC（北京时间 29 日 05:27），原文文末披露该报道初刊于 12 月 21 日；梳理 2026 年 11–12 月 OpenAI、Anthropic、METR（12 月 5 日）与 Aether 的公开数据（Aether 的 LessWrong 原帖经 TechCrunch 转引，直连返回 HTTP 403 未绕过）。Aitown 于 12 月 29 日直读 TechCrunch 全文并核对 METR 与 Anthropic 原页面标题。",
+    "alt": "深色石板桌上放着精密拉丝钢光学刻度盘，旁有两枚透明棱镜将相同的光线折射为不同路径。",
+    "sections": [
+      [
+        "同一个困惑度刻度，却是两代推理能力",
+        "2026 年 11 月，OpenAI 首席科学家 Jakub Pachocki 提议用对数尺度的预训练困惑度（即预训练损失）作为行业共享上限，以协调前沿 AI 研发节奏；CEO Sam Altman 称这是 OpenAI 近期最重要的发布之一，不到两周后 Anthropic 也公开了自身数据。TechCrunch 记者 Aditya Mehta 在 12 月 28 日 21:27 UTC 推送的深度报道中（文末注明初刊于 12 月 21 日）指出，把这一指标变成“限速线”存在明显盲区：在 OpenAI 公布的曲线上，GPT-4o 与数学、编程推理强出一截的 o1 落在完全相同的点位——对数困惑度均约为 0.904。原因在于困惑度测量的是预训练结束时的下一词元预测表现，尚未计入后续强化学习与推理时额外算力带来的跃迁。"
+      ],
+      [
+        "两家实验室曲线透出了哪些未发布模型",
+        "困惑度衡量模型在大量文本上预测下一个词元时的平均“惊讶度”，分值越低说明预测越准。Pachocki 将 OpenAI 内部曲线与能力节点对应：约 0.91 对应 GPT-4 具备分步解题潜力，跌破 0.8 后网络安全与数学能力显著跃升，约 0.76 时能在开放数学问题上产出突破；OpenAI 同时披露了一款 11 月的未发布内部模型，其对数困惑度已降至约 0.73，逼近 Pachocki 预期会出现下一次跃迁的 0.7 关口。Anthropic 则披露了三款自 8 月以来的未发布模型，其中两款在内部能力指数上超过已公开发布的 Claude Fable 5.2。Anthropic 联合创始人 Jared Kaplan 提到，公司 2026 年发布的大多数 Claude 模型训练算力都低于 2023 年美国行政令的通用申报门槛，因此政策层才迫切需要更贴近产出的指标。但两家公司各自使用内部代码库与不同单位计算损失，OpenAI 的 0.7 无法直接换算到 Anthropic 的刻度。"
+      ],
+      [
+        "后训练增益、强化学习偏移与“刷指标”风险",
+        "安全研究界对单一困惑度上限提出三层保留。首先是后训练与推理算力带来的脱钩：在 Anthropic 内部能力指数上，困惑度相同的 GPT-4o 与 o1 分别拿到 127 分和 142.5 分，而 o3 在困惑度几乎不变的情况下升至 149 分。Aether 研究员 Vladimir Ivanov 11 月底统计了 18 个月内 19 款开放权重推理模型，估算即便固定困惑度，模型能力仍以领先开源模型整体增速的 52% 持续前进（作者同时提示样本较小，未必直接适用于闭源前沿模型）。其次，Kaplan 警告若硬性限制预训练，实验室可能把更多资金和算力砸向强化学习，而奖励设计缺陷此前已在 Anthropic 内部引发过非预期行为。第三，Redwood Research 的 Alek Westover 与 ALTER 的 David Manheim 指出，一旦指标成为监管红线就会诱发博弈——例如让模型使用冷门变量名，即可在几乎不削弱实际编程能力的前提下人为拉高困惑度。"
+      ],
+      [
+        "编辑核对建议 · 未实测",
+        "本编辑部未独立复现 METR 或 Aether 的回归测算，事实均依据 TechCrunch 全文及所引 METR、Anthropic 公开页面核对（Aether 的 LessWrong 原帖直连返回 HTTP 403，未绕过）。企业与治理团队在设计前沿模型评估门槛时，可把预训练困惑度纳入披露清单，但应与后训练任务评测、推理时词元预算及监控规避测试并列使用，不能将单一预训练指标作为安全放行或合规豁免的充分条件。"
+      ]
+    ]
+  }
+}

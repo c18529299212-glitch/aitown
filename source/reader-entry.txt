@@ -1,0 +1,16 @@
+// Content stays read-only. Traffic uses its own isolated binding.
+const readerOnly={PUBLIC_READ_ONLY:'true',SITE_ORIGIN:'https://aitown.work',SEARCH_INDEXING:'true',INCLUDE_HOME:true,ANALYTICS_ENABLED:'false',BUCKET:{get:async()=>null}}
+export default {
+ async fetch(request,env={}){
+  return secure(request,async r=>{
+   const path=new URL(r.url).pathname
+   if(path==='/api/visit')return recordTraffic(r,env)
+   if(path==='/api/traffic')return trafficReport(r,env)
+   if(!['GET','HEAD'].includes(r.method))return new Response(null,{status:405})
+   if(path==='/api/status')return json({revision:baseData.editorVersion||baseData.asof})
+   if(!['/','/api/settings','/api/mail/status','/api/mail/preview'].includes(path)
+      &&!path.startsWith('/art/print/')&&!Object.hasOwn(files,path)&&!isDiscoveryPath(path))return new Response(null,{status:404})
+   return serve(r,readerOnly)
+  },new URL(request.url).origin===readerOnly.SITE_ORIGIN)
+ }
+}

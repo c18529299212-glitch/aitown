@@ -1,0 +1,81 @@
+{
+  "zh": {
+    "title": "百灵计划在 12 月 31 日零点停用三个模型 ID，视频任务建议转至 3.2",
+    "summary": "百灵为文本、视频和设计图分别列出替代型号。下架发生在 12 月 31 日开始时，另三款模型的优惠则计划在 24 小时后结束。",
+    "sections": [
+      [
+        "最后一天开始时就停服",
+        "按百灵平台的下架清单，三个旧 ID 计划于北京时间 2026 年 12 月 31 日 00:00 停用。届时再次调用会返回错误。假如定时任务每天凌晨一点启动，12 月 30 日晚就应核查下一次运行读取的配置，尤其是保存在旧工作流里的默认型号。"
+      ],
+      [
+        "文本请求迁到 3.3，视频请求迁到 3.2",
+        "旧版 Ling-3.0-flash 只接收文本。百灵建议把这类请求迁到 Ling-3.3-flash。新模型的托管接口可以接收文字和图片，暂不支持视频。虽然 3.3 的开源模型卡列出了视频能力，原来用 Ling-3.0-flash-VL 分析视频的用户仍应按平台建议改用 Ling-3.2-flash。"
+      ],
+      [
+        "设计图模型要看完整后缀",
+        "生成和编辑设计图时，Ming-Image-0.1-Design 的推荐替代项为 Ming-Image-0.2-Design。名字相近的 Ming-Image-0.1-Design-Layer 用于拆分图层，本次继续提供服务。批量替换时按完整 ID 匹配，可以避免误改这一项。"
+      ],
+      [
+        "元旦零点另有价格变化",
+        "按百灵人民币价目表，北京时间 2027 年 1 月 1 日 00:00 起，Ling-3.1-flash 每百万词元的输入、输出、缓存读取价计划分别从 0.50、1.50、0.10 元恢复至 2、6、0.40 元。新版设计图和上述图层模型也计划从每张 0.03 元恢复至 0.10 元。到期前还需复核公告是否调整。"
+      ],
+      [
+        "编辑试例 · 让原片回答问题",
+        "这是一项未经实测的迁移检查。给一段获准使用的自动导引车视频标出举升、行驶、放下的时间码，逐项核对替代模型能否接收原片、是否漏掉动作、时间误差多大。设计图可另用透明背景样张验收边缘和透明通道。用同一批样本单独算跨年的费用变化。"
+      ]
+    ],
+    "alt": "配线架前，三根颜色各异的线缆连接不同端口，示意三条模型迁移路径。"
+  },
+  "en": {
+    "title": "Ant schedules three model IDs for retirement as December 31 begins",
+    "summary": "Ant recommends separate replacements for text, video and design work. A price promotion on three models is scheduled to end 24 hours after the API cutoff.",
+    "sections": [
+      [
+        "Midnight at the start of the day",
+        "Ant plans to disable three legacy IDs at 00:00 on December 31, 2026, Beijing time. Requests that still use them will return an error. A job that runs daily at 1 a.m. needs its next configuration checked by the evening of December 30. Older workflows may still carry a default model name."
+      ],
+      [
+        "Move text requests to 3.3 and video requests to 3.2",
+        "Ling-3.0-flash accepts text only. Ant recommends moving those requests to Ling-3.3-flash. Its hosted API accepts text and images. The open model card lists video support, but the hosted API does not yet accept video. For video analysis on Ling-3.0-flash-VL, Ant recommends Ling-3.2-flash."
+      ],
+      [
+        "Check the whole design model name",
+        "For image generation and editing, the proposed replacement for Ming-Image-0.1-Design is Ming-Image-0.2-Design. The similarly named Ming-Image-0.1-Design-Layer separates images into layers and remains available. Matching the full ID avoids changing that setting by accident."
+      ],
+      [
+        "Separate rates on New Year’s Day",
+        "At 00:00 on January 1, 2027, Beijing time, Ant’s domestic rates for Ling-3.1-flash are due to return from CNY 0.50, 1.50 and 0.10 to CNY 2, 6 and 0.40 per million tokens for input, output and cache reads, respectively. The newer design model and the layer model are both set to move from CNY 0.03 to 0.10 per image. Recheck the schedule before the cutoff."
+      ],
+      [
+        "A proposed migration check",
+        "Aitown has not run this test. Mark the lift, travel and set-down times in authorized footage of an automated guided vehicle. Check whether the replacement accepts the original clip, count missed actions and measure timestamp errors. Test image edges and the alpha channel separately on a transparent sample. Use the same workload to estimate costs on either side of the price change."
+      ]
+    ],
+    "alt": "Three colored cables on a patch panel illustrate separate migration paths."
+  },
+  "source": "Ant Group · Ling",
+  "date": "",
+  "links": [
+    [
+      "百灵下架清单",
+      "Deprecation schedule",
+      "https://developer.ant-ling.com/zh-CN/docs/models/deprecation/"
+    ],
+    [
+      "人民币价目表",
+      "Domestic pricing",
+      "https://developer.ant-ling.com/zh-CN/docs/models/price/"
+    ],
+    [
+      "托管模型能力",
+      "Hosted model capabilities",
+      "https://developer.ant-ling.com/zh-CN/docs/models/ling/"
+    ],
+    [
+      "百灵团队对照 3.0 文本版与视觉版",
+      "Ling team comparison of the text and vision models",
+      "https://developer.ant-ling.com/en/blogs/general-model-domain-expert/"
+    ]
+  ],
+  "audit": "直接核对下架表、完整 ID 与替代关系、人民币表和平台说明。下架与价格页仅标最后更新 2026-12-26，未将更新日写成首发日。两项均为计划，尚未到期，未切换或调用。"
+}

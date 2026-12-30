@@ -1,0 +1,86 @@
+{
+  "zh": {
+    "title": "Future AGI 把一条错误回答追溯到具体的工具调用",
+    "summary": "订单数量答错了，究竟是查错单、读错单位，还是最后一句话写错？Future AGI 可以把每一步的输入输出和评测结论放在一起看。",
+    "sections": [
+      [
+        "先找出第一处偏差",
+        "在已有应用中接入支持的追踪组件，或把 OpenTelemetry 记录送到采集端。打开一次请求的调用图，展开模型和工具节点，就能对照查询条件、工具返回值、最终答复，以及各步的词元用量、成本和延迟。对已经能稳定复现的错误，这比只给回答打分更有用。"
+      ],
+      [
+        "从一次失败到一条回归测试",
+        "把失败记录整理成带预期结果的数据行。订单号与数量等明确字段可以用代码逐项比对。对于用户是否接受替代品这类需要上下文的问题，可以设计模拟对话，检查系统最后记录的选择是否与用户意图相符。修订后也重跑旧有的成功用例，检查有没有引入新错误。"
+      ],
+      [
+        "1.68.2 修了哪一步",
+        "12 月 25 日发布的 1.68.2 修正了网关处理 Gemini 并行工具调用的兼容问题，包括同一批调用中只有第一项带签名的情形。用网关同时查订单和库存的团队，可以把这类请求单独纳入回归。能顺利收到两份返回值，仍要核对回答引用了哪一份。"
+      ],
+      [
+        "编辑试题 · 未实测",
+        "准备三条模拟 ERP 查询，分别对应一笔普通订单、一笔不存在的订单，以及同名商品按箱和按件分别计量的订单。让最后一笔返回 2 箱、每箱 12 件，问题明确问总件数。若工具返回正确而回答为 2 件，复核单位换算。若工具就选错了商品，先改查询条件。另记虚构订单数和最慢的一步。"
+      ],
+      [
+        "自托管前先确认数据流向",
+        "核心采用 Apache 2.0，ee/ 目录受企业许可约束，自托管的 Instant eval 也需相应授权。1.68.2 版说明称部署遥测默认开启，登记可能包含所有者和管理人员邮箱，遥测内容不含调用轨迹。在线文档对默认开关的描述有出入。试用前应核对实际版本的配置和外连记录，并另查哪些人能看到业务轨迹。"
+      ]
+    ],
+    "alt": "一束光在光学实验台上分成数条路径，沿途各有测量器件。"
+  },
+  "en": {
+    "title": "Future AGI traces a wrong answer back to the tool call",
+    "summary": "Did the assistant look up the wrong order, confuse the units or misstate the result? Future AGI puts the inputs and outputs of each step alongside its evaluation.",
+    "sections": [
+      [
+        "Find the first discrepancy",
+        "Instrument an existing app with a supported integration or send OpenTelemetry records to the collector. Open a request graph and inspect its model and tool steps. Compare query parameters, returned data and the final response alongside token counts, cost and latency. For a repeatable fault, this offers a better starting point than an overall score."
+      ],
+      [
+        "Turn a failure into a regression case",
+        "Save the failed case as a dataset row with an expected outcome. Code can compare exact fields such as order numbers and quantities. For a question that depends on context, simulate a conversation about accepting a substitute item and check the recorded decision against the customer’s intent. Rerun previously passing cases after a change to catch regressions."
+      ],
+      [
+        "What 1.68.2 fixed",
+        "The December 25 release fixes gateway compatibility with parallel Gemini tool calls, including a group where only the first call carries a signature. Teams querying orders and stock together through the gateway can add that pattern to their regression suite. Even when both responses arrive, check which one the assistant used."
+      ],
+      [
+        "An untested exercise from the editors",
+        "Prepare three mock ERP lookups covering a normal order, a missing order and a product sold under the same name by the carton and by the piece. The last result is two cartons of 12. Ask for the number of pieces. If the tool returns the right data but the reply says two pieces, inspect the conversion. If the tool selected the wrong item, examine the query first. Track invented orders and the slowest step."
+      ],
+      [
+        "Check data flows before self-hosting",
+        "The core uses Apache 2.0. Enterprise terms cover ee/ directories and self-hosted Instant eval needs a license. The 1.68.2 README describes deployment telemetry as enabled by default. Registration may include owner and administrator emails, while traces are excluded from telemetry. The online guide gives conflicting defaults. Verify the installed configuration and outbound traffic, then check access to application traces separately."
+      ]
+    ],
+    "alt": "Light splits into several paths past measuring instruments on an optical bench."
+  },
+  "source": "Future AGI",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/future-agi/future-agi"
+    ],
+    [
+      "1.68.2 网关更新",
+      "Gateway changes in 1.68.2",
+      "https://github.com/future-agi/future-agi/releases/tag/v1.68.2"
+    ],
+    [
+      "1.68.2 使用说明与许可",
+      "Versioned README and licensing",
+      "https://github.com/future-agi/future-agi/blob/v1.68.2/README.md"
+    ],
+    [
+      "部署遥测与外连说明",
+      "Telemetry and outbound connections",
+      "https://docs.futureagi.com/docs/self-hosting/configuration/telemetry"
+    ],
+    [
+      "GitHub 日榜",
+      "GitHub Trending",
+      "https://github.com/trending"
+    ]
+  ],
+  "audit": "已读仓库、1.68.2 发布页、同标签 README 及遥测文档。遥测页正文称默认开、配置表又写默认关，故只按版本说明转述并显式提示冲突。GitHub 全语言日榜北京时间约 20:08 快照第 10，6,120 星，stars today 1,180，回查相同。未部署、未接模型。"
+}

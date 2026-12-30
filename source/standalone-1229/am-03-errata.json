@@ -1,0 +1,18 @@
+{
+  "target": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r4/briefing.json#items[2]",
+  "parentSubmission": "72ace9a2a0a85008cd42b78a78776712e43782dfef00bd907062cb956ccbcd2e",
+  "amendmentBase": "6f5c39af5e2837fc9076a97ef81041cda8183b1acfbcddb71b5c5d09fa0cbe21",
+  "status": "ERRATA_COMPANION_NOT_FORMAL_R5",
+  "note": "Tightened bodyEn from 726 chars to <=600 chars to satisfy editor.mjs/desk.mjs validate() hard limit (600 chars), preserving Nov 3-4 sandbox creation, Dec 24 email notice, 50-51 day (~7-week) creation-to-notice interval, source attribution split (Cyberattaque.org & The Next Web for Dec 24; THN & TNW citing AFP/Reuters secondary reports without attributing Dec 24 to THN), and EN-ZH parity.",
+  "replacementItem": {
+    "url": "https://news.ycombinator.com/item?id=51091536",
+    "kind": "community",
+    "source": "Hacker News",
+    "title": "媒体报道：Mistral AI 于 12 月 24 日邮件通知 11 月 3–4 日 Vibe 云沙箱事件",
+    "titleEn": "Media reports: Mistral AI emailed users Dec 24 over Nov 3–4 Vibe sandbox incident",
+    "body": "HN 讨论于 12 月 28 日 18:06 UTC 发起（09:30 采集 144 分、24 评论）。据 Cyberattaque.org（12 月 27 日，称取得邮件副本）与 The Next Web（12 月 28 日）报道，Mistral AI 于 12 月 24 日发邮件通知受影响客户：11 月 3–4 日创建且活跃的有限数量临时 Vibe 沙箱遭未授权访问，建箱至通知相隔 50–51 天（约七周）。The Hacker News（12 月 28 日，未载 24 日）与 The Next Web 分别转引法新社与路透社报道称，公司数小时内遏制、撤销失窃系统凭证并下线沙箱。尚无官方公告，发现日、入口及源码、文件、会话或密钥是否被复制均未确认。",
+    "bodyEn": "HN opened Dec 28, 18:06 UTC (144 pts, 24 comments). Cyberattaque.org (Dec 27, citing an email copy) and The Next Web (Dec 28) report Mistral AI emailed users Dec 24 over unauthorized access to temporary Vibe sandboxes created Nov 3–4—a 50–51 day (~7-week) creation-to-notice gap. The Hacker News (Dec 28, no Dec 24 date) and The Next Web cite AFP and Reuters reports that Mistral contained access within hours, revoked stolen system credentials, and shut down sandboxes. No official advisory exists; discovery date, entry point, and copying of code, files, or keys remain unconfirmed.",
+    "why": "50–51 天（约七周）仅指 11 月 3–4 日沙箱创建至 12 月 24 日邮件通知的间隔，并非“发现攻击至通知”。窗口期内使用 Vibe 并收到通知的团队应轮换凭证并复查 OAuth 授权。",
+    "whyEn": "The 50–51 day (~7-week) interval measures Nov 3–4 sandbox creation to Dec 24 customer emails, not discovery to notification. Notified teams active during that window should rotate secrets and audit OAuth grants."
+  }
+}

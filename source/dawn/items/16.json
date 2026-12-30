@@ -1,0 +1,75 @@
+{
+  "number": "16",
+  "source": "agegr/pi-web",
+  "date": "2026-12-27T16:00:36Z",
+  "links": [
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/agegr/pi-web"
+    ],
+    [
+      "安卓测试版",
+      "Android beta 0.26.0",
+      "https://github.com/agegr/pi-web/releases/tag/v0.26.0"
+    ],
+    [
+      "启动修复",
+      "Startup fix 0.26.1",
+      "https://github.com/agegr/pi-web/releases/tag/v0.26.1"
+    ],
+    [
+      "安卓客户端仓库",
+      "Android app repo",
+      "https://github.com/agegr/pi-web-android"
+    ]
+  ],
+  "zh": {
+    "title": "Pi Web 安卓连接进入测试，0.26.1 修复只读安装目录启动失败",
+    "summary": "手机连接面向桌面应用。NAS 和容器用户更值得留意后一版，它修复了安装目录不能写入时的启动故障。",
+    "credit": "agegr/pi-web 2026 年 12 月 27 日发布 0.26.0 和 0.26.1，后者为北京时间 28 日 00:00。",
+    "alt": "安卓手机与桌面显示器呈现相似的终端画面。",
+    "sections": [
+      [
+        "先确定电脑运行哪一版",
+        "Pi Web 为 Pi 编程助手提供网页界面。0.26.0 在 Mac 菜单栏和 Windows 托盘的桌面端加入测试入口，可配对 Android 10 及以上手机（独立安卓客户端仓库 agegr/pi-web-android）。npm 和 Docker 安装没有该入口。默认节点仅协助建立直连、不中转流量，部分网络无法直连。Windows 仅经过自动化测试。"
+      ],
+      [
+        "只读目录为何值得单独查",
+        "从 0.24.1 或更早升级后无法启动的用户应升级至 0.26.1。0.25.0 与 0.26.0 启动时尝试写入安装目录，会影响带自定义 user: 设置的 Docker 容器（NAS 常见）、只读容器，以及由 root 全局安装后以其他用户运行的场景。0.26.1 不再要求这次写入，仍会检查密码与请求来源。安装目录和工作数据目录要分别核对。"
+      ],
+      [
+        "文件列表与新建文件夹的输入法修复",
+        "0.26.1 修复了在文件列表重命名或新建文件夹时的输入法问题：组字过程中回车选字和 Esc 取消候选不再提前提交或退出。iPhone 上的方法尚未在真机测试，本次更新也无法说明其他编程工具的远程连接状态。0.26.1 同时新增 Markdown 预览目录、竖屏右滑手势（未在真机测试）及终端默认跟随应用主题。"
+      ],
+      [
+        "管理员演练 · 未实测",
+        "在隔离的只读副本保持原权限，记录启动结果，输入虚构的中文报表名并核对保存结果。另用测试桌面核对手机连接的目标项目。配对码含密钥，别贴到工单或截图里。仓库采用 MIT 许可。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Pi Web tests Android access and fixes startup in read-only installations",
+    "summary": "Phone access is a desktop app feature. NAS and container users get a different fix for startup when the installation directory is read-only.",
+    "credit": "agegr/pi-web released 0.26.0 and 0.26.1 on December 27, 2026 UTC. The patch landed at midnight December 28 in Beijing.",
+    "alt": "An Android phone and desktop display show similar terminal views.",
+    "sections": [
+      [
+        "Start with the host",
+        "Pi Web gives the Pi coding agent a web interface. Desktop 0.26.0 exposes beta pairing from the Mac menu bar or Windows tray for Android 10 and later (separate client repo agegr/pi-web-android). npm and Docker installs lack that entry point. The default nodes only introduce peers and relay no traffic; a few networks block direct connections. Windows has only been through automated tests."
+      ],
+      [
+        "Why a read-only directory matters",
+        "Users who upgraded from 0.24.1 or earlier and can no longer start should upgrade to 0.26.1. Versions 0.25.0 and 0.26.0 refused to start when unable to write into the install folder, affecting Docker containers with custom user: settings (common on NAS), read-only containers, and root global installs run by another user. Version 0.26.1 removes that startup write and retains password and origin checks. Distinguish the installation path from working data."
+      ],
+      [
+        "File-list and new-folder IME fix",
+        "Version 0.26.1 fixes input-method Enter and Escape handling when renaming in the file list or naming a new folder so composition keys no longer submit or cancel early. The iPhone route has not been tried on a real iPhone, and these notes make no claim about other coding clients. Version 0.26.1 also adds a Markdown preview table of contents, a portrait swipe-right gesture (untested on real hardware), and terminal theme-following by default."
+      ],
+      [
+        "Admin trial · Untested",
+        "Keep existing permissions on an isolated read-only copy. Log startup and try renaming a mock report with a Chinese input method. Separately check the host project from a test phone. Keep secret-bearing pairing codes out of tickets and screenshots. Repository license is MIT."
+      ]
+    ]
+  }
+}

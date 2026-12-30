@@ -1,0 +1,80 @@
+{
+  "number": "05",
+  "source": "Data Licensing News",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "Data Licensing News 报道",
+      "Data Licensing News",
+      "https://datalicensingnews.com/news/meta-licensing-lead-news-deals-north-of-100-million-a-year/"
+    ],
+    [
+      "TSN 案件梳理",
+      "TSN case report",
+      "https://tsnmedia.org/entrepreneur-media-meta-summary-judgment/"
+    ],
+    [
+      "案卷第 232 号书状",
+      "Docket entry 232",
+      "https://www.courtlistener.com/docket/71883091/232/entrepreneur-media-llc-v-meta-platforms-inc/"
+    ],
+    [
+      "Business Insider 相关报道",
+      "Related Business Insider coverage",
+      "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12"
+    ],
+    [
+      "12 月 24 日原报道",
+      "The Verge, December 24",
+      "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "一亿美元衡量什么",
+        "Entrepreneur Media 与 Meta 一案中，原告于 12 月 23 日重新提交了删节版书状。Data Licensing News 和 TSN 引述其中的证词称，按 Meta 授权负责人当时描述的交易规模折算，新闻授权每年超过 1 亿美元。这一估算不能用作全年实付额，也没有说明赔偿金额。"
+      ],
+      [
+        "同一家出版商，两项许可",
+        "据两家媒体转述，2024 年 10 月一份隐去出版商名称的合同把实时使用定为每年 1,120 万美元，排除训练。若要拿存档训练或调整模型，另有每年 439 万美元的选项。两家媒体还称，原告援引证词说 Meta 后来行使了该选项。"
+      ],
+      [
+        "哪些信息还不能核定",
+        "案卷目录可查到第 232 号书状和日期。上述金额与行权说法来自媒体对诉讼一方材料的转述，本文未独立查验合同、证词全文或付款凭证。不能把单个合同当作行业报价，也不能把原告主张写成法院认定。"
+      ],
+      [
+        "编辑示例 · 从检索库导出训练集（未实测）",
+        "给一条模拟新闻分别标记能否索引、展示全文、生成摘要和导出训练。假设只准实时检索，审核员应能通过索引找到来源，训练导出则为零条。把每个开关回链到对应合同条文，无法确认的用途留给采购与法务复核。"
+      ]
+    ],
+    "title": "Meta 新闻授权交易折年逾 1 亿美元，一份合同把实时引用与训练分开计价",
+    "summary": "媒体引述诉讼材料披露，一家出版商的实时使用许可每年 1,120 万美元，历史存档训练另有每年 439 万美元的选项。两项权利允许的用途不同。",
+    "alt": "轮转印刷机送出新报纸，旁边的抽屉存放旧剪报。",
+    "credit": "Data Licensing News 的 David Melamed · 2026 年 12 月 25 日，另参照 TSN 报道"
+  },
+  "en": {
+    "sections": [
+      [
+        "What the annual figure measures",
+        "Entrepreneur Media refiled a redacted brief on December 23 in its case against Meta. Data Licensing News and TSN reported that testimony from Meta’s licensing lead put the news deals at an annual run rate above $100 million. That measure projects the pace of deals. It gives neither payments over a completed year nor damages."
+      ],
+      [
+        "Two rights in one contract",
+        "Both accounts describe an October 2024 agreement with an unnamed publisher. The $11.2 million annual license covered live use and excluded training. An additional $4.39 million a year would license archives for training or tuning. Both outlets say the plaintiff cited testimony that Meta later exercised the option."
+      ],
+      [
+        "Limits of the evidence",
+        "The docket identifies brief 232 and its filing date. The figures and reported exercise of the option come from coverage of one party’s filing. Aitown has not independently inspected the agreement, full testimony or receipts. A single example sets no market rate, and the claims remain distinct from judicial findings."
+      ],
+      [
+        "An export check · Untested",
+        "Give a fictional news item separate permissions for indexing, full-text display, summarization and training. For retrieval-only material, an auditor should find the source through the index and see zero records in the training export. Link each permission to a clause and flag unclear uses for procurement and legal review."
+      ]
+    ],
+    "title": "Reporting puts Meta’s news deals above $100 million a year and separates live use from training",
+    "summary": "A publisher’s contract priced live use at $11.2 million a year and offered archive training for an additional $4.39 million annually, according to reporting on a court filing.",
+    "alt": "Fresh newsprint passes through rollers beside a drawer of archived clippings.",
+    "credit": "David Melamed, Data Licensing News · December 25, 2026. Additional reporting from TSN"
+  }
+}

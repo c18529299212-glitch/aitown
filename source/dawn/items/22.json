@@ -1,0 +1,75 @@
+{
+  "number": "22",
+  "source": "0x0funky/agent-sprite-forge",
+  "date": "2026-12-27T16:57:22Z",
+  "links": [
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/0x0funky/agent-sprite-forge"
+    ],
+    [
+      "1.1.0 动作生成",
+      "1.1.0 motion",
+      "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.1.0"
+    ],
+    [
+      "1.1.1 指南",
+      "1.1.1 guides",
+      "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.1.1"
+    ],
+    [
+      "1.1.2 示例",
+      "1.1.2 examples",
+      "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.1.2"
+    ]
+  ],
+  "zh": {
+    "title": "Agent Sprite Forge 能用文字设计动作，八个朝向怎么验？",
+    "summary": "1.1.0 让图像模型先画关键动作再补中间帧。后来两次更新主要调整说明与示例，比较片里的舞台效果另做。",
+    "credit": "0x0funky，2026 年 12 月 27 日 UTC 发布 1.1.0 至 1.1.2。",
+    "alt": "转盘上的黄色玩具机器人托着蓝色箱子。",
+    "sections": [
+      [
+        "从一句话到一组帧",
+        "这套 MIT 许可的游戏美术工具原本依赖动作视频。1.1.0 新增文字路径，按角色尺寸和配色画关键帧与过渡帧。绘制中以临时颜色区分远近肢体，完成后移除标记。使用者仍要核对角色是否换手或丢失道具。"
+      ],
+      [
+        "朝向和工具变化",
+        "同版加入八方向角色和多面道具制作，修正了 Windows 上 Codex 沙盒中的部分工具权限问题。转身时物体朝向会变，握持位置却要连续。把八个方向的相同动作帧排成一行，更容易找出突然镜像的画面。"
+      ],
+      [
+        "演示能说明多少",
+        "1.1.1 改写单用 Grok 的操作指南。1.1.2 展示四套组合各做一次动作，舞台、光效和慢动作由制作者另外加入。一次演示不足以给工具排名，比较时要先看原始帧。"
+      ],
+      [
+        "美术验收 · 未实测",
+        "让原创小机器人搬蓝箱，交付八向透明序列。逐帧标记轮子离地、箱体穿插、轮廓跳动和方向颠倒，统计每个方向要重画几帧。作品用于示意，不能证明仓储车实机表现。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Agent Sprite Forge animates from text. How do you check all eight directions?",
+    "summary": "Version 1.1.0 lets an image model draw key poses and fill the gaps. Two follow-ups focus on guides and examples. The comparison video adds separate staging.",
+    "credit": "0x0funky, versions 1.1.0 through 1.1.2 released December 27, 2026 UTC.",
+    "alt": "A yellow toy robot carries a blue box on a turntable.",
+    "sections": [
+      [
+        "From a sentence to frames",
+        "The MIT-licensed game art tools previously relied on motion clips. Version 1.1.0 adds a text route for key poses and in-between drawings at the character’s scale and palette. Temporary colors distinguish near and far limbs. Check the result for switched hands and missing props."
+      ],
+      [
+        "Directions and tools",
+        "The release adds eight-direction characters and rotating props and addresses some tool permissions in the Windows Codex sandbox. As a figure turns, its grip should remain consistent. Line up the same pose across eight directions to spot accidental mirroring."
+      ],
+      [
+        "Reading the demo",
+        "Version 1.1.1 revises guidance for Grok alone. In 1.1.2 the authors show one run per setup across four setups and separately add stage, lighting and slow motion. Inspect raw frames before comparing. A single run cannot establish a ranking."
+      ],
+      [
+        "Art check · Untested",
+        "Request an original robot moving a blue crate in eight transparent sequences. Mark hovering wheels, crate intersections, outline jitter and reversed directions. Count redraws per direction. Illustrative game art supplies no evidence about a real vehicle."
+      ]
+    ]
+  }
+}

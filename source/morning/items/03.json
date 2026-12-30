@@ -1,0 +1,70 @@
+{
+  "number": "03",
+  "source": "CCTV",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "国家数据局转载全文",
+      "Full CCTV report via the NDA",
+      "https://www.nda.gov.cn/sjj/swdt/mtsy/1226/20261226205949563503024_pc.html"
+    ],
+    [
+      "央视原报道",
+      "CCTV News",
+      "https://news.cctv.com/2026/12/26/ARTIav3TbmQEgOYx6R3W4m3N261226.shtml"
+    ],
+    [
+      "12 月 8 日意见反馈",
+      "December 8 consultation update",
+      "https://www.nda.gov.cn/sjj/zwgk/tzgg/1208/20261208201010852487976_pc.html"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "会议提出了哪些安排",
+        "12 月 25 日的会议把合法取得数据作为前提。国家数据局拟加快制定支持人工智能创新的数据政策，并围绕重点行业研究更细的指引，涉及数据产权、收益分配和安全治理。央视报道和国家数据局转载来自同一份采访。"
+      ],
+      [
+        "数据怎么交到使用者手里",
+        "会议还提出明确公共数据开发利用责任，推进数据基础设施建设，帮助中小企业和科研机构安全传输资料并使用算力。对一家工厂来说，即使能把视频传到计算节点，仍要单独确定接收方可以拿它做什么。"
+      ],
+      [
+        "征求意见走到了哪一步",
+        "国家数据局 12 月 8 日在另一份反馈中记录了 564 条意见，表示将在修改时研究。意见数量不能说明哪些建议会被采纳。会议也没有授予企业取用客户资料或网上公开内容的普遍权限。"
+      ],
+      [
+        "编辑示例 · 一段车间录像的三种用途（未实测）",
+        "假设一段搬运车录像只准内部查询故障。把检索、训练、发送给外部模型分成三列，逐列附上授权依据和删除日期。将录像与虚构说明书、ERP 记录一起提交给导出流程。预期内部查询能找到录像，训练包和外发清单里都没有它，例外交给资料负责人复核。"
+      ]
+    ],
+    "title": "国家数据局拟加快出台政策，支持合法取得的数据用于 AI 训练和推理",
+    "summary": "全国数据工作会议把数据来源和使用条件列入 2027 年工作安排。企业现在可以先整理每份资料的授权范围，具体规则和生效日仍待公布。",
+    "alt": "自动搬运车经过车间，玻璃隔断前的存储柜装有门锁。",
+    "credit": "央视新闻记者刘柏煊 · 2026 年 12 月 26 日，国家数据局转载"
+  },
+  "en": {
+    "sections": [
+      [
+        "What the meeting covered",
+        "At the December 25 meeting, the agency outlined plans to support training and inference with lawfully obtained data. It also plans sector guidance on rights, revenue sharing and security. The agency republished the CCTV account, so the two pages report the same interview."
+      ],
+      [
+        "Getting data to the user",
+        "The agency also wants clearer responsibility for supplying public data and infrastructure that helps smaller firms and researchers transfer material securely and access computing resources. A factory that can send footage to a computing facility still needs to establish what the recipient may do with it."
+      ],
+      [
+        "Where consultation stands",
+        "In a separate December 8 update, the agency said it had received 564 comments for consideration during revision. That count says little about which proposals will survive. The meeting gave companies no general permission to reuse customer files or material found online."
+      ],
+      [
+        "A factory footage check · Untested",
+        "Suppose a vehicle recording is cleared only for internal fault diagnosis. Record the basis and deletion date separately for retrieval, training and external processing. Run a mock export alongside a manual and ERP records. The clip should be searchable internally and absent from both export lists. Have the data owner review exceptions."
+      ]
+    ],
+    "title": "China’s data agency outlines plans for AI training and inference data",
+    "summary": "China’s National Data Administration has put access to data for AI on its 2027 agenda. The announcement leaves the detailed rules and their effective dates open.",
+    "alt": "A locked storage cabinet overlooks an automated carrier on the factory floor.",
+    "credit": "Liu Boxuan, CCTV News · December 26, 2026. Republished by the National Data Administration"
+  }
+}

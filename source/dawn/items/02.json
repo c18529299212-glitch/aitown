@@ -1,0 +1,65 @@
+{
+  "number": "02",
+  "source": "Anthropic",
+  "date": "2026-12-27T13:14:16Z",
+  "links": [
+    [
+      "故障记录与结案通知",
+      "Incident timeline and resolution",
+      "https://status.claude.com/incidents/vvbkfxvwkx5m"
+    ],
+    [
+      "Claude 状态页",
+      "Claude status",
+      "https://status.claude.com/"
+    ]
+  ],
+  "zh": {
+    "title": "Claude 故障已解除，云端文件检查范围向前扩了 14 分钟",
+    "summary": "北京时间 12 月 27 日 18:40 至 19:30 使用过 Claude Code 网页版或 Cowork 云端会话的用户，请核对文件。发现异常时换新会话，保留原会话。",
+    "credit": "Anthropic 状态页，2026 年 12 月 27 日 13:14 UTC 结案，北京时间 21:14。",
+    "alt": "技术人员对照两份表格，桌上放着两块移动硬盘。",
+    "sections": [
+      [
+        "18:45 就退出也要查",
+        "假设你在北京时间 18:45 打开项目线程，18:50 退出。按 20:13 通报，检查从 18:54 才开始，你会跳过这次操作。21:14 的结案通知已把起点提前到 18:40，明确包括会话、聊天和项目线程。"
+      ],
+      [
+        "恢复响应之后",
+        "11:21 UTC 起，官方调查部分已有会话无响应的问题。11:37 通报上游云服务恢复中。12:13 时会话已能正常使用，但通报提到部分文件可能缺失或损坏，甚至包括此后写入的文件。结案说明也保留了文件风险提示。"
+      ],
+      [
+        "避免覆盖线索",
+        "官方建议发现缺件或损坏时另开会话继续工作，不删除也不归档旧会话。先按会话使用时间筛查，再看文件修改时间。有本地备份时保留独立副本。通报没有把本地命令行或 API 一并列入。"
+      ],
+      [
+        "编辑演练 · 未实测",
+        "对账员可另存云端表格，和已确认的本地快照逐张比文件名、行数、公式及合计。总额相同时仍要查是否有两行互相抵消。把差异和后续写入交给复核人，确认前暂停回写。比对本身无法找回未保存内容。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Claude resolves outage and extends the file check window by 14 minutes",
+    "summary": "Check cloud files from Claude Code on the web or Cowork sessions used between 10:40 and 11:30 UTC on December 27. If files look wrong, switch sessions and keep the original.",
+    "credit": "Anthropic status report, resolved December 27, 2026 at 13:14 UTC, 21:14 in Beijing.",
+    "alt": "A technician compares spreadsheets beside two portable drives.",
+    "sections": [
+      [
+        "An early exit still counts",
+        "Suppose you opened a project thread at 10:45 UTC and left at 10:50. The 12:13 update started the check at 10:54, which would have excluded you. At 13:14 Anthropic moved the start to 10:40 and explicitly included sessions, chats and project threads."
+      ],
+      [
+        "After sessions responded again",
+        "The investigation began at 11:21 UTC. At 11:37 Anthropic reported recovery at its cloud provider. By 12:13 sessions were working again, but that update flagged possible damage or loss, even for later writes. The closing notice retained the warning about files."
+      ],
+      [
+        "Preserve the original",
+        "Anthropic advises starting a new session if anything looks damaged or missing. Leave the original undeleted and unarchived. Screen by session activity first, then file timestamps. Retain separate local copies where available. The notice does not establish a matching incident for the local CLI or API."
+      ],
+      [
+        "Aitown exercise · Untested",
+        "Save a separate copy of a reconciliation sheet and compare filenames, row counts, formulas and totals against a known local snapshot. Two errors can cancel in the total. Flag differences and later writes for a reviewer before posting anything back. Comparison alone cannot recover unsaved work."
+      ]
+    ]
+  }
+}

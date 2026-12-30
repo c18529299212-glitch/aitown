@@ -1,0 +1,70 @@
+{
+  "number": "07",
+  "source": "Volcengine",
+  "date": "2026-12-23",
+  "links": [
+    [
+      "Coding Plan 个人版",
+      "Personal Coding Plan",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/coding-plan-personal-model-deprecation"
+    ],
+    [
+      "Agent Plan 个人版",
+      "Personal Agent Plan",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-personal-model-deprecation-announcement"
+    ],
+    [
+      "Agent Plan 企业版",
+      "Enterprise Agent Plan",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/agent-plan-enterprise-model-deprecation"
+    ]
+  ],
+  "zh": {
+    "title": "火山方舟三类套餐分两批停用旧模型，先查哪些配置？",
+    "summary": "GLM-5.3 定于 1 月 5 日停用，Kimi K2.8 Preview 和 DeepSeek V4 Flash 晚一天。过渡期取决于是否用过该型号。",
+    "credit": "火山方舟 2026 年 12 月 22、23 日下线通知，以下时间均为北京时间。",
+    "alt": "机柜中带不同颜色标签的两块服务器托盘。",
+    "sections": [
+      [
+        "老账号也可能算新用户",
+        "三份公告覆盖 Coding Plan 个人版以及 Agent Plan 个人版、企业版。买过套餐却从未用过某个型号的人，对该型号仍算新用户。比如之前只用过 GLM，不能由此推断今天还能首次启用旧 Kimi。"
+      ],
+      [
+        "第一批 · 1 月 5 日",
+        "glm-5.3 自 12 月 22 日 10:00 起停止向该型号的新用户提供服务，2027 年 1 月 5 日 14:00 停服。建议改用 glm-5.4。检查工具配置和个人保存的快捷选择，两处可能不同。"
+      ],
+      [
+        "第二批 · 1 月 6 日",
+        "kimi-k2.8-preview 与 deepseek-v4-flash 的首次使用截止于 12 月 23 日 10:00，均于 2027 年 1 月 6 日 14:00 停服。对应替代为 kimi-k3.1-pro 与 deepseek-v4.1-flash。使用 latest 别名时也要查实际路由，不能假设它总指向推荐型号。"
+      ],
+      [
+        "迁移演练 · 未实测",
+        "在套餐允许的交互工具里，用含一行负数的虚构对账表比较新旧输出。逐行核字段、合计、漏行和工具失败。旧型号已不可用时，拿已保存结果对照。不要把个人套餐当成自建 ERP 的通用 API。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Three Ark plans retire older models in two waves in January",
+    "summary": "GLM-5.3 retires January 5. Kimi K2.8 Preview and DeepSeek V4 Flash follow one day later. Prior use of each model matters.",
+    "credit": "Volcengine Ark notices dated December 22 and 23, 2026. Times below are Beijing time (UTC+8).",
+    "alt": "Two differently tagged server trays slide out of a rack.",
+    "sections": [
+      [
+        "An old account can still be new",
+        "The notices cover personal Coding Plan and both personal and enterprise Agent Plan. A subscriber who never used a particular model counts as new to that model. Previous GLM usage alone does not qualify someone to try an outgoing Kimi model today."
+      ],
+      [
+        "Wave one · January 5",
+        "Access to glm-5.3 closed to new users of that model on December 22 at 10:00. Service ends January 5, 2027 at 14:00. Ark recommends glm-5.4. Inspect both tool configuration and saved shortcuts."
+      ],
+      [
+        "Wave two · January 6",
+        "First use of kimi-k2.8-preview and deepseek-v4-flash closed December 23 at 10:00. Both retire January 6, 2027 at 14:00. Suggested replacements are kimi-k3.1-pro and deepseek-v4.1-flash respectively. Check where a latest alias actually routes before assuming it selects the recommended model."
+      ],
+      [
+        "Migration exercise · Untested",
+        "In an allowed interactive tool, compare outputs on a mock ledger with one negative row. Check fields, totals, omissions and tool failures against the answer key. Use saved results if the old model is unavailable. Keep personal subscriptions separate from general ERP API access."
+      ]
+    ]
+  }
+}

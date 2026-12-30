@@ -1,0 +1,70 @@
+{
+  "number": "09",
+  "source": "QwenAudio",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "2.3.0 发布说明",
+      "2.3.0 release",
+      "https://github.com/QwenAudio/qwen-audio-agent/releases/tag/v2.3.0"
+    ],
+    [
+      "版本日志",
+      "Changelog",
+      "https://github.com/QwenAudio/qwen-audio-agent/blob/v2.3.0/CHANGELOG.md"
+    ],
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/QwenAudio/qwen-audio-agent"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "在哪儿打开",
+        "macOS 桌面版把这项可选后台称作 Skydive，默认关闭。使用内置 Gateway 时，语音前端选 Qwen Audio Realtime，在设置里的 Backend Agent 选择 Skydive。它能操作应用、标注屏幕，也能在执行中接受改口。这是 QwenAudio 的实现，与 ChatGPT 同名功能分属不同产品。"
+      ],
+      [
+        "开麦前先看主屏",
+        "按需检查麦克风、屏幕录制和辅助功能权限。版本说明提醒，普通交谈中也可能把主屏截图和近期转写发给所配置的视觉服务。先关闭客户文件、剪贴板预览和通知，再确认服务接收方与处理范围。"
+      ],
+      [
+        "中止和重新配对",
+        "任务中可按 ⌘⇧Esc 停止并退出，已经完成的操作仍会保留。局域网连接改用 HTTPS 和 WSS，旧 HTTP 用户要更新手机客户端，再在电脑上逐台重新配对。仓库采用 Apache-2.0，约 3,400 星，未进入本次全语言日榜。代码许可没有提供模型额度。"
+      ],
+      [
+        "编辑示例 · 改口后还圈着哪一格（未实测）",
+        "在单独桌面打开虚构报价表，先说“圈出含税总价”，再改为“只标未税小计”。核对最终标注是否落在正确单元格、旧标记是否消失，比较前后文件内容。讲师还应确认切换窗口后没有露出其他资料。"
+      ]
+    ],
+    "title": "Qwen Audio Agent 2.3.0 在 Mac 上加入语音标注，讲解途中可以改口",
+    "summary": "演示时可以让助手在屏幕上圈出目标。启动前先清理主显示器，截图和近期对话转写可能交给配置的视觉服务。",
+    "alt": "桌面话筒旁的屏幕上，黄色椭圆圈出一段音频波形。",
+    "credit": "QwenAudio · GitHub 发布页标注 2026 年 12 月 26 日"
+  },
+  "en": {
+    "sections": [
+      [
+        "Where to find it",
+        "The optional macOS backend is called Skydive and starts disabled. In the desktop app with its embedded Gateway, select Qwen Audio Realtime for voice and Skydive under Backend Agent in Settings. It can operate apps, annotate the display and accept a change of direction mid-task. It is separate from the similarly named ChatGPT feature."
+      ],
+      [
+        "What the service may receive",
+        "Review microphone, screen capture and accessibility permissions for the intended task. Even casual conversation can send primary-display screenshots and recent transcripts to the configured vision service. Close client files, clipboard previews and notifications first. Confirm who receives the material."
+      ],
+      [
+        "Stopping and pairing again",
+        "Press ⌘⇧Esc during a task to stop and exit. Completed actions remain in effect. LAN access now uses HTTPS and WSS. Update older HTTP mobile clients and pair each device again from the computer. The Apache-2.0 repository had about 3,400 stars and was outside the sampled daily chart. Model usage is separate."
+      ],
+      [
+        "Change the target · Untested",
+        "On a separate desktop, open a fictitious quote. Ask for a circle around the total including tax, then switch to the subtotal before tax. Check the final cell, look for a stale mark and compare the file before and after. Verify that switching windows reveals no other material."
+      ]
+    ],
+    "title": "Qwen Audio Agent 2.3.0 lets Mac users redirect a screen annotation by voice",
+    "summary": "A presenter can ask the assistant to mark a target on screen and revise the request while it works. Clear the primary display first. Screenshots and recent transcripts can reach a vision service.",
+    "alt": "A yellow oval marks part of an audio waveform on a monitor beside a desk microphone.",
+    "credit": "QwenAudio · GitHub release dated December 26, 2026"
+  }
+}

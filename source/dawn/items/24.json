@@ -1,0 +1,65 @@
+{
+  "number": "24",
+  "source": "walidboulanouar/freefall",
+  "date": "2026-12-26T12:23:46Z",
+  "links": [
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/walidboulanouar/freefall"
+    ],
+    [
+      "0.3.2 发布说明",
+      "0.3.2 release",
+      "https://github.com/walidboulanouar/freefall/releases/tag/v0.3.2"
+    ]
+  ],
+  "zh": {
+    "title": "Freefall 0.3.2 在 Mac 切换窗口后复查输入目标",
+    "summary": "助手准备打字时，另一扇窗口可能抢到前台。新版会复查屏幕，也补上部分操作缺少的确认。",
+    "credit": "walidboulanouar/freefall，2026 年 12 月 26 日发布 0.3.2。",
+    "alt": "两个重叠的桌面窗口，前景窗格带有蓝色边框。",
+    "sections": [
+      [
+        "从看到窗口到发出按键",
+        "Freefall 用屏幕信息执行桌面操作。假设助手已经找到报价草稿，另一张订单却在输入前弹到前台。新版 Mac 客户端在前台对象变化时先重新检查画面，降低把文字输到另一张订单的风险。"
+      ],
+      [
+        "哪些地方多了一步",
+        "维护者说明 0.3.1 的部分动作漏了确认。0.3.2 还把重启、关机、退出登录、系统权限提示、支付和密码等步骤列入更广的确认范围。看见提示后仍需核对应用、对象与即将执行的动作。"
+      ],
+      [
+        "平台与交付限制",
+        "Mac 版要求 Apple 芯片和 macOS 14 或以上，尚未签名或公证。Windows、Linux 仍是预览版，实机覆盖有限。仓库的 MIT 许可不能替代组织的软件准入检查，受管设备应保留系统保护。"
+      ],
+      [
+        "桌面演练 · 未实测",
+        "在获准的模拟桌面准备两扇同名订单窗口，内部编号不同。输入无敏感内容的测试短句前切换焦点，记录识别出的编号、是否暂停、误填和取消次数。敏感操作只核提示后取消，禁用真实凭据和交易。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Freefall 0.3.2 rechecks the Mac typing target after a window switch",
+    "summary": "A new window can take focus just before typing. The patch checks the screen again and restores missing confirmations for some actions.",
+    "credit": "walidboulanouar/freefall, version 0.3.2 released December 26, 2026.",
+    "alt": "Two overlapping desktop windows with the front pane edged in blue.",
+    "sections": [
+      [
+        "Between seeing and typing",
+        "Freefall uses screen information to act on a desktop. Another order might pop up just as the assistant prepares to type into a quote. On Mac the new client checks the screen again if something comes to the front, reducing the chance of typing into the wrong order."
+      ],
+      [
+        "Where approval expands",
+        "The maintainers report missing confirmation on some actions in 0.3.1. The patch also asks first in more cases involving restarts, shutdown, logout, system permission prompts, payments and passwords. Verify the application, target and proposed action on each prompt."
+      ],
+      [
+        "Platform and distribution limits",
+        "The Mac app requires Apple silicon and macOS 14 or later and lacks signing and notarization. Windows and Linux remain previews with limited hardware coverage. MIT licensing leaves organizational software approval and system protections in place."
+      ],
+      [
+        "Desktop exercise · Untested",
+        "Use two identically titled dummy order windows with different internal IDs on an approved test desktop. Switch focus before a harmless phrase. Log the identified ID, pauses, wrong entries and cancellations. Cancel sensitive prompts and keep real credentials and transactions out of the exercise."
+      ]
+    ]
+  }
+}

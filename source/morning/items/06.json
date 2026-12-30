@@ -1,0 +1,65 @@
+{
+  "number": "06",
+  "source": "IT Home",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "IT 之家报道",
+      "IT Home report",
+      "https://m.ithome.com/html/1047902.htm"
+    ],
+    [
+      "集微网相关报道",
+      "Jiwei coverage",
+      "https://laoyaoba.com/n/1161800"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "点亮的是哪种配置",
+        "IT 之家援引新紫光集团消息称，旗下智遨通于 12 月 23 日在天津完成“天胜一号”点亮。这次披露的样片包含四层 DRAM 和两层逻辑芯片。企业另列出了架构可扩展的层数和容量，不能把设计上限当成本次样片实测结果。"
+      ],
+      [
+        "推理为什么要缩短路径",
+        "模型反复读取权重和中间结果时，计算单元可能要等数据。按厂商介绍，一层逻辑负责计算，另一层管理存储访问，垂直互连让两者与内存靠近。工程师可以先迁移模型，再找出频繁读写的算子做针对性优化。"
+      ],
+      [
+        "一块样片还回答不了什么",
+        "点亮说明硬件调试走到了通电测试阶段。要判断能否替换现有推理卡，还要看持续负载下的温度、有效带宽、板级功耗和软件适配成本。报道没有提供可比的独立测试、量产良率或供货时间表。"
+      ],
+      [
+        "编辑示例 · 一段搬运车视频（未实测）",
+        "取得样片后，可用同一段授权录像，固定模型、精度、码率、分辨率和并发数。分别记录帧率、最慢一批请求的延迟和整板功耗。逐帧对照货叉接触托盘的时刻，若漏检增加，就要单列速度与准确率的取舍。"
+      ]
+    ],
+    "title": "新紫光披露“天胜一号”点亮，四层内存叠在两层逻辑芯片上",
+    "summary": "据新紫光集团披露，智遨通在天津点亮了首款样片。设计把计算与存储控制拉近，实际推理速度、功耗和交付时间仍待验证。",
+    "alt": "多层硅片在封装基板上紧密叠合，示意层间互连。",
+    "credit": "IT 之家沁沧 · 2026 年 12 月 26 日 15:59，依据厂商披露。配图为堆叠原理示意。"
+  },
+  "en": {
+    "sections": [
+      [
+        "What was powered on",
+        "According to IT Home, Unigroup said its subsidiary powered up Tiansheng One in Tianjin on December 23. The disclosed sample combines four DRAM layers with two logic layers. The company also described larger configurations the architecture could accommodate. Those ceilings say little about the tested sample."
+      ],
+      [
+        "Where distance matters",
+        "Compute units can sit idle waiting for weights and intermediate results. In the company’s design, one logic layer handles computation and the other manages memory access. Vertical links bring both close to DRAM. The proposed migration path starts with the model and then targets operations that repeatedly move data."
+      ],
+      [
+        "Questions for a production run",
+        "Power-on marks a hardware bring-up milestone. A buyer evaluating a replacement would still need sustained temperatures, usable bandwidth, board power and software migration costs. Comparable independent benchmarks, manufacturing yields and a shipping schedule remain unavailable."
+      ],
+      [
+        "A proposed video benchmark · Untested",
+        "With samples available, replay one authorized warehouse clip at fixed model precision, bitrate, resolution and concurrency. Log frame rate, tail latency and board power. Check each frame where forks engage a pallet. Report any extra missed detections alongside the speed results."
+      ]
+    ],
+    "title": "Unigroup reports first power-on of Tiansheng One with four stacked memory layers",
+    "summary": "Unigroup says its subsidiary powered up the chip in Tianjin. The design brings compute and memory control closer together. Comparable inference speeds, power figures and delivery dates remain open.",
+    "alt": "Layers of silicon on a substrate illustrate vertical interconnects.",
+    "credit": "Qincang, IT Home · December 26, 2026, 15:59. Based on company disclosures. The image illustrates stacking."
+  }
+}

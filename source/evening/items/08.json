@@ -1,0 +1,66 @@
+{
+  "zh": {
+    "title": "ChatGPT Business 回归赠点，购席和用点有两个截止日",
+    "summary": "收到指定邀请的原工作区所有者，每个合格付费席位可获 625 点。购席截止为北京时间 2027 年 1 月 1 日 15:59，每笔赠点从发放日起单独计时。",
+    "alt": "两把绿色办公椅围着共享圆桌，桌上放着一只沙漏",
+    "sections": [
+      [
+        "先看邀请写了什么",
+        "OpenAI 将这次活动限定为收到明确赠点邀请的原工作区所有者。普通重新启用邮件不满足条件。官方要求从邀请链接进入，使用收件邮箱对应的账号，并且是目标工作区的所有者。优惠只适用于首个完成合格购席的 Business 工作区，不能叠加其他优惠。"
+      ],
+      [
+        "哪些席位计入",
+        "截止时间是太平洋标准时间 2026 年 12 月 31 日 23:59，换算为北京时间是次年 1 月 1 日 15:59。在此之前，首个合格工作区购买的付费 Standard 和 Premium 席位，以及该工作区追加的合格席位，均按每席 625 点计算。给已有席位换一名使用者不会增加付费席位数量。"
+      ],
+      [
+        "点数进入共享余额",
+        "按官方口径，每份 625 点等值 25 美元。符合条件的购席完成后，点数自动进入工作区共享余额。席位内含用量耗尽后，符合条件的额外使用仍受支出限制。订阅费照常收取，内含用量上限不变，API 账户也不会收到这笔点数。"
+      ],
+      [
+        "每笔各有 30 天",
+        "工作区所有者可在工作区设置的账单页核对余额。每笔从发放时算起 30 天后失效。两批席位即使在同一次活动中购买，也可能有两个失效日。核账时把购席时间、付款结果、发放时间和到期日分别记下。"
+      ],
+      [
+        "Aitown 算例 · 只查已有记录",
+        "假设同一合格工作区分两次各增加一个付费席位，随后把其中一个转给同事。应核对两笔各 625 点，合计 1,250 点。若账面余额较低，先查已用和已过期点数。算例使用虚构记录，未购席、未申领，也未核实任何个人账户。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "ChatGPT Business winback credits have two separate deadlines",
+    "summary": "Invited former owners can receive 625 credits per qualifying paid seat. The purchase window closes December 31 at 11:59 p.m. PST. Each grant has its own expiry date.",
+    "alt": "Two green office chairs at a shared round table with an hourglass",
+    "sections": [
+      [
+        "What the invitation must say",
+        "OpenAI limits this offer to former workspace owners whose invitation specifically offers credits. A routine reactivation message does not qualify. The recipient must follow the email link, sign in with the matching address and own the target workspace. Only the first Business workspace with a qualifying purchase can receive the offer. Other promotions cannot be combined with it."
+      ],
+      [
+        "Which seats count",
+        "The deadline is December 31, 2026 at 11:59 p.m. Pacific Standard Time, or January 1, 2027 at 3:59 p.m. in Beijing. Paid Standard and Premium seats that qualify in that first workspace earn 625 credits each, including eligible additions by the deadline. Reassigning a paid seat leaves the number of seats unchanged."
+      ],
+      [
+        "One shared balance",
+        "OpenAI values each 625-credit grant at US$25. Credits go automatically to the workspace pool. After a seat runs through its included usage, eligible extra work can draw on the pool within spending controls. Subscription charges still apply. The offer leaves included limits unchanged and adds nothing to an API account."
+      ],
+      [
+        "A separate 30-day clock for each grant",
+        "Owners can check Billing in workspace settings. Each grant expires 30 days after issuance. Seats bought in separate batches under this offer can therefore produce different expiry dates. Record the purchase time, payment status, issuance time and expiration separately."
+      ],
+      [
+        "Aitown example · Reconciling existing records",
+        "Suppose a qualifying workspace added one paid seat on each of two dates and later reassigned one to a colleague. Look for two grants of 625, totaling 1,250 credits. If the balance is lower, review usage and expired grants first. This fictional example involved no purchases, claims or checks of personal accounts."
+      ]
+    ]
+  },
+  "source": "OpenAI",
+  "date": "",
+  "links": [
+    [
+      "回归活动条款",
+      "Winback terms",
+      "https://help.openai.com/en/articles/20001640-claiming-chatgpt-business-winback-credits"
+    ]
+  ],
+  "audit": "核读 OpenAI 帮助中心条款。仅显示相对更新时间，无原始发布日期。沿用对应活动 ID，未核个人到账。"
+}

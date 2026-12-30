@@ -1,0 +1,71 @@
+{
+  "zh": {
+    "title": "七款模型调整工具调用流程，RSIBench 留出题得分平均提高 3.75 个百分点",
+    "summary": "研究者固定模型权重，让智能体根据做题记录调整工作方式。五轮后，七款模型在没见过的题目上总分都提高了，只有一款在四个领域全部进步。",
+    "sections": [
+      [
+        "智能体可以改动哪些环节",
+        "Yuxuan Zhang 等人在预印本 RSIBench 中把模型和配套软件分开。模型权重、工具版本、权限和预算保持不变，智能体可以改动开源框架 Pi 的 18 个指定组件，例如怎样组织上下文、调用工具和使用反馈。论文于 12 月 24 日 18:59 UTC 提交，北京时间已是 25 日 02:59。"
+      ],
+      [
+        "先看做题记录，再把新流程交给下一轮",
+        "研究者从终端操作、环境学习、软件工程和科学四个领域选出 100 道题。每个领域一半用于开发，另一半封存。智能体查看开发题的执行记录，提出修改。新版本要能启动、提高平均分、至少改善两道题，还不能让已解决的题目出现严重退步，才会进入下一轮。"
+      ],
+      [
+        "50 道封存题给出了不同答案",
+        "五轮后，研究者用相同的 50 道留出题分别测试初版和末版。论文表 2 先按题目计算每款模型的总分变化，再对七款模型取平均，得到 3.75 个百分点。Claude Opus 5 从 36.42 分升至 44.75 分，增幅最大，也是唯一四个领域都提高的模型。Kimi K3 总分提高 7.05 个百分点。"
+      ],
+      [
+        "平均分会掩盖哪些退步",
+        "GPT-5.5 的综合得分提高了 0.55 个百分点，但科学类留出题下降了 8.33 个百分点。每款模型在每个领域只进行了一次五轮改写。研究者可以重复测试同一套流程，却仍无法从这一次改写判断重新开始后能否稳定得到相同收益。"
+      ],
+      [
+        "编辑试例 · 换一套订单模板再验收",
+        "若要改进异常订单检查，可把模拟订单按客户模板分组，整组留出验收。只在开发组调整箱与件的换算、退款符号及核对顺序，最后让两版在同一批陌生模板上跑一遍。分别统计漏单、误报和人工改正时间，尤其复查少见币种的冲销单。此例未经实测。"
+      ]
+    ],
+    "alt": "机械夹爪在实验台上调整迷宫路径，用于示意工具流程的反复试验。"
+  },
+  "en": {
+    "title": "RSIBench agents gain an average of 3.75 percentage points after revising their workflows",
+    "summary": "Researchers froze model weights and let agents revise how they worked from records of past attempts. After five rounds, all seven models gained overall on unseen tasks. Only one improved in all four domains.",
+    "sections": [
+      [
+        "What the agents could change",
+        "In the RSIBench preprint, Yuxuan Zhang and colleagues separated a model from the software guiding its work. Weights, tool versions, permissions and budgets stayed fixed. Agents could edit 18 components of the open-source Pi framework governing matters such as context, tool use and feedback. The team submitted the paper at 18:59 UTC on December 24, or 02:59 on December 25 in Beijing."
+      ],
+      [
+        "How a revision survived the next round",
+        "The team selected 100 tasks in terminal use, environment learning, software engineering and science. It set aside half of each domain for testing. Agents examined the records of development tasks and proposed changes. A revision had to launch, raise the mean score, improve at least two tasks and avoid severe regressions on previously solved tasks before it could carry forward."
+      ],
+      [
+        "What happened on the 50 unseen tasks",
+        "After five rounds, the researchers tested the original and final software on the same 50 held-out tasks. Table 2 gives each model a gain weighted by task count. The mean of those seven gains was 3.75 percentage points. Claude Opus 5 rose from 36.42 to 44.75, the largest gain. It alone improved in all four domains. Kimi K3 gained 7.05 points overall."
+      ],
+      [
+        "Where the average hides a loss",
+        "GPT-5.5 gained 0.55 percentage points overall but lost 8.33 points on held-out science problems. Each model went through just one five-round revision process per domain. Teams can repeat a test of the same final software and still not know how reliably a fresh revision process would produce the same gains."
+      ],
+      [
+        "A proposed test using unfamiliar orders",
+        "Group mock orders by customer template and reserve entire groups for acceptance testing. On development examples alone, adjust how the agent converts cases to units, handles refund signs and sequences its checks. Then run both versions on the same unseen templates. Count missed orders and false alarms, time human corrections and inspect reversals in unusual currencies. Aitown has not run this trial."
+      ]
+    ],
+    "alt": "A robotic gripper adjusts a tabletop maze to illustrate repeated changes to an agent’s workflow."
+  },
+  "source": "Yuxuan Zhang et al. · arXiv",
+  "date": "2026-12-24",
+  "links": [
+    [
+      "预印本与署名",
+      "Preprint and authors",
+      "https://arxiv.org/abs/2612.41450"
+    ],
+    [
+      "实验设计及表 1、表 2",
+      "Experimental design and Tables 1 and 2",
+      "https://arxiv.org/html/2612.41450v1"
+    ]
+  ],
+  "audit": "已核 arXiv v1 原始时间 2026-12-24 18:59:37 UTC、正文第 3 节、表 1 和表 2。3.75 为按任务加权后跨模型平均的百分点增幅，非每个领域或每题成功率。未独立复现。"
+}

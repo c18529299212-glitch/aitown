@@ -1,0 +1,70 @@
+{
+  "number": "04",
+  "source": "Microsoft",
+  "date": "2026-12-24",
+  "links": [
+    [
+      "Jeff Teper 原帖",
+      "Jeff Teper’s post",
+      "https://x.com/jeffteper/status/2135794514556268974"
+    ],
+    [
+      "Windows Latest 报道",
+      "Windows Latest report",
+      "https://www.windowslatest.com/2026/12/27/microsoft-says-ai-coded-software-is-already-on-hundreds-of-millions-of-windows-11-pcs-by-default-and-ai-agents-now-help-build-onedrive-and-sharepoint/"
+    ],
+    [
+      "IT 之家报道",
+      "IT Home report",
+      "https://www.ithome.com/1/047/993.htm"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "开发团队做了什么",
+        "Teper 在 X 上介绍，OneDrive 和 SharePoint 团队今年让工程师与智能体共同开发产品，目标包括安全性、可靠性和响应速度。Windows Latest 的 Mayank Parmar 和 IT 之家均报道了这段表述。目标是否达成，还需要相同条件下的缺陷率和性能记录。"
+      ],
+      [
+        "五周对应的是 Windows 照片",
+        "Teper 随后举例介绍了 Windows 照片应用的重写，称团队在五周内提交了 1,021 次代码。他提到的大规模预装也指向照片应用。一次提交可能只改一行，也可能改动整个模块，提交数无法换算成智能体撰写的代码比例。"
+      ],
+      [
+        "同步产品要看冲突如何处理",
+        "开发环节使用智能体，并不能说明用户客户端会自动把文件交给智能体。评估同步软件时，用户更容易验证的结果是断网后两端的更改能否保留，出现冲突时能否找回被覆盖的内容。"
+      ],
+      [
+        "编辑示例 · 两端同时改单价（未实测）",
+        "让智能体为一份模拟报价单起草三组测试，覆盖断线重连、同时改单价和回退旧版。工程师在隔离环境分别把单价改成 98 和 102，重连后核对两端、冲突副本和版本历史。任一数值无提示消失且无法恢复，就记录为一次静默覆盖。"
+      ]
+    ],
+    "title": "微软披露 OneDrive 和 SharePoint 团队如何用编程智能体",
+    "summary": "微软的 Jeff Teper 说，开发团队正把智能体用于桌面、网页和移动端的工作。他提到的五周 1,021 次提交，讲的是另一个应用。",
+    "alt": "电脑、平板和手机在测试台上显示同一艘红帆船。",
+    "credit": "微软 Jeff Teper · 北京时间 2026 年 12 月 24 日 01:47 发帖，12 月 27 日媒体跟进"
+  },
+  "en": {
+    "sections": [
+      [
+        "Where agents fit",
+        "Writing on X, Teper described engineers working with agents on OneDrive and SharePoint this year. Security, reliability and speed were among the goals. Mayank Parmar at Windows Latest and IT Home covered the same remarks. Testing those goals would require comparable defect and performance data."
+      ],
+      [
+        "What the five weeks refer to",
+        "Teper cited a rewrite of Windows Photos, with 1,021 commits over five weeks. The large default installation base he mentioned also referred to Photos. A commit can change one line or an entire module, so counting commits cannot tell us what fraction of the code an agent wrote."
+      ],
+      [
+        "A better question for sync software",
+        "Using agents during development tells us little about how a client handles customer files at runtime. Users can test something more tangible. When two devices reconnect, can they recover both sets of edits and identify the version that won?"
+      ],
+      [
+        "A two-device test · Untested",
+        "Ask an agent to draft checks for reconnecting, simultaneous edits and a rollback. In an isolated environment, set the same fictional unit price to 98 and 102 on different devices. After reconnection, compare both files, conflict copies and history. Count a silent overwrite if either value disappears without warning and cannot be recovered."
+      ]
+    ],
+    "title": "Microsoft describes how agents help build OneDrive and SharePoint",
+    "summary": "Jeff Teper says engineers work with agents across desktop, web and mobile. His figure of 1,021 commits in five weeks belongs to a different application.",
+    "alt": "A laptop, tablet and phone show the same red sailboat on a test bench.",
+    "credit": "Jeff Teper, Microsoft · Posted December 24, 2026 at 01:47 Beijing time. Coverage followed December 27"
+  }
+}

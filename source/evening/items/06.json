@@ -1,0 +1,55 @@
+{
+  "zh": {
+    "title": "Kimi 让 10 个 Flash 助手分头搭建一座冬季乐园",
+    "summary": "K3.1 Pro 拆解任务，10 个 K3.2 Flash 助手并行制作 72 个 Blender 场景。Kimi 报告，这次制作少用了约 65% 的词元。开放平台仍未提供 Flash API。",
+    "alt": "工作台上的微缩雪景乐园和亮着灯的摩天轮",
+    "sections": [
+      [
+        "72 个场景怎样分工",
+        "在 12 月 25 日的周报中，Kimi 展示了一个冬季主题乐园项目。K3.1 Pro 负责规划和协调，10 个 K3.2 Flash 子智能体同时制作场景。团队报告执行用时从 3.5 小时降到 1.8 小时，词元用量下降约 65%。周报没有给出多次重复试验的分布，也没有单列人工返工时间。"
+      ],
+      [
+        "能在产品里选，接口还要等",
+        "网页版、手机应用、Kimi Work 和 Kimi Code 正在提供 Flash。使用 Kimi Code 时，可通过 /model 检查可选模型。12 月 26 日复核时，开放平台仍将 kimi-k3.2-flash 标为暂未上线。团队若要把制作流程接到自有系统，需要单独确认接口可用性。"
+      ],
+      [
+        "Aitown 分析 · 交接也要计时",
+        "假设把一段搬运车视频的镜头清单、动作时间码和旁白分给三个助手。若一个按原片计时，另一个从剪辑点重新计时，合并时就要逐条校正。试验前给每个镜头固定编号、帧率和起点，再把等待、返工和人工复核一起计入交付时间。这个例子未经实测，实机动作仍要回到原片核对。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Kimi used ten Flash agents to build a winter park in Blender",
+    "summary": "K3.1 Pro coordinated ten K3.2 Flash workers across 72 scenes. Kimi reports about 65% fewer tokens on this project. Flash was still unavailable on its public API platform.",
+    "alt": "A miniature snowy park and illuminated Ferris wheel on a workbench",
+    "sections": [
+      [
+        "Dividing a 72-scene project",
+        "In its December 25 update, Kimi describes a winter theme park built in Blender. K3.1 Pro planned and coordinated the work while ten K3.2 Flash agents built scenes in parallel. Kimi reports that the run took 1.8 hours, down from 3.5, and used about 65% fewer tokens. The update gives no distribution across repeated runs or separate figure for human rework."
+      ],
+      [
+        "Product access and API access",
+        "Flash is rolling out on the web, mobile, Kimi Work and Kimi Code. The /model command in Kimi Code shows the available options. When Aitown checked on December 26, the platform still listed kimi-k3.2-flash as unavailable through its public API. Teams planning an integration need to check that channel separately."
+      ],
+      [
+        "Aitown analysis · Count the handoffs",
+        "Imagine dividing a warehouse vehicle video into a shot list, action timecodes and narration. If one assistant counts from the start of the raw file and another starts at the edit, someone has to reconcile the timestamps. Agree on shot IDs, frame rate and a common starting point. Include waiting, corrections and human review in delivery time. This is an untested example. Check real movements against the original footage."
+      ]
+    ]
+  },
+  "source": "Kimi",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "12 月 25 日周报与 Blender 示例",
+      "December 25 update and Blender example",
+      "https://www.kimi.com/en/product-updates/weekly-update-2026-12-22"
+    ],
+    [
+      "开放平台价目页",
+      "API pricing and availability",
+      "https://platform.kimi.com/docs/pricing/chat"
+    ]
+  ],
+  "audit": "已读 Kimi 周报和开放平台价目页。周报 URL 中虽含 22 日，正文为 25 日。仅引用厂商项目结果，不将词元节省写成总成本降幅。"
+}

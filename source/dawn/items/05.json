@@ -1,0 +1,80 @@
+{
+  "number": "05",
+  "source": "Perplexity",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "公司公告原址（访问受限）",
+      "Company post (access limited)",
+      "https://x.com/perplexity_ai/status/2137306673471742213"
+    ],
+    [
+      "补充原址",
+      "Follow-up post",
+      "https://x.com/perplexity_ai/status/2137306685383598115"
+    ],
+    [
+      "公司发言转存",
+      "Company post archive",
+      "https://www.techtwitter.com/tweet/35317baa-7f08-4eff-87fe-1c40fa080615"
+    ],
+    [
+      "负责人发言转存",
+      "CEO post archive",
+      "https://www.techtwitter.com/tweet/bc1896c4-1718-4422-b039-cc9bd10a2d04"
+    ],
+    [
+      "独立 API 定价",
+      "Separate API pricing",
+      "https://docs.perplexity.ai/docs/orchestrator/models"
+    ]
+  ],
+  "zh": {
+    "title": "Perplexity 两款编程模型限时减免用量，怎样确认选对了？",
+    "summary": "付费 Pro、Max 和 Enterprise 用户需要在 Mac、Windows 应用或 CLI 里选对编排模型。公告提到的期限是 1 月 31 日。",
+    "credit": "据 2026 年 12 月 27 日 Perplexity 与 Aravind Srinivas 的公开发言转存整理，X 原帖访问受限。",
+    "alt": "一排深色键帽中特别明亮的两颗彩色键。",
+    "sections": [
+      [
+        "先看谁负责调度",
+        "公司公告转存列出 DeepSeek V4.1 Flash 和 Amazon Ergo 1.0。应用用户从模型菜单选择，命令行用户用 /model。负责人进一步解释，减免针对选作编排模型时产生的词元用量，也就是负责组织任务的那一层。"
+      ],
+      [
+        "账单里可能还有什么",
+        "一次编程任务可能调用其他模型和工具。现有材料未保证这些项目也免计费。订阅费、已有节日赠点和开发者 API 价目各有规则。这项活动不改变账户的重置时间表。"
+      ],
+      [
+        "临近截止时如何判断",
+        "公告写到 2027 年 1 月 31 日，没有给出时区或最后一刻。转存能帮助核对文字，无法反映每个工作区的结算设置。若账户没有相应资格或费用显示含糊，先暂停。"
+      ],
+      [
+        "编辑方案 · 未实测",
+        "用一份虚构 CSV 设计字段映射测试。预先写出空值和币种的预期结果，再把编排模型、其他模型、工具三类用量分栏，与单元测试结果一起核对。模型名称相同也要核对入口。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Which coding requests qualify for Perplexity’s two-model offer?",
+    "summary": "Paid Pro, Max and Enterprise users need to choose the orchestrator in the Mac or Windows app or CLI. The announced offer runs through January 31.",
+    "credit": "Based on archived December 27, 2026 posts by Perplexity and Aravind Srinivas. Direct access to X was limited.",
+    "alt": "Two translucent colored keys stand out on a dark keyboard.",
+    "sections": [
+      [
+        "Who coordinates the job?",
+        "The archived announcement names DeepSeek V4.1 Flash and Amazon Ergo 1.0. Use the app model picker or /model in the CLI. The CEO’s archived explanation ties the waiver to tokens consumed when the chosen model coordinates the job."
+      ],
+      [
+        "What else could be billed?",
+        "A coding job can call other models and tools. The material reviewed does not establish a waiver for those charges. Subscription fees, holiday credits and developer API rates have separate terms. The offer provides no new account reset schedule."
+      ],
+      [
+        "Near the cutoff",
+        "The stated end date is January 31, 2027, without a timezone or precise hour. An archived post cannot confirm billing for an individual workspace. Pause if eligibility or charges are unclear."
+      ],
+      [
+        "Aitown plan · Untested",
+        "Design a field mapping task around a mock CSV. Specify expected outputs for blanks and currencies. Compare unit tests with separate usage entries for the orchestrator, other models and tools. Record the client alongside the model ID."
+      ]
+    ]
+  }
+}

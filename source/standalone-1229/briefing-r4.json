@@ -1,0 +1,67 @@
+{
+  "key": "2026-12-29-am",
+  "asof": "2026-12-29T01:30:15.649Z",
+  "title": "Aitown 早报｜困惑度限速回顾、Mistral Vibe 沙箱披露时间线与开源合规及音频工具",
+  "titleEn": "Aitown AM | Perplexity recap (Dec 21), Mistral Vibe timeline, Claude check, OWASP kit & Stem Fission",
+  "lead": "本期早报精选 5 条未出现在 12 月 28 日简报及当前线上基线中的 AI 线索：TechCrunch 重刊的 OpenAI 困惑度限速回顾（原刊 12 月 21 日，12 月 28 日页面重刊）、Claude Desktop 隐藏检测本地日志工具、Mistral Vibe 云沙箱安全披露时间线、OWASP LLM v2.0 与 NIST AI 600-1 采购评估工具包，以及 Meta FAIR 开源的音频分离模型 Stem Fission。",
+  "leadEn": "This morning briefing tracks 5 AI leads absent from Dec 28 briefings and the current live baseline: TechCrunch's republished look at OpenAI's perplexity pacing proposal (originally run Dec 21, page dated Dec 28), a local Claude Desktop log checker, Mistral AI's Vibe sandbox incident timeline, an OWASP LLM v2.0 / NIST AI 600-1 vendor procurement kit, and Meta FAIR's Stem Fission audio separation model.",
+  "takeaway": "阅读新闻与安全披露时应区分原刊日期、页面更新日、事发窗口、私下通知与媒体报道时间；开源工具与模型在未独立审计或实测前，仅作研究线索与清单参考。",
+  "takeawayEn": "Distinguish original publication dates, page timestamps, incident windows, private notices, and public reporting. Open-source scripts and models remain unverified leads until audited and tested in isolation.",
+  "items": [
+    {
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "kind": "media",
+      "source": "TechCrunch",
+      "title": "回顾重刊｜TechCrunch：OpenAI 困惑度限速提议与 METR 盲区（原刊 12 月 21 日）",
+      "titleEn": "Republished recap · TechCrunch: OpenAI's perplexity speed-limit proposal and METR blind spots (orig. Dec 21)",
+      "body": "该报道由 TechCrunch 记者 Aditya Mehta 撰写，文末注明原刊于 2026 年 12 月 21 日，当前页面标示 12 月 28 日 13:27 PST（北京时间 12 月 29 日 05:27），本班于 09:30 采集；核对现网未收录同题，故作为回顾线索编入。文中指出，OpenAI 首席科学家 Jakub Pachocki 于 11 月提议以前训练困惑度（perplexity，以对数形式跟踪）作为前沿 AI 研发的共享节奏上限，CEO Sam Altman 称其为 OpenAI 近期最重要的发布之一，Anthropic 不到两周后也公布了自身数据。但评估机构 METR 的初步分析发现，GPT-4o 与推理能力明显更强的 o1 在第一阶段训练结束时获得了完全相同的困惑度分数。",
+      "bodyEn": "Aditya Mehta's TechCrunch piece carries an endnote stating it originally ran on Dec 21, 2026; the page is dated Dec 28, 13:27 PST (21:27 UTC), captured Dec 29 at 01:30 UTC. Absent from the live baseline, it is kept as a recap. OpenAI chief scientist Jakub Pachocki proposed in November using pretraining perplexity as a shared pacing ceiling, with Anthropic releasing its own figures under two weeks later—yet METR found GPT-4o and o1 finished stage-one training with the same perplexity score.",
+      "why": "该文属于 12 月 21 日原刊的回顾重刊，并非 12 月 28 日新公告。单一预训练指标难以覆盖后训练推理提升，评估模型风险不应仅依赖困惑度阈值。",
+      "whyEn": "Note that this is a Dec 21 original republished on Dec 28, not a new announcement. A single pretraining loss metric misses post-training reasoning gains."
+    },
+    {
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "kind": "community",
+      "source": "Hacker News",
+      "title": "社区工具｜本地离线检查 Claude Desktop 隐藏检测痕迹（HN 665 分）",
+      "titleEn": "Community tool · Local log checker for Claude Desktop's hidden check (HN 665 pts)",
+      "body": "HN 讨论（09:30 采集 665 分、220 评论；讨论发起于 12 月 28 日 20:36 UTC）指向 LayoutXML/Umber-Finch-check（作者 Rokas）。仓库 README 说明：脚本 umber_finch_check.py（Python 3.9+）仅读取本机保存的 Claude Desktop 记录与日志，报告检测阶段（no trace、started、activated 或 report accepted by the server），并提到 20.3155.2 版移除了该模块。复核时 GitHub 显示 131 星（采集时 126）、无开源许可证、无正式 Release。",
+      "bodyEn": "An HN thread (665 points, 220 comments at 01:30 UTC capture; discussion started Dec 28 at 20:36 UTC) points to LayoutXML/Umber-Finch-check by Rokas. Its README states umber_finch_check.py (Python 3.9+) only reads local Claude Desktop records and logs to report how far the check got (no trace, started, activated, or report accepted by the server), noting version 20.3155.2 removed it. At recheck GitHub listed 131 stars (126 at capture), no declared license, and no formal release.",
+      "why": "该脚本无许可证且无正式发行版。运行前请先审阅源码；本编辑部未执行脚本，也未独立逆向 Claude Desktop 客户端。",
+      "whyEn": "The repo lacks an explicit license and formal release. Review the source before running it; this desk neither ran it nor reverse-engineered Claude Desktop."
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51091536",
+      "kind": "community",
+      "source": "Hacker News",
+      "title": "Mistral AI 披露 Vibe 云沙箱事件：11 月初受影响窗口与 12 月底通知时间线",
+      "titleEn": "Mistral AI discloses Vibe sandbox incident: Nov 3–4 window and Dec 24–28 notice timeline",
+      "body": "HN 讨论于 12 月 28 日 18:06 UTC 发起（09:30 采集 144 分、24 评论）。据 BleepingComputer 与 The Hacker News 在 12 月 28 日的公开报道（两家媒体分别引述公司对外表态与客户通知邮件）：Mistral AI 称有限数量的临时 Vibe 云沙箱在 2026 年 11 月 3–4 日期间遭遇未授权访问，报道引述其表述称事件与被盗系统凭证有关；公司称已在数小时内遏制并下线相关环境，并于 12 月 24 日起通过邮件私下通知受影响客户（距事发窗口约 50 天）。事件发现日与具体攻击入口尚未公开；由于沙箱为临时环境，潜在可能受影响的数据类别包括 GitHub 源码、上传文件、会话记录与 API 密钥，但目前尚无公开证据确认具体哪些数据被复制。",
+      "bodyEn": "HN started Dec 28 at 18:06 UTC (144 pts, 24 comments at capture). Dec 28 reports by BleepingComputer and The Hacker News—citing vendor statements and customer emails separately—say limited Vibe sandboxes active Nov 3–4, 2026 saw unauthorized access described as involving stolen system credentials. Mistral says access ended within hours and began emailing affected customers Dec 24 (~50 days after the window). Discovery date, attack entry point, and any confirmed data copying remain undisclosed.",
+      "why": "请区分 11 月 3–4 日受影响窗口、12 月 24 日私下通知与 12 月 28 日媒体报道。在窗口期内使用 Vibe 并收到通知的团队应轮换凭证并复查 OAuth 授权。",
+      "whyEn": "Distinguish the Nov 3–4 affected window, Dec 24 private customer emails, and Dec 28 public reports. Notified teams active during that window should rotate secrets and audit OAuth grants."
+    },
+    {
+      "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
+      "kind": "community",
+      "source": "Hacker News",
+      "title": "开源工具｜OWASP LLM v2.0 与 NIST AI 600-1 供应商安全采购评估套件（MIT）",
+      "titleEn": "Open-source kit · OWASP LLM v2.0 and NIST AI 600-1 vendor procurement checklist (MIT)",
+      "body": "HN 讨论（09:30 采集 29 分、1 评论；讨论发起于 12 月 28 日 20:15 UTC）介绍 Aligned-Institute/owasp-llm-procurement-checklist。GitHub API 与 README 核验：MIT 许可，创建于 12 月 28 日 17:55 UTC，最近推送 18:05 UTC，复核时 25 星、暂无正式 Release。套件覆盖 OWASP LLM Top 10 v2.0（2025）、NIST AI RMF 1.0 + AI 600-1 采购矩阵、网络保险承保前检查表及 Python CLI 评分工具。",
+      "bodyEn": "An HN post (29 points, 1 comment at 01:30 UTC capture; discussion started Dec 28 at 20:15 UTC) introduces Aligned-Institute/owasp-llm-procurement-checklist. GitHub API and README confirm an MIT license, created Dec 28 at 17:55 UTC, last pushed 18:05 UTC, 25 stars at recheck, and no formal release yet. It provides copy-pasteable templates for OWASP LLM Top 10 v2.0 (2025), NIST AI RMF 1.0 + AI 600-1, cyber insurance pre-bind worksheets, and a Python CLI scorer.",
+      "why": "企业采购与安全评审团队可将其作为尽调清单初稿按自身合规要求裁剪。仓库刚创建且无正式 Release，不代表已获第三方认证或可直接替代正式法务审查。",
+      "whyEn": "Security and procurement teams can adapt it as a starting due-diligence checklist. As a brand-new repo without a formal release, it is not certified compliance guidance and does not replace legal review."
+    },
+    {
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "kind": "community",
+      "source": "Hacker News",
+      "title": "Meta FAIR 开源音频分离模型 Stem Fission（MIT 许可，论文初投 12 月 17 日）",
+      "titleEn": "Meta FAIR open-sources Stem Fission audio separation model (MIT, paper submitted Dec 17)",
+      "body": "Show HN 讨论于 12 月 28 日 21:28 UTC 发起（09:30 采集 52 分、12 评论），指向 facebookresearch/stem-fission（MIT 许可，创建于 12 月 23 日，75 星，暂无 Release）。README 链接的论文 arXiv:2612.27694 初投于 12 月 17 日，同时提供 Hugging Face 权重入口与三种 bf16 规格：v1-Large（默认，四轨，1034M 参数、4.1 GB、7 GB 显存）、v1-Small（四轨，444M、1.8 GB、4 GB 显存）和 dereverb-v1-Large（输入已分离人声，输出人声与混响，909M、3.6 GB、7 GB 显存）。",
+      "bodyEn": "A Show HN post started Dec 28 at 21:28 UTC (52 points, 12 comments at 01:30 UTC capture) highlights facebookresearch/stem-fission (MIT license, created Dec 23, 75 stars, no formal release). Its README links arXiv:2612.27694 (submitted Dec 17, 2026), Hugging Face weights, and three bf16 specs: v1-Large (default, 4 stems, 1034M params, 4.1 GB, 7 GB VRAM), v1-Small (4 stems, 444M, 1.8 GB, 4 GB VRAM), and dereverb-v1-Large (isolated vocals to vocals and reverb, 909M, 3.6 GB, 7 GB VRAM).",
+      "why": "音视频制作团队可按显存预算挑选规格并在隔离环境与既有分离工具对照。本轮未下载权重做独立音质或速度测试，集成前应锁定提交哈希。",
+      "whyEn": "Audio/video teams can pick a size matching their VRAM budget and compare against existing tools in isolation. No independent audio-quality or speed tests were run here; pin a commit hash before integrating."
+    }
+  ]
+}

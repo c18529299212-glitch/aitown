@@ -1,0 +1,70 @@
+{
+  "number": "10",
+  "source": "GitHub",
+  "date": "2026-12-12T02:06:08Z",
+  "links": [
+    [
+      "Warp 仓库",
+      "Warp repository",
+      "https://github.com/NVIDIA/warp"
+    ],
+    [
+      "1.20.1 版本记录",
+      "1.20.1 release",
+      "https://github.com/NVIDIA/warp/releases/tag/v1.20.1"
+    ],
+    [
+      "GitHub 实时榜",
+      "Live GitHub chart",
+      "https://github.com/trending"
+    ]
+  ],
+  "zh": {
+    "title": "NVIDIA Warp 上榜，先用一条能手算的轨迹检验仿真",
+    "summary": "一枚虚拟零件飞行半秒，理论上该下降多少？只用这个问题，就能查出一些会被复杂机器人场景掩盖的错误。",
+    "credit": "Aitown 据 NVIDIA Warp 项目说明及 2026 年 12 月 12 日 02:06 UTC 发布的 1.20.1 整理。",
+    "alt": "机械臂前方一串白色光点沿网格向右下方延伸。",
+    "sections": [
+      [
+        "并行运行前先选一道小题",
+        "Warp 让开发者用 Python 编写计算内核，在 CPU 或支持的 GPU 上并行运行。机器人场景中的大量物体可以同时更新位置。如果所有输入都把毫米当成米，整批计算也会一起出错。先留一个答案已知的样本，便于定位偏差。"
+      ],
+      [
+        "半秒后应该在哪里？",
+        "把原点放在释放点，向上为正。假设零件以每秒 2 米的速度水平飞出，初始竖直速度为零，忽略空气阻力和接触。取重力加速度每二次方秒 9.8 米。半秒后水平位移为 1 米，竖直位移为负 1.225 米，等于负的 0.5 × 9.8 × 0.5²。"
+      ],
+      [
+        "把步长减半再看误差",
+        "用 0.01 秒和 0.005 秒两种步长，各算到半秒。分别取第 50 步和第 100 步比较终点，再在共同的采样时刻计算最大位置误差。若两次结果都向上走，先查重力符号。若方向正确但偏差随步长变化，再查积分方法。"
+      ],
+      [
+        "平台和结论的边界",
+        "当前项目要求 Python 3.11 或更新版本。macOS 预编译包走 CPU，不支持 Metal 加速。Warp 采用 Apache-2.0，libmathdx 另受 NVIDIA 许可约束。以上是手算参照，Aitown 未跑性能测试，也没有验证碰撞、摩擦、传感器、制动或实机安全。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "NVIDIA Warp is trending. Check a simulation against a path you can calculate",
+    "summary": "How far should a virtual part drop in half a second? A small calculation can reveal errors that get lost in a busy robot simulation.",
+    "credit": "Aitown reviewed NVIDIA’s Warp documentation and version 1.20.1, released December 12, 2026 at 02:06 UTC.",
+    "alt": "White dots trace a descending path across a grid beside a robotic arm.",
+    "sections": [
+      [
+        "Start with one particle",
+        "Warp lets developers write numerical kernels in Python and execute them in parallel on a CPU or supported GPU. A robot scene might update many positions at once. If every input treats millimeters as meters, that mistake scales with the workload. Keep one case with a known answer."
+      ],
+      [
+        "Where should the part be after half a second?",
+        "Set the origin at release and take up as positive. Give the part a horizontal speed of 2 m/s and zero vertical speed. Ignore drag and contact. With gravity at 9.8 m/s², the part travels 1 m horizontally in half a second. Its vertical displacement is −0.5 × 9.8 × 0.5², or −1.225 m."
+      ],
+      [
+        "Halve the step and compare at matching times",
+        "Try 0.01 and 0.005 second steps. Compare step 50 in the first run with step 100 in the second, then measure the maximum position error at shared timestamps. If both paths rise, check the sign of gravity. If the direction is correct but error varies with step size, examine the integration method."
+      ],
+      [
+        "Which hardware is involved?",
+        "The project requires Python 3.11 or newer. Its macOS wheels run on CPU without Metal acceleration. Warp uses Apache-2.0 and libmathdx carries separate NVIDIA terms. The example is a hand calculation. Aitown benchmarked no hardware and tested no collision, friction, sensing, braking or physical safety system."
+      ]
+    ]
+  }
+}

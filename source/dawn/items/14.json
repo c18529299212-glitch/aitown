@@ -1,0 +1,57 @@
+{
+  "number": "14",
+  "source": "Hacker News",
+  "date": "2026-12-27T13:29:24Z",
+  "links": [
+    [
+      "HN 讨论",
+      "HN discussion",
+      "https://news.ycombinator.com/item?id=51073598"
+    ],
+    [
+      "Epoch AI 原文与方法",
+      "Epoch AI analysis and methods",
+      "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+    ]
+  ],
+  "zh": {
+    "title": "为何 HBM 推动英伟达旗舰 AI 芯片占全球 EUV 光刻产能约 6% 至 9%？",
+    "summary": "自 2023 年以来，英伟达旗舰 AI 芯片新增的 EUV 曝光量约六成来自高带宽内存（HBM）；Epoch AI 据此估算其 2026 年占全球 EUV 产能的 5.8% 至 8.9%，标题口径约为 6% 至 9%。",
+    "credit": "Luukas Heydemann，Epoch AI，2026 年 12 月 22 日。HN 讨论始于 12 月 27 日 13:29 UTC。",
+    "alt": "洁净室设备中，一片晶圆映出彩色光泽。",
+    "sections": [
+      [
+        "一片晶圆，多次曝光",
+        "极紫外（EUV）光刻机每在晶圆上印制一层电路，计为一次曝光。在 Epoch AI 原文与方法中，研究估算制造英伟达旗舰 AI 芯片的逻辑裸片与高带宽内存（HBM）所需的总曝光次数，再除以全球可用曝光产能。由于同一片晶圆需经过多道曝光工序，曝光占比与晶圆采购片数占比并不是同一个指标。"
+      ],
+      [
+        "2023 至 2026 年的占比区间",
+        "Epoch AI 给出的各年份方法区间如下：2023 年约 0.6% 至 1.2%，约 1%；2025 年约 4.1% 至 6.6%；2026 年约 5.8% 至 8.9%，标题口径约为 6% 至 9%。约六成特指 2023 年以来新增曝光量中 HBM 的贡献。新一代旗舰芯片搭载了更大容量的 HBM，同时内存制造本身也越来越多地引入 EUV 工序。"
+      ],
+      [
+        "影响 2026 年结论的预测边界",
+        "根据 Epoch AI 原文与方法，该研究将曝光时间前置到芯片销售前两个季度。因此，从 2026 年第二季度起，估算结果部分或全部依赖销售预测，而非已实现出货。即便看 2026 年全年数字，该研究方法仍对 2027 年销量假设、制造良率和工艺选择敏感。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Why HBM Drives Nvidia’s Flagship AI Chips to ~6%–9% of Global EUV Capacity",
+    "summary": "High-bandwidth memory (HBM) accounts for roughly 60% of the additional EUV exposures required by Nvidia’s flagship AI chips since 2023, pushing Epoch AI’s 2026 estimate to 5.8%–8.9% (~6%–9%) of global EUV capacity.",
+    "credit": "Luukas Heydemann, Epoch AI, December 22, 2026. HN discussion opened December 27 at 13:29 UTC.",
+    "alt": "A patterned wafer reflects color inside cleanroom equipment.",
+    "sections": [
+      [
+        "One wafer, many passes",
+        "An EUV exposure counts a single pass that prints one circuit layer onto a wafer. In its Epoch AI analysis and methods, Epoch estimates how many EUV passes are required to produce both the logic dies and the high-bandwidth memory (HBM) inside Nvidia’s flagship AI chips, then divides that demand by total global exposure capacity. Because each wafer undergoes multiple EUV passes, exposure share is a distinct metric from wafer purchase share."
+      ],
+      [
+        "How the estimated share moved (2023–2026)",
+        "Epoch AI reports the following method ranges across the period: 2023, 0.6%–1.2% (roughly 1%); 2025, 4.1%–6.6%; 2026, 5.8%–8.9% (rounded in the headline to ~6%–9%). The ~60% HBM figure refers specifically to HBM’s contribution to the additional EUV exposures added since 2023. Newer flagship generations pack more HBM, and a growing share of memory manufacturing now relies on EUV steps."
+      ],
+      [
+        "Forecast limits that affect the 2026 figure",
+        "According to Epoch AI’s own analysis and methods, the study places EUV exposures two quarters before chip sales. As a result, from Q2 2026 onward, the estimates rely partly or entirely on sales forecasts rather than realized shipments. Even as a full-year 2026 estimate, Epoch AI’s methodology remains sensitive to projected 2027 sales, manufacturing yields and process choices."
+      ]
+    ]
+  }
+}

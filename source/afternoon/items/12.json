@@ -1,0 +1,60 @@
+{
+  "number": "12",
+  "source": "SK hynix",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "SK 海力士量产公告",
+      "SK hynix production announcement",
+      "https://news.skhynix.com/en/mass-production-hbm4e/"
+    ]
+  ],
+  "zh": {
+    "title": "SK 海力士启动 32GB HBM4E 量产，首批采用八层堆叠",
+    "summary": "六月送样的是十二层 48GB 版本。厂商称客户对堆叠层数和容量的需求发生变化，原本并行准备的八层产品提前进入量产。",
+    "credit": "SK 海力士 · 2026 年 12 月 27 日，首尔",
+    "alt": "显微物镜下，多层芯片边缘映出青紫色反光。",
+    "sections": [
+      [
+        "八片 32Gb 为什么是 32GB",
+        "公告说每片 DRAM 容量为 32 吉比特，八片合计 256 吉比特。每八比特折合一字节，因此单组容量为 32 吉字节。这个数字只描述一组堆叠，整张加速卡可以装多组，系统还会占用部分可用空间。"
+      ],
+      [
+        "两条产品路径",
+        "SK 海力士表示，六月向客户送出十二层 48GB 样品时，团队也在准备八层设计。本次率先量产的八层产品使用第六代 10 纳米级 1c DRAM、12 纳米基底芯片和 Advanced MR-MUF 封装。公告没有给出特定加速卡的到货日。"
+      ],
+      [
+        "每引脚速度怎样读",
+        "厂商报告每引脚传输速率超过 16Gbps，能效较 HBM4 提高逾 20%。整机吞吐还取决于接口、计算负载和数据搬运。即使内存能效提高，处理器与散热系统仍在耗电，不能按同一比例下调整机电费。"
+      ],
+      [
+        "编辑评估 · 视频推理，未实测",
+        "让供应商分别列出卡型、每卡总容量、模型加载后余量和交期。固定模型、精度、并发与测试视频，记录每秒帧数、最慢一批请求的延迟和每千帧耗电。优先核对目标并发下是否装得下，再看速度与能耗。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "SK hynix starts HBM4E production with an eight-high 32 GB stack",
+    "summary": "The 48 GB sample shipped in June used twelve layers. SK hynix says changing demand for capacity and stack height brought forward production of the eight-layer design it had developed in parallel.",
+    "credit": "SK hynix · Seoul, December 27, 2026",
+    "alt": "The edges of stacked silicon reflect violet and cyan beneath a microscope objective.",
+    "sections": [
+      [
+        "From 32 Gb dies to a 32 GB stack",
+        "Each DRAM die stores 32 gigabits. Eight dies hold 256 gigabits, or 32 gigabytes at eight bits per byte. That describes one stack. An accelerator can carry several stacks, and system software can reserve part of the resulting memory."
+      ],
+      [
+        "Two paths to production",
+        "SK hynix says work on eight layers was already under way as it sampled the twelve-high 48 GB part in June. The initial production configuration uses sixth-generation 10 nm-class 1c DRAM, a 12 nm base die and Advanced MR-MUF packaging. The announcement gives no delivery date for a specific accelerator."
+      ],
+      [
+        "What a per-pin figure measures",
+        "The company reports over 16 Gbps per pin and more than 20% better power efficiency than HBM4. Server throughput also depends on the interface, compute workload and data movement. Processor and cooling loads remain on the power bill, so the memory figure cannot predict system savings."
+      ],
+      [
+        "A video inference comparison · Untested",
+        "Ask for the card model, total memory, headroom after loading and delivery date. Hold the model, precision, concurrency and clips fixed. Measure frames per second, tail latency and energy per thousand frames. Check that the model fits at the target concurrency before comparing speed and power."
+      ]
+    ]
+  }
+}

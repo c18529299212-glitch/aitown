@@ -1,0 +1,96 @@
+{
+  "zh": {
+    "title": "Qwen Code 0.32.0 能从图表异常点查回原始单元格",
+    "summary": "表格排过序、订单号又有重复时，怎么知道异常值来自哪一行？Web Shell 可以就地画图，选中数据点后保留原始坐标。定时报告和 Serve 的技能加载方式也有变化。",
+    "sections": [
+      [
+        "先看选区，再看筛选结果",
+        "12 月 26 日发布的 0.32.0 在 Web Shell 增加本地绘图。打开增强版 Markdown 表格或 CSV、TSV 预览，选中一块数据就能画图。没有选区时，可以用筛选命中的行。切换到折线图，缺少数值的位置会断开，负数仍在零线以下。画图这一步无需向模型提问。"
+      ],
+      [
+        "追查同名记录",
+        "点选柱子或折线标记，可以看到原始行号、类别和数值。即使表格重新排序，同名记录也各有自己的坐标。用订单号等实际列作维度时，可以展开原行核对，再把维度和值这两个单元格加入提问草稿。引用可移除，发送时才会进入提示内容。如果用行号代替维度列，就只能查看图点，不能把它加入草稿。"
+      ],
+      [
+        "预览范围决定了能看见什么",
+        "贡献者在绘图说明中给出的采样上限是按显示顺序取前 100 行、20 列。大文件本身也可能只加载了一部分，筛选无结果时，先看预览覆盖范围。XLSX 工作簿另有单元格查看功能，只显示已保存的结果，不重算公式。"
+      ],
+      [
+        "定时报告与部署兼容性",
+        "等待后台工作的定时任务会按顺序合并首次回复之后的内容，避免最后一条收尾消息挤掉报告。合并内容超过 10 万字符时，较早的文字仍会被截去。只有明确取消、删除或禁用仍在调度中的重复作业，系统才会清除该作业已排队、尚未投递的提示。单次作业自然触发的提示，以及重复作业到期时自然触发的最后一条提示，仍会投递。Serve 移除了 pinSkills，技能从安装位置运行。升级前应清理旧请求字段，复查相对路径和运行权限。"
+      ],
+      [
+        "核对一笔退款的办法（编辑示例，未实测）",
+        "先在表格软件里重算一份模拟月报，再导出 CSV。给同一订单编号放两行记录，一行销售、一行负数退款，另留一笔空白金额。按金额排序后选中负值，核对引用是否仍指向退款行，再检查空白处有没有断线。月度合计另用完整数据计算。"
+      ]
+    ],
+    "alt": "透明折线图板和底下的表格对齐，橙色标记指向异常数据点。"
+  },
+  "en": {
+    "title": "Qwen Code 0.32.0 traces a chart outlier back to its source cells",
+    "summary": "Sorting a table can separate two entries that share an order number. Web Shell can now plot the data locally and retain each point’s original coordinates. The release also changes scheduled reports and how Serve loads skills.",
+    "sections": [
+      [
+        "Start with a range or a filter",
+        "The December 26 release adds local charts to Web Shell. Select a range in an enhanced Markdown table or a CSV or TSV preview. With no selection, a filter can supply the rows. Switch to a line chart and missing values leave gaps, while negative numbers appear below zero. Plotting takes no model call."
+      ],
+      [
+        "Tell identical labels apart",
+        "Select a bar or line marker to see its original row number, category and value. Duplicate labels keep distinct coordinates after sorting. With a dimension column such as order ID, you can inspect the row and add the dimension and value cells to a draft. You can remove the reference before sending. If the chart uses row numbers in place of a dimension column, you can inspect a point but cannot add it to the draft."
+      ],
+      [
+        "Check how much of the file is visible",
+        "The chart contributor describes a sample of up to 100 rows and 20 columns in display order. The file preview itself may also be incomplete. Check its range before treating an empty search as evidence that a record is missing. The separate XLSX cell inspector displays saved results without recalculating formulas."
+      ],
+      [
+        "Scheduled reports and Serve compatibility",
+        "For scheduled runs that wait on background work, the follow-up combines replies after the first message in order. This keeps a closing remark from displacing the report. Text beyond the 100,000-character limit is trimmed from the beginning. Explicitly canceling, deleting or disabling an active recurring job clears only its queued, undelivered prompts. A one-time job still delivers its scheduled prompt, as does the final run of a recurring job that expires naturally. Serve drops pinSkills and runs skills where they are installed. Remove obsolete request fields and verify relative paths and permissions before upgrading."
+      ],
+      [
+        "A refund check to try (editorial example, untested)",
+        "Recalculate a sample monthly report in a spreadsheet, then export a CSV. Give a sale and a negative refund the same order number. Leave a third amount blank. Sort by amount, select the negative point and check that the reference still identifies the refund row. Look for a gap at the blank amount. Compute the monthly total separately from the complete file."
+      ]
+    ],
+    "alt": "An orange marker on a transparent line chart aligns with the table underneath."
+  },
+  "source": "QwenLM / Qwen Code",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "0.32.0 发布说明",
+      "0.32.0 release notes",
+      "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+    ],
+    [
+      "本地绘图与抽样",
+      "Local chart sampling",
+      "https://github.com/QwenLM/qwen-code/pull/22167"
+    ],
+    [
+      "从图点引用数据",
+      "Chart references",
+      "https://github.com/QwenLM/qwen-code/pull/22172"
+    ],
+    [
+      "文件预览范围",
+      "File preview limits",
+      "https://github.com/QwenLM/qwen-code/pull/22155"
+    ],
+    [
+      "定时报告合并",
+      "Scheduled reports",
+      "https://github.com/QwenLM/qwen-code/pull/22343"
+    ],
+    [
+      "重复作业取消后的队列处理",
+      "Queued prompts after a recurring job is canceled",
+      "https://github.com/QwenLM/qwen-code/pull/22359"
+    ],
+    [
+      "Serve 迁移说明",
+      "Serve migration",
+      "https://github.com/QwenLM/qwen-code/pull/22323"
+    ]
+  ],
+  "audit": "已读 QwenLM/qwen-code 的 0.32.0 发布页及 #22167、#22172、#22155、#22343、#22323。删任务清队列见同版 #22359。抽样数字注明为贡献者给出的范围，未重跑产品。发布日期按 GitHub 页面，不换算时分。"
+}

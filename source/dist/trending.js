@@ -1,0 +1,222 @@
+window.TRENDING={
+  "google/GNM": {
+    "category": "research",
+    "intro": "用参数化三维模型研究人头几何形态与视觉感知。",
+    "body": "Google 的 GNM 将人体形态用一组可调整的参数表示，首批工作聚焦头部。这样可以在相同的三维表示上改变形状或观察角度，比较不同视觉方法如何恢复形态细节。",
+    "example": "在合成头部样本上模拟正脸、侧脸和局部遮挡，观察虚拟眼镜贴合程度如何随角度改变，并整理最容易穿模的位置。",
+    "caution": "真人影像与几何数据可能涉及生物识别信息。采集与展示前需要取得明确授权，并分别核查模型和数据许可。",
+    "en": "A Google ecosystem for parametric 3D human modeling, starting with the head.",
+    "bodyEn": "Google’s GNM represents human geometry using adjustable parameters. The initial release focuses on the head, providing a common representation for comparing how vision systems recover shape.",
+    "exampleEn": "Vary the viewing angle and occlusion on synthetic heads. Track where virtual glasses intersect the reconstructed face.",
+    "cautionEn": "Real facial images and geometry may contain biometric information. Obtain consent and check both data and model licenses."
+  },
+  "deepseek-ai/3FS": {
+    "category": "infra",
+    "intro": "为大规模模型训练和推理提供集群共享文件存储。",
+    "body": "DeepSeek 的 Fire-Flyer File System 将多台机器上的 SSD 与高速 RDMA 网络组合起来，提供统一的共享文件层。它要解决的是大量训练节点同时读取样本、写入检查点时的存储压力。",
+    "example": "用一小份脱敏训练数据重放并发读取和定期写入检查点的负载，分别测量数据等待时间、尾延迟以及故障恢复时间。",
+    "caution": "部署收益取决于网卡、磁盘和集群规模。不同开发分支的纠删码与缓存功能可能有差异，需按实际版本核查。",
+    "en": "DeepSeek’s distributed file system for shared AI training and inference workloads.",
+    "bodyEn": "DeepSeek’s Fire-Flyer File System combines SSDs and high-speed RDMA networks. It addresses shared storage demands when training nodes read examples and write checkpoints concurrently.",
+    "exampleEn": "Replay a representative workload on a small de-identified dataset. Measure time waiting for data, tail latency and recovery time.",
+    "cautionEn": "Results depend on network, disks and cluster size. Check features against the specific development branch."
+  },
+  "kalil0321/reverse-api-engineer": {
+    "category": "dev",
+    "intro": "面向获授权的网页项目整理带类型定义的接口客户端。",
+    "body": "这个项目关注前端与后端之间的接口约定，例如参数、返回字段和类型。它面向使用编程助手维护客户端的开发者，可用于讨论旧系统接口说明与实际业务需求是否一致。",
+    "example": "在自有教学应用中对照已公布的订单接口文档，梳理返回字段的类型和空值情况，形成供前后端共同评审的字段清单。",
+    "caution": "仅用于有明确授权的系统。遵守使用条款、访问边界和数据保护义务，避免向外部模型提交凭据或非公开数据。",
+    "en": "A project for typed API clients in authorized web development workflows.",
+    "bodyEn": "This project concerns typed client interfaces, including request parameters, response fields and data types. Teams maintaining their own software can use these concepts to discuss API contracts.",
+    "exampleEn": "Review the documented order fields of a teaching application you own. Agree on types and nullable fields with the frontend and backend teams.",
+    "cautionEn": "Work within explicit authorization and applicable service terms. Keep credentials and private data out of external models."
+  },
+  "google/skills": {
+    "category": "agent",
+    "intro": "让编程助手按 Google 产品的专门说明处理开发任务。",
+    "body": "Google 将面向自身产品和技术的工作说明整理成可重复使用的技能，覆盖 Google Cloud 等方向。团队可以按项目选择需要的说明，使不同开发者的助手遵循相同的流程。",
+    "example": "维护一个云端应用时，先选取对应产品的技能，让助手解释配置文件中各项设置的用途，再将尚需人工确认的配置单独列出。",
+    "caution": "技能提供工作说明，不会自动取得服务权限。核对技能版本和产品文档，涉及云资源变更时留意计费与审批。",
+    "en": "A collection of Google product and cloud skills for coding agents.",
+    "bodyEn": "Google packages product-specific instructions as reusable agent skills, including guidance for Google Cloud. A team can select a common set of instructions for a project.",
+    "exampleEn": "Ask an assistant to explain settings in a cloud configuration file and identify which changes require review.",
+    "cautionEn": "Skills provide guidance. Access to services requires separate permissions, and changes may incur costs."
+  },
+  "sickn33/agentic-awesome-skills": {
+    "category": "agent",
+    "intro": "按任务发现、比较并选择适合编程助手的技能。",
+    "body": "Agentic Awesome Skills 收录了大量以 SKILL.md 编写的工作步骤。配套的 AAS Core 提供本地目录检索、候选技能选择与计划预览，帮助用户在执行前看清楚助手准备做什么。",
+    "example": "为网站挑选无障碍检查技能，对照候选项是否覆盖键盘导航、焦点顺序和减弱动态效果，再根据需求制定页面验收单。",
+    "caution": "第三方技能质量不一。启用前检查所需权限、附带脚本和外部依赖，固定经过审阅的版本。",
+    "en": "A searchable collection of reusable agent skills with workflow previews.",
+    "bodyEn": "Agentic Awesome Skills gathers workflows written as SKILL.md files. AAS Core adds local catalog search, candidate selection and previews of proposed steps.",
+    "exampleEn": "Compare accessibility skills for keyboard support, focus order and reduced motion. Turn the relevant checks into a review plan.",
+    "cautionEn": "Inspect permissions, scripts and dependencies before enabling third-party skills. Pin reviewed versions."
+  },
+  "HKUDS/Vibe-Trading": {
+    "category": "research",
+    "intro": "用智能体协助整理市场研究、策略回测和模拟交易记录。",
+    "body": "Vibe-Trading 把市场资料、策略设想和回测流程放入智能体工作环境。项目提供影子账户相关功能，研究者可以先观察策略在历史或模拟数据上的行为，再检查假设是否成立。",
+    "example": "用历史行情课堂数据比较两种再平衡周期，要求报告同时列出交易成本、最大回撤与样本外表现，说明哪些结论会因费用变化而失效。",
+    "caution": "历史和模拟表现不代表未来收益。应防范样本偏差、数据穿越与模型误读，避免据此直接作出投资决定。",
+    "en": "An agent workspace for trading research, historical tests and simulation.",
+    "bodyEn": "Vibe-Trading combines market research, strategy ideas and backtesting in an agent workspace. Shadow account features give researchers a way to study simulated behavior.",
+    "exampleEn": "Compare two rebalancing schedules on historical classroom data. Report costs, drawdown and out-of-sample results alongside returns.",
+    "cautionEn": "Past and simulated results cannot predict returns reliably. Account for sampling bias, hindsight and model errors."
+  },
+  "NVIDIA/garak": {
+    "category": "research",
+    "intro": "为模型团队记录和复查大语言模型的安全评估结果。",
+    "body": "NVIDIA garak 是面向大语言模型的安全评估项目。对产品负责人而言，它的价值在于组织评估结果、跟踪版本变化，并帮助确定哪些问题还需要人工审阅和治理。",
+    "example": "在已有授权评估报告中，按产品版本汇总待复核项与已解决项，向治理团队说明仍有哪些场景缺少验证。",
+    "caution": "仅限有授权的防御性评估。报告需要控制访问范围，自动化结果也不能代替安全审批。",
+    "en": "NVIDIA’s project for assessing and documenting language model safety risks.",
+    "bodyEn": "NVIDIA garak focuses on language model safety assessment. Product teams can use existing evaluation results to organize findings, track changes between versions and prioritize human review.",
+    "exampleEn": "Summarize open and resolved items from approved assessment reports by release. Document which scenarios still lack evidence.",
+    "cautionEn": "Restrict use to authorized defensive reviews. Control access to findings and retain human oversight."
+  },
+  "google-research/harness2": {
+    "category": "research",
+    "intro": "保持模型权重不变，研究如何改进智能体的工作流程。",
+    "body": "Google Research 的 Harness² 把提示词、工具、记忆和调度视作可调整的系统。它在当前任务中比较多种执行方案，同时把有证据支撑的经验保留下来，用于改进后续任务。",
+    "example": "让一个助手反复整理不同格式的技术周报，比较固定工作流与可调整工作流的漏项率。再用未见过的周报测试这些经验能否迁移。",
+    "caution": "执行行为的差异只能作为改进线索。评估时要独立检查最终答案，避免把某次偶然成功当成普遍规律。",
+    "en": "Google Research’s framework for improving agent workflows with frozen model weights.",
+    "bodyEn": "Google Research’s Harness² treats prompts, tools, memory and coordination as adjustable parts of an agent. It compares approaches during a task and retains supported lessons for future work.",
+    "exampleEn": "Compare a fixed workflow and an adaptive one on technical weekly summaries. Measure omissions on previously unseen formats.",
+    "cautionEn": "Verify final answers independently. An isolated improvement can reflect chance or a particular task."
+  },
+  "alibaba/open-code-review": {
+    "category": "dev",
+    "intro": "结合固定规则与大模型，为代码变更生成行级审查意见。",
+    "body": "阿里巴巴的 Open Code Review 读取 Git 变更，借助可配置的模型服务分析改动，并把意见定位到相应代码行。固定检查规则和模型解释可以分别承担稳定筛查与上下文说明。",
+    "example": "订单系统调整空值处理后，把工具指出的潜在异常分配给对应模块维护者，逐条补充测试，并标注哪些提醒属于误报。",
+    "caution": "使用外部模型前核对允许发送的代码范围，排除凭据与敏感信息。最终合并应由维护者负责。",
+    "en": "A code review tool pairing deterministic checks with model-generated comments.",
+    "bodyEn": "Alibaba’s Open Code Review reads Git changes and combines repeatable checks with contextual analysis from a configurable model. Comments point to affected lines.",
+    "exampleEn": "After a change to null handling, assign potential errors to module owners. Add regression tests and track false positives.",
+    "cautionEn": "Check which code can reach external services. Exclude secrets and leave merge decisions to maintainers."
+  },
+  "openhackai/OpenHack": {
+    "category": "tool",
+    "intro": "面向授权安全评估工作的开源项目框架。",
+    "body": "OpenHack 将自身定位为安全测试工作框架。对于评估负责人，选型时更值得关注的是能否满足组织对范围管理、数据保护和结果审计的要求。公开仓库的关注度无法说明审计质量。",
+    "example": "在评估采购方案时，用已有的模拟报告讨论审批角色、结果留存期限和修复责任人，将缺少证明的项目列入待核验清单。",
+    "caution": "任何评估都需要取得明确授权并遵守约定范围。避免在公开渠道分享敏感发现、内部资产或访问凭据。",
+    "en": "An open-source framework for authorized security assessment work.",
+    "bodyEn": "OpenHack describes itself as a security assessment framework. Organizations considering it should evaluate how it fits their authorization, data handling and reporting requirements.",
+    "exampleEn": "Use a simulated report to discuss approval roles, retention periods and remediation ownership. Record missing evidence for review.",
+    "cautionEn": "Require explicit authorization and respect agreed boundaries. Keep sensitive findings and credentials private."
+  },
+  "MengTo/Skills": {
+    "category": "media",
+    "intro": "把网页、游戏和短片中的设计经验整理成智能体技能。",
+    "body": "设计师 Meng To 把多个创作项目拆解为可供编程助手参考的工作说明。示例覆盖三维交互、场景构图和界面反馈，读者可以从成品效果追溯到对应的设计思路。",
+    "example": "为原创科研展览页设计一台跟随鼠标转动的虚拟望远镜，参考交互分层方法，再给触屏设备设计等价的点按操作。",
+    "caution": "复用技术说明时要分别核对图片、模型、字体和音乐的授权。复杂效果需在低性能设备上另行验收。",
+    "en": "Meng To’s design skills for building interactive pages, games and films.",
+    "bodyEn": "Meng To turns work on websites, games and short films into instructions for coding assistants. Examples connect scene composition, 3D interaction and interface feedback to implementation choices.",
+    "exampleEn": "Design an original astronomy exhibit with a telescope that responds to pointer movement. Provide equivalent touch controls.",
+    "cautionEn": "Check permissions for images, models, fonts and music separately. Test complex effects on lower-powered devices."
+  },
+  "1jehuang/jcode": {
+    "category": "dev",
+    "intro": "通过共享后台进程并行管理多个编程智能体。",
+    "body": "jcode 以 Rust 实现，面向同时运行多个编程任务的开发者。多个助手可以通过一个共享后台进程工作，适合把彼此独立的任务分开推进，最后由维护者统一复核。",
+    "example": "改版前让一个助手核对接口文档，另一个补足组件测试，第三个整理迁移说明。约定各自负责的文件后再集中检查差异。",
+    "caution": "并行任务可能争用文件或重复调用付费模型。应预先划分可写范围，确认预算，并在合并后运行整体验证。",
+    "en": "A Rust coding-agent environment for parallel tasks with a shared background process.",
+    "bodyEn": "This Rust project lets multiple coding agents share a background process. Teams can split independent tasks across agents and review the combined changes afterward.",
+    "exampleEn": "Assign API documentation, component tests and migration notes to separate assistants. Give each one a distinct set of files.",
+    "cautionEn": "Parallel tasks can compete for files and model budgets. Run integration checks after merging."
+  },
+  "twbs/bootstrap": {
+    "category": "dev",
+    "intro": "用栅格、样式工具和交互组件快速搭建响应式网站。",
+    "body": "Bootstrap 提供面向移动端优先设计的 HTML、CSS 和 JavaScript 组件。栅格负责不同屏幕的布局，现成的导航、表单与弹窗则减少重复实现常见交互的工作量。",
+    "example": "为会议活动制作报名页。桌面端并排展示议程和表单，手机端改为上下排列，测试键盘是否能按顺序完成报名。",
+    "caution": "组件默认样式仍需配合品牌和内容调整。确认无障碍标签、颜色对比度和不同版本的脚本兼容性。",
+    "en": "A mobile-first framework for responsive interfaces and reusable web components.",
+    "bodyEn": "Bootstrap combines a responsive grid with ready-made navigation, forms and dialogs. Its HTML, CSS and JavaScript components help teams reuse familiar interactions across screen sizes.",
+    "exampleEn": "Build a conference registration page with a side-by-side schedule and form on desktop. Stack them on mobile and verify keyboard navigation.",
+    "cautionEn": "Check labels, color contrast and script compatibility after adapting the defaults to your visual design."
+  },
+  "nextlevelbuilder/ui-ux-pro-max-skill": {
+    "category": "dev",
+    "intro": "给设计和编程助手提供界面样式与交互选择参考。",
+    "body": "UI UX Pro Max 把跨平台界面设计知识整理成助手可以使用的技能。设计者可围绕产品类型讨论配色、字体层级、布局和组件状态，再把选择落实到具体框架。",
+    "example": "为深色资讯站制定统一的标题、标签和图表规范，让助手生成两个密度不同的列表方案，再邀请读者比较查找项目所需的时间。",
+    "caution": "风格建议不能替代真实用户测试。特别要复查小屏文字、键盘操作、屏幕阅读器和色觉差异。",
+    "en": "A cross-platform UI design skill for choosing visual styles and interactions.",
+    "bodyEn": "UI UX Pro Max packages design guidance for assistants working across platforms. Teams can explore typography, color, layout and component states before implementing a particular framework.",
+    "exampleEn": "Generate two layouts for a dark news dashboard. Measure how long readers take to locate a project in each.",
+    "cautionEn": "Validate suggestions with users. Test small screens, keyboard access, screen readers and color perception."
+  },
+  "fastrepl/anarlog": {
+    "category": "tool",
+    "intro": "无需会议机器人入会的本地优先 AI 会议笔记。",
+    "body": "anarlog 可以从设备音频生成转写，把笔记保存在本地 SQLite 数据库中。它提供本机转写选项，也允许用户配置模型服务，适合需要管理会议资料流向的团队。",
+    "example": "在得到参与者同意后，整理一次产品评审会的关键决定。把行动项按负责人分组，请每个人确认对应原话和截止日期。",
+    "caution": "会议录音需符合参与者同意和适用法律。若配置远程模型，需单独核查哪些录音或转写文本会发送出去。",
+    "en": "A local-first AI meeting notepad with device audio capture and SQLite storage.",
+    "bodyEn": "Anarlog can transcribe device audio locally and stores notes in SQLite. It also offers configurable model services, making data flow an important setup choice.",
+    "exampleEn": "With everyone’s consent, summarize a product review and group action items by owner. Ask each person to verify the wording and deadline.",
+    "cautionEn": "Follow recording consent requirements. Check what leaves the device when you configure a remote model."
+  },
+  "earendil-works/pi": {
+    "category": "agent",
+    "intro": "把模型接口、智能体循环与终端交互组合成可扩展工具。",
+    "body": "Pi 提供统一的大模型调用接口、终端界面与编程助手，可以通过扩展、技能和提示模板修改工作方式。除了交互使用，还能用结构化输出把任务接入已有程序。",
+    "example": "为开源社区建立发布说明助手。读取维护者批准的改动清单，按修复、新增和兼容性变化分类，再将结构化结果交给网站渲染。",
+    "caution": "项目默认保持轻量，复杂的多智能体或计划功能需另行核对扩展。第三方包和外部模型应按最小权限配置。",
+    "en": "An extensible TypeScript toolkit for terminal agents and model-driven applications.",
+    "bodyEn": "Pi combines a model interface, terminal UI and coding assistant with extensions, skills and templates. Structured output lets developers connect agent work to other programs.",
+    "exampleEn": "Classify approved project changes into fixes, features and compatibility notes. Pass the structured result to a release page.",
+    "cautionEn": "Check extension requirements for complex workflows. Limit third-party package permissions and external model access."
+  },
+  "Jakubantalik/transitions.dev": {
+    "category": "media",
+    "intro": "通过可交互示例挑选可复用的 CSS 过渡动画。",
+    "body": "Transitions.dev 把卡片展开、数字翻转、下拉菜单和通知徽标等交互拆成单个演示。每个示例都附上对应的样式片段，适合对照运动节奏和反馈方式。",
+    "example": "为排行榜设计数字更新效果，先比较轻微淡入和翻转两种方案，再观察连续刷新时读者能否稳定读出数值。",
+    "caution": "动效应服务于状态变化。为偏好减少动态效果的用户保留静态反馈，避免动画拖慢密集列表。",
+    "en": "An interactive gallery of reusable CSS transitions for interface states.",
+    "bodyEn": "Transitions.dev demonstrates interactions such as card expansion, number changes and menu animation. Its examples include portable CSS snippets for studying timing and feedback.",
+    "exampleEn": "Compare a fade and a digit flip for ranking updates. Check whether readers can still follow the numbers during frequent refreshes.",
+    "cautionEn": "Provide static feedback for reduced-motion preferences. Measure the effect of animations on dense lists."
+  },
+  "vitejs/vite": {
+    "category": "dev",
+    "intro": "为前端项目提供开发服务器、热更新和生产构建工具。",
+    "body": "Vite 将本地开发与发布构建放在同一套项目配置中。开发时可快速查看组件和样式修改，交付时则生成适合部署的静态资源，并通过插件适配不同前端框架。",
+    "example": "开发 AI 新闻页时，在本地测试多种卡片尺寸与暗色主题。发布前运行生产构建，核对图片路径、资源体积和子目录访问。",
+    "caution": "开发服务器不能代替生产托管。构建时注入浏览器代码的配置可被访问者看到，私密凭据应留在服务端。",
+    "en": "Frontend tooling for local development, hot updates and production builds.",
+    "bodyEn": "Vite combines development and release builds in one configuration. Developers can preview component changes quickly and adapt the build to different frameworks with plugins.",
+    "exampleEn": "Test news cards at several widths locally. Run the production build to verify asset sizes and image paths under a subdirectory.",
+    "cautionEn": "Use production hosting for releases. Keep secrets out of configuration bundled into client code."
+  },
+  "Leonxlnx/cinetic": {
+    "category": "media",
+    "intro": "让编程助手把产品发布稿制作成可继续修改的动态短片。",
+    "body": "Cinetic Studio 以代码组织镜头和运动设计，帮助助手从简报出发编写脚本、安排画面节奏、配合音乐剪辑并检查导出。保留工程代码后，更新镜头或字幕无需从头开始。",
+    "example": "把一次网站发布拆成首页、榜单和详情三个镜头，制作 30 秒演示。下次升级时替换对应画面与字幕，保留其余镜头和节奏。",
+    "caution": "发布前核对音乐、字体、图片与品牌素材的使用权，并检查演示内容是否与真实产品一致。",
+    "en": "A code-based motion design skill for editable product launch films.",
+    "bodyEn": "Cinetic Studio helps agents script scenes, animate artwork, edit to music and review exports. The editable project lets teams replace individual shots or subtitles later.",
+    "exampleEn": "Cut a 30-second demo around a homepage, a chart and a project page. Replace only the changed shot for the next release.",
+    "cautionEn": "Verify rights to audio, fonts, images and branding. Check the demonstration against the shipping product."
+  },
+  "hacksider/Deep-Live-Cam": {
+    "category": "media",
+    "intro": "展示实时人脸替换与合成媒体处理的视觉项目。",
+    "body": "Deep-Live-Cam 的主题是通过图像合成改变视频中的面部呈现。除了观察视觉效果，这类项目也可用于讨论合成媒体的授权、显著标识和来源记录。",
+    "example": "在媒体素养课堂展示经所有参与者书面许可并清晰标注的示例，对照原始素材与合成片段，讨论仅凭画面判断身份的局限。",
+    "caution": "仅使用有权处理的素材，显著标注合成内容。严禁冒充他人、实施欺诈或制作未经同意的私密影像。",
+    "en": "A real-time face replacement project for studying synthetic media.",
+    "bodyEn": "Deep-Live-Cam concerns synthetic changes to facial appearance in video. It provides a starting point for discussing media consent, disclosure and provenance.",
+    "exampleEn": "In a media literacy class, compare a clearly labeled synthetic clip with its original using material approved by everyone depicted.",
+    "cautionEn": "Use authorized material and disclose synthetic edits. Avoid impersonation, fraud and nonconsensual intimate imagery."
+  }
+};

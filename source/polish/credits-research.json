@@ -1,0 +1,112 @@
+{
+  "102": {
+    "author": [
+      "Shekoofeh Azizi",
+      "Joelle Barral"
+    ],
+    "published": "2026-12-01",
+    "evidence": "Google 发布页标题下署名 Shekoofeh Azizi、Joelle Barral，原文日为 12 月 1 日。"
+  },
+  "103": {
+    "author": "Anoushka Mazumdar",
+    "others": true,
+    "published": "2026-12-01",
+    "evidence": "DeepMind 科学栏目 12 月 1 日，四人联合署名，首位为 Anoushka Mazumdar。"
+  },
+  "104": {
+    "author": "Ayush Gupta",
+    "others": true,
+    "published": "2026-11-30",
+    "evidence": "微软研究院 11 月 30 日文章页首列八名作者，首位为 Ayush Gupta。"
+  },
+  "106": {
+    "author": "Robert Brunck",
+    "others": true,
+    "published": "2026-11-25",
+    "evidence": "DeepMind 科学栏目原文明确标注 11 月 25 日，十人署名，首位为 Robert Brunck。"
+  },
+  "107": {
+    "author": "Sergey Shirobokov",
+    "others": true,
+    "published": "2026-11-23",
+    "evidence": "DeepMind 原文 11 月 23 日，Sergey Shirobokov、Ben Jaderberg、Ryan Babbush 联合署名。"
+  },
+  "108": {
+    "author": "Koray Kavukcuoglu",
+    "published": "2026-11-18",
+    "updated": "2026-11-23",
+    "evidence": "Google 原文页首日期为 11 月 18 日，署名 Koray Kavukcuoglu。正文记录 11 月 23 日更新。"
+  },
+  "109": {
+    "author": [
+      "Bo Li",
+      "Evan Crew"
+    ],
+    "published": "2026-12-02",
+    "evidence": "Google 原文标题下列 12 月 2 日和两位作者，代表 Gemini Audio 团队发布。"
+  },
+  "110": {
+    "author": [
+      "Diego Rivas",
+      "Pavan Kumar"
+    ],
+    "published": "2026-11-18",
+    "evidence": "Google 发布页 11 月 18 日，Diego Rivas 和 Pavan Kumar 联合署名。"
+  },
+  "113": {
+    "author": "Dimitris Papailiopoulos",
+    "published": "2026-11-10",
+    "evidence": "微软研究院原文日期及单人署名。"
+  },
+  "115": {
+    "author": "Somya Chatterjee",
+    "others": true,
+    "published": "2026-10-30",
+    "evidence": "微软研究院 10 月 30 日文章列十人署名，首位为 Somya Chatterjee。"
+  },
+  "123": {
+    "author": "Lex Fridman",
+    "published": "2026-02-11",
+    "evidence": "第 491 期节目页底部的发表记录标明 2 月 11 日和 Lex Fridman。UTC 时间已跨至次日。"
+  },
+  "124": {
+    "author": "Lex Fridman Team",
+    "published": "2026-01-31",
+    "evidence": "第 490 期节目页底部的发表记录标明 1 月 31 日和 Lex Fridman Team。UTC 时间已跨至次月。"
+  },
+  "090": {
+    "author": "GPS (@madebygps)",
+    "published": "2026-12-09",
+    "evidence": "GitHub 博客标题下署名 GPS（@madebygps），日期为 12 月 9 日。Char Stiles 是嘉宾，Cassidy Williams 参与访谈。"
+  },
+  "092": {
+    "author": [
+      "Bea Alessio",
+      "Nicole Segaran"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-09",
+    "evidence": "Google 原文标题下列两人署名和 12 月 8 日，正文开头另标 12 月 9 日更新。"
+  },
+  "093": {
+    "author": "Koray Kavukcuoglu",
+    "published": "2026-12-18",
+    "updated": "2026-12-23",
+    "evidence": "Google 原文页头署名及 12 月 18 日日期。编者注记载 12 月 23 日更新 Fairwind 账户可用范围。"
+  },
+  "095": {
+    "author": "Ming-Yu Liu",
+    "published": "2026-12-07",
+    "evidence": "NVIDIA 博客页首日期及 by 作者栏。"
+  },
+  "098": {
+    "author": "Brian Caulfield",
+    "published": "2026-12-03",
+    "evidence": "NVIDIA 报道署名 Brian Caulfield，12 月 3 日刊发。Troy 和 Barkley 为台上发言人。"
+  },
+  "099": {
+    "author": "Matthew Leib",
+    "published": "2026-12-03",
+    "evidence": "NVIDIA 报道页首日期与署名，Sam Stanwyck 是发言人。"
+  }
+}

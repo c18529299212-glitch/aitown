@@ -1,0 +1,75 @@
+{
+  "number": "18",
+  "source": "xixihhhh/hotclip",
+  "date": "2026-12-27T10:36:24Z",
+  "links": [
+    [
+      "仓库及许可",
+      "Repository and license",
+      "https://github.com/xixihhhh/hotclip"
+    ],
+    [
+      "0.40.0 审片",
+      "0.40.0 reviews",
+      "https://github.com/xixihhhh/hotclip/releases/tag/v0.40.0"
+    ],
+    [
+      "0.41.0 校字幕",
+      "0.41.0 captions",
+      "https://github.com/xixihhhh/hotclip/releases/tag/v0.41.0"
+    ],
+    [
+      "0.41.1 媒体工具",
+      "0.41.1 media tools",
+      "https://github.com/xixihhhh/hotclip/releases/tag/v0.41.1"
+    ]
+  ],
+  "zh": {
+    "title": "HotClip 改字幕可锁定剪点，同名换片要重审",
+    "summary": "车型名拼错时，剪辑师可以沿用原选段。导出的新版仍要重新审片，即使文件名没变。",
+    "credit": "xixihhhh/hotclip，2026 年 12 月 27 日的 0.40.0、0.41.0 和 0.41.1。",
+    "alt": "剪辑台旋钮后方是分层的字幕与视频轨道。",
+    "sections": [
+      [
+        "一条审批对应哪段画面",
+        "HotClip 可把长视频剪成短片。0.40.0 为每次交付编号，把审批绑定到实际视频摘要、字幕和剪辑修订。同名文件换了内容，或者缺片无法核验，旧批注只留在历史记录中。"
+      ],
+      [
+        "只改字的路径",
+        "0.41.0 增加四套内置配方。要保留剪点，可在字幕设置选仅校字幕，提供原 clips.json 和修正后的 SRT 或带时间的 JSON。流程跳过重新转写和选段，输出新审片包。若旧记录缺少内部跳剪，先补精确片段。"
+      ],
+      [
+        "导出失败先查什么",
+        "0.41.1 让 CLI 和 MCP 分别检查内置 FFmpeg 与 ffprobe，缺失或不可执行时再逐个查系统路径。禁用安装脚本的环境要检查字幕滤镜和探测工具是否可用。代码采用 AGPL-3.0，云处理另查素材授权。"
+      ],
+      [
+        "剪辑师演练 · 未实测",
+        "在自有素材副本中改一处车号，用新旧审片包对照抬升、放下和中途跳剪的帧号。再检查字幕是否遮住货叉、修订编号是否变化。画面和字幕都通过后，由审片人给新版本单独结论。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "HotClip keeps cuts during caption fixes and ties reviews to the actual video",
+    "summary": "Editors can fix a model name without selecting clips again. A new export still needs review even when the filename stays the same.",
+    "credit": "xixihhhh/hotclip, releases 0.40.0, 0.41.0 and 0.41.1 on December 27, 2026.",
+    "alt": "A jog wheel sits in front of separate caption and video tracks.",
+    "sections": [
+      [
+        "Which video was approved?",
+        "HotClip cuts long footage into shorter clips. Version 0.40.0 identifies each delivery and ties approval to its video fingerprint and caption and edit revisions. Replacing a file under the same name or losing the file leaves prior comments in history only."
+      ],
+      [
+        "Change just the words",
+        "Version 0.41.0 adds four presets. Select captions-only correction and provide the original clips.json with corrected SRT or timed JSON. The export skips transcription and clip selection and creates a fresh review package. Supply precise cuts if older records lack internal jumps."
+      ],
+      [
+        "If export fails",
+        "In 0.41.1 both CLI and MCP check bundled FFmpeg and ffprobe independently and fall back to the system path for each unavailable executable. Check subtitle filters and the probe tool when install scripts are disabled. The code uses AGPL-3.0. Clear upload rights separately for cloud processing."
+      ],
+      [
+        "Editor trial · Untested",
+        "Correct a vehicle ID on a copy of owned footage. Compare lift, set-down and jump-cut frame numbers across review packages. Check subtitle overlap with the forks and verify the new revision ID. Ask the reviewer to assess the new export separately."
+      ]
+    ]
+  }
+}

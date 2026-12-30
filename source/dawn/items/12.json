@@ -1,0 +1,70 @@
+{
+  "number": "12",
+  "source": "Perplexity",
+  "date": "2026-12",
+  "links": [
+    [
+      "开发者变更记录",
+      "Developer changelog",
+      "https://docs.perplexity.ai/docs/resources/changelog.md"
+    ],
+    [
+      "模型与费率",
+      "Models and rates",
+      "https://docs.perplexity.ai/docs/orchestrator/models"
+    ],
+    [
+      "Anthropic 退役表",
+      "Anthropic retirements",
+      "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    ]
+  ],
+  "zh": {
+    "title": "Perplexity 的 DeepSeek 短名称仍连旧版，1 月 15 日前需改配置",
+    "summary": "Orchestrator API 里的短名称仍指向 1017。要用 1214，必须写全模型 ID。相同词元费率掩盖了上下文长度差异。",
+    "credit": "Perplexity 2026 年 12 月变更记录，按月标注。Aitown 12 月 28 日核对型号表。",
+    "alt": "蓝色跳线接入网络机柜，旁边留有空接口。",
+    "sections": [
+      [
+        "先找完整字符串",
+        "在配置和回退列表里查 perplexity/deepseek-v4.1-flash。它选中 1017，计划 2027 年 1 月 15 日退出 Orchestrator API。官方建议此前切换至 perplexity/deepseek-v4.1-flash-1214。桌面与命令行编程优惠没有改写这张时间表。"
+      ],
+      [
+        "相同费率下的差别",
+        "日志记载，12 月 23 日起 1214 上下文从 262,144 增至 1,048,576 词元，短名称仍是 262,144。两者每百万输入、输出和缓存输入的美元费率分别为 0.30、1.20 和 0.006。实际送入更多材料仍会增加费用。"
+      ],
+      [
+        "按平台拆分截止日",
+        "Perplexity 的 Agent 与 Orchestrator 两个 API 定于 1 月 22 日移除 Claude Opus 4.5 和 Sonnet 4.5。Anthropic 直连的 Sonnet 4.5 已于 11 月 30 日退役。2 月 10 日还有 Orchestrator 的 openai/gpt-image-2 下线。"
+      ],
+      [
+        "编辑检查 · 未实测",
+        "列出供应商、端点、主模型与回退模型。拿一组脱敏报价，预先标好币种和金额，比较结构化字段缺失率、数字错误及错误码。先保证相同短输入能通过，再测长附件是否截断。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Perplexity’s short DeepSeek ID still routes to the version retiring January 15",
+    "summary": "The short Orchestrator API name selects 1017. Use the full ID for 1214. The checkpoints have equal token rates but different context windows.",
+    "credit": "Perplexity changelog, dated December 2026 by month. Model list checked December 28.",
+    "alt": "A blue patch cable beside an open network port.",
+    "sections": [
+      [
+        "Search for the full string",
+        "Look in defaults and fallbacks for perplexity/deepseek-v4.1-flash. It serves 1017, due to leave the Orchestrator API January 15, 2027. Perplexity recommends switching beforehand to perplexity/deepseek-v4.1-flash-1214. Desktop and CLI promotions do not revise the API schedule."
+      ],
+      [
+        "What changes at the same rates",
+        "On December 23 the 1214 context window grew from 262,144 to 1,048,576 tokens. The short ID retains 262,144. Both list USD 0.30 per million input tokens, 1.20 for output and 0.006 for cached input. Sending more material can still raise the bill."
+      ],
+      [
+        "Separate platform calendars",
+        "Perplexity lists January 22 for Claude Opus 4.5 and Sonnet 4.5 on both Agent and Orchestrator APIs. Direct Sonnet 4.5 access on Anthropic retired November 30. Orchestrator also retires openai/gpt-image-2 on February 10."
+      ],
+      [
+        "Aitown check · Untested",
+        "List the provider, endpoint, primary ID and fallback. Label currencies and amounts in redacted quotes. Compare omissions, numeric errors and response codes on identical short inputs before checking long attachments for truncation."
+      ]
+    ]
+  }
+}

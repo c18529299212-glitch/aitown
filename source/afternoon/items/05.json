@@ -1,0 +1,65 @@
+{
+  "number": "05",
+  "source": "Volcengine Ark",
+  "date": "2026-12-24",
+  "links": [
+    [
+      "下线时间表",
+      "Retirement timetable",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/app-lab-bot-api-deprecation"
+    ],
+    [
+      "Managed Agents 迁移指南",
+      "Managed Agents migration",
+      "https://console.volcengine.com/ark/region%3Acn-beijing/docs/migrate-from-bot-api"
+    ]
+  ],
+  "zh": {
+    "title": "火山方舟年底停止编辑旧应用，Bot API 明年 2 月停服",
+    "summary": "旧机器人能回答问题的时间，比团队能修改它的时间长近两个月。需要在年后更改知识库或工具的团队，应先清点现有配置。",
+    "credit": "火山方舟 · 2026 年 12 月 24 日通知，26 日更新，时间均为北京时间",
+    "alt": "一只圆形桌面音箱放在新底座上，旁边留下空底座。",
+    "sections": [
+      [
+        "两个时间点分别停什么",
+        "2026 年 12 月 31 日 10:00，应用实验室将禁止创建、编辑，创建和更新接口也会停用。指南已注明控制台不再提供新建零代码应用的入口。已发布应用仍可调用，直到 2027 年 2 月 24 日 10:00 应用实验室和 Bot API 一并停服。"
+      ],
+      [
+        "哪些配置要重新做",
+        "已有的 NoCode 应用可从“我的应用”一次选一个迁往 Managed Agents。先核对快速开始页面生成的配置，再确认 Agent、运行环境和测试会话。ProCode 走手工重建路径。联网等插件需要另行启用，并检查检索来源和引用展示。"
+      ],
+      [
+        "会话建好后还有一段路",
+        "迁移不会代发测试问题，业务端也不会自动改用新接口。把每个旧机器人的调用方、会话标识和响应解析方式列出来，逐项核对替代路径。否则控制台演示能答，订单系统仍会请求旧地址。"
+      ],
+      [
+        "编辑演练 · 售后问答，未实测",
+        "用虚构货号问交付条款，再加入一笔测试账号无权查看的订单。逐题比较答案、引用、权限、延迟和费用。只要出现越权信息或无依据的交期，就转人工查询，记录失败步骤再复核。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Ark freezes app edits in December and retires the Bot API in February",
+    "summary": "A published bot can keep answering for nearly two months after editing closes. Teams expecting changes to tools or knowledge sources should inventory their configuration first.",
+    "credit": "Volcengine Ark · Announced December 24 and updated December 26, 2026. All times are Beijing time.",
+    "alt": "A round speaker rests on a new dock beside an empty cradle.",
+    "sections": [
+      [
+        "Two dates for different operations",
+        "At 10:00 on December 31, 2026, Ark will disable creation and editing, including the create and update endpoints. Its guide already lists the new no-code entry as unavailable. Published bots remain callable until 10:00 on February 24, 2027, when both App Lab and the Bot API close."
+      ],
+      [
+        "What has to be rebuilt",
+        "The My Apps migration flow handles one existing NoCode app at a time. Review the generated settings before confirming the agent, environment and test session. ProCode apps require manual reconstruction. Re-enable tools such as web retrieval separately and verify source and citation settings."
+      ],
+      [
+        "Why a console test is insufficient",
+        "Migration sends no test question and leaves callers on the old API. List each bot’s clients, session identifiers and response parsers. A working console demo can coexist with an order system that still calls the retired service."
+      ],
+      [
+        "Service desk rehearsal · Untested",
+        "Ask about delivery terms for a fictional item, then include an order outside the test account’s scope. Compare answers, citations, access decisions, latency and charges. Route unsupported dates or inappropriate disclosures to a human and record the failing step."
+      ]
+    ]
+  }
+}

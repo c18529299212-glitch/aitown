@@ -1,0 +1,88 @@
+{
+  "number": "01",
+  "source": "Tibo Sottiaux",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "Sottiaux 原预告",
+      "Sottiaux’s forecast",
+      "https://x.com/thsottiaux/status/2136995950824673692"
+    ],
+    [
+      "自动与保存型重置",
+      "Automatic and banked resets",
+      "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
+    ],
+    [
+      "第三轮启动原帖",
+      "Round three launch post",
+      "https://x.com/thsottiaux/status/2137338978378641753"
+    ],
+    [
+      "第四轮预告原帖",
+      "Round four announcement",
+      "https://x.com/thsottiaux/status/2137685978311720999"
+    ],
+    [
+      "第五轮预告原帖",
+      "Round five announcement",
+      "https://x.com/thsottiaux/status/2137714741552595054"
+    ]
+  ],
+  "zh": {
+    "title": "Codex 节日重置：第三轮已启动，第四轮到账待确认，另有第五轮预告",
+    "summary": "第三轮已启动，到账待确认。第四轮的美西 12 月 28 日 16:00 目标已过，未见官方到账确认。第五轮仅预告美西 12 月 29 日，时刻和覆盖范围待定。",
+    "credit": "原帖：Tibo Sottiaux，2026 年 12 月 27 日 09:21（北京时间）。本站最近核对：2026 年 12 月 29 日 13:50（北京时间）。",
+    "alt": "电脑旁的沙漏已接近漏完。",
+    "sections": [
+      [
+        "第三轮 · 已启动，到账待确认",
+        "Tibo 称美西 12 月 27 日 16:00（北京时间 12 月 28 日 08:00）已启动操作，预计 10 至 15 分钟可见变化。原帖未确认完成，也未列明适用套餐、地区或额度窗口。Retro 的完成标记回链同一启动帖，另一追踪记录待验证且挂接了第二轮原帖。"
+      ],
+      [
+        "第四轮 · 预告目标已过",
+        "Tibo 预告美西 12 月 28 日 16:00 前再重置，即北京时间 12 月 29 日 08:00 前。未见官方到账证据。SI Resets 标记 23:25 UTC 为暂定，codex-reset.com 记载 23:32:02 UTC，但来源栏为空、验证仍待完成。两者时间指 12 月 28 日 UTC。"
+      ],
+      [
+        "第五轮 · 预告美西 12 月 29 日",
+        "按前帖的美西时区理解，回复中的“明天”指 12 月 29 日。回复未重申时区，未公布时刻、覆盖范围或启动结果。"
+      ],
+      [
+        "历史页能回答什么",
+        "OpenAI 说明，自动重置会直接作用于选定账号的指定额度，不会存成一次待领取的机会。重置历史记录保存型重置的领取和使用，不能用来确认这轮自动重置。常规刷新另有时间表。"
+      ],
+      [
+        "编辑建议 · 未实测",
+        "用同一个账号和工作区打开桌面端用量与账单，对照前后两次记录，分别抄下五小时、每周剩余比例和下次刷新时间。保留观察时刻。若只有一张截图，就只能说明当时的余额。无需消耗保存型重置来验证。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Codex holiday resets: Round three started, round four unconfirmed, round five announced",
+    "summary": "Round three started and completion remains unconfirmed. The 4 p.m. Pacific target on December 28 for round four has passed without official confirmation. Round five was announced for December 29 Pacific time, with the hour and coverage still unspecified.",
+    "credit": "Original post by Tibo Sottiaux: December 27, 2026 at 01:21 UTC. Aitown last checked: December 29, 2026 at 05:50 UTC.",
+    "alt": "An hourglass runs low beside a computer.",
+    "sections": [
+      [
+        "Round three · Started, completion unconfirmed",
+        "Tibo said the reset was triggered at 4 p.m. Pacific on December 27 and expected visible changes within 10 to 15 minutes. The post gives no confirmation of completion or detail on plans, regions or limit windows. Retro links its completed label to that same launch post. Another tracker links to the round-two post and marks its observation pending verification."
+      ],
+      [
+        "Round four · Target passed",
+        "Tibo signaled another reset by 4 p.m. Pacific on December 28. There is no official confirmation of completion. For December 28 UTC, SI Resets lists 23:25 as provisional and codex-reset.com lists 23:32:02 with no observation sources and verification pending."
+      ],
+      [
+        "Round five · Announced for December 29 Pacific time",
+        "Using the Pacific time zone from the previous post, “tomorrow” in the reply means December 29. The reply omits the time zone, hour and coverage and gives no launch confirmation."
+      ],
+      [
+        "What history records",
+        "An automatic reset applies directly to selected limits on eligible accounts. It creates no banked reset to redeem. History tracks banked resets received and spent, so it cannot settle this question. Scheduled refreshes run separately."
+      ],
+      [
+        "Aitown check · Untested",
+        "Open Usage & billing on desktop in the same account and workspace. Compare timestamped readings for the five-hour and weekly balances and their next refresh times. One screenshot only shows a balance at that moment. Keep any banked reset for when you need it."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "number": "03",
+  "source": "Moonshot AI",
+  "date": "2026-12-27T08:06:04Z",
+  "links": [
+    [
+      "桌面 1.8.1",
+      "Desktop 1.8.1",
+      "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.8.1"
+    ],
+    [
+      "命令行 2.11.1",
+      "CLI 2.11.1",
+      "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.1"
+    ],
+    [
+      "合并请求 7334",
+      "Pull request 7334",
+      "https://github.com/MoonshotAI/kimi-code/pull/7334"
+    ],
+    [
+      "项目与许可",
+      "Repository and license",
+      "https://github.com/MoonshotAI/kimi-code"
+    ]
+  ],
+  "zh": {
+    "title": "Kimi Code 切换模型后，主动分派子任务的提示也会变",
+    "summary": "桌面 1.8.1 和 CLI 2.11.1 会根据所选模型，决定是否提醒它避免主动分派子任务。同一会话里，下一次请求就会重新判断。",
+    "credit": "Moonshot AI，2026 年 12 月 27 日，CLI 08:00、桌面 08:06 UTC。合并请求由 RealKai42 提交。",
+    "alt": "电路板上的拨杆和分岔的线路。",
+    "sections": [
+      [
+        "简短的更新说明指向哪里",
+        "两个版本都把提示优化链接到同一份合并请求 7334。它改了两处文字，一处在默认系统提示中，另一处在 Agent 工具的说明里。原先普遍附带的主动调用限制改为按需加入。"
+      ],
+      [
+        "哪些请求会加回提示",
+        "实际请求的模型名称精确匹配 k3.1-pro 或 k3.1-pro-highspeed 时，两处限制会加回。中途改用 k3.2-flash，下一次请求按新名称处理。自定义模板如果没有预留插入位置，出现的提示可能不同。"
+      ],
+      [
+        "团队规则仍需写清",
+        "维护者检查的是发往模型的请求。工具参数、权限及执行逻辑没有随文字一起改变。团队如要求报价只读、最终合并仅限一人，应在项目里明确约束。MIT 许可覆盖仓库代码，模型服务用量另计。"
+      ],
+      [
+        "编辑试验 · 未实测",
+        "给两个模型相同的虚构订单，预埋一条重复行和一处币种错误。要求只交行号与原因，对照答案统计漏报、重复检查、子任务数和用量。再在同一会话中切换一次，单独记录上下文影响。分工次数无法单独说明效率。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Kimi Code changes its delegation instructions when you switch models",
+    "summary": "Desktop 1.8.1 and CLI 2.11.1 now decide on each request whether to discourage the model from delegating work unprompted.",
+    "credit": "Moonshot AI, December 27, 2026. CLI at 08:00 UTC and desktop at 08:06. Pull request by RealKai42.",
+    "alt": "A metal toggle above branching circuit traces.",
+    "sections": [
+      [
+        "Behind a short release note",
+        "Both patches point to pull request 7334. The change removes a blanket caution about proactive delegation from the default system prompt and the Agent tool description, then restores it selectively."
+      ],
+      [
+        "Which requests get the caution",
+        "The two passages return for exact model names k3.1-pro and k3.1-pro-highspeed. Switch to k3.2-flash mid-session and the next request uses the new name. Custom templates that lack the insertion point may behave differently."
+      ],
+      [
+        "Keep team rules explicit",
+        "The maintainers checked what reaches the model. Tool arguments, permissions and execution logic stay the same. Spell out read-only work and who can merge results. The MIT license covers the repository code. Model usage has separate terms."
+      ],
+      [
+        "Aitown trial · Untested",
+        "Give both models the same mock orders with a duplicate row and a currency error. Request only row IDs and reasons. Score omissions, repeated checks, delegated tasks and usage against an answer key. Repeat with a mid-session switch to isolate context effects. Task counts alone say little about efficiency."
+      ]
+    ]
+  }
+}

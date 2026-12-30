@@ -1,0 +1,86 @@
+{
+  "zh": {
+    "title": "MinerU 识别跨页表格时，怎样处理压住数字的红章",
+    "summary": "MinerU 4.5.3 将印章图和表格文字分开处理，4.5.4 则压缩扫描件切图。核对单据时，合并后的表格和带章原页各有用途。",
+    "sections": [
+      [
+        "红章盖在了哪一行",
+        "一张报价表在第一页末尾盖章，第二页接着列零件。过去，印章图可能占掉单元格文字，甚至让表格在换页处断开。12 月 25 日发布的 4.5.3 调整了 Basic 和 Standard 两档的处理方式。识别表格时，能与底字区分的红色印迹会被淡化，系统另存印章原图和识别出的章文。"
+      ],
+      [
+        "一份结果读数，另一份查位置",
+        "对于原本能合并的跨页表，印章重叠不再打断合并。阅读版把两段表接起来，逐页结果保留印章位置和顺序。复核员可以从 Markdown 或 JSON 提取料号与金额，遇到异常再回到原页。长文档还要留意页数，文档库命令 mineru parse 默认请求 PDF 的前 10 页，整份导出需明确选择全部页。"
+      ],
+      [
+        "0.28 秒量的是切图",
+        "12 月 26 日的 4.5.4 统一改用有损 WebP 生成切图。维护者在用户提供的 36 页合成扫描件上测得，切图处理从 2.56 秒缩短到 0.28 秒，默认压缩包合计从 7.12 MB 减到 1.16 MB。测试未给出整份文档的识别提速或准确率。新版还会在 Doclib 目录监听恢复时补扫一次。"
+      ],
+      [
+        "编辑验收样例 · 未实测",
+        "给同一份两页模拟报价表做两版，让一枚红章分别压住第 10 行的小数点和表格边线。对照原件逐项检查料号、币种、数量和合计，特别记录第 10 行是否错读、次页首行是否遗漏或重复。放大核对细线与彩边，保留原文件。分离出章图无法证明印章真伪。"
+      ],
+      [
+        "商用和在线服务条件",
+        "项目采用附加条款的 Apache 2.0 许可。按许可原文，使用方与关联方合并月活超过 1 亿，或月总收入超过 2,000 万美元，继续商用前须另获商业许可。面向第三方提供在线服务时，还须在相关界面或公开文档中显著标明使用了 MinerU。"
+      ]
+    ],
+    "alt": "扫描灯带掠过一张压有红色圆章的表格，纸张边缘清晰可见。"
+  },
+  "en": {
+    "title": "How MinerU reads a stamped table across a page break",
+    "summary": "MinerU 4.5.3 separates a seal from the text underneath. Version 4.5.4 compresses scan crops. For document reviewers, the joined table and the stamped page answer different questions.",
+    "sections": [
+      [
+        "Which row did the seal cover?",
+        "A quote carries a stamp near the foot of page one. Its parts list continues on page two. A stamp image could displace cell text and interrupt that continuation. Version 4.5.3, released December 25, changes how Basic and Standard handle this. Where red ink can be distinguished from the text, MinerU fades it for table recognition and saves the original stamp crop and transcribed seal separately."
+      ],
+      [
+        "One view for values, one for location",
+        "A stamp no longer interrupts a table that would otherwise join across pages. The reading view connects the fragments. Page-level results preserve stamp position and order. A reviewer can extract part numbers and totals from Markdown or JSON, then revisit questionable rows. For longer files, the library command mineru parse requests the first 10 PDF pages by default. Select all pages for a full export."
+      ],
+      [
+        "What took 0.28 seconds",
+        "The December 26 release, 4.5.4, uses lossy WebP for crops. On 36 synthetic scanned pages supplied by a user, maintainers timed crop processing at 0.28 seconds, down from 2.56. The default archives totaled 1.16 MB, down from 7.12 MB. The test gives no end-to-end speedup or recognition accuracy. Doclib also rescans once when a directory watch recovers."
+      ],
+      [
+        "An untested check from the editors",
+        "Make two versions of a mock two-page quote. Stamp the decimal point in row 10 on one, and the table border on the other. Compare part numbers, currencies, quantities and totals with the originals. Count misreads in row 10 and any missing or repeated first row on page two. Magnify fine rules and color edges. Keep the originals, since an extracted seal cannot establish authenticity."
+      ],
+      [
+        "Commercial and service terms",
+        "MinerU adds conditions to Apache 2.0. Its license requires a separate commercial agreement before continuing commercial use if the user and affiliates together exceed 100 million monthly active users or US$20 million in monthly revenue. Third-party online services must prominently disclose their use of MinerU in the relevant interface or public documentation."
+      ]
+    ],
+    "alt": "A scanner light crosses the edge of a paper table marked with a round red seal."
+  },
+  "source": "OpenDataLab / MinerU",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "仓库与导出说明",
+      "Repository and export options",
+      "https://github.com/opendatalab/MinerU"
+    ],
+    [
+      "4.5.3 盖章续表",
+      "Stamped tables in 4.5.3",
+      "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.3-released"
+    ],
+    [
+      "4.5.4 切图测试",
+      "Crop timings in 4.5.4",
+      "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.4-released"
+    ],
+    [
+      "许可附加条件",
+      "Additional license terms",
+      "https://github.com/opendatalab/MinerU/blob/master/LICENSE.md"
+    ],
+    [
+      "GitHub 日榜",
+      "GitHub Trending",
+      "https://github.com/trending"
+    ]
+  ],
+  "audit": "已读仓库、两版发布说明及双语许可原文。GitHub 全语言日榜北京时间约 20:08 快照第 14，85,794 星，stars today 51，日榜回查相同。日期遵循发布页，未换算时区。切图测试由维护者提供，未复跑。"
+}

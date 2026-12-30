@@ -1,0 +1,65 @@
+{
+  "number": "20",
+  "source": "agentes-chat/agentes-chat",
+  "date": "2026-12-27T06:34:30Z",
+  "links": [
+    [
+      "仓库与自托管说明",
+      "Repository and hosting",
+      "https://github.com/agentes-chat/agentes-chat"
+    ],
+    [
+      "0.1.41 说明",
+      "0.1.41 release",
+      "https://github.com/agentes-chat/agentes-chat/releases/tag/v0.1.41"
+    ]
+  ],
+  "zh": {
+    "title": "agentes.chat 新助手默认私有，旧助手权限要另查",
+    "summary": "0.1.41 改变新助手的初始可见范围。自托管团队还需要核对重启后的消息显示和旧助手的访问名单。",
+    "credit": "agentes.chat，2026 年 12 月 27 日发布 0.1.41。",
+    "alt": "一台小型会议设备放在独立玻璃隔间内。",
+    "sections": [
+      [
+        "同一频道的两名助手",
+        "这个协作平台让团队与助手在频道和私信中工作。新版让创建者在建立助手时选择谁可以交谈，初始为私有。旧助手沿用原来设置。新建一个测试助手无法说明已有报价助手的权限已收紧。"
+      ],
+      [
+        "重启后怎么看消息",
+        "启动时优先恢复打开的会话。版本说明提到，过期缓存可能让新消息消失或被删消息重新出现，新版修复相关显示问题。核对时记下消息编号，比只看最新一行可靠。"
+      ],
+      [
+        "自托管注意事项",
+        "维护者建议自托管用户更新，并说明服务启动会自动执行数据库迁移。安排变更前应准备可以恢复的备份和隔离副本。仓库采用 AGPL-3.0-only，另查 NOTICE、署名及商标范围。"
+      ],
+      [
+        "编辑验收 · 未实测",
+        "在模拟报价频道放一新一旧两个助手，让所有者和未授权同事分别查看。列出四种组合的预期与实际可见范围，再核对重启前后消息编号。权限错误和缓存错误分栏，不在生产环境试迁移。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "New agentes.chat assistants start private. Existing access stays in place",
+    "summary": "Version 0.1.41 changes initial access for new assistants. Self-hosted teams should also check older access lists and messages after restart.",
+    "credit": "agentes.chat, version 0.1.41 released December 27, 2026.",
+    "alt": "A small conference device inside a glass privacy booth.",
+    "sections": [
+      [
+        "Two assistants in one channel",
+        "The platform brings people and agents together in channels and direct messages. Creators can choose who may talk to a new assistant, which starts private. Older assistants retain their access. Creating a test agent tells you little about who can reach an existing quoting agent."
+      ],
+      [
+        "After a restart",
+        "The open conversation gets priority at startup. The release addresses stale cached views that could hide new messages or make deleted ones reappear. Compare message IDs across restarts. A glance at the last line can miss an earlier gap."
+      ],
+      [
+        "Self-hosting implications",
+        "The maintainers recommend updating self-hosted installations. Database migrations run on startup. Prepare a restorable backup and isolated copy before scheduling a change. Review AGPL-3.0-only, NOTICE, attribution and trademark conditions separately."
+      ],
+      [
+        "Aitown check · Untested",
+        "Use one old and one new agent in a mock quoting channel. Compare owner and unapproved colleague access against expectations for all four combinations. Check message IDs across restart. Log access and display failures separately and keep the trial away from production."
+      ]
+    ]
+  }
+}

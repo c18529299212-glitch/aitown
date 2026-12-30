@@ -1,0 +1,70 @@
+{
+  "number": "05",
+  "source": "GitHub",
+  "date": "2026-12-26T15:36:08Z",
+  "links": [
+    [
+      "Lusor 仓库",
+      "Lusor repository",
+      "https://github.com/lusor-ai/lusor"
+    ],
+    [
+      "0.7.10 更新记录",
+      "0.7.10 release notes",
+      "https://github.com/lusor-ai/lusor/releases/tag/v0.7.10"
+    ],
+    [
+      "GitHub 实时榜",
+      "Live GitHub chart",
+      "https://github.com/trending"
+    ]
+  ],
+  "zh": {
+    "title": "Lusor 0.7.10 可在真机调试本地技能，旧脚本要改两处名称",
+    "summary": "手机能点到查询按钮，输入框里却可能少了汉字。迁移旧脚本时，测试人员可以顺手检查 Android 上的 Flutter 应用能否完整粘贴中文。",
+    "credit": "Aitown 据 lusor-ai 团队 2026 年 12 月 26 日 15:36 UTC 发布的 0.7.10 与项目文档整理。",
+    "alt": "测试架上的手机接着数据线，屏幕显示输入框和键盘。",
+    "sections": [
+      [
+        "直接加载一份本地技能",
+        "开发者可通过 lusor run --skill <path> 指向本地技能，在已经连接的设备上调试。比如修改了查工单的步骤后，可先在专用机上观察它停在哪个输入框，缩小排查范围，再决定是否更新其他设备。"
+      ],
+      [
+        "两类旧名称分开查",
+        "代码模式里的 page.* 迁到 phone.*，内部代理工具由 device_* 改为 phone_*。前者要看脚本调用，后者还要检查限制可调用工具的配置。只改脚本，可能出现手机连接正常、代理却找不到工具的情况。"
+      ],
+      [
+        "把中文和单号一起核对",
+        "此次粘贴修复针对 Android 上的 Flutter 应用。可用虚构的“查询 AGV 维护单 A-017”做只读演练，开启 --record，逐步对照 recording.mp4 和 steps.json。分别记录漏字、单号匹配和意外提交次数，任务结束标记无法替代录屏复核。"
+      ],
+      [
+        "本机与托管设备的区别",
+        "开源 CLI 采用 MIT 许可。iPhone 本地流程需要 Mac 和 Xcode 等环境，托管手机另有收费条件。录屏可能包含通知，宜使用测试账号并控制查阅范围。Aitown 未运行工具，修复范围不能扩展到所有输入法或实验接口。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Lusor 0.7.10 brings local skills to a connected phone and renames two interfaces",
+    "summary": "A tap can hit the right button after the input field has lost a character. The new release gives testers a reason to check pasted text alongside their script migration.",
+    "credit": "Aitown reviewed lusor-ai’s documentation and its 0.7.10 release of December 26, 2026 at 15:36 UTC.",
+    "alt": "A cabled phone on a test stand displays a text field and keyboard.",
+    "sections": [
+      [
+        "Load one skill from disk",
+        "Developers can point lusor run --skill <path> at a local skill and run it on an attached device. After changing a ticket lookup, watch which field the skill stops at on one dedicated phone before considering a wider rollout."
+      ],
+      [
+        "Search for two families of old names",
+        "Code mode moves from page.* to phone.*. Internal agent tools move from device_* to phone_*. Inspect script calls for the first change and any tool allowlists for the second. A phone can connect successfully while the agent still looks for an obsolete tool name."
+      ],
+      [
+        "Check the characters and the ticket number",
+        "The paste fix targets non-ASCII text in Flutter apps on Android. Try a read-only query such as “查询 AGV 维护单 A-017” on synthetic records. Enable --record and compare recording.mp4 with steps.json. Check character loss, the returned ID and any unintended submissions even if the run reports success."
+      ],
+      [
+        "Local and hosted devices",
+        "The CLI uses the MIT license. Local iPhone work requires a Mac and Xcode, while hosted phones have separate charges. Use a test account and restrict access to recordings that could capture notifications. Aitown did not run the tool. The fix leaves other keyboards and experimental interfaces unverified."
+      ]
+    ]
+  }
+}

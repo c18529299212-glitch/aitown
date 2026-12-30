@@ -1,0 +1,65 @@
+{
+  "number": "13",
+  "source": "Mercor",
+  "date": "2026-12-22",
+  "links": [
+    [
+      "Mercor 研究",
+      "Mercor study",
+      "https://www.mercor.com/blog/ai-still-cant-win-a-caption-contest/"
+    ],
+    [
+      "12 月 27 日报道",
+      "December 27 coverage",
+      "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/?cmpscreencustom=1"
+    ]
+  ],
+  "zh": {
+    "title": "同一批漫画配文，人类高手选 AI 的比例为 26%，模型评委选了 81%",
+    "summary": "Mercor 用 141 幅漫画做盲评。写配文的是 GPT-6.2 Astra，给机器配文最高支持率的评委是 GPT-6.3 Astra。",
+    "credit": "Mercor，Aden Barton、Aurash Vatan、Isaac Robinson，2026 年 12 月 22 日。12 月 27 日 The Decoder 跟进。",
+    "alt": "两张匿名卡片和一枚纸制对话气泡。",
+    "sections": [
+      [
+        "谁在和谁比",
+        "研究人员让 GPT-6.2 Astra 用最高推理档为《纽约客》漫画配文，目标是赢得比赛。每次展示一份机器候选和一份真正入围的作品，随机排列。评委事先不知道有机器参赛，先选更想让它获奖的一条，再写理由。"
+      ],
+      [
+        "换评委会发生什么",
+        "40 名往届入围者和获奖者完成 1,919 次二选一，26% 选中机器。没有比赛或喜剧工作背景的普通评审为 38%。机器评委中，Claude Opus 5.5、Gemini 4 Neon 和 GPT-6.3 Astra 分别为 53%、69%、81%。"
+      ],
+      [
+        "一个点子如何落到一句话",
+        "按研究团队对评语的分析，机器稿有时以意外感和创意取胜，人类稿则常靠简练与清楚。两组评委看重的细节不同。这次比较的对手是入围稿，不能把 26% 解释成机器讲笑话的普遍成功率。"
+      ],
+      [
+        "编辑试验 · 未实测",
+        "为十张自有展会视频停帧各写两组中英标题。分语言打乱顺序，让目标客户和模型分别选，记录读完时间、误读和偏好差。标题再有趣，也要由产品负责人核实参数和安全表述。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Cartoon finalists picked AI captions 26% of the time. An AI judge picked them 81% of the time",
+    "summary": "Mercor compared captions on 141 cartoons. GPT-6.2 Astra wrote the machine entries. GPT-6.3 Astra was the judge most likely to pick them.",
+    "credit": "Mercor, Aden Barton, Aurash Vatan and Isaac Robinson, December 22, 2026. The Decoder covered it on December 27.",
+    "alt": "Two anonymous cards and a paper speech bubble.",
+    "sections": [
+      [
+        "The competition",
+        "Mercor asked GPT-6.2 Astra at maximum effort to write for The New Yorker’s contest. Each randomized pair put a machine candidate against a published human finalist. Judges were unaware of AI participation when they chose a winner and explained their choice."
+      ],
+      [
+        "Changing the judges",
+        "Forty former finalists and winners made 1,919 choices, picking machine entries 26% of the time. Generalists without contest or comedy experience picked them 38% of the time. The figures were 53% for Claude Opus 5.5, 69% for Gemini 4 Neon and 81% for GPT-6.3 Astra."
+      ],
+      [
+        "From premise to punchline",
+        "Mercor’s analysis of the explanations found that surprise and originality could favor a machine entry, while brevity and clarity often favored people. This is a comparison against finalists in a particular format. It cannot supply a general success rate for humor."
+      ],
+      [
+        "Aitown trial · Untested",
+        "Write two bilingual titles for each of ten owned trade-show stills. Randomize within each language. Ask customers and a model to choose independently. Track reading time, misunderstandings and preference gaps. Have a product lead check specifications and safety claims."
+      ]
+    ]
+  }
+}

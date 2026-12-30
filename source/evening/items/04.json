@@ -1,0 +1,99 @@
+{
+  "zh": {
+    "title": "腾讯 Hy4 两档优惠相差近半天，WorkBuddy 用的是哪款模型？",
+    "summary": "12 月 31 日中午，个人版积分优惠先结束。在线推理 hy4 的五折窗口持续到当天 23:59:59。WorkBuddy 的电脑操作对应 Hy4.1 flash，核账前先认准模型和产品。",
+    "sections": [
+      [
+        "先看账单单位和请求时间",
+        "个人版活动按请求发起时刻区分，2026 年 12 月 31 日 12:00 截止。在线推理则对截至当天 23:59:59 实际发生的 hy4 用量按目录价的 50% 结算，之后恢复原价。每百万词元的目录价为输入 6 元、输出 18 元、缓存命中 0.30 元。价表另列 hy4-flash，不能套用 hy4 的折扣。"
+      ],
+      [
+        "编辑算例 · 下午三点的两笔请求，未实测",
+        "假设当天 15:00 使用 hy4 在线推理，100 万未缓存输入加 10 万输出，目录价为 6 加 1.80，合计 7.80 元，符合折扣的用量为 3.90 元。同一时刻用个人版发起另一笔调用，应查常规积分表。核对区域、模型标识和时间后，分别对账。"
+      ],
+      [
+        "模型可以接手哪些桌面步骤",
+        "混元 12 月 24 日的更新日志称，团队把 WorkBuddy 调用工具和管理任务的流程引入强化学习训练，增加了办公样本。Hy4.1 flash 已能在 WorkBuddy 中操作网页、整理文件和填写表单。腾讯称模型定价沿用 Hy4 flash 的标准。"
+      ],
+      [
+        "74.9% 对应哪类任务",
+        "腾讯报告，Hy4.1 flash 在电脑操作评测 OSWorld 2.1 上的成功率较 Hy4 flash 提高 6.8 个百分点，达到 74.9%。团队同时指出，跨应用协作和精细专业操作仍有限制。要判断报价单能否交付，还需检查源表、公式和导出的文件。"
+      ],
+      [
+        "个人套餐另有一张时间表",
+        "腾讯云 Token Plan 个人版目前列出三组优惠，均计划在北京时间 2026 年 12 月 31 日 12:00 结束。跨期请求按发起时间计价，额度刷新规则不变。通用和 Hy 套餐都列出 hy4-flash。Kimi K2.8 Preview 八折及 DeepSeek-V4.1-Flash-1214 三折仅适用于通用套餐。核算时还要核对供应渠道和适用的峰谷时段。这一截止时间只适用于表中活动，无法据此判断 WorkBuddy 权益何时到期。"
+      ],
+      [
+        "编辑算例 · 同一批任务多用多少积分",
+        "以 hy4-flash 为例，每百万未命中缓存的输入和每百万输出，活动期间分别抵扣 8.8 和 35.2 积分，原价为 10 和 40 积分。若一批任务有 100 万未缓存输入、10 万输出，按两档计算分别是 12.32 和 14 积分，差 1.68 积分。这里只比较假设用量，实际扣减要看账单明细。"
+      ],
+      [
+        "编辑试例 · 排序后复核原行",
+        "可在一份虚构的报价表副本里放入同名不同规格的两件货品，让助手排序、汇总并导出。用唯一料号反查每行单价与数量，打开公式检查引用范围，核对通过后再由人决定是否使用。此例未经实测，也不需要提交真实表单。"
+      ]
+    ],
+    "alt": "玻璃窗前两只并排的时钟，一只沐浴阳光，一只落在暗影里。",
+    "credit": "腾讯云 · 在线推理价目与个人版活动均于 2026 年 12 月 24 日更新，时间为北京时间"
+  },
+  "en": {
+    "title": "Tencent’s Hy4 discounts end hours apart. Which model does WorkBuddy use?",
+    "summary": "The personal credit offer ends at noon on December 31. Metered hy4 inference stays at half price through 23:59:59 Beijing time. WorkBuddy uses Hy4.1 flash for computer tasks, so check the model and product together.",
+    "sections": [
+      [
+        "Start with the unit and the clock",
+        "The personal promotion uses request start time and ends at 12:00 on December 31, 2026. Metered inference bills eligible hy4 usage incurred through 23:59:59 at 50% of list, then returns to list rates. Per million tokens, input costs CNY 6, output CNY 18 and cache hits CNY 0.30 at list. The separate hy4-flash entry does not inherit this discount."
+      ],
+      [
+        "Two requests at 3 p.m. · Untested",
+        "At 15:00 that day, a million uncached hy4 input tokens plus 100,000 output tokens would list at CNY 6 plus CNY 1.80, or CNY 7.80. Eligible metered usage costs CNY 3.90. A separate personal plan request at that hour uses normal credits. Reconcile each with its own region, model ID and time."
+      ],
+      [
+        "What the desktop assistant can do",
+        "In its December 24 update, Tencent said it incorporated WorkBuddy’s tool and task management software into reinforcement learning and expanded its office training examples. Hy4.1 flash can now navigate websites, organize files and fill forms in WorkBuddy. Tencent says the model keeps Hy4 flash pricing."
+      ],
+      [
+        "What 74.9% measures",
+        "Tencent reports that Hy4.1 flash completed 74.9% of tasks on the OSWorld 2.1 computer-use benchmark, up 6.8 percentage points from Hy4 flash. It flags limitations in work across multiple applications and in fine-grained professional tasks. A team preparing a quote still needs to check the source spreadsheet, formulas and exported file."
+      ],
+      [
+        "A separate schedule for plan credits",
+        "Three Tencent Cloud personal Token Plan promotions are due to end at 12:00 on December 31, 2026, Beijing time. The request start time determines which promotional rate applies. Allowance refresh rules stay the same. Both General and Hy plans list hy4-flash. Only the General plan offers 20% off Kimi K2.8 Preview and 70% off DeepSeek-V4.1-Flash-1214. Check the provider and any peak rates too. These dates do not establish when a WorkBuddy benefit ends."
+      ],
+      [
+        "Worked example · The same token volume",
+        "For hy4-flash, the promotional charges per million uncached input and output tokens are 8.8 and 35.2 credits, respectively. The list rates are 10 and 40. A hypothetical batch of one million uncached input tokens and 100,000 output tokens would consume 12.32 credits during the offer and 14 at list rates, a difference of 1.68. Check the usage statement for actual deductions."
+      ],
+      [
+        "A proposed spreadsheet check",
+        "Put two products with the same name and different specifications into a fictional quote. Ask the assistant to sort, total and export a copy. Match the unit price and quantity to each original product ID and inspect the formula ranges before accepting the output. Aitown has not run this exercise. It requires no live form submission."
+      ]
+    ],
+    "alt": "Two clocks stand by a window, one in sun and the other in shadow.",
+    "credit": "Tencent Cloud · Both price notices updated December 24, 2026. All times are Beijing time."
+  },
+  "source": "Tencent Hunyuan · Tencent Cloud",
+  "date": "2026-12-24",
+  "links": [
+    [
+      "Hy4 在线推理价目",
+      "Hy4 inference pricing",
+      "https://cloud.tencent.com/document/product/1823/130055"
+    ],
+    [
+      "混元模型更新日志",
+      "Hunyuan model updates",
+      "https://hunyuan.tencent.com/model/hy-model/update-log"
+    ],
+    [
+      "个人版限时优惠",
+      "Personal plan promotions",
+      "https://cloud.tencent.com/document/product/1823/140042"
+    ],
+    [
+      "积分用量抵扣规则",
+      "Credit deduction rules",
+      "https://cloud.tencent.com/document/product/1823/133811"
+    ]
+  ],
+  "audit": "保留 WorkBuddy 与原个人版积分算例，补核在线推理目录及两个截止时间。"
+}

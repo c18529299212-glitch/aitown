@@ -1,0 +1,112 @@
+{
+  "number": "03",
+  "id": "meta-fair-stem-fission",
+  "slug": "news/meta-fair-stem-fission-z4wu91-1asu058",
+  "url": "https://github.com/facebookresearch/stem-fission",
+  "sourceBatch": "2026-12-29-08/r3:am-05",
+  "source": "Meta FAIR · Show HN",
+  "channel": "hn",
+  "kind": "community",
+  "date": "2026-12-28T21:28:47Z",
+  "dateNote": "arXiv:2612.27694v1 published Dec 17, 2026 (00:42:47 UTC); GitHub repo created Dec 23, 2026 (pushed Dec 29, 02:23:00 UTC); Hugging Face weights created Dec 24, 2026; Show HN (51094636 by author Reubend) posted Dec 28, 21:28:47 UTC (Dec 29, 05:28 CST). Article explicitly separates paper date from Dec 28–29 open-source release discussion.",
+  "checked": "2026-12-29",
+  "links": [
+    [
+      "GitHub 开源仓库（MIT）",
+      "GitHub repository (MIT)",
+      "https://github.com/facebookresearch/stem-fission"
+    ],
+    [
+      "Hugging Face 权重（MIT）",
+      "Hugging Face weights (MIT)",
+      "https://huggingface.co/facebook/stem-fission"
+    ],
+    [
+      "论文 arXiv:2612.27694（12 月 17 日提交）",
+      "Paper arXiv:2612.27694 (submitted Dec 17)",
+      "https://arxiv.org/abs/2612.27694"
+    ],
+    [
+      "Show HN 讨论（51094636）",
+      "Show HN discussion (51094636)",
+      "https://news.ycombinator.com/item?id=51094636"
+    ]
+  ],
+  "art": {
+    "status": "approved_existing_reusable",
+    "recommended": {
+      "sourceBatch": "2026-12-29-08/r3 (byte-identical to r2 approved)",
+      "id": "am-05",
+      "original": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-05.png",
+      "originalSHA256": "78aabda8d92953fd8db5513a03d831272f9dbf36b4a20614073ec7a1d026f06f",
+      "files": {
+        "jpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-05.jpg",
+          "sha256": "e3b58f1b9199b4487b8addf913374dbbc4180457f5b73e3e6deb86a43f9af441"
+        },
+        "largeJpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-05-large.jpg",
+          "sha256": "5e90f5666026d19660488f7999ce6b9cf76269a81d3ce62b932e864b6aef615f"
+        },
+        "smallJpg": {
+          "path": "Signalist/newsroom/local/manuscripts/2026-12-29-08/r3/art/am-05-small.jpg",
+          "sha256": "8f8fe6ad5a90b5190e6fd7da9201974c965735bfee76bd09769913a3de22b354"
+        }
+      },
+      "altZh": "录音室调音台上方悬浮着四块半透明亚克力音频波形方块，分别代表四轨分离。",
+      "altEn": "Four translucent acrylic waveform blocks float above a studio mixing desk representing four separated audio stems.",
+      "pendingSiteDerivatives": [
+        ".webp",
+        "-small.webp"
+      ]
+    }
+  },
+  "en": {
+    "title": "Meta FAIR Releases Stem Fission: MIT Music Separation Code, Weights, and VRAM Specs",
+    "summary": "Following a Dec 17 paper, Meta FAIR authors shared MIT-licensed Stem Fission code and three bf16 checkpoints (4–7 GB VRAM) on Show HN for 4-stem separation and vocal dereverb.",
+    "credit": "Reuben Dunn, Labinot Polisi, Zhentian Qian, Jiahui Cheng, and Gene-Ping Yang; arXiv:2612.27694 submitted Dec 17, 2026; GitHub repo created Dec 23 (pushed Dec 29, 02:23 UTC); Hugging Face weights Dec 24; Show HN 51094636 posted Dec 28 at 21:28 UTC (Dec 29, 05:28 CST). Aitown checked GitHub, arXiv, and HF APIs on Dec 29 without downloading weights or testing audio.",
+    "alt": "Four translucent acrylic waveform blocks float above a studio mixing desk representing four separated audio stems.",
+    "sections": [
+      [
+        "Open MIT release follows a December 17 paper",
+        "On December 28 at 21:28 UTC (December 29, 05:28 CST), author Reuben Dunn brought Meta FAIR's Stem Fission to Show HN (94 points, 31 comments; 172 GitHub stars at Dec 29 recheck), pointing developers to MIT-licensed reference inference code and Hugging Face weights. To keep the timeline clear, the underlying paper (arXiv:2612.27694) was submitted earlier on December 17, the GitHub repository was created on December 23 (with a push on December 29), and Hugging Face weights appeared on December 24. Rather than relying solely on scarce multitrack stem datasets, Stem Fission conditions its separator on features from PupuM2D, a self-supervised music foundation model pre-trained on millions of mixed songs without isolated stems. Both the Stem Fission weights and the PupuM2D-derived audio encoders are released under the MIT license."
+      ],
+      [
+        "Three bf16 checkpoints and the speed-vs-quality dial",
+        "The repository publishes three bf16 checkpoints with concrete hardware footprints: v1-Large (default, 1,034M parameters, 4.1 GB storage, 7 GB bf16 VRAM) and v1-Small (444M, 1.8 GB storage, 4 GB bf16 VRAM) both split a song into vocals, drums, bass, and other; dereverb-v1-Large (909M, 3.6 GB storage, 7 GB bf16 VRAM) splits isolated vocals into vocals and reverb. The authors report v1-Small runs roughly 40x faster than v1-Large for on-device or consumer-hardware jobs. Songs are processed in overlapping 8-second chunks, with a quality flag trading runtime for passes and overlap: on v1-Large, medium runs 1 pass across 2 chunks per sample (1x time), high runs 3 passes (3x), and highest—the default for v1-Large and dereverb-v1-Large—runs 3 passes across 4 chunks (6x). Because v1-Large runs one network per stem, extracting vocals alone takes one-third the time; v1-Small separates all four stems jointly."
+      ],
+      [
+        "Author-reported benchmarks and practical limits",
+        "In the arXiv abstract, the authors report a 14.97 dB average cSDR on MUSDB18-HQ (15.30 vocals, 16.84 drums, 15.68 bass, 12.05 other; 14.48 dB under the stricter joint museval protocol) and state in the README that human listeners rated its outputs on par with ground-truth stems on average. All quality scores and the 40x speed ratio are strictly author-reported; Aitown has not downloaded the weights or run listening or throughput tests. Several operational caveats matter before integration: the 'other' stem in v1-Large and the 'reverb' stem in dereverb-v1-Large are computed as residuals by subtracting the remaining stems rather than predicted by a dedicated head; the repo is unoptimized reference code without tuned kernels; Python 3.11+ is required and only WAV works out of the box (FLAC and MP3 require TorchCodec system libraries); and there is no formal GitHub Release tag yet."
+      ],
+      [
+        "Aitown check · Untested",
+        "Audio and video teams evaluating Stem Fission should pin a specific Git commit hash and pre-download weights into a local directory with the Hugging Face CLI instead of pulling unpinned branches in production. Run an isolated side-by-side comparison on your own licensed test tracks—comparing v1-Small at medium against v1-Large at medium and highest—and log GPU memory, wall-clock seconds per minute of audio, vocal bleed, and residual artifacts in the 'other' track before replacing existing separation pipelines."
+      ]
+    ]
+  },
+  "zh": {
+    "title": "Meta FAIR 开源音频分离模型 Stem Fission：MIT 权重、三档显存规格与部署边界",
+    "summary": "继 12 月 17 日提交论文后，Meta FAIR 作者在 Show HN 公开 Stem Fission 的 MIT 许可代码与三档 bf16 权重（4–7 GB 显存），支持四轨分离与人声去混响。",
+    "credit": "作者 Reuben Dunn、Labinot Polisi、Zhentian Qian、Jiahui Cheng、Gene-Ping Yang；论文 arXiv:2612.27694 提交于 2026 年 12 月 17 日，GitHub 仓库创建于 12 月 23 日（29 日 02:23 UTC 有推送），Hugging Face 权重建于 12 月 24 日，Show HN 51094636 发布于 12 月 28 日 21:28 UTC（北京时间 29 日 05:28）。Aitown 于 12 月 29 日核对仓库、arXiv 与 HF 接口，未下载权重或实测音质。",
+    "alt": "录音室调音台上方悬浮着四块半透明亚克力音频波形方块，分别代表四轨分离。",
+    "sections": [
+      [
+        "论文先发于 12 月 17 日，开源代码与权重于 28–29 日集中亮相",
+        "北京时间 12 月 29 日 05:28（28 日 21:28 UTC），论文作者 Reuben Dunn 在 Show HN 公开 Meta FAIR 的音频分离项目 Stem Fission（复核时 94 分、31 评论，GitHub 172 星），提供 MIT 许可的参考推理代码与 Hugging Face 权重。需要区分时间线：对应论文 arXiv:2612.27694 已于 12 月 17 日提交，GitHub 仓库创建于 12 月 23 日（29 日仍有推送），Hugging Face 权重页面建于 12 月 24 日。传统音乐源分离受限于高质量分轨录音稀缺，Stem Fission 改用基于百万级无分轨混音歌曲自监督预训练的音乐基础模型 PupuM2D 提取特征，再作为分离器的条件输入；代码、模型权重以及源自 PupuM2D 的音频编码器权重均采用 MIT 许可。"
+      ],
+      [
+        "三档 bf16 显存规格与质量/速度档位",
+        "仓库公布了三种 bf16 权重的参数与硬件开销：默认模型 v1-Large（10.34 亿参数，存储 4.1 GB，bf16 显存 7 GB）与轻量版 v1-Small（4.44 亿参数，1.8 GB，4 GB 显存）均将整首歌曲拆分为 vocals、drums、bass 和 other 四轨；dereverb-v1-Large（9.09 亿参数，3.6 GB，7 GB 显存）则把干声人声拆分为 vocals 与 reverb。作者称 v1-Small 面向消费级硬件与端侧推理，速度约为 v1-Large 的 40 倍。推理按 8 秒重叠切片处理，可通过 quality 参数权衡耗时：v1-Large 在 medium 档跑 1 轮（1× 耗时）、high 档跑 3 轮（3×）、默认 highest 档跑 3 轮且每样本 4 切片（6×）。由于 v1-Large 为每条音轨单独运行一个网络，仅提取人声时耗时可降至三分之一；v1-Small 则联合分离四轨，不适用该提速。"
+      ],
+      [
+        "作者自报指标与接入前的工程限制",
+        "论文摘要报告模型在 MUSDB18-HQ 四轨基准上取得 14.97 dB 平均 cSDR（人声 15.30、鼓 16.84、贝斯 15.68、其他 12.05；更严格的联合 museval 协议下为 14.48 dB），README 亦称人工盲听评分平均与真值音轨相当。上述成绩与 40 倍速度差均为作者自报，本编辑部未下载权重做独立听感或吞吐实测。接入前需留意几项边界：v1-Large 的 other 轨与 dereverb-v1-Large 的 reverb 轨是通过减去其余音轨得到的残差，并非独立预测头输出；当前仓库仅为未做算子调优的参考实现；运行需要 Python 3.11+，开箱仅直接支持 WAV，读取 FLAC 与 MP3 需另装 TorchCodec 系统库；项目尚无正式 GitHub Release 标签。"
+      ],
+      [
+        "编辑核对建议 · 未实测",
+        "音视频或语音前处理团队在评估 Stem Fission 时，建议先锁定具体 Git 提交哈希，并用 Hugging Face CLI 预先将权重拉取到本地目录，避免在流水线中依赖未锁定分支。可在隔离环境中选取自有授权曲目，对比 v1-Small（medium）与 v1-Large（medium、highest）的显存占用、每分钟音频耗时、人声串音以及 other 残差轨伪影，再决定是否替换现有分离工具。"
+      ]
+    ]
+  }
+}

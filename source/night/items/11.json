@@ -1,0 +1,75 @@
+{
+  "number": "11",
+  "source": "GitHub",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "Everything 仓库",
+      "Everything collection",
+      "https://github.com/HeyPuter/everything"
+    ],
+    [
+      "Builder 独立仓库",
+      "Builder repository",
+      "https://github.com/HeyPuter/builder"
+    ],
+    [
+      "产品说明",
+      "Product overview",
+      "https://builder.puter.com/"
+    ],
+    [
+      "GitHub 实时榜",
+      "Live GitHub chart",
+      "https://github.com/trending"
+    ]
+  ],
+  "zh": {
+    "title": "Puter 的 Everything 登上日榜，做产品目录还得看 Builder",
+    "summary": "总仓能带你找到工具。要判断一份英文产品目录能否交给同事维护，还要看 Builder 生成的文件是否可改，以及信息缺口怎样显示。",
+    "credit": "Aitown 于北京时间 2026 年 12 月 27 日核对 HeyPuter 两份仓库说明和 Builder 产品页。本次记录榜单观察，未确认当天发版。",
+    "alt": "桌上的红白搬运车模型与电脑屏幕里的产品目录。",
+    "sections": [
+      [
+        "日榜上的名字属于谁",
+        "GitHub 日榜列出的是 HeyPuter/everything。项目把多种工具收进一份目录，其中的 AI Site Builder 链接指向 HeyPuter/builder。想知道建站工具能否解决问题，应跟着链接看独立仓库和产品说明。总仓星数无法换算成建站用户数。"
+      ],
+      [
+        "先把缺失值写进需求",
+        "Builder 可从文字要求生成文件和预览，随后继续编辑。假设要为三款虚构搬运车做英文比较页，可以只给宽度、额定载重和转弯半径，故意留空一款的转弯半径。要求输出表格和窄屏卡片，空项统一显示“To be confirmed”。"
+      ],
+      [
+        "改一个数字，再看两种布局",
+        "将第二款车的宽度从 820 毫米改成 850 毫米。核对桌面表格、手机卡片和正文中引用的尺寸是否同步，检查单位换行是否让数字看似属于相邻型号。记录漏改、臆造参数和手工修复次数，请产品经理按原表逐项确认。"
+      ],
+      [
+        "两份许可分别看",
+        "Everything 默认采用 MIT，另有注明的内容及第三方材料需另查。Builder 标注 Apache-2.0，所含第三方库和字体保留各自许可。模型调用和托管还要核对服务条件。此为内部原型设想，Aitown 未调用模型、上传报价或发布网站。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Puter’s Everything is trending. Its site builder lives in a separate repository",
+    "summary": "The collection helps you find the tool. For an English product catalog, check whether colleagues can edit the generated files and see which specifications are missing.",
+    "credit": "Aitown checked both HeyPuter repositories and the Builder product page on December 27, 2026, Beijing time. The chart observation establishes no release that day.",
+    "alt": "A red and white warehouse robot model sits in front of a laptop showing a product catalog.",
+    "sections": [
+      [
+        "Which project earned the stars?",
+        "GitHub Trending lists HeyPuter/everything, a collection of tools. Its AI Site Builder entry leads to HeyPuter/builder. Follow that link to assess the specific workflow and review the product documentation. Stars on the collection give no count of people building sites."
+      ],
+      [
+        "Specify how to handle a missing value",
+        "Builder can turn a written brief into files and a preview that can be edited. For a fictional comparison of three warehouse vehicles, supply width, rated load and turning radius. Leave one radius blank. Ask for a table and mobile cards that both show “To be confirmed” in the empty field."
+      ],
+      [
+        "Change one number in both layouts",
+        "Change the second vehicle’s width from 820 to 850 mm. Check the desktop table, mobile cards and any prose that repeats the width. A line break can separate a unit from its value or make it look like part of the next entry. Count stale values, invented specifications and manual repairs for the product manager."
+      ],
+      [
+        "Read both licenses",
+        "Everything defaults to MIT with exceptions for identified components and third-party material. Builder lists Apache-2.0, with separate terms for bundled libraries and fonts. Check model and hosting terms independently. This prototype is hypothetical. Aitown made no model calls, uploaded no quotes and published no site."
+      ]
+    ]
+  }
+}

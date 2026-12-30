@@ -1,0 +1,308 @@
+[
+  {
+    "key": "deepseek",
+    "id": "deepseek-image-search",
+    "source": "DeepSeek",
+    "extraSources": [
+      [
+        "https://api-docs.deepseek.com/zh-cn/guides/search/",
+        "中文指南与人民币价格",
+        "Chinese guide and CNY pricing"
+      ],
+      [
+        "https://api-docs.deepseek.com/zh-cn/updates/",
+        "12 月 25 日更新日志",
+        "December 25 changelog in Chinese"
+      ],
+      [
+        "https://api-docs.deepseek.com/updates/",
+        "英文更新日志",
+        "English changelog"
+      ]
+    ],
+    "focus": [
+      "从整车照片里<br>找一只脚轮",
+      "Find one part<br>in a photo"
+    ],
+    "deck": [
+      "框选局部搜图，哪些请求会收费？",
+      "Search one region. See which calls count."
+    ],
+    "title": "DeepSeek 支持局部搜图，怎样从整车照片里找一只脚轮？",
+    "titleEn": "How DeepSeek’s Search API finds one part in a photo",
+    "summary": "在整车照片里框出脚轮，再加一句支架描述，能找到哪些来源？DeepSeek 新增两种搜图方式。接入时，先分清什么算一次收费检索，以及怎样读出图文结果。",
+    "summaryEn": "Select the caster in a cart photo and describe its bracket. DeepSeek can search for that detail. Here is how to read the results and count billable calls.",
+    "url": "https://api-docs.deepseek.com/guides/search/",
+    "dateBasis": "DeepSeek 于 2026 年 12 月 25 日在更新日志中公布图片搜索。Aitown 于北京时间 12 月 26 日核对中英文指南。",
+    "dateBasisEn": "DeepSeek announced image search in its December 25, 2026 changelog. Aitown checked both guides on December 26, Beijing time.",
+    "sections": [
+      {
+        "heading": "有关键词、有照片，分别怎么搜？",
+        "headingEn": "Choose a search mode for the clue you have",
+        "body": "只有零件描述时，把 type 设为 text_to_image，就能检索网上已有的图片及其来源。手头有产品照时，选 image_to_image，再用 query 补充材质或结构特征。省略 type 时，接口仍按文字搜网页。",
+        "bodyEn": "With just a part description, set type to text_to_image to look up existing images and their sources. With a product photo, choose image_to_image and optionally add details such as material or shape in query. Leaving out type still defaults to a text search for web pages."
+      },
+      {
+        "heading": "怎样把像素位置换成搜索范围？",
+        "headingEn": "Turn a selection into relative coordinates",
+        "body": "以图搜图时，image.url 和 image.base64 二选一。默认搜整张图，指定 image.region 后只搜框内区域。坐标取 0 到 1。按 Aitown 的换算示例，一张 1200 × 800 像素的照片，横向选 300 到 600 像素，纵向选 400 到 720 像素。横坐标除以 1200，x_min 和 x_max 得到 0.25 和 0.5。纵坐标除以 800，y_min 和 y_max 得到 0.5 和 0.9。",
+        "bodyEn": "Supply either image.url or image.base64. By default the API searches the whole photo. Set image.region to focus on the selection, using values from 0 to 1. In Aitown’s example, a box in a 1200 × 800 pixel image spans x coordinates 300 to 600 and y coordinates 400 to 720. Divide by the width for x_min and x_max (0.25 and 0.5) and by the height for y_min and y_max (0.5 and 0.9)."
+      },
+      {
+        "heading": "正文为空，先检查返回字段",
+        "headingEn": "An empty content field can still hide a useful match",
+        "body": "文字搜索的 content 是字符串，搜图时这个字段是数组。只要 need_content 保持默认值 false，即使 results 有匹配项，正文数组也会为空。需要上下文时把它设为 true，按顺序读取文字和图片片段。建议另存每项的来源页 url。结果里的 image.url 和 image.thumbnail_url 可能为空，即使能打开，临时链接也只有 7 天有效期。",
+        "bodyEn": "Text search returns a string in content. For image search, the same field holds an array. With need_content left at its default of false, that array stays empty even when the search finds a match. Set it to true to read text and image segments in order. Keep the source page address from each result’s url field. The image.url and image.thumbnail_url links can be null, and those that work expire after seven days."
+      },
+      {
+        "heading": "一次返回十条，搜索费怎么算？",
+        "headingEn": "What does a search with ten results cost?",
+        "body": "客户端直调 Search API 时，HTTP 200 且 results 非空才计一次，改动 count 不改变单价。每千次计费请求，中文指南列 5 元，英文指南列 0.75 美元。假设直调 100 次，其中 80 次成功且有结果，另 20 次查空，按两份价表分别算得 0.40 元或 0.06 美元。两种报价分别列示，实际币种看账户账单。文搜和图搜共用每账号每秒 100 次的上限。模型通过服务端工具检索时，DeepSeek 只收模型 Token 费用。",
+        "bodyEn": "For a direct Search API call, HTTP 200 with a nonempty results array counts once, regardless of count. The Chinese guide lists CNY 5 per 1,000 billable requests and the English guide lists US$0.75. If 80 of 100 calls succeed with matches and 20 return nothing, that works out to CNY 0.40 or US$0.06 under the respective price lists. Check the currency on your invoice. Text and image searches share a limit of 100 requests per second per account. When a model searches through server-side tools, DeepSeek charges only for model tokens."
+      },
+      {
+        "heading": "Aitown 试验建议 · 用脚轮核对搜索质量",
+        "headingEn": "Aitown’s proposed test for spare parts",
+        "body": "未实测。售后团队可选一张获准使用的自动导引车（AGV）公开照片，先搜整车，再只框脚轮，两次都附上相同的支架描述。每组取前十条，按来源页去重。原厂型号、安装尺寸图和额定载荷都相符的页面才算有效。用各组检索费除以有效页数，零匹配则单独记为未找到。下单前仍需人工核准，转载配图另查授权。",
+        "bodyEn": "Aitown has not run this test. Use an authorized public photo of an automated guided vehicle (AGV). Search the whole vehicle and then just the caster, keeping the bracket description identical. Deduplicate each set’s top ten results by source page. Count a page only if the manufacturer’s part number, mounting drawing and load rating all check out. Divide each search fee by the number of verified pages, recording zero matches separately. Have a person confirm the part before ordering and check rights before reusing images."
+      }
+    ]
+  },
+  {
+    "key": "monthly",
+    "id": "monthly-plus-pro-credits",
+    "source": "OpenAI",
+    "resetId": "openai-monthly-plus-pro-promo-credits-2026",
+    "extraSources": [
+      [
+        "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits",
+        "ChatGPT 与 Codex 共享用量",
+        "Shared usage across ChatGPT and Codex"
+      ]
+    ],
+    "focus": [
+      "月付用户<br>何时能收到赠点？",
+      "Who gets extra<br>ChatGPT credits?"
+    ],
+    "deck": [
+      "仅部分月付 Plus 和 Pro 用户参加测试。",
+      "The trial covers some monthly Plus and Pro users."
+    ],
+    "title": "ChatGPT 测试月付赠点，首笔续费前也可能到账",
+    "titleEn": "OpenAI tests automatic credits for some monthly ChatGPT Plus and Pro users",
+    "summary": "部分月付 Plus 和 Pro 用户可能在首次续费前收到点数，之后符合条件的续费付款也可能触发赠点。有效期看个人活动条款，套餐额度有自己的刷新时间。",
+    "summaryEn": "A small group may see credits before the first renewal and after eligible payments. Check your offer for expiry and your usage page for plan resets.",
+    "url": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
+    "dateBasis": "北京时间 2026 年 12 月 26 日核对 OpenAI 帮助中心。帮助页未列测试开始日期。",
+    "dateBasisEn": "Aitown checked the OpenAI Help Center on December 26, 2026 (Beijing time). OpenAI gives no start date for the test.",
+    "sections": [
+      {
+        "heading": "同样按月付费，谁会收到点数？",
+        "headingEn": "Who might receive a grant?",
+        "body": "OpenAI 的费率说明提到，只有少数月付 Plus 和 Pro 订阅者参与测试。符合个人活动条件时，点数会自动入账。OpenAI 没有列出统一金额或地区名单，也没有承诺每次续费都送点。即使两人订阅同一套餐，也没法根据一人的到账记录推算另一人能拿到多少。",
+        "bodyEn": "OpenAI’s rate card describes a small trial among people who pay monthly for Plus or Pro. Eligible accounts receive the credits automatically. OpenAI lists no standard amount or participating regions and makes no promise of a grant at every renewal. A colleague’s credit history tells you little about your own offer, even on the same plan."
+      },
+      {
+        "heading": "点数余额和套餐刷新时间分开看",
+        "headingEn": "Where to find the balance and reset times",
+        "body": "打开 ChatGPT 的「设置 → 用量」，分别看套餐余量、下次刷新时间和个人点数余额。Plus 正分批启用 ChatGPT 与 Codex 共享额度。已启用的 Plus 账户同时受五小时和每周限额约束，Pro 按周计算。五小时额度刷新时，周额度用量保持不变。尚未启用共享额度的 Plus 账户可按各自的限额通知核对时间。",
+        "bodyEn": "Open ChatGPT’s Settings → Usage to see your allowance, reset times and credit balance. Shared usage across ChatGPT and Codex is rolling out to Plus. If you have it, both the five-hour and weekly limits apply. A five-hour reset leaves your weekly usage unchanged. If your Plus limits are separate, check the reset time in each notice. Pro has a weekly limit."
+      },
+      {
+        "heading": "关闭自动充值后，Codex 还能扣点吗？",
+        "headingEn": "Can Codex spend credits with automatic reload off?",
+        "body": "套餐内用量优先。达到限额后继续使用 Codex，符合条件的任务可能自动扣除已有点数。关闭自动充值能防止系统自动购买新点数，已有余额仍可能被使用。赠点到期日按个人活动条款核对，不要套用购买点数的有效期。不必为了查验赠点而续费、购点或开启自动充值。",
+        "bodyEn": "Your plan covers usage first. If you keep working in Codex after reaching a limit, eligible tasks can draw on your balance automatically. Switching off automatic reload stops new automatic purchases but leaves existing credits available to spend. Look up the grant’s expiry in your offer. Purchased credits have separate terms. You can check your balance without renewing, buying credits or enabling reload."
+      },
+      {
+        "heading": "Aitown 试算 · 报价员怎样核对一笔入账",
+        "headingEn": "Aitown example · Reconciling a week of quote preparation",
+        "body": "以下数字为假设，未经实测。报价员周初有 12 点，周末有 17 点，其间用了 3 点。假定没有购买、过期或其他调整，推算有 17 ＋ 3 － 12 ＝ 8 点入账。单看余额只会看到多了 5 点。仅凭这道算式无法判定是否为续费赠点，还要核对活动条款和到账信息。安排下周报价时，只计入届时仍有效的余额，尚未到账的赠点按零计算。",
+        "bodyEn": "Suppose an estimator starts the week with 12 credits, spends 3 and finishes with 17. With no purchases, expirations or other adjustments, 17 + 3 − 12 implies an inflow of 8 credits, even though the balance rose by just 5. Compare your offer terms with any grant details before attributing the 8 credits to a renewal. For next week’s quotes, count only the credits that will still be valid. These figures are hypothetical. Aitown did not test an account."
+      }
+    ]
+  },
+  {
+    "key": "plugins",
+    "id": "business-plugin-credits",
+    "source": "OpenAI",
+    "resetId": "chatgpt-business-december-plugin-credits-2026",
+    "extraSources": [],
+    "focus": [
+      "插件赠点<br>两个期限怎么算？",
+      "Plugin credits<br>and deadlines"
+    ],
+    "deck": [
+      "7 天内完成任务，到账后 30 天到期。",
+      "Act within 7 days. Credits last 30 days once posted."
+    ],
+    "title": "ChatGPT Business 插件赠点，7 天和 30 天各从哪天算？",
+    "titleEn": "When do the 7 and 30 days start for ChatGPT Business plugin credits?",
+    "summary": "12 月四项活动要求成员在接受优惠后 7 天内完成指定任务。点数审核通过后记入工作区，到账 30 天后到期。接受优惠不会锁定名额。",
+    "summaryEn": "For four December offers, complete a task within seven days of acceptance. Credits expire 30 days after posting. Places are limited.",
+    "url": "https://help.openai.com/en/articles/20001514-chatgpt-business-plugin-credit-promotions",
+    "dateBasis": "北京时间 2026 年 12 月 26 日核对 OpenAI 帮助中心。页面显示约一周前更新，未列四项活动统一截止时刻。",
+    "dateBasisEn": "Aitown checked the OpenAI Help Center on December 26, 2026 (Beijing time). The page showed an update about a week earlier and gave no common cutoff for the four offers.",
+    "sections": [
+      {
+        "heading": "安装或连接之前，先看插件目录",
+        "headingEn": "Start in the Business workspace that shows the offer",
+        "body": "在 ChatGPT 网页版或桌面应用中，进入 Business 工作区的插件目录，打开目标插件。管理员可能需要先启用插件和相关应用。符合条件的成员须先在活动横幅接受优惠，再安装或连接。接受时仍装有插件或已主动连接账号，即使没用过也不符合条件。曾经装过又卸载的成员仍有机会，但重装不能重复领奖。",
+        "bodyEn": "Find the plugin in your Business workspace on ChatGPT web or desktop. An admin may need to enable it and its apps. Accept via the offer banner before installing or connecting. A current installation or explicit connection rules you out even if unused. A past installation you removed does not by itself disqualify you. Reinstalling earns no extra grant."
+      },
+      {
+        "heading": "四项活动怎样计算工作区上限",
+        "headingEn": "How much each workspace can earn",
+        "body": "各项活动用美元标明所赠工作区点数的价值。Notion、Adobe 和 Docusign 限符合条件的美国成员。Notion 每个工作区只发一笔 50 美元。Adobe 每人 20 美元，最多两人共 40 美元。Docusign 每人 50 美元，最多两人共 100 美元。OpenAI Real Estate Agent 每人 25 美元，最多四人共 100 美元，适用地区看插件页。每人每项限领一次，须各自完成任务。",
+        "bodyEn": "These amounts represent workspace credits. Notion, Adobe and Docusign are limited to eligible US members. Notion awards $50 once per workspace. Adobe allows two different members to earn $20 each, up to $40. Docusign allows two to earn $50 each, up to $100. Check the OpenAI Real Estate Agent listing for regional availability. It offers $25 each for up to four people, or $100. Each person must qualify individually and can earn each offer once."
+      },
+      {
+        "heading": "七天内，怎样才算完成任务？",
+        "headingEn": "What counts during the seven days?",
+        "body": "从接受优惠起七天内，用同一账号和同一工作区完成指定任务。安装、登录或授权都不够。Notion 和 Adobe 需要在 ChatGPT 或 Codex 中成功执行用户交办的任务。Docusign 的官方示例是查询协议签署状态并收到成功响应。OpenAI Real Estate Agent 可以起草房源介绍，须调用这款插件自身的技能。用其他房产插件完成同类任务不计入。",
+        "bodyEn": "Within seven days of acceptance, use the same account and workspace for a successful plugin task. Setup alone earns nothing. Notion and Adobe must carry out a request in ChatGPT or Codex. OpenAI suggests asking Docusign to check whether an agreement has been signed. The plugin must return a successful response. Drafting a property description can qualify with OpenAI Real Estate Agent when you use its own skill. A different real estate plugin cannot substitute."
+      },
+      {
+        "heading": "三十天从工作区收到点数算起",
+        "headingEn": "The 30 days begin when credits reach the workspace",
+        "body": "OpenAI 还会核实资格、工作区上限和剩余名额。通过后系统自动入账，成员和管理员会收到确认邮件，工作区所有者或管理员可在用量或账单页查余额。这四项赠点均在入账 30 天后到期，可用于工作区套餐支持的 ChatGPT、Codex 等任务。点数不能折现、退款或转让，也不会增加套餐内用量或 API 余额。",
+        "bodyEn": "OpenAI checks eligibility, workspace caps and remaining supply. Once approved, the grant posts automatically. The member and admins get email confirmation. Owners and admins can verify the balance under usage or billing. All four grants expire 30 days after posting and cover eligible work such as ChatGPT and Codex tasks. They cannot be cashed out, refunded or transferred. Included usage and API balances stay unchanged."
+      },
+      {
+        "heading": "Aitown 示例 · 三人查合同，怎样记账？",
+        "headingEn": "Aitown example · Three people check agreements",
+        "body": "假设三名成员各自在授权范围内只读查询合同状态，Docusign 都返回成功。管理员把接受时间、成功回执和实际入账日分栏记录。按两人的上限，工作区最多能收到 100 美元等值点数。若暂时只确认一笔，台账就记 50 美元，按那笔的入账日跟踪到期时间。其余记录留待核对。本例未实际调用插件或申领点数。",
+        "bodyEn": "Imagine three authorized team members each get a successful read-only status result from Docusign. Log acceptance, the response and the posting date separately for each member. The two-person cap puts the maximum at $100 in credits. If only one $50 grant appears, record that amount and track expiry from its posting date. Keep the other responses for reconciliation. Aitown did not run the plugin or claim credits."
+      }
+    ]
+  },
+  {
+    "key": "bailian",
+    "id": "model-studio-december-cutoff",
+    "source": "Alibaba Cloud",
+    "extraSources": [
+      [
+        "https://www.aliyun.com/notice/118917",
+        "11 月 30 日下线公告",
+        "November 30 retirement notice"
+      ],
+      [
+        "https://www.alibabacloud.com/en/notice/detail?_p_lc=1&id=2345",
+        "英文公告与时区",
+        "English notice with time zone"
+      ],
+      [
+        "https://www.aliyun.com/notice/118924",
+        "部署与训练清单及修订",
+        "Deployment and training exceptions"
+      ],
+      [
+        "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+        "英文版下线机制",
+        "Model lifecycle in English"
+      ]
+    ],
+    "title": "百炼四个 Qwen3.5 型号计划 1 月 19 日停服，别和 12 月 30 日停新购的名单混淆",
+    "titleEn": "Four Qwen3.5 IDs face a January 19 shutdown on Alibaba Cloud. A separate sales cutoff falls on December 30",
+    "summary": "qwen3.5-plus 和 qwen-plus 只差几个字符，公池推理计划停服日分别在 1 月和 3 月。查应用实际发出的型号，才能排好迁移顺序。",
+    "summaryEn": "The names qwen3.5-plus and qwen-plus look similar. Their scheduled shared-pool shutdowns fall in January and March respectively. Check the model ID sent by each application before setting priorities.",
+    "url": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+    "dateBasis": "Aitown 于北京时间 2026 年 12 月 27 日复核阿里云中英文下线表，补入 1 月批次。下文另保留 11 月 30 日公告及 12 月 1 日部署与训练公告（12 月 8 日修订）的原有说明。",
+    "dateBasisEn": "Aitown checked both Alibaba Cloud lifecycle tables on December 27, 2026, Beijing time, adding the January group. The earlier November 30 notice and the separate December 1 deployment and training notice amended December 8 are covered below.",
+    "sections": [
+      {
+        "heading": "先找这四个完整名称",
+        "body": "阿里云列出的型号是 qwen3.5-plus、qwen3.5-plus-2026-02-15、qwen3.5-plus-2026-04-20 和 qwen3.5-397b-a17b。它们已于 2026 年 11 月 18 日停止新购，计划在北京时间 2027 年 1 月 19 日 10:00（02:00 UTC）停服，以实际变更为准。只查带日期的版本会漏掉两项。",
+        "headingEn": "Look for these four exact names",
+        "bodyEn": "Alibaba Cloud lists qwen3.5-plus, qwen3.5-plus-2026-02-15, qwen3.5-plus-2026-04-20 and qwen3.5-397b-a17b. New orders closed on November 18, 2026. Service is scheduled to end at 10:00 Beijing time (02:00 UTC) on January 19, 2027, subject to the rollout. A search limited to dated versions misses two entries."
+      },
+      {
+        "heading": "从调用记录倒查报价单",
+        "body": "设想一套报价程序白天使用新模型，夜间补录脚本仍指定旧 ID。把地区、实际路由、购买方式和模型名列在一起，逐一确认例外。受影响的按量接口到期会调用失败，自行部署的权重和另列的训练服务应分开核查。",
+        "headingEn": "Trace a quote back to the request",
+        "bodyEn": "Imagine a quote processor using a recent model during the day and an old ID in a nightly backfill. Record the region, actual route, billing arrangement and model together and check for exceptions. Calls to affected metered endpoints will fail at retirement. Review self-hosted weights and separate training services independently."
+      },
+      {
+        "heading": "切换前核对金额与字段",
+        "body": "用脱敏样本比较新旧输出，既看含税总额、币种和单位，也看 JSON 中金额是否从数字变成了带货币符号的字符串。请财务人员逐行复核差异。Aitown 未调用模型。下面的 12 月 30 日新购节点属于另一批型号。",
+        "headingEn": "Compare amounts and field types",
+        "bodyEn": "On sanitized examples, compare tax-inclusive totals, currencies and units. Check whether a numeric JSON amount has become a string with a currency sign. Have finance review the discrepancies line by line. Aitown made no model calls. The December 30 sales deadline below concerns a different group."
+      },
+      {
+        "heading": "新购入口关闭后，哪些调用还能继续？",
+        "headingEn": "New orders close before existing applications lose access",
+        "body": "阿里云计划在 2026 年 12 月 30 日关闭清单内服务和资源包的新购入口。已有应用在本批公池推理服务停止前仍有迁移时间。对公池按量 API，这意味着新客户无法再开通该型号的按量计费。下线机制还写明，平台从公告发布起就停止接入新用户，并可能逐步调低每分钟请求数和 Token 上限。新项目即使赶在 12 月 30 日前，也应先核实能否接入。",
+        "bodyEn": "Alibaba Cloud’s November 30 notice sets December 30, 2026 as the cutoff for new orders for the listed services and resource packs. Existing customers have a separate window to move their applications. New customers will no longer be able to activate pay-as-you-go billing for those models on the shared pool. The lifecycle policy also closes access to new users when retirement is announced and allows for lower request and token limits per minute. Check access even if a new project is due to start before December 30."
+      },
+      {
+        "heading": "公池推理计划何时停止？",
+        "headingEn": "When will inference stop on the shared pool?",
+        "body": "英文公告明确两项日期均按北京时间（UTC+8）计算，12 月 30 日未列具体钟点。公告将停止服务的影响时间列为 2027 年 3 月 1 日 10:00，以实际变更时间为准。届时仍调用受影响型号的应用将拿不到推理结果。Coding Plan 和 Token Plan 中支持这批型号的服务也会在公告指定范围内同步下线。",
+        "bodyEn": "The English notice places both dates in Beijing time (UTC+8). It gives no hour for December 30. The scheduled end of service is March 1, 2027 at 10:00, subject to the actual rollout. Applications that still call the affected models will stop receiving inference results. The same retirement applies to the listed models where Coding Plan or Token Plan supports them, within the regions covered by the notice."
+      },
+      {
+        "heading": "型号多一个后缀，适用地域就可能不同",
+        "headingEn": "A suffix can change which regions are affected",
+        "body": "全地域清单中，阿里云建议 qwen-plus 用户评估 qwen3.7-plus，qwen-max 和 qwen-long 用户评估 qwen4-max，kimi-k2.5 用户评估 kimi-k3.1-pro。另列的 qwen3.6-flash 与 wan2.6-i2v 仅涉及美东（弗吉尼亚）地域的美国部署模式。名字相近的 wan2.6-i2v-flash 却列在全地域表里。核对时要用实际请求中的完整模型 ID。",
+        "bodyEn": "The all-region list includes qwen-plus, qwen-max, qwen-long and kimi-k2.5. Alibaba Cloud suggests qwen3.7-plus for qwen-plus, qwen4-max for both qwen-max and qwen-long, and kimi-k3.1-pro for kimi-k2.5. For qwen3.6-flash and wan2.6-i2v, the notice applies only to US deployment mode in US East (Virginia). The similarly named wan2.6-i2v-flash is on the all-region list. Check the exact ID sent in each request."
+      },
+      {
+        "heading": "预留、专属部署和调优另有清单",
+        "headingEn": "Reserved capacity and tuned models have a separate schedule",
+        "body": "12 月 1 日的另一份公告针对特定型号。列入其中的吞吐预留和非调优专属部署在 2027 年 3 月 1 日停止新购，4 月 1 日停止续费，6 月 1 日停止服务。相关调优训练在 2026 年 12 月 30 日停止新购，训后模型从次年 3 月 1 日起停止新增部署，已部署的推理服务到 6 月 1 日停止。12 月 8 日修订又将 qwen3.5-27b 等型号的部署和训练移出本轮范围。该型号仍在公池推理下线表里。",
+        "bodyEn": "A separate December 1 notice covers specific resources. For the listed throughput reservations and dedicated deployments of untuned models, new orders close on March 1, 2027, renewals end on April 1 and service ends on June 1. The cutoff for new fine-tuning orders is December 30, 2026. New deployments of those tuned models end on March 1, 2027, and existing deployments stop serving inference on June 1. A December 8 amendment exempts several models, including qwen3.5-27b, from this round of deployment and training changes. That ID remains on the shared-pool retirement list."
+      },
+      {
+        "heading": "Aitown 迁移建议 · 用一张退货单验算",
+        "headingEn": "Aitown’s proposed migration test for an ERP team",
+        "body": "未实测。假设 ERP 系统用 qwen-plus 录入退货单。先按账号、地域、部署方式和模型 ID 分开登记生产环境与待开通环境。再用同一批脱敏单据离线比对现有输出和候选模型的测试输出。逐单检查币种、数量、退款正负号和税额，重算总额，另外记录缺失字段和响应耗时。即使新旧输出一致，也要与原单核对。确认新环境可用，经过人工验收后再安排切换。",
+        "bodyEn": "Aitown has not run this test. Suppose an ERP team uses qwen-plus to enter returns. Inventory live and planned environments separately by account, region, deployment mode and model ID. Compare saved outputs from the current and candidate models offline using the same redacted returns. For each return, check the currency, quantity, refund sign and tax, then recalculate the total. Record missing fields and response times. Compare both outputs with the original even if they agree. Confirm access in the new environment and get a human sign-off before scheduling the switch."
+      }
+    ]
+  },
+  {
+    "key": "ads",
+    "id": "chatgpt-ads-bid-transition",
+    "source": "OpenAI",
+    "extraSources": [
+      [
+        "https://help.openai.com/en/articles/20001634-bidding-strategies-and-pricing-for-chatgpt-ads",
+        "出价策略与现有广告时间表",
+        "Bidding rules and existing campaigns"
+      ]
+    ],
+    "title": "ChatGPT Ads 将弃用旧出价字段，怎样看出上限变成了目标？",
+    "titleEn": "ChatGPT Ads is retiring legacy bid fields. Is your bid still a cap?",
+    "summary": "同样填 3 美元，广告组保存的可能是单次出价上限，也可能是平均点击成本目标。OpenAI 将在 2027 年 1 月 1 日弃用两项旧字段。过渡期内，先看广告组返回的策略。",
+    "summaryEn": "A $3 bid can become an average cost-per-click goal. Check the saved ad group before OpenAI deprecates the two fields on January 1, 2027.",
+    "url": "https://developers.openai.com/ads/bidding-and-budgets",
+    "dateBasis": "2026 年 12 月 26 日核对 OpenAI 开发文档和帮助中心。",
+    "dateBasisEn": "Aitown checked the OpenAI developer guide and help center on December 26, 2026.",
+    "sections": [
+      {
+        "heading": "哪些旧请求会改变含义",
+        "headingEn": "When a legacy request can change meaning",
+        "body": "从 2026 年 11 月 18 日至 12 月 31 日，已加入过渡安排的账号在创建符合条件的标准广告组或切换其策略时，若提交旧字段 max_bid_micros，系统可能把金额记为平均成本目标。即便请求里写了 fixed_bid，也要核对。点击广告对应 Target CPC，转化广告对应 Target CPA。商品目录广告组沿用旧请求仍是固定出价，符合条件且明确指定目标字段才会切换。",
+        "bodyEn": "From November 18 through December 31, 2026, an enrolled account can send max_bid_micros and get target bidding even when it requests fixed_bid. This applies when creating an eligible standard ad group or changing its strategy. Click campaigns can receive Target CPC and conversion campaigns Target CPA. Product-feed groups keep a fixed bid on legacy requests. Eligible groups can switch by selecting a target explicitly."
+      },
+      {
+        "heading": "在返回值里找两组字段",
+        "headingEn": "Read the saved bidding_config",
+        "body": "核对广告组返回的 bidding_config。固定出价看 strategy 是否为 fixed_bid，以及 max_bid_micros 的金额。目标出价看 target_strategy 与 target_micros，分别表明目标类型和金额。两种金额都以账户主币种的百万分之一计。若明确采用目标出价，请求里应填相应的 target_cpc 或 target_cpa 和 target_micros，省略旧金额字段。",
+        "bodyEn": "Inspect the bidding_config in the response. A fixed bid pairs strategy set to fixed_bid with max_bid_micros. A target pairs target_strategy with target_micros. Both amounts use millionths of the account currency. To request a target explicitly, choose target_cpc or target_cpa as the strategy, supply target_micros and leave out max_bid_micros."
+      },
+      {
+        "heading": "1 月 1 日与 1 月 4 日当周分别指什么",
+        "headingEn": "Two dates for two changes",
+        "body": "开发文档把 2027 年 1 月 1 日列为 API 中 Max Bid、Max CPC 字段的弃用日，未说明当天所有旧请求都会报错。帮助中心另将现有转化广告的 Max Bid 和现有点击广告的 Max CPC 策略退场安排在 1 月 4 日当周。维护接口与检查在投广告要分别排期。",
+        "bodyEn": "OpenAI lists January 1, 2027 for deprecation of the Max Bid and Max CPC API fields. It does not say every older request will fail that day. Its help center separately schedules retirement of Max Bid for existing conversion campaigns and Max CPC for existing click campaigns for the week of January 4. Teams have two checks to schedule."
+      },
+      {
+        "heading": "Aitown 离线示例 · 3 美元能否逐次封顶",
+        "headingEn": "Aitown example · Checking a $3 target offline",
+        "body": "假设外贸团队在脱敏回执里看到美元账户的 target_strategy 为 target_cpc，target_micros 为 3000000。两次点击若分别花了 2.40 和 3.60 美元，平均仍为 3 美元，但第二次已超过 3 美元。实际均价也可能偏离目标。可把旧配置、返回策略、币种和历史报表逐行对照，单列误标成上限的项目交给负责人复核。此例未实投。",
+        "bodyEn": "Suppose an exporter finds target_cpc and 3000000 in a redacted response for a USD account. Clicks costing $2.40 and $3.60 average $3, even though one costs more. The actual average can also miss the target. Compare a saved configuration, its response and historical spend in the same currency. Flag rows labeled as caps for the campaign owner. These figures are hypothetical. No ads were run."
+      }
+    ]
+  }
+]

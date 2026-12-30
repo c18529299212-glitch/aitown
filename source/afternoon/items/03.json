@@ -1,0 +1,85 @@
+{
+  "number": "03",
+  "source": "Google",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "3.8 Flash 标准价",
+      "3.8 Flash pricing",
+      "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
+    ],
+    [
+      "旧模型路由",
+      "Model routing",
+      "https://aistudio.google.com/docs/deprecations"
+    ],
+    [
+      "3.6 Flash",
+      "3.6 Flash",
+      "https://aistudio.google.com/docs/pricing#gemini-3.6-flash"
+    ],
+    [
+      "Flash TTS",
+      "Flash TTS",
+      "https://aistudio.google.com/docs/pricing#gemini-3.8-flash-tts"
+    ],
+    [
+      "Flash-Lite TTS",
+      "Flash-Lite TTS",
+      "https://aistudio.google.com/docs/pricing#gemini-3.8-flash-lite-tts"
+    ],
+    [
+      "Google Cloud 计费与抵扣",
+      "Cloud prices and credits",
+      "https://cloud.google.com/model-garden/pricing"
+    ]
+  ],
+  "zh": {
+    "title": "Gemini Flash 元旦调价，还在用 3.7 的团队也要重算",
+    "summary": "Google 列出的 3.8 Flash 付费标准价将翻倍。旧模型名可能已指向新模型，配音任务还要把文本输入和音频输出分开算。",
+    "credit": "Google AI Studio 与 Google Cloud 价目及迁移说明 · 2026 年 12 月 27 日核对",
+    "alt": "录音棚中的悬挂麦克风，下方是一排发光的音量表。",
+    "sections": [
+      [
+        "先查请求实际去了哪里",
+        "Google 的迁移表说明，AI Studio 已不再提供 3.7 Flash 选项，旧 API 入口仍能接收请求并自动转到 3.8 Flash。配置文件里留着 3.7 的团队，应把请求名、返回的模型记录和账单项目放在一起看。"
+      ],
+      [
+        "标准档的两段单价",
+        "按每百万词元计，3.8 和 3.6 Flash 至 2026 年 12 月 31 日的未缓存输入为 0.75 美元，输出为 3.75 美元。2027 年 1 月 1 日起分别为 1.50 和 7.50 美元。输出包括思考词元，只数屏幕上的答复可能低估成本。"
+      ],
+      [
+        "配音另查一栏",
+        "同为付费标准档，3.8 Flash TTS 的每百万文本输入由 0.50 美元升至 1 美元，每百万音频输出由 9 升至 18 美元。Flash-Lite TTS 输入同价，音频由 6 升至 12 美元。部分 Cloud 优惠靠净消费返还抵扣实现。页面未给统一切换钟点，订阅和第三方渠道需另核。"
+      ],
+      [
+        "编辑算例 · 报价复核，未实测",
+        "假设一批报价共用 100 万未缓存输入和 10 万计费输出。旧价为 0.75 加 0.375，合计 1.125 美元。新价为 1.50 加 0.75，合计 2.25 美元。按实际模型和服务档分别核账，另列缓存、搜索、重试和税费。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Gemini Flash rates double on January 1, including calls routed from 3.7",
+    "summary": "Google lists a twofold increase for paid Standard calls to 3.8 Flash. Older model names can reach the same service. Speech jobs have their own text and audio rates.",
+    "credit": "Google AI Studio and Google Cloud pricing and migration guides · Checked December 27, 2026",
+    "alt": "A suspended studio microphone above a bank of illuminated level meters.",
+    "sections": [
+      [
+        "Follow the request",
+        "Google removed 3.7 Flash from AI Studio but kept its API endpoint. It routes calls to 3.8 Flash. Teams that still have 3.7 in configuration files should match the requested name to the model recorded in the response and the billing entry."
+      ],
+      [
+        "Two prices on each side of January 1",
+        "Through December 31, 2026, paid Standard rates for both 3.8 and 3.6 Flash are $0.75 per million uncached input tokens and $3.75 per million output tokens. On January 1, 2027 those become $1.50 and $7.50. Output includes thinking tokens, so counting only the visible answer can understate cost."
+      ],
+      [
+        "Speech uses a different meter",
+        "For 3.8 Flash TTS on paid Standard, a million text input tokens go from $0.50 to $1 and a million audio output tokens from $9 to $18. Flash-Lite TTS has the same input rates and moves from $6 to $12 for audio. Some Cloud promotions credit net spend. The tables give no common switchover hour. Subscriptions and resellers have separate terms."
+      ],
+      [
+        "A hypothetical quote review · Untested",
+        "One million uncached input tokens and 100,000 billed output tokens cost $0.75 plus $0.375, or $1.125. At the new rates the same work costs $1.50 plus $0.75, or $2.25. Reconcile by model and service tier, with separate lines for caching, search, retries and tax."
+      ]
+    ]
+  }
+}

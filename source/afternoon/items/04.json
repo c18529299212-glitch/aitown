@@ -1,0 +1,70 @@
+{
+  "number": "04",
+  "source": "Google Cloud",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "Robotics 计价表",
+      "Robotics price table",
+      "https://cloud.google.com/model-garden/pricing"
+    ],
+    [
+      "空间推理和视频理解",
+      "Spatial reasoning and video",
+      "https://docs.cloud.google.com/gemini/platform/models/gemini/gemini-robotics-er"
+    ],
+    [
+      "实时预览版说明",
+      "Streaming preview",
+      "https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2-streaming"
+    ]
+  ],
+  "zh": {
+    "title": "机器人录像和直播同日调价，缓存折扣只列在一边",
+    "summary": "Gemini ER 2.0 和流式预览版都计划元旦调价。比较两条路径的成本，要先量出各自实际传入多少词元。",
+    "credit": "Google Cloud · Robotics 价目和模型说明，2026 年 12 月 27 日核对",
+    "alt": "橙色无人搬运车的货叉正对木托盘，传感器位于上方。",
+    "sections": [
+      [
+        "同一段搬运过程有两种看法",
+        "普通模型可分析已录制的视频，结合位置和先后顺序描述动作。Streaming 预览版通过 Live API 接收连续输入。复盘可以只选接触托盘前后几秒，直播还可能送入长时间等待画面。"
+      ],
+      [
+        "优惠期内外如何计费",
+        "按表中每百万词元的美元价，两者至 2026 年 12 月 31 日输入 1、文本输出 5，2027 年 1 月 1 日起输入 2、文本输出 10。推理计入输出。指定模型按优惠期内净消费返还 50% 抵扣，核账时要同时看原始费用和抵扣。未列统一切换时区。"
+      ],
+      [
+        "缓存命中要有证据",
+        "普通版每百万缓存输入从 0.10 美元变为 0.20 美元。流式预览版这一格为不适用。反复拍到同一个货架并不能证明账单出现了缓存命中。"
+      ],
+      [
+        "编辑试算 · 仓库录像，未实测",
+        "用获授权的测试片段，人工标注货叉入托、举升和放下。假定普通输入 200 万、输出 10 万，表列费用由 2.50 美元变为 5 美元。另量直播用量，比较时间偏差、漏标和人工复看次数。只做离线评估，车辆控制仍交给独立安全系统。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Google lists matching robotics rate changes but different cache terms",
+    "summary": "The listed input and output rates rise on January 1 for both Gemini ER 2.0 and the streaming preview. The volume each path sends can differ even for the same warehouse scene.",
+    "credit": "Google Cloud robotics pricing and model guides · Checked December 27, 2026",
+    "alt": "An orange warehouse vehicle lines up its forks with a pallet beneath a raised sensor.",
+    "sections": [
+      [
+        "A replay and a live feed",
+        "The base model can interpret spatial relationships and sequences in recorded video. The streaming preview accepts continuous input through the Live API. A reviewer might submit only the seconds around pallet contact while a live feed could include a long wait."
+      ],
+      [
+        "Reading the promotion",
+        "Both entries show $1 for input and $5 for text output per million tokens through December 31, 2026. On January 1, 2027 those figures become $2 and $10. Reasoning counts toward output. The offer credits 50% of qualifying net spend. Match gross charges to credits. The table specifies no common time zone for the change."
+      ],
+      [
+        "When to count a cache hit",
+        "The base model’s cached input moves from $0.10 to $0.20 per million. The corresponding streaming cell is marked unavailable. Seeing the same shelf repeatedly gives no evidence of a billable cache hit."
+      ],
+      [
+        "Warehouse footage · Untested example",
+        "Have a reviewer mark fork entry, lift and set-down in authorized footage. Two million regular input tokens and 100,000 output tokens would cost $2.50 and then $5. Measure live usage independently. Compare timing errors, missed events and manual replays offline. Keep vehicle control with independent safety systems."
+      ]
+    ]
+  }
+}

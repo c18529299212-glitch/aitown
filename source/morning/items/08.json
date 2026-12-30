@@ -1,0 +1,83 @@
+{
+  "number": "08",
+  "source": "Model Context Protocol",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "v2.10.0 版本清单",
+      "v2.10.0 release",
+      "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0"
+    ],
+    [
+      "文件读取改动 #6006",
+      "File reads in #6006",
+      "https://github.com/modelcontextprotocol/servers/pull/6006"
+    ],
+    [
+      "参考仓库",
+      "Repository",
+      "https://github.com/modelcontextprotocol/servers"
+    ],
+    [
+      "许可范围",
+      "License scope",
+      "https://github.com/modelcontextprotocol/servers/blob/main/LICENSE"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "先看装的是哪个组件",
+        "参考仓库 v2.10.0 包含 @modelcontextprotocol/server-filesystem 2.6.0。这个服务让获准的客户端读取指定目录下的文件。4 MiB 限制属于这一实现，其他 MCP 服务要查各自说明。同期 Git 和 Time 服务把最低 Python 版本提高到 3.11。"
+      ],
+      [
+        "整份读取怎样失败",
+        "按改动 #6006，read_text_file 读取整份超限文本会返回文件大小和上限，并提示可读开头或结尾。旧别名 read_file 同样适用。head 和 tail 的局部读取沿用原有行为，取到片段仍需标明覆盖范围。"
+      ],
+      [
+        "为什么第三份还能读到",
+        "read_multiple_files 按提交顺序共享一次 4 MiB 预算。如果某份放不下，结果里会给它单列错误，剩余额度还能容纳后面的较小文件。处理程序要逐项匹配文件名与状态，不能只看请求是否返回。"
+      ],
+      [
+        "接入前的边界",
+        "这是参考实现。先限定可读目录，隔离真实账本。仓库新代码及已重新授权的部分采用 Apache-2.0，部分历史代码保留 MIT，非规范性文档另有 CC BY 4.0 条款。采编时约 9.32 万星，未进入本次全语言日榜。"
+      ],
+      [
+        "编辑示例 · 3、2、1 MiB 的三份账表（未实测）",
+        "依次读取三份这样大小的模拟纯文本。第一份用去 3 MiB，第二份应报错，第三份恰好用完余额。输出缺件清单，暂停总计，另批补读第二份。复核每份记录数与控制合计，缺失值不得按零入账。"
+      ]
+    ],
+    "title": "MCP 文件服务给整份文本设了 4 MiB 上限，批量读取可能跳过中间一份",
+    "summary": "读到最后一个文件，也可能少了中间一份。filesystem 2.6.0 逐个报告哪些文本装得下，自动对账要先查缺件。",
+    "alt": "分拣器把红色束带捆扎的卡片分到另一条通道。",
+    "credit": "MCP 参考服务器 · GitHub 发布页标注 2026 年 12 月 25 日"
+  },
+  "en": {
+    "sections": [
+      [
+        "Check the installed component",
+        "The v2.10.0 collection includes @modelcontextprotocol/server-filesystem 2.6.0, which gives clients access to files in permitted directories. The 4 MiB limit belongs to this implementation. Other servers can differ. The Git and Time services also raise their minimum Python version to 3.11."
+      ],
+      [
+        "What a failed read looks like",
+        "Change #6006 makes a whole-file read through read_text_file or its older alias read_file report the size and limit when a file is too large. The tool points to head or tail. Those partial reads retain their existing behavior. Mark a sample as partial when passing it downstream."
+      ],
+      [
+        "Why the last file can fit",
+        "One read_multiple_files call shares 4 MiB across files in request order. An entry that will not fit gets an error of its own. A smaller file later in the list can still use the remaining space. Match each requested name to a result and check its status."
+      ],
+      [
+        "Before deployment",
+        "Treat this as a reference implementation. Restrict directories and isolate live ledgers. The repository distinguishes new and relicensed Apache-2.0 code, older MIT portions and non-normative documentation under CC BY 4.0. It had about 93,200 stars at collection and was outside the sampled daily chart."
+      ],
+      [
+        "A 3, 2, 1 MiB ledger check · Untested",
+        "Submit three mock text files of those sizes in order. Expect the first to use 3 MiB, an error on the second and enough space for the third. List the missing file, suspend totals and read it separately. Reconcile record counts and control totals for each file before calculating a balance."
+      ]
+    ],
+    "title": "MCP’s reference filesystem server can skip a file in the middle of a batch",
+    "summary": "Seeing the final file does not guarantee a complete batch. Filesystem 2.6.0 reports which reads fit the budget. Check the errors before adding up a ledger.",
+    "alt": "A sorter diverts a red-banded bundle of cards to a separate chute.",
+    "credit": "MCP reference servers · Release dated December 25, 2026 on GitHub"
+  }
+}

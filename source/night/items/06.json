@@ -1,0 +1,57 @@
+{
+  "number": "06",
+  "source": "Alibaba Cloud",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "百炼下线机制",
+      "Model lifecycle",
+      "https://help.aliyun.com/zh/model-studio/model-depreciation"
+    ],
+    [
+      "英文版下线机制",
+      "Model lifecycle in English",
+      "https://www.alibabacloud.com/help/en/model-studio/model-depreciation"
+    ]
+  ],
+  "zh": {
+    "title": "百炼四个 Qwen3.5 型号计划 1 月 19 日停服，别和 12 月 30 日停新购的名单混淆",
+    "summary": "qwen3.5-plus 和 qwen-plus 只差几个字符，公池推理计划停服日分别在 1 月和 3 月。查应用实际发出的型号，才能排好迁移顺序。",
+    "credit": "Aitown 于北京时间 2026 年 12 月 27 日复核阿里云中英文下线表，补入 1 月批次。下文另保留 11 月 30 日公告及 12 月 1 日部署与训练公告（12 月 8 日修订）的原有说明。",
+    "alt": "服务器机架内四个蓝色把手旁亮着琥珀色指示灯。",
+    "sections": [
+      [
+        "先找这四个完整名称",
+        "阿里云列出的型号是 qwen3.5-plus、qwen3.5-plus-2026-02-15、qwen3.5-plus-2026-04-20 和 qwen3.5-397b-a17b。它们已于 2026 年 11 月 18 日停止新购，计划在北京时间 2027 年 1 月 19 日 10:00（02:00 UTC）停服，以实际变更为准。只查带日期的版本会漏掉两项。"
+      ],
+      [
+        "从调用记录倒查报价单",
+        "设想一套报价程序白天使用新模型，夜间补录脚本仍指定旧 ID。把地区、实际路由、购买方式和模型名列在一起，逐一确认例外。受影响的按量接口到期会调用失败，自行部署的权重和另列的训练服务应分开核查。"
+      ],
+      [
+        "切换前核对金额与字段",
+        "用脱敏样本比较新旧输出，既看含税总额、币种和单位，也看 JSON 中金额是否从数字变成了带货币符号的字符串。请财务人员逐行复核差异。Aitown 未调用模型。下面的 12 月 30 日新购节点属于另一批型号。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Four Qwen3.5 IDs face a January 19 shutdown on Alibaba Cloud. A separate sales cutoff falls on December 30",
+    "summary": "The names qwen3.5-plus and qwen-plus look similar. Their scheduled shared-pool shutdowns fall in January and March respectively. Check the model ID sent by each application before setting priorities.",
+    "credit": "Aitown checked both Alibaba Cloud lifecycle tables on December 27, 2026, Beijing time, adding the January group. The earlier November 30 notice and the separate December 1 deployment and training notice amended December 8 are covered below.",
+    "alt": "Amber lights glow beside four blue handles in a server rack.",
+    "sections": [
+      [
+        "Look for these four exact names",
+        "Alibaba Cloud lists qwen3.5-plus, qwen3.5-plus-2026-02-15, qwen3.5-plus-2026-04-20 and qwen3.5-397b-a17b. New orders closed on November 18, 2026. Service is scheduled to end at 10:00 Beijing time (02:00 UTC) on January 19, 2027, subject to the rollout. A search limited to dated versions misses two entries."
+      ],
+      [
+        "Trace a quote back to the request",
+        "Imagine a quote processor using a recent model during the day and an old ID in a nightly backfill. Record the region, actual route, billing arrangement and model together and check for exceptions. Calls to affected metered endpoints will fail at retirement. Review self-hosted weights and separate training services independently."
+      ],
+      [
+        "Compare amounts and field types",
+        "On sanitized examples, compare tax-inclusive totals, currencies and units. Check whether a numeric JSON amount has become a string with a currency sign. Have finance review the discrepancies line by line. Aitown made no model calls. The December 30 sales deadline below concerns a different group."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+// Arena Text, 2026-12-24. Global rank, model, lab, license, score, rank spread, source.
+const textRatings=[
+[1,"GPT-6.3 Astra (Max)","OpenAI","Proprietary","1,552± 10","1 – 1","https://arena.ai/leaderboard/chat/text/models/gpt-6.3-astra-max-uaqj"],
+[2,"Gemini 4 Carbon (High)","Google","Proprietary","1,529± 6","2 – 4","https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi"],
+[3,"Gemini 4 Argon (High)","Google","Proprietary","1,523± 5","2 – 5","https://arena.ai/leaderboard/chat/text/models/gemini-4-argon-high-0p8w"],
+[4,"Gemini 4 Neon (xHigh)","Google","Proprietary","1,518± 6","2 – 6","https://arena.ai/leaderboard/chat/text/models/gemini-4-neon-xhigh-m0ck"],
+[5,"Muse Wonder (Max)","Meta","Proprietary","1,515± 5","3 – 6","https://arena.ai/leaderboard/chat/text/models/muse-wonder-max-j0hb"],
+[6,"Claude Fable 5.2 (Max)","Anthropic","Proprietary","1,505± 7","4 – 19","https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7"],
+[7,"Claude Fable 5 (High)","Anthropic","Proprietary","1,504± 4","6 – 17","https://arena.ai/leaderboard/chat/text/models/claude-fable-5-high-vm2k"],
+[8,"Claude Opus 4.6 (High)","Anthropic","Proprietary","1,503± 3","6 – 17","https://arena.ai/leaderboard/chat/text/models/claude-opus-4.6-high-3xmo"],
+[9,"Claude Opus 5.5 (High)","Anthropic","Proprietary","1,503± 5","6 – 20","https://arena.ai/leaderboard/chat/text/models/claude-opus-5.5-high-kmtk"],
+[10,"Claude Fable 5.1 (Max)","Anthropic","Proprietary","1,501± 5","6 – 20","https://arena.ai/leaderboard/chat/text/models/claude-fable-5.1-max-nmbu"],
+[11,"Claude Opus 4.7 (High)","Anthropic","Proprietary","1,501± 4","6 – 20","https://arena.ai/leaderboard/chat/text/models/claude-opus-4.7-high-7fkd"],
+[12,"Gemini 3.8 Flash (High)","Google","Proprietary","1,498± 4","6 – 23","https://arena.ai/leaderboard/chat/text/models/gemini-3.8-flash-high-7fs6"],
+[13,"Muse Spark 1.3 (Max)","Meta","Proprietary","1,497± 4","6 – 25","https://arena.ai/leaderboard/chat/text/models/muse-spark-1.3-max-nudd"],
+[14,"Gemini Helium (xHigh)","Google","Proprietary","1,497± 10","6 – 32","https://arena.ai/leaderboard/chat/text/models/gemini-helium-xhigh-u26j"],
+[15,"Claude Opus 4.6","Anthropic","Proprietary","1,496± 3","8 – 25","https://arena.ai/leaderboard/chat/text/models/claude-opus-4.6-eqod"],
+[36,"MiMo-V2.6-Pro","Xiaomi","MIT","1,481± 10","15 – 61","https://arena.ai/leaderboard/chat/text/models/mimo-v2.6-pro-5kse"],
+[40,"Muse Ember 1.0 (Max)","Meta","Proprietary","1,477± 6","26 – 61","https://arena.ai/leaderboard/chat/text/models/muse-ember-1.0-max-uv1c"],
+[76,"DeepSeek-V4-Pro","DeepSeek","MIT","1,458± 4","62 – 93","https://arena.ai/leaderboard/chat/text/models/deepseek-v4-pro-37lx"],
+[90,"Gemma 4 31B","Google","Apache 2.0","1,452± 7","67 – 111","https://arena.ai/leaderboard/chat/text/models/gemma-4-31b-we23"],
+[92,"MiMo-V2.6-Flash","Xiaomi","MIT","1,450± 4","75 – 108","https://arena.ai/leaderboard/chat/text/models/mimo-v2.6-flash-u5nc"],
+[118,"DeepSeek-V4-Flash","DeepSeek","MIT","1,436± 4","102 – 136","https://arena.ai/leaderboard/chat/text/models/deepseek-v4-flash-utv1"],
+[121,"Qwen3.8-27B","Alibaba","Apache 2.0","1,435± 4","103 – 137","https://arena.ai/leaderboard/chat/text/models/qwen3.8-27b-at81"],
+[303,"Granite 4.1 8B","IBM","Apache 2.0","1,304± 10","282 – 317","https://arena.ai/leaderboard/chat/text/models/granite-4.1-8b-6pkw"]
+]
+let ratingView='all'
+function ratingTabs(){
+ return deskTabs('rating',[['all',t('总榜','Overall')],['closed',t('闭源榜','Closed')],['open',t('开源榜','Open')],['hf',t('下载趋势','HF trends')]],ratingView)
+}
+function inRatingView(open){
+ return ratingView==='all'||ratingView===(open?'open':'closed')
+}
+function textBoard(){
+ const list=textRatings.filter(r=>inRatingView(r[3]!=='Proprietary'))
+ return `<section class="box ratings"><div class="desk-top"><h2>${t('大模型 · 文本对话','Language models · Chat')}</h2>${external('https://arena.ai/leaderboard/chat/text','Arena ↗')}</div>
+ <p class="desk-meta">${t('2026-12-24 · 选录 23 款模型，按匿名对战偏好分排序。保留原榜名次，开源按 MIT 或 Apache 2.0 许可筛选。分差较小时可展开查看排名区间。','Dec 24, 2026 · 23 selected models by blind chat preference. Original ranks shown. Open includes MIT and Apache 2.0. Expand to compare rank ranges.')}</p>
+ ${list.map(([rank,name,lab,license,score,range,url])=>`<details><summary><b>#${rank}</b><span>${esc(name)}<small>${esc(lab)} · ${license==='Proprietary'?t('闭源','Closed'):esc(license)}</small></span><strong>${score.replace('±',' ±')}</strong></summary><div>${t('原榜排名区间','Rank range')} ${range} · ${external(url,t('模型评分详情','Score details'))}</div></details>`).join('')}</section>`
+}
+const mediaSources={
+ video:['video/leaderboard/text-to-video','video/leaderboard/image-to-video'],
+ 'text-to-image':['image/leaderboard/text-to-image'],
+ 'text-to-speech':['text-to-speech/leaderboard/provider-voice'],
+ 'automatic-speech-recognition':['speech-to-text/non-streaming?error-rate=word-error-rate'],
+ 'text-to-audio':['music/leaderboard/instrumental']
+}
+function mediaName(name,lab,open){
+ return `<span class="rated-name">${esc(name)}<small>${esc(lab)} · ${open?t('开放权重','Open weights'):t('闭源','Closed')}</small></span>`
+}
+// Both source boards use Kling 3.0 1080p (Pro) as the 1000-point anchor.
+// Rank before filtering. Equal scores share a place and incomplete pairs stay unranked.
+function sampleRanks(rows,ascending=false){
+ const sorted=rows.filter(r=>r.score!==null).sort((a,b)=>ascending?a.score-b.score:b.score-a.score)
+ let rank=0
+ return sorted.map((r,i)=>{
+  if(!i||r.score!==sorted[i-1].score)rank=i+1
+  return {...r,rank}
+ })
+}
+function videoScores(){
+ const data=mediaRatings.video.map(([name,lab,open,text,image])=>({
+  name,lab,open,text,image,score:text&&image?(text[1]+image[1])/2:null
+ }))
+ return [...sampleRanks(data),...data.filter(r=>r.score===null)]
+}
+function videoRows(){
+ const rows=videoScores().filter(r=>inRatingView(r.open))
+ const textLabel=t('文生','Text'),imageLabel=t('图生','Image')
+ const cell=(label,part)=>`<span class="component"><small>${label}</small>${part?num(part[1]):'—'}</span>`
+ const breakdown=(label,part)=>part?`<span>${label} · #${part[0]} · ${num(part[1])} ± ${part[2]} · ${t('排名区间','Rank range')} ${part[3]}</span>`:''
+ return rows.map(r=>`<details class="video-result"><summary>
+ <b>${r.rank?'#'+r.rank:'—'}</b>${mediaName(r.name,r.lab,r.open)}
+ ${cell(textLabel,r.text)}${cell(imageLabel,r.image)}
+ <strong><small>${t('综合','Average')}</small>${r.score===null?t('单项','N/A'):num(r.score)}</strong>
+ </summary><div>${breakdown(t('文生视频','Text to video'),r.text)}${breakdown(t('图生视频','Image to video'),r.image)}</div></details>`).join('')
+}
+function speechRecognitionRows(){
+ const rows=mediaRatings['automatic-speech-recognition'].map(([name,lab,open,score,speed])=>({name,lab,open,score,speed}))
+ return sampleRanks(rows,true).filter(r=>inRatingView(r.open)).map(r=>`<details>
+ <summary><b>#${r.rank}</b>${mediaName(r.name,r.lab,r.open)}<strong>${r.score.toFixed(2)}%</strong></summary>
+ <div>${t('每秒可转写的音频时长（中位数）','Audio transcribed per second (median)')} · ${r.speed} ${t('秒','seconds')}</div></details>`).join('')
+}
+function preferenceRows(task){
+ return mediaRatings[task].filter(r=>inRatingView(r[3])).map(([rank,name,lab,open,elo,margin,range,samples])=>`<details>
+ <summary><b>#${rank}</b>${mediaName(name,lab,open)}<strong>${num(elo)}${margin?' ± '+margin:''}</strong></summary>
+ <div>${t('原榜排名区间','Rank range')} ${range} · ${t('样本数','Samples')} ${num(samples)}${margin?'':t(' · 基准模型',' · Anchor model')}</div></details>`).join('')
+}
+function ratingBoard(task){
+ if(task==='llm')return textBoard()
+ const video=task==='video',asr=task==='automatic-speech-recognition'
+ const labels={
+  video:t('视频生成 · 综合榜','Video generation · Combined'),
+  'text-to-speech':t('语音合成 · 原生音色','Speech synthesis · Native voices'),
+  'automatic-speech-recognition':t('语音转文字 · 词错率','Transcription · Word error rate'),
+  'text-to-image':t('图像生成 · 文生图','Image generation · Text to image'),
+  'text-to-audio':t('音乐生成 · 纯音乐','Music generation · Instrumental')
+ }
+ const source=mediaSources[task].map((path,i)=>external('https://artificialanalysis.ai/'+path,video?[t('文生来源','Text source'),t('图生来源','Image source')][i]:'Artificial Analysis')).join(' ')
+ const method=video?t('Aitown 将文生、图生两项有声视频盲测 Elo 各计 50%。单项成绩列在末尾，不参与综合排名。','Aitown averages text and image Elo equally for videos with sound. Single-task results appear last without a combined rank.'):
+  asr?t('按非流式转写的词错率排序，越低越好。名次仅限所选样本，同一模型的不同服务商可能表现不同。','Lower non-streaming word error rates rank higher in this sample. Results can vary by provider.'):
+  t('按盲测偏好分 Elo 排序，保留原榜名次。展开查看排名区间和样本数。','Ranked by blind preference Elo with original ranks. Expand for rank ranges and sample sizes.')
+ return `<section class="box ratings"><div class="desk-top"><h2>${labels[task]}</h2><div class="rating-sources">${source}</div></div>
+ <p class="desk-meta">2026-12-27 · ${t('选录 ','Sample of ')}${mediaRatings[task].length}${t(' 款。',' models. ')}${method} ${t('开源榜按开放权重收录，商用须核对许可。','Open means weights are available. Check commercial terms.')}</p>
+ ${video?videoRows():asr?speechRecognitionRows():preferenceRows(task)}</section>`
+}

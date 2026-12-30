@@ -1,0 +1,85 @@
+{
+  "number": "16",
+  "source": "CoplayDev",
+  "date": "2026-12-27",
+  "links": [
+    [
+      "10.4.0 发布记录",
+      "Release 10.4.0",
+      "https://github.com/CoplayDev/unity-mcp/releases/tag/v10.4.0"
+    ],
+    [
+      "网格与动画",
+      "Grid and animation",
+      "https://github.com/CoplayDev/unity-mcp/pull/1338"
+    ],
+    [
+      "重切及播放警告",
+      "Re-slicing and playback",
+      "https://github.com/CoplayDev/unity-mcp/pull/1441"
+    ],
+    [
+      "多编辑器隔离",
+      "Editor selection",
+      "https://github.com/CoplayDev/unity-mcp/pull/1551"
+    ],
+    [
+      "截图色彩",
+      "Capture color",
+      "https://github.com/CoplayDev/unity-mcp/pull/1538"
+    ],
+    [
+      "仓库与许可",
+      "Repository and license",
+      "https://github.com/CoplayDev/unity-mcp"
+    ]
+  ],
+  "zh": {
+    "title": "Unity MCP 10.4.0 能从图集做动画，重切前要检查旧帧",
+    "summary": "给定网格和顺序，manage_sprite 可以生成可编辑的动画片段与控制器。改小网格时，旧动画仍可能指向已消失的帧。",
+    "credit": "CoplayDev/unity-mcp · GitHub 正式版 10.4.0，页面显示 27 Dec 01:18，未标时区",
+    "alt": "灯箱上的透明图集分两行展示八格黄色搬运车动作。",
+    "sections": [
+      [
+        "先量图集再创建资源",
+        "这个 MIT 许可的桥接工具让助手操作 Unity 编辑器。10.4.0 新增 manage_sprite。图像宽度能告诉你有多少像素，却无法唯一确定每行几帧。先核对纹理尺寸和原画分格，再指定网格、帧序和播放参数，检查生成的 AnimationClip 和控制器。"
+      ],
+      [
+        "少切几格的代价",
+        "维护者在修复说明中记录，把四列两行改成两列一行后，原八帧片段里编号 2 至 7 的引用丢失。新版会提示重切风险，也会提醒有片段没有播放路径。看到警告后应从旧片段逐帧回查，保存可恢复的副本。"
+      ],
+      [
+        "多个编辑器同时打开时",
+        "本版还修复了多个编辑器的目标隔离和线性色彩空间下场景截图重复伽马编码的问题。仓库列明 Unity 2021.3 LTS 至 6.x、Python 3.10 及以上。先在副本确认目标项目、资源路径和版本，再授权写入。"
+      ],
+      [
+        "编辑演练 · 搬运车提示动画，未实测",
+        "准备原创四列两行图集，按行生成八帧举升提示。逐格对照首尾姿态、触发时刻和循环接点，再在副本减少网格，检查警告和另一个项目的变更清单。二维提示只能验证界面表现，实车安全另验。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "Unity MCP 10.4.0 builds animations from sprite sheets. Check the old frames before slicing again",
+    "summary": "With a grid and frame order, manage_sprite can build an editable clip and controller. Shrinking that grid can leave an earlier clip pointing to missing sprites.",
+    "credit": "CoplayDev/unity-mcp · GitHub release 10.4.0, displayed as 27 Dec 01:18 without a time zone",
+    "alt": "A lightbox illuminates eight drawings of a yellow pallet truck in two rows.",
+    "sections": [
+      [
+        "Measure before importing",
+        "This MIT-licensed bridge lets an assistant operate the Unity Editor. Version 10.4.0 adds manage_sprite. Texture width gives a pixel count but cannot uniquely identify the frame count. Check the artist’s layout, supply the grid, order and playback settings, then inspect the resulting AnimationClip and controller."
+      ],
+      [
+        "What a smaller grid breaks",
+        "In the maintainer’s example, changing four columns and two rows to two columns and one row broke references 2 through 7 in an eight-frame clip. The release adds warnings for re-slicing and clips with no playback path. Keep a recoverable copy and inspect every old reference."
+      ],
+      [
+        "Choose the editor",
+        "The release also isolates editor targets and fixes double gamma encoding in linear-space Scene View screenshots. The repository lists Unity 2021.3 LTS through 6.x and Python 3.10 or later. Confirm the project, asset path and version on a copy before allowing writes."
+      ],
+      [
+        "A training animation · Untested",
+        "Use an original four-by-two sheet for an eight-frame lift indicator. Check the first and last pose, trigger and loop seam in row order. Reduce the grid on a copy and inspect the warning and the other project’s change list. A screen animation cannot validate vehicle safety."
+      ]
+    ]
+  }
+}

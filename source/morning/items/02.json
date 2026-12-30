@@ -1,0 +1,75 @@
+{
+  "number": "02",
+  "source": "Google",
+  "date": "2026-08-19",
+  "links": [
+    [
+      "Google 学生优惠条款",
+      "Student offer terms",
+      "https://one.google.com/offer/studentoffer8"
+    ],
+    [
+      "地区与套餐",
+      "Plans by region",
+      "https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/"
+    ],
+    [
+      "学生验证指南",
+      "Student verification",
+      "https://support.google.com/googleone/answer/17422238?hl=en"
+    ],
+    [
+      "8 月 19 日更新日志",
+      "August 19 release notes",
+      "https://gemini.google/release-notes/"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "两个日期要分开记",
+        "Google 把领取截止日定为 2026 年 12 月 31 日。所查条款未给出全球统一的截止时刻。领取当天才开始计算 12 个月，因此已领取的学生不必把年底当成统一到期日。"
+      ],
+      [
+        "先确认院校，再核对账号",
+        "申请人须年满 18 岁，就读于受支持地区的合资格院校，使用符合要求的个人 Google 账号和有效付款方式。套餐取决于院校所在地。家庭组成员、受监管账号用户、企业采购方、Pixel 折扣捆绑套餐订户，以及通过第三方或合作伙伴（如 Google Fi）订阅 Google One 的用户，在这些状态下均不能领取。学校发放的教育版 Workspace 账号也不适用。账号或订阅状态变化后，需按当时的条款重新核对资格。"
+      ],
+      [
+        "验证邮件之后还有一步",
+        "SheerID 可能需要数日审核材料，反复提交还会消耗有限的验证次数。收到通过通知后，用发起验证的同一账号返回活动页，检查套餐并完成领取。除非提前取消或当地法律另有要求，试用结束后通常按当地标准月价自动扣款。"
+      ],
+      [
+        "编辑示例 · 只收到验证邮件怎么办（未实测）",
+        "假设两名同学都收到了验证邮件，只有一人看到订阅确认页。没看到确认页的同学先回原账号查领取状态，已确认的同学另记套餐、币种和首次扣款日。课题组可统一发检查表，无需收集个人付款资料。研究数据能否上传，还要按学校的授权另查。"
+      ]
+    ],
+    "title": "Google 学生 AI 优惠 12 月 31 日截止领取，试用期从领取日算起",
+    "summary": "通过学生验证后，还要用同一账号领取。符合条件的美国高校学生可获 Google AI Pro，其他符合条件的市场提供 Google AI Plus，试用期均为 12 个月。",
+    "alt": "大学图书馆入口，学生把校园卡靠近读卡器。",
+    "credit": "Google · 2026 年 8 月 19 日公布，12 月 27 日复核条款"
+  },
+  "en": {
+    "sections": [
+      [
+        "Two dates to put on the calendar",
+        "Google requires redemption by December 31, 2026, inclusive. The terms give no single worldwide cutoff hour. The 12 months begin on the day you redeem the offer, so December 31 does not end every existing trial."
+      ],
+      [
+        "Check the institution and the account",
+        "Applicants must be at least 18, attend an eligible institution in a supported market and have a qualifying personal Google Account and a valid payment method. The plan depends on the institution’s location. Family group members, supervised account users, enterprise purchasers, discounted Pixel bundle subscribers and people who subscribe to Google One through a third party or partner such as Google Fi cannot redeem the offer while those conditions apply. School-issued Workspace for Education accounts are also ineligible. If your account or subscription status changes, check eligibility again under the terms then in effect."
+      ],
+      [
+        "After the verification email",
+        "SheerID can take several days to review documents and limits repeat attempts. Return with the account used for verification, check the plan and complete redemption. Unless you cancel in time or local consent rules apply, billing normally starts at the standard local monthly rate when the trial ends."
+      ],
+      [
+        "A lab checklist · Untested",
+        "Two students have verification emails. Only one has a subscription confirmation. The other should check redemption in the original account. The student with confirmation can record the plan, currency and first billing date privately. A lab can circulate a checklist without collecting payment details. Check institutional permission before uploading research data."
+      ]
+    ],
+    "title": "Google’s student AI offer closes December 31. Each trial runs from redemption",
+    "summary": "Student verification leaves one step to go. Eligible students at US institutions can claim Google AI Pro. Google AI Plus is available in other qualifying markets. Both offers last 12 months.",
+    "alt": "A student holds a campus pass near a library gate reader.",
+    "credit": "Google · Announced August 19, 2026. Terms checked December 27"
+  }
+}

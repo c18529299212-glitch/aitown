@@ -1,0 +1,58 @@
+{
+  "zh": {
+    "title": "国家数据局披露，中国日均词元调用量到 11 月底已超 1200 万亿",
+    "summary": "新华社 12 月 26 日报道，6 月的日均值为 500 万亿，近半年增长一倍多。词元计量的是模型处理的数据量，一次业务请求就可能消耗大量词元。",
+    "sections": [
+      [
+        "从 6 月到 11 月底",
+        "新华社记者唐诗凝、高亢从国家数据局获悉，中国日均词元调用量从 2024 年初的 1000 亿增至 2026 年 6 月的 500 万亿，到 11 月底超过 1200 万亿。按公布值计算，11 月底的日均量超过 6 月的 2.4 倍。12 月 26 日是报道日期，统计期止于 11 月底。"
+      ],
+      [
+        "一个问题可以消耗多少词元",
+        "模型会把文字拆成可处理的单位，一个词可能分成几个词元。用户只问一句“这两份合同哪里不同”，模型却可能需要读完两份文件，再写出逐条对照。把上次的回答带入下一轮对话，还会让输入变长。"
+      ],
+      [
+        "从全国总量能看出什么",
+        "国家数据局局长刘烈宏在全国数据工作会议上谈到，围绕词元生产、流通和消费的服务正在形成。报道未列出输入、输出、缓存或重试的各自占比。由这个总量推算用户人数、订单笔数或营业收入，都缺少必要的换算依据。"
+      ],
+      [
+        "编辑算例 · 每份签核单用了多少",
+        "假设两批模拟单据各有 100 份。第一批共消耗 100 万个词元，80 份通过签核，摊到每份通过件为 12500 个。第二批用了 108 万个，90 份通过，平均为 12000 个。总量上升，单位消耗却下降了 4%。这个例子未经实测。实际复盘时应保留失败与重跑的用量，另看人工复核时间和账单。"
+      ]
+    ],
+    "alt": "傍晚俯瞰成排的数据中心机房与冷却设施，示意大规模计算需求。"
+  },
+  "en": {
+    "title": "China reports more than 1.2 quadrillion AI tokens a day by late November",
+    "summary": "Daily volume more than doubled from 500 trillion in June, Xinhua reported on December 26. A single business request can account for many tokens, so the figure measures a different kind of activity from a count of orders.",
+    "sections": [
+      [
+        "Three points on the timeline",
+        "Xinhua reporters Tang Shining and Gao Kang cited China’s National Data Administration. Daily volume rose from 100 billion tokens in early 2024 to 500 trillion in June 2026 and more than 1.2 quadrillion by the end of November. That puts the last figure above 2.4 times the June level. December 26 was the date of the report. The figures stop in November."
+      ],
+      [
+        "What one question can cost in tokens",
+        "A model processes text in units called tokens. A word can span several of them. A user might ask a short question about the differences between two contracts. The model may have to read both in full and write a clause-by-clause comparison. Including the previous answer in a follow-up can lengthen the input again."
+      ],
+      [
+        "What the national total leaves open",
+        "At a national data conference, agency head Liu Liehong described a growing market for services around the production, distribution and use of tokens. The report provides no breakdown for inputs, outputs, caching or retries. It gives no basis for converting the total into a user count, an order count or revenue."
+      ],
+      [
+        "Worked example · Tokens per approved document",
+        "Consider two fictional batches of 100 documents. The first uses one million tokens and 80 pass review, or 12,500 tokens per approval. The second uses 1.08 million and 90 pass, or 12,000 each. Total usage rises while usage per approval falls 4%. Aitown has not run this trial. For an operational comparison, include failures and retries in the token total and track review time and billed charges separately."
+      ]
+    ],
+    "alt": "An aerial view of data halls and cooling equipment at dusk illustrates demand for computing capacity."
+  },
+  "source": "新华社 · 唐诗凝、高亢 / Xinhua · Tang Shining, Gao Kang",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "新华社财经原文",
+      "Xinhua report",
+      "https://www.news.cn/fortune/20261226/75139023109544d88fe5840d95ec5b92/c.html"
+    ]
+  ],
+  "audit": "新华社财经页首次直开受限，按同一 URL 的新华网官方全文索引核对稿件、时间 15:38:48、署名与数据。其他频道均为同社，未作为独立消息。未取得国家数据局统计方法。编辑算例为假设，复算 1000000/80=12500、1080000/90=12000。"
+}

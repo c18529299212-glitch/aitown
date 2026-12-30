@@ -1,0 +1,70 @@
+{
+  "number": "10",
+  "source": "HotClip",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "0.39.0 发布说明",
+      "0.39.0 release",
+      "https://github.com/xixihhhh/hotclip/releases/tag/v0.39.0"
+    ],
+    [
+      "隐私说明",
+      "Privacy policy",
+      "https://github.com/xixihhhh/hotclip/blob/main/PRIVACY.md"
+    ],
+    [
+      "项目仓库",
+      "Repository",
+      "https://github.com/xixihhhh/hotclip"
+    ]
+  ],
+  "zh": {
+    "sections": [
+      [
+        "节省的是哪一步",
+        "旧的非分屏竖屏预览会为同一份媒体保留第二条解码路径。0.39.0 用一个 video 元素提供画面，再由 canvas 处理 9:16 裁切和合成。这个改动针对预览，不能据此推算分屏、多机位或最终编码的提速。"
+      ],
+      [
+        "怎样留下复核机会",
+        "项目支持本机导出剪映草稿，编辑可以在时间线上重新调整切点。另一个入口是桌面发布桥接，它把 draft 固定为 true。主动发送草稿仍可能传输数据，不能根据草稿标志判断素材始终留在本机。"
+      ],
+      [
+        "哪些功能要另查",
+        "按项目隐私说明，启用相应云功能可能发送音频、抽帧拼图或文本元数据。项目在采编时有 625 星，未进本次全语言日榜。许可为 AGPL-3.0，修改后通过网络提供服务时，应核对向远程用户提供对应源代码的要求。"
+      ],
+      [
+        "编辑示例 · 货叉有没有出框（未实测）",
+        "给一段获准使用的搬运车原片标出举升、行驶和放下的起止帧。导出 9:16 剪映草稿后，在相同时间码核对货叉尖、托盘边和最终落点。分开记录预览掉帧和裁切丢失动作的次数，修正关键帧后再决定是否输出成片。"
+      ]
+    ],
+    "title": "HotClip 0.39.0 减少竖屏预览的重复解码，剪映草稿可逐帧复核",
+    "summary": "用一段横拍素材做竖屏短片时，非分屏预览只需一条视频解码路径。成片是否保留关键动作，还要对照原片和可编辑草稿。",
+    "alt": "剪辑台显示器里的竖屏画面保留了搬运车与托盘。",
+    "credit": "HotClip · GitHub 发布页标注 2026 年 12 月 26 日"
+  },
+  "en": {
+    "sections": [
+      [
+        "Where the work was removed",
+        "The earlier non-split portrait preview maintained a second decode path for the same source. Version 0.39.0 feeds one video element into a canvas for 9:16 cropping and composition. This tells us little about split screens, multiple cameras or final encoding times."
+      ],
+      [
+        "Keep the review step",
+        "A local Jianying draft export preserves an editable timeline. Separately, the desktop Publish Bridge fixes draft to true. Sending a draft can still transfer data. Check which action you are taking before handling restricted footage."
+      ],
+      [
+        "Check the processing path",
+        "Depending on the cloud features selected, the project says audio, frame composites or text metadata can leave the device. The repository had 625 stars at collection and was outside the sampled daily chart. Review AGPL-3.0 source availability requirements before serving a modified version over a network."
+      ],
+      [
+        "Keep the forks in frame · Untested",
+        "Mark the first and last frames of lifting, moving and lowering in an authorized warehouse clip. Export a 9:16 Jianying draft and compare fork tips, pallet edges and landing position at matching timecodes. Count playback drops separately from crop errors. Adjust keyframes before deciding whether to render."
+      ]
+    ],
+    "title": "HotClip 0.39.0 cuts duplicate decoding in vertical previews",
+    "summary": "A single-source portrait preview now uses one decoding path in non-split mode. Editors can compare a Jianying draft with the original footage to catch action lost in the crop.",
+    "alt": "An editing monitor shows a warehouse vehicle and pallet inside a portrait frame.",
+    "credit": "HotClip · GitHub release dated December 26, 2026"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "number": "13",
+  "source": "人民财讯 · Renmin Caixun",
+  "date": "2026-12-26",
+  "links": [
+    [
+      "人民财讯现场报道",
+      "Renmin Caixun report",
+      "https://egs.stcn.com/news/detail/2377849.html"
+    ]
+  ],
+  "zh": {
+    "title": "优必选工业人形机器人累计下线突破 5,000 台，涵盖多个系列",
+    "summary": "第 5,000 台是 Walker S3。累计数还包括其他 Walker S 系列和 Cruzr 产品，无法据此得出某款机型的交付量。",
+    "credit": "人民财讯记者聂英好 · 2026 年 12 月 26 日 20:09 北京时间，证券时报网刊载",
+    "alt": "白色工业人形机器人依次走出装配线检测通道，场景为示意。",
+    "sections": [
+      [
+        "仪式上发生了什么",
+        "据人民财讯报道，12 月 26 日的活动中，数十台 Walker S3 自主出箱，第 5,000 台以跑步方式登场。现场演示展示了一个动作片段，报道没有提供该动作在不同地面、负载和班次下的重复测试结果。"
+      ],
+      [
+        "总数里有哪些型号",
+        "这项累计下线数据覆盖 Walker S 系列、Cruzr S2 和 Cruzr Y1 等产品。读者可以据此了解厂商生产规模，但各系列占比、客户签收量、已通过工位验收的台数和持续运行时长仍未知。"
+      ],
+      [
+        "产线更关心交接是否稳定",
+        "搬运车准时到达，机械臂也能取料，两个动作之间仍可能等待工位放行。整段任务能否跟上生产节拍，取决于等待和异常恢复在内的总耗时。采购方可要求按班次列出完成次数、停机时间和人工介入。"
+      ],
+      [
+        "编辑演练 · 离线仿真，未实测",
+        "模拟搬运车到位、工位确认、机器人接料和异常退出，故意延迟一次确认信号。逐步记录等待时间和人工干预，回放异常时检查系统是否留在安全等待状态。实际投产仍需现场安全与节拍验收。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "UBTECH passes 5,000 industrial humanoids across several product lines",
+    "summary": "A Walker S3 marked the milestone. The count includes other Walker S and Cruzr products, leaving deliveries of any single model unknown.",
+    "credit": "Nie Yinghao, Renmin Caixun · Published by Securities Times on December 26, 2026 at 20:09 Beijing time",
+    "alt": "White industrial humanoids leave an inspection bay in a conceptual factory scene.",
+    "sections": [
+      [
+        "What happened at the event",
+        "Renmin Caixun reports that dozens of Walker S3 units emerged from their crates autonomously on December 26. The milestone unit ran onto the stage. The report gives no repeated trials across floor surfaces, payloads or shifts for that demonstration."
+      ],
+      [
+        "Which machines count",
+        "The cumulative factory total spans the Walker S series, Cruzr S2 and Cruzr Y1, among others. It indicates manufacturing scale. The model mix, customer receipts, workstation acceptances and sustained operating hours remain undisclosed."
+      ],
+      [
+        "The handoff can set the pace",
+        "A vehicle may arrive on time and a robot may lift a part successfully, yet both can wait for station clearance. Cycle time includes that delay and any recovery. Ask for completed transfers, downtime and human interventions per shift."
+      ],
+      [
+        "An offline simulation · Untested",
+        "Model arrival, station acknowledgement, pickup and an exception exit. Delay one acknowledgement. Log waiting time and interventions at each stage, then replay the exception to check for a safe hold. Production still needs on-site safety and timing validation."
+      ]
+    ]
+  }
+}

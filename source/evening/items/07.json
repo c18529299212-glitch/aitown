@@ -1,0 +1,55 @@
+{
+  "zh": {
+    "title": "美方表态拟签芯片法案，中国商务部再次回应",
+    "summary": "12 月 25 日，商务部针对美国总统的签署意向表示反对并称将反制。答问未列出产品清单、措施或时间表。",
+    "alt": "芯片包装托盘与货运单，窗外是码头吊机",
+    "sections": [
+      [
+        "12 月 25 日 19:51 · 商务部再次答问",
+        "商务部新闻办公室发布的答问针对特朗普在美东时间 12 月 24 日表达的签署意向。发言人认为，相关立法会影响国际供应链稳定和技术合作，并表示中方将反制。对供应链影响的判断来自中方发言人。答问没有公布反制对象、措施或实施日期。"
+      ],
+      [
+        "从表态到交易规则还缺哪些信息",
+        "美联社报道了特朗普对总统裁量权的说法。本次核对未取得正式签署文件或配套规则。国会通过、总统表态、签署与具体条款生效需要各自的证据。现有材料无法回答某一型号在指定日期能否交付。"
+      ],
+      [
+        "Aitown 示例 · 给采购记录留一栏依据",
+        "在一张虚构设备清单上，把控制器料号、芯片型号、原产地、交付地和预计出货日分栏。供应商只回复“交期正常”时，保留这条回复，同时把缺少的型号及适用依据列给合规人员复核。此例未经实测，不对任何具体交易作判断。"
+      ]
+    ]
+  },
+  "en": {
+    "title": "China responds after Trump says he will sign the chip export bill",
+    "summary": "On December 25, China’s commerce ministry reiterated its opposition and said it would respond. Its statement gave no product list, specific measures or timetable.",
+    "alt": "A semiconductor tray and shipping paperwork overlooking port cranes",
+    "sections": [
+      [
+        "December 25, 7:51 p.m. Beijing time · A second response",
+        "China’s Ministry of Commerce addressed the president’s stated intention to sign the bill on December 24 US Eastern time. Its spokesperson said the legislation would disrupt global supply chains and technology cooperation and pledged countermeasures. That assessment came from the ministry. It did not identify targets, measures or dates."
+      ],
+      [
+        "What a buyer still needs to know",
+        "The Associated Press reported Trump’s comments on presidential discretion. Aitown could not verify a signed text or implementing rules in this check. Congressional passage, a stated intention, signature and the effective date of a provision each require separate evidence. These reports cannot settle whether a particular model can ship on a given day."
+      ],
+      [
+        "Aitown example · Track the evidence",
+        "In a fictional equipment register, record the controller part number, chip model, origin, destination and planned shipment date. A supplier may say delivery is on schedule. Keep that reply and flag missing model details and written grounds for a compliance review. This exercise has not been tested and makes no determination about any transaction."
+      ]
+    ]
+  },
+  "source": "MOFCOM · AP",
+  "date": "2026-12-25",
+  "links": [
+    [
+      "商务部 12 月 25 日答问",
+      "December 25 ministry statement",
+      "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html"
+    ],
+    [
+      "美联社 12 月 24 日报道",
+      "Associated Press, December 24",
+      "https://apnews.com/article/315ba62255081296ea4ecfecb404d7b1"
+    ]
+  ],
+  "audit": "已读商务部答问。AP 直开受阻，核对原社检索摘要和同社报道，保留既有引用。只报道签署意向和中方回应，未推定签署或具体交易结果。"
+}

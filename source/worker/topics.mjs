@@ -1,0 +1,236 @@
+// Public topic pages. All substantive copy and prices are present before JavaScript runs.
+const topicPages=[
+ {key:'api-cost/',short:['API 调用成本','API costs'],title:['AI API 调用成本计算器与模型 Token 单价','AI API cost calculator and token prices'],
+  summary:['输入每次请求的输入量、输出量和调用次数，比较 GPT、Claude、Gemini、Grok 等模型的费用。下表按美元计价，包含已知的长输入阶梯。','Compare GPT, Claude, Gemini and Grok costs for the same workload. Enter input and output tokens per request and the number of calls. Estimates include known long-input tiers.']},
+ {key:'usage-resets/',short:['额度重置','Usage resets'],title:['ChatGPT、Codex 等 AI 工具额度重置时间与进度','ChatGPT, Codex & AI Usage Limit Resets'],
+  summary:['查询 ChatGPT、Codex、Claude、Gemini 和 Grok 的额度刷新周期。按太平洋时间查月历，对照北京时间、厂商原帖与第三方记录，分清预告、启动和完成。','Check reset times for ChatGPT, Codex, Claude, Gemini and Grok. Compare Pacific and Beijing times, provider announcements and tracker reports.']},
+ {key:'subscriptions/',short:['订阅对比','Subscriptions'],title:['ChatGPT、Claude、Gemini 和 Grok 订阅价格对比','ChatGPT vs Claude vs Gemini vs Grok subscription prices'],
+  summary:['查看四家 AI 订阅的个人月费和年费、团队席位价、企业报价，再按相同用量比较 API 成本。','Compare monthly and annual personal prices, team seats and enterprise quotes from four providers. Check API costs for the same workload below.']}
+]
+function caseGuides(id){
+ if(id==='deepseek-image-search'||id==='model-studio-december-cutoff')return ['api-cost/']
+ if(id==='monthly-plus-pro-credits')return ['subscriptions/']
+ if(id==='llm-openai-via-codex')return ['usage-resets/','subscriptions/','api-cost/']
+ if(id==='qodo'||id==='tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient')return ['api-cost/']
+}
+function topicList(d){return topicPages.filter(x=>x.key!=='api-cost/'||d.arena?.models?.length)}
+function topicSource(url,label){
+ // Keep dated changelog anchors while retaining the existing URL checks.
+ const cleanUrl=address(url)
+ const safe=cleanUrl?cleanUrl+new URL(url).hash:''
+ return safe?`<a class="tg-link" href="${markup(safe)}" rel="noopener noreferrer" target="_blank">${markup(label)}</a>`:''
+}
+function topicPage(item,d,en){
+ const lang=(zh,english)=>en?english:zh,i=+en,locale=lang('zh','en'),prefix='/'+locale+'/'
+ const topics=topicList(d)
+ const nav=topics.map(x=>`<a href="${prefix+x.key}"${x===item?' aria-current="page"':''}>${x.short[i]}</a>`).join('')
+ const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
+ const ctx={lang,i,en,locale,prefix,d}
+ const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
+ const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):subscriptionGuide(ctx)
+ const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
+  resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:lang('官网价格核对 · ','Prices checked · ')+planChecked
+ const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
+ const heading=`<nav class="tg-tabs" aria-label="${lang('专题','Guides')}">${nav}</nav>
+  <div class="tg-hero"><div class="tg-stamp">${meta}</div><h1>${headline}</h1><p>${resets?lang('先查账户的下次刷新时间，再看临时重置进度。公告适用范围和你的剩余额度可能不同。','Check your account’s next reset first. A temporary reset may cover only certain plans or limits.'):item.summary[i]}</p></div>`
+ const cases=d.news.filter(x=>caseGuides(x.id)?.includes(item.key)).map(x=>
+  '<a href="'+prefix+readingPath(x)+'">'+markup(newsTitle(d,x,en,readingData()))+'</a>').join('')
+ const caseTitle=lang('实际案例','Case studies')
+ const caseList=item.key==='subscriptions/'?'<details id="cases"><summary>'+caseTitle+'</summary>'+cases+'</details>':'<h2>'+caseTitle+'</h2>'+cases
+ const body=content+(cases?'<section class="tg-cases">'+caseList+'</section>':'')+`<div class="tg-next"><b>${lang('相关专题','Related guides')}</b>${extra}<a href="${prefix}">${lang('阅读目录','All stories')}</a></div>`
+ return {title:item.title[i],summary:item.summary[i],heading,body}
+}
+function guideQuestions(t,rows){
+ return `<section class="tg-faq"><h2>${t('常见问题','Common questions')}</h2>${rows.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
+}
+function apiGuide({lang:t,en,d,locale}){
+ const models=d.arena.models,standard={input:10000,output:1000,count:1000}
+ const examples=providerExamples(models)
+ const presets=[
+  [t('短问答','Short Q&A'),800,180,10000],
+  [t('代码审查','Code review'),10000,1000,1000],
+  [t('长文分析','Long documents'),80000,4000,100],
+  [t('翻译','Translation'),1500,1600,500]
+ ]
+ const fields=[t('每次输入 Token','Input tokens per call'),t('每次输出 Token','Output tokens per call'),t('请求次数','API calls')]
+ const sample=models.find(m=>!m.tiers.length&&!m.timed&&!m.unsupported&&m.context>=1100&&(!m.max||m.max>=100))
+ const calc=(m,work)=>markup(costAmount(textQuote(m,work,en).total))
+ const bars=examples.map(m=>textQuote(m,standard,en))
+ const max=Math.max(...bars.map(q=>q.total||0),1e-10)
+ const chart=examples.map((m,j)=>`<div class="tg-bar" data-index="${models.indexOf(m)}"><span>${markup(m.name)}</span><div aria-hidden="true"><i style="width:${100*(bars[j].total||0)/max}%"></i></div><b>${markup(bars[j].error||costAmount(bars[j].total))}</b></div>`).join('')
+ const rows=models.map(m=>{
+  const {rate,total,error}=textQuote(m,standard,en)
+  const tier=m.tiers.length?t('按输入量分档','Input tiers'):''
+  const note=[tier,m.timed?t('分时价','Time pricing'):'',m.unsupported?t('另有计费项','Other fees'):''].filter(Boolean).join(' · ')
+  return `<tr><th scope="row">${topicSource('https://openrouter.ai/'+m.id,m.name)}${note?'<small>'+note+'</small>':''}</th><td>${markup(costAmount(rate.input))}</td><td>${markup(costAmount(rate.output))}</td><td>${markup(error||costAmount(total))}</td></tr>`
+ }).join('')
+ const data=models.map(({input,output,context,max,tiers})=>({input,output,context,max,tiers}))
+ const longModel=models.find(m=>m.tiers.length&&m.tiers.at(-1).min+100<=m.context)
+ const threshold=longModel?.tiers.at(-1)?.min
+ const longNote=longModel?`<p>${markup(longModel.name)} · ${t('每次输入达到 ','At ')}${threshold.toLocaleString('en-US')}${t(' 个 Token 时，按对应阶梯计算。每次输出 100 个 Token，单次费用约为 ',' input tokens per call, the long-input rate applies. With 100 output tokens, one call costs about ')}${calc(longModel,{input:threshold,output:100,count:1})}${t('。','.')}</p>`:''
+ return `<section id="calculator" class="tg-panel tg-calc" data-models="${markup(JSON.stringify(data))}">
+ <div class="tg-line"><h2>${t('用量试算','Estimate your bill')}</h2><span>${t('美元 · 文本调用','USD · Text calls')}</span></div>
+ <div class="tg-presets" hidden>${presets.map(([caption,...numbers],j)=>`<button type="button" aria-pressed="${j===1}" data-values="${numbers.join(',')}">${caption}</button>`).join('')}</div>
+ <div class="tg-fields">${Object.keys(standard).map((key,j)=>`<label>${fields[j]}<input disabled type="number" inputmode="numeric" min="1" max="${key==='count'?100000000:10000000}" step="1" required value="${standard[key]}" name="${key}"></label>`).join('')}</div>
+ <noscript><p>${t('以下展示代码审查示例，开启 JavaScript 可修改用量。','The code review example is shown. Enable JavaScript to adjust usage.')}</p></noscript>
+ <div id="cost-error" role="alert"></div><div class="tg-results" aria-live="polite" aria-atomic="true">${chart}</div>
+ <div class="tg-line"><a href="#rates">${t('对比全部 ','Compare all ')}${models.length}${t(' 款模型',' models')}</a><a href="/?lang=${locale}#arena">${t('订阅与 API 快算','Subscriptions and quick estimate')}</a></div>
+ </section>
+ <section class="tg-copy"><h2>${t('100 万 Token 多少钱？','How much does one million tokens cost?')}</h2>
+ <p>${t('输入和输出分别计费。把每次随请求发送的历史对话、系统提示和文件内容也计入输入。','Input and output have different rates. Count conversation history, system instructions and file text sent with each request as input.')}</p>
+ <div class="tg-math">${t('总费用 =（输入量 × 输入单价 + 输出量 × 输出单价）× 请求次数 ÷ 1,000,000','Total = (input tokens × input rate + output tokens × output rate) × calls ÷ 1,000,000')}</div>
+ ${sample?`<p>${markup(sample.name)} · ${t('每次输入 1,000、输出 100 个 Token，调用 1,000 次，共计 100 万输入和 10 万输出，预估 ','1,000 calls with 1,000 input and 100 output tokens each use one million input and 100,000 output tokens. Estimated cost is ')}${calc(sample,{input:1000,output:100,count:1000})}</p>`:''}${longNote}</section>
+ <section id="rates"><div class="tg-line"><h2>${t('模型 API 价格对比','LLM API pricing comparison')}</h2><span>${topicSource('https://openrouter.ai/models','OpenRouter')}</span></div>
+ <p>${t('输入和输出列为每百万 Token 的美元单价，末列是所填用量的总费用。改动输入量会同步切换已知阶梯。','Input and output are USD per million tokens. The last column estimates your full workload. Input rates and output rates reflect known tiers for the selected input size.')}</p>
+ <table class="tg-rates"><thead><tr><th scope="col">${t('模型','Model')}</th><th scope="col">${t('输入','Input')}</th><th scope="col">${t('输出','Output')}</th><th scope="col">${t('预估总价','Total')}</th></tr></thead><tbody>${rows}</tbody></table></section>
+ ${guideQuestions(t,[
+  [t('每天调用一万次，月成本怎么算？','What do 10,000 calls a day cost per month?'),t('先选短问答示例，再把请求次数改为 300,000，即按 30 天估算。若每天输入长度不同，按任务拆分后相加。','Select Short Q&A and set calls to 300,000 for a 30-day month. For mixed traffic, price each workload separately and add the results.')],
+  [t('为什么实际账单有差异？','Why might my invoice differ?'),t('本页采用 OpenRouter 快照。缓存读写、额外推理、工具、媒体、请求费与分时调整未计入。核账时请用实际路由的费率和账单用量。','These estimates use an OpenRouter snapshot. Cache reads and writes, extra reasoning, tools, media, per-request fees and time-based adjustments are excluded. Reconcile invoices against the actual route and billed usage.')],
+  [t('已有聊天订阅，还要计算 API 吗？','Does my chat subscription cover these calls?'),t('这里计算的是 OpenRouter 文本调用，不扣除个人订阅权益。用其他平台时，先确认实际计费方和可用点数。','These estimates cover OpenRouter text calls without subtracting chat plan benefits. For a different platform, check who bills the request and which credits apply.')]
+ ])}`
+}
+function subscriptionGuide({lang:t,locale,prefix,d,en}){
+ const models=providerExamples(d.arena?.models||[])
+ const work={input:10000,output:1000,count:1000}
+ const costs=models.map(m=>{
+  const {a,b,total,error}=textQuote(m,work,en)
+  return `<tr><th scope="row">${markup(m.name)}</th><td>${error?'—':markup(costAmount(a))}</td><td>${error?'—':markup(costAmount(b))}</td><td>${markup(error||costAmount(total))}</td></tr>`
+ }).join('')
+ return `${renderPlans(en)}
+ ${models.length?`<section class="tg-panel"><div class="tg-line"><h2>${t('API 调用成本','API costs for the same workload')}</h2><a href="${prefix}api-cost/">${t('修改用量试算','Calculate your costs')}</a></div>
+ <p>${t('假设每次输入 10,000、输出 1,000 个 Token，调用 1,000 次。下表是这批请求的费用明细，单位为美元。','For 1,000 calls with 10,000 input and 1,000 output tokens each, these are the total charges in USD for the entire workload.')}</p>
+ <table class="tg-rates"><thead><tr><th scope="col">${t('模型','Model')}</th><th scope="col">${t('输入费','Input')}</th><th scope="col">${t('输出费','Output')}</th><th scope="col">${t('合计','Total')}</th></tr></thead><tbody>${costs}</tbody></table>
+ <p class="tg-note">${topicSource('https://openrouter.ai/models','OpenRouter')} · ${markup(d.arena.asof.slice(0,16).replace('T',' '))} UTC · ${t('仅文本。未含缓存、工具和额外推理费用。','Text only. Excludes caching, tools and extra reasoning.')}</p></section>`:''}
+ <section class="tg-copy"><details id="subscription-or-api"><summary>${t('选聊天订阅，还是按调用付费？','When does a subscription make sense?')}</summary>
+ <p>${t('每天在网页里读文件、写稿或编程，先核对常用功能和额度窗口。若要把模型接到自己的程序里，例如每天自动翻译 500 条商品描述，先抽取一批请求，记录平均输入和输出量，再按每月 15,000 次估算。','If you work in a chat app, check the features you need and how often its limits renew. For a program that translates 500 product descriptions per day, sample the token counts first. Then price 15,000 calls for a 30-day month.')}</p>
+ <p>${t('例如，ChatGPT Plus 的月费不包含 OpenAI API 费用。若两种服务都用，预算应分别列出订阅费和接口费。','For example, ChatGPT Plus and the OpenAI API are billed separately. If you use both, budget for the plan and the API workload separately.')}</p></details></section>
+ ${guideQuestions(t,[
+  [t('价格相近，额度也一样吗？','Do similar prices mean similar limits?'),t('不同服务对长对话、文件、编程工具和周用量的计算方式不同。优先确认最常用的任务是否计入共享额度。','Long conversations, files, coding tools and weekly caps vary across providers. Check which of your usual tasks share an allowance.')+' <a href="'+prefix+'usage-resets/">'+t('对照刷新规则','Check reset windows')+'</a>'],
+  [t('如何订阅或续费？','How do I subscribe or renew?'),t('使用上面的官网链接，在服务商的网站确认地区、账号、续费周期和最终价格。Aitown 不接收付款信息。','Use the official links above. Confirm your account, region, renewal terms and final price with the provider. Aitown does not collect payment details.')],
+  [t('如何比较其他 API 模型？','How can I compare more API models?'),'<a href="/?lang='+locale+'#api">'+t('打开完整模型对比','Open the full model comparison')+'</a> '+t('可同时查看上下文、输入输出单价和预计总价。','to compare context limits, token prices and total estimates.')]
+ ])}
+ <details id="plan-references"><summary>${t('套餐定价依据','Plan references')}</summary><div class="tg-sources">${Object.values(planBook.brands).map(([brand,url])=>topicSource(url,brand)).join('')}${topicSource(planBook.sources.one,'Google One')}${topicSource(planBook.sources.pro,'ChatGPT Pro')}${topicSource(planBook.sources.x,'The X Subscription')}</div></details>`
+}
+function loadTracker(){
+ try{
+  const raw=files['/reset-tracker-history.json']?.[1]
+  const parsed=raw?JSON.parse(raw):null
+  if(parsed&&typeof parsed.coverage==='object'&&parsed.coverage&&Array.isArray(parsed.records))return parsed
+ }catch{}
+ return {coverage:{},records:[],upcoming:[],supplementLinks:{},directory:{error:'missing'},when:{error:'missing'},missing:true}
+}
+function resetGuide({lang:t,i,locale,d}){
+ const events=[...new Map(JSON.parse(files['/reset-news.json'][1]).map(r=>[r.id,r])).values()]
+ const tracker=loadTracker()
+ const now=Date.now()
+ const china=s=>s.length===10?s:new Date(Date.parse(s)+28800000).toISOString().slice(0,16).replace('T',' ')
+ const kinds={manual:t('手动重置','Manual reset'),auto:t('自动重置','Automatic reset'),notice:t('预告','Announcement'),boost:t('临时加量','Promotion'),change:t('规则调整','Rule change')}
+ const rules=renewalRules(t)
+ const ruleList=rules.map(([name,copy,url])=>`<section class="tg-rule"><h3>${markup(name)}</h3><p>${markup(copy)}</p>${topicSource(url,t('官方规则','Official guidance'))}</section>`).join('')
+ const stateText=(r,state)=>state==='past'?(r.archived&&!r.expired&&!r.end?t('已归档','Archived'):t('已过期','Expired')):state==='soon'?t('预告待确认','Pending confirmation'):kinds[r.kind]
+ function entry(r){
+  const status=resetState(r,now)
+  r=resetDisplay(r,status)
+  const guide=resetReadingPath(d.news,r,locale)
+  const stamp=quotaStamp(r,locale)
+  const bounds=[r.start?t('开始 ','Starts ')+china(r.start):'',r.end&&!r.approx?t('结束 ','Ends ')+china(r.end):''].filter(Boolean)
+  const refs=roundFacts[r.id]?[]:[topicSource(r.url,t('原文','Original source'))]
+  if(r.id==='google-antigravity-gemini-dec28-2026')refs.push(topicSource('https://x.com/rodydavis/status/2137659071079829785','Rody Davis'))
+  const trackerRow=tracker.records.find(row=>row.url===r.url)
+  if(trackerRow){
+   refs.push(topicSource(trackerRow.site,t('维护记录','Tracker record')))
+  }
+  const sourceId=r.url?.match(/\/status\/(\d+)/)?.[1]
+  const crossCheck=sourceId&&tracker.supplementLinks?.['x:'+sourceId]
+  if(crossCheck)refs.push(topicSource(crossCheck,'When AI Reset'))
+  if(r.progress?.url)refs.push(topicSource(r.progress.url,r.id.endsWith('round-2')?t('延迟更新','Delay update'):t('第三方执行观测','Independent execution observation')))
+  if(r.announcement?.url&&r.announcement.url!==r.url)refs.push(topicSource(r.announcement.url,t('最初预告','Initial forecast')))
+  if(guide)refs.push('<a class="tg-link" href="'+markup(guide)+'">'+(r.phase?t('回顾第二轮 Plus 重置','Earlier Plus reset in round two'):t('查看资格与算例','Eligibility and examples'))+'</a>')
+  // A newer lead post can retain an older reply in the source feed.
+  const replyLabel=Date.parse(r.followUp?.date)<Date.parse(r.date)
+   ?t('此前回复','Earlier reply')+' · '+quotaPT(r.followUp.date,locale)+' / '+quotaBJ(r.followUp.date,locale)
+   :t('后续说明','Follow-up')
+  for(const [href,label] of [[r.estimate?.url,t('预告时间依据','Original target')],[r.followUp?.url,replyLabel],[r.identity,t('身份依据','Role')],[r.guide,t('官方指南','Official guide')]]){
+   if(href&&href!==r.url&&!(r.id.endsWith('daily')&&href===r.estimate?.url))refs.push(topicSource(href,label))
+  }
+  return `<details class="tg-event ${status}" id="${markup(r.id)}"><summary>
+  <span class="tg-event-meta"><b>${markup(r.phase?.[i]||stateText(r,status))}</b>${markup(r.brand)} · <time datetime="${markup(r.date)}">${markup(stamp)}</time></span>
+  <strong>${markup(r.title[i])}</strong>${bounds.length?'<small>'+markup(bounds.join(' · '))+'</small>':''}</summary>
+  ${quotaDetails(r,locale,markup)}<p>${markup(r.body[i])}</p><p>${markup(r.tip[i])}</p>
+  <div class="tg-sources">${r.source==='leader'?markup(r.author)+' · '+markup(r.role[i]):t('官方公告','Official announcement')}${refs.join('')}</div></details>`
+ }
+ const sorted=events.sort(quotaOrder)
+ const recent=sorted.filter(r=>resetState(r,now)!=='past')
+ const history=sorted
+ const companyFor=brand=>brand.startsWith('Google')?'Google':brand==='Claude'?'Anthropic':brand==='Grok Bot'?'xAI':brand
+ const existing=new Set(events.map(r=>r.url))
+ const localGrant='tracker-claude-anthropic-2026-12-21-holiday-reset'
+ const tracked=[...new Map(tracker.records.map(r=>[r.id,r])).values()].filter(r=>r.id!==localGrant&&(!existing.has(r.url)||!r.url?.includes('/status/')))
+ const order=[...new Set(['OpenAI','Google','Anthropic','xAI',...Object.values(tracker.coverage).map(r=>r.company),...history.map(r=>companyFor(r.brand)),...tracked.map(r=>r.company)])]
+ const checked=value=>value?t(quotaPT(value,'zh'),quotaPT(value,'en')):t('未核实','Unavailable')
+ const trackerCalendarIds=new Set(['tracker-kimi-kimi-weibo-5290613022657831','tracker-grok-2119871982946971659'])
+ const datedCompanies=new Set([
+  ...events.filter(r=>r.calendar||['codex-tibo-dec19','openai-tibo-christmas-2026','openai-tibo-christmas-2026-round-2','openai-tibo-christmas-2026-daily'].includes(r.id)).map(r=>companyFor(r.brand)),
+  ...tracked.filter(r=>trackerCalendarIds.has(r.id)).map(r=>r.company),
+  ...(tracker.upcoming||[]).map(u=>Object.values(tracker.coverage).find(c=>c.site===u.site)?.company).filter(Boolean)
+ ])
+ const hasUpcoming=Boolean(tracker.upcoming?.length||recent.some(r=>r.calendar?.status==='announced'))
+ const trackerStatus=r=>r.kind==='policy'?t('规则或政策','Policy or rules'):
+  r.type==='banked'?t('重置资格记录','Reset grant reported'):
+  r.verification==='curated'?t('追踪源收录的重置','Reset listed by tracker'):
+  t('追踪源暂定记录','Provisional tracker record')
+ const trackedEntry=r=>{
+  const isNov24Conflict=r.id==='tracker-codex-2125299248782778588'
+  const conflictNote=isNov24Conflict?' '+t('到期日核对：OpenAI 官方帮助页载明 11 月 24 日 Business 赠送自各账户收到起 7 天过期（未设统一到期日）；SI 追踪源将同帖 Fast 模式截止日 Dec 31 误标为重置截止，此处不写死到期日。','Expiry check: OpenAI Help states the Nov 24 Business grant expired 7 days after being added to each eligible account (no single fixed date); SI Resets misapplied the Dec 31 Fast mode end date from the same post, so no fixed expiry date is shown here.'):''
+  const expiryLine=!isNov24Conflict&&r.usableUntil?'<p>'+t('使用截止 ','Use by ')+markup(r.usableUntil.length===10?r.usableUntil:checked(r.usableUntil))+'</p>':''
+  return `<details class="tg-event" id="${markup(r.id)}"><summary><span class="tg-event-meta"><b>${trackerStatus(r)}</b><time datetime="${markup(r.reported)}">${markup(r.reported.length===10?r.reported:checked(r.reported)+' / '+china(r.reported)+' '+t('北京时间','Beijing time'))}</time></span><strong>${markup(r.product)}</strong></summary>
+ <p>${t('上方为来源记录时间。执行、适用范围与个人领取情况请查原文。','The date above is the source record time. See the original for execution, eligibility and individual redemption.')}${conflictNote}</p>
+ ${expiryLine}
+ <div class="tg-sources">${r.url?topicSource(r.url,t('原文及适用范围','Original source and eligibility')):''}${topicSource(r.site,t('追踪记录','Tracker history'))}${r.supplement?topicSource(r.supplement,'When AI Reset'):''}</div></details>`
+ }
+ const groupList=order.map(company=>{
+  const coverage=Object.values(tracker.coverage).find(c=>c.company===company)
+  const local=history.filter(r=>companyFor(r.brand)===company)
+  const evidence=tracked.filter(r=>r.company===company).sort((a,b)=>Date.parse(b.reported)-Date.parse(a.reported))
+  const product=r=>r.product||(/codex|tibo/.test(r.id)?'Codex':company==='OpenAI'?'ChatGPT':r.brand)
+  const category=r=>r.kind==='manual'||r.type==='banked'?t('手动领取','Manual claims'):
+   ['notice','auto','reset'].includes(r.kind)?t('临时重置','Temporary resets'):t('规则与加量','Rules and boosts')
+  const buckets=new Map()
+  for(const r of [...local,...evidence]){
+   const key=product(r)+' · '+category(r)
+   if(!buckets.has(key))buckets.set(key,{notices:[],records:[]})
+   buckets.get(key)[r.reported?'records':'notices'].push(r)
+  }
+  const sections=[...buckets].map(([label,{notices,records}])=>{
+   const months=new Map()
+   for(const r of records){
+    const month=quotaDay({date:r.reported}).slice(0,7)
+    if(!months.has(month))months.set(month,[])
+    months.get(month).push(r)
+   }
+   const older=[...months].map(([month,rows])=>'<details class="rc-month"><summary>'+month+' · '+t('追踪记录','Tracker records')+' ('+rows.length+')</summary>'+rows.map(trackedEntry).join('')+'</details>').join('')
+   return '<details class="rc-product"'+(notices.some(r=>roundFacts[r.id])?' open':'')+'><summary>'+markup(label)+'</summary>'+notices.map(entry).join('')+older+'</details>'
+  }).join('')
+  const stale=coverage?.checkedAt&&now-Date.parse(coverage.checkedAt)>86400000
+  const freshness=coverage?.error||stale?t('来源失效或已过时，保留上次记录','Source unavailable or stale. Showing saved history.'):
+   coverage?.checkedAt?t('接口最近获取 ','API last fetched ')+checked(coverage.checkedAt):t('来源尚未获取','Source has not been fetched')
+  const calNote=datedCompanies.has(company)?'':' · '+t('无月历日期，仅历史记录','No calendar dates · archive only')
+  return `<details class="tg-event quota-company"${company==='OpenAI'||company==='Google'?' open':''}><summary><strong>${markup(company)} · ${local.length} ${t('公告','notices')} · ${evidence.length} ${t('追踪记录','tracker records')}</strong><small>${markup(freshness+calNote)}</small></summary>${sections}</details>`
+ }).join('')
+ const missingNotice=tracker.missing?`<p class="tg-note">${t('追踪源快照缺失或不可读，当前仅显示本站归档记录。','Tracker snapshot missing or unreadable; showing site archive records only.')}</p>`:''
+ const attribution=`<p>${t('历史数据改编自','History data adapted from')} ${topicSource('https://si-resets.com/','SI Resets')} ${topicSource('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')} · ${t('补充核对','Cross-check')} ${topicSource('https://whenaireset.com/','When AI Reset')} · ${t('目录生成','Directory generated')} ${markup(checked(tracker.directory?.generatedAt))} · ${t('补充源数据更新','Supplement data updated')} ${markup(checked(tracker.when?.updatedAt))}${tracker.when?.error||!tracker.when?.checkedAt||now-Date.parse(tracker.when.checkedAt)>86400000?' · '+t('保留缓存，更新待恢复','Saved data, refresh unavailable'):''}</p>`
+ const upcomingBanner=hasUpcoming?'':t('当前无已核实预告。','No verified upcoming announcements.')
+ return `<reset-calendar lang="${locale}"><h2>${t('额度重置月历（太平洋时间）','Usage reset calendar (Pacific Time)')}</h2><p>${t('12 月 26 日仅确认 Plus。27 日有启动帖，28 日有预告，未见两轮完成确认。','Plus confirmed Dec 26. A launch was reported Dec 27 and a target announced Dec 28. Neither has a completion statement.')}</p>${['daily','round-4','round-5'].map((suffix,n)=>'<a href="#openai-tibo-christmas-2026-'+suffix+'">Codex 12/'+(27+n)+' PT</a>').join(' · ')}</reset-calendar>
+ ${announcementStream(locale,markup,now)}
+ <details class="archive-fold"><summary>${t('历史记录、规则与来源','History, rules and sources')}</summary><div class="tg-line tg-jump"><a href="#windows">${t('各家规则','Reset windows')}</a><a href="#updates">${t('近期公告','Recent notices')} · ${recent.length}</a><a href="#archive">${t('历史记录','Archive')} · ${history.length} ${t('公告','notices')}</a><a href="/?lang=${locale}#resets">${t('按厂商筛选','Filter by provider')}</a></div>
+ <section id="archive"><h2>${t('按厂商查额度变动记录','Usage limit history by provider')}</h2><p>${t('第三方 RESET 表示追踪站记录到变化。个人能否使用，请查看账户用量。','RESET is a tracker label. Check your account to see whether you can use the service.')}</p>${missingNotice}${attribution}<p>${t('包括临时重置、领取资格和变更记录。未明确事件日期的记录仅列于此。','Includes temporary resets, claim grants and changes. Entries with no specific event date appear here.')} ${upcomingBanner}</p>${groupList}${checkedPostLinks(locale,markup)}</section>
+ <section id="updates"><h2>${t('临时重置与限时活动','Temporary resets and limited-time offers')}</h2><ul>${recent.map(r=>'<li><a href="#'+markup(r.id)+'">'+markup(resetDisplay(r,resetState(r,now)).title[i])+'</a></li>').join('')}</ul></section>
+ ${quotaOverview(locale,events,now)}
+ <section id="windows"><h2>${t('常规额度多久刷新？','How often do regular limits refresh?')}</h2><div class="tg-rules">${ruleList}</div>
+ <p class="tg-note">${t('同一账户可能同时受多个限制。即便五小时窗口已刷新，周额度用完仍可能无法继续。具体时间以账户用量页为准。','Several limits may apply at once. A five-hour refresh may leave a weekly cap in place. Your account usage page gives the applicable reset time.')}</p></section>
+ ${guideQuestions(t,[
+  [t('Claude Code 提示达到上限，五小时后就能用吗？','Does Claude Code always unlock after five hours?'),t('先在用量页看会话和周额度分别剩多少。如果两项都耗尽，较早刷新的窗口恢复后仍可能受另一项限制。','Check the session and weekly meters separately. If both are exhausted, the other limit may still apply after the first one resets.')],
+  [t('Codex 临时重置会改变常规刷新时间吗？','Does a Codex grant change my usual reset time?'),t('请核对该次公告的适用账户和有效期。单次恢复记录无法预测下次发放时间，常规刷新以账户显示为准。','Check eligibility and expiry in the specific announcement. A one-time grant cannot predict the next one. Use the schedule shown in your account.')],
+  [t('活动加量会清空已用额度吗？','Does a boost erase prior usage?'),t('提高上限、减少新请求的用量消耗和清空已用额度是不同操作。若公告要求手动领取，先核对账户里的领取按钮和截止时间。','A higher cap, lower usage per request and a reset have different effects. If a claim is required, check for a claim button and deadline in your account.')]
+ ])}</details>`
+}
