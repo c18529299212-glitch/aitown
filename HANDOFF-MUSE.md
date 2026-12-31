@@ -159,3 +159,62 @@
 - 每周检查项：① `site:aitown.work` 及带词查询（token counter/tools/usage resets）记录出现页面，无结果只记工具结果不下未收录结论；② sitemap URL 总数与分类增减、抽查本周新页是否进 sitemap；③ robots 白名单与 Sitemap 行，新增根路径先加白名单；④ 抽 5–8 页查 200/title/description/canonical 自指/hreflang 互指/无 noindex；⑤ 真实路径专题页（tools/token-counter/advertise/about/usage-resets/subscriptions/api-cost）收录情况，`#` 锚点路由改造后重点看榜单/模型/社区页开始收录；⑥ 结果追加对比表，异常在周汇报置顶。
 - 对比表与完整清单：Muse 侧 `~/workspace/goals/aitown-work-100/hidden_files/seo-weekly.md`（含基线明细与每周一行对比表）。
 - 已知 SEO 问题：根 `/` 无 hreflang；`www.aitown.work` 无法访问无跳转；sitemap 无 lastmod；榜单/模型/社区 `#` 锚点路由不进 sitemap（真实路径改造待定顺序，见变现现状与下一步）。
+
+## 状态更新（2027-01-01 凌晨，最新，以本节为准）
+
+### 已完成
+
+- **页面**：Advertise/About/Tools/Token Counter/GitHub/Models/Community 双语真实路径页上线，进 sitemap；主导航 News、Briefings、GitHub、Models、Subscriptions、Resets、Token、Tools，社区在页脚。榜单默认 Top 10 可展开；主页轮播 5 秒；data.js 首屏瘦身 1.7MB→354KB、图片长缓存；GitHub 24 小时星标增长已修复；模型榜带参考价（OpenRouter 输入/输出 $/1M）。
+- **邮件订阅**：Resend 启用，发件 briefing@aitown.work，double opt-in，分类 morning/evening/resets；入口为醒目按钮跳专用订阅页（不占阅读版面，额度页按钮在顶部）；Worker 08:30/20:30 发早晚报；重置提醒发送已接通（Worker 每 15 分钟对比 reset-news，防重复，每日上限 60 封）。
+- **赞助外联**：首批 5 封已于 2026-12-31 晚经用户 Gmail 发出——Muart、NeatAPI、Kie.ai、Atlas Cloud、WaveSpeedAI，$50/期 founding 价。草稿在 Muse 侧 `~/workspace/proactivity/aitown-sponsor-first-batch.md`，20 家名单与模板在 `~/workspace/goals/aitown-work-100/files/aitown-sponsor-outreach.md`。赞助槽位已接线，无赞助时显示招募占位；真赞助只需设 `SPONSOR_*` 变量。
+- **返佣**：ElevenLabs 已通过并上线（工具目录链接已换返佣链接，带 `rel="sponsored nofollow"`，披露文案已更新；toolDirectory 条目末尾加标记 `1` 即自动带 sponsored）。Murf 已提交待审核（20%，24 个月，PartnerStack）。n8n 申请被拒（新站，偏好创作者，流量起来再申）。Writesonic 申请页 affiliates.writesonic.com 一直卡住，未提交。HeyGen 现为创作者计划（需 5000+ 粉丝、排除 SEO/博客推广），不申请。
+- **收款**：PayPal 已注册并升级企业账户（个人卖家），可发发票/要求付款；「开具」曾 404，可用「要求付款」代替或换浏览器。绑借记卡提现未确认。
+- **SEO**：2 篇长尾指南上线——`/en/guides/ai-subscription-prices/`（AI 订阅价格对比）、`/en/guides/codex-usage-resets/`（Codex 额度重置说明），双语、进 sitemap、带 FAQ 与内链。sitemap 已加 lastmod（2526 处）。首页与 /en/ 标题重复已修（/en/、/zh/ 改为归档目录标题）。www 重定向代码已加（301 到主域），但 www DNS 未配，见待办。
+- **历史旧图**：主页 14 张已全部科技高清写实；深层批次已替换 8+10 张。剩余见待办。
+- **谷歌热词**：2026-12-31 数据 ChatGPT 100 / Gemini 47 / Claude 23，三家占 AI 搜索 94%，Claude 同比 +450%。已加入午班排程：每天查 Google Trends AI 上升热词，记入候选文件「热词」节，突破词建议 SEO 选题。SEO 文章围绕三大家长尾写。
+- **额度**：圣诞五轮（12-25~29 太平洋）已落地；第 6 轮 Tibo 12-31 预告（「Tomorrow = Reset」，指太平洋 12-31），截至 2026-12-31 22:26 巡检仍未启动，盯落地。
+- **Gmail**：已连接 Muse，赞助邮件由此发出；回复在 Gmail 查。
+
+### 待办（按优先级）
+
+1. **赞助回复跟进**：盯 Gmail 五家回复；谈成定日期/文案/链接，PayPal 发发票，付款后上槽位标 Sponsored。7 天无回复跟进一次（外联需用户确认）。下一批候选 Novita/MiniMax/Moonshot 等，发送前用户确认。
+2. **Murf 通过后换链接**：toolDirectory 换返佣链接 + 标记 1，部署验证。
+3. **Writesonic 重试**：换浏览器/时段再试 affiliates 页；通过后同上换链接。
+4. **www DNS（用户操作）**：Cloudflare 给 www 加 DNS 记录并绑 Worker 路由，代码 301 已就绪。
+5. **PartnerStack 多重验证**：2027-01-14 前开启，否则佣金与支付设置被锁（用户操作）。
+6. **历史旧图剩余**：最老 4 期剩 7 张唯一图、深层图解 9 张，下一批替换，旧文件保留。
+7. **工具目录扩容**：16 → 30+，优先有返佣的工具；价格标注核查日期。
+8. **SEO 文章持续**：围绕 ChatGPT/Gemini/Claude 长尾（价格对比、额度、Plus vs Pro），结合每日热词与 Search Console 点击加深。
+9. **流量统计 403 未解**：`/api/stats?days=7` 需 `Authorization: Bearer <STATS_KEY>`（Worker secret，64 位，Codex 实测 200）；Muse 侧密钥存安全存储 `custom.aitown-stats`，helper `~/workspace/custom-connectors/custom.aitown-stats/bin/stats.py`，请求仍 403，疑密钥注入或 Cloudflare 拦截 Muse 出口。无密钥请求返回 404 符合预期。暂靠 Codex/用户截图看流量。
+10. **其他**：PayPal 绑借记卡确认；隐私页上线状态确认；ASR 榜源更新；参考价覆盖扩容（现精确匹配 3/31）；collect/digest 断言根治；部署门禁/冒烟/死链巡检。
+
+### 定时任务清单（最新）
+
+| 排程 | 时间（Asia/Shanghai） | 作用 |
+|---|---|---|
+| `aitown-briefing-am` | 每日约 08:00 | 早报出刊+配图+主页同步+榜单价格刷新 |
+| `aitown-briefing-mid` | 每日约 14:00 | 候选清单 + 谷歌热词检查，不发刊 |
+| `aitown-briefing-pm` | 每日约 20:00 | 晚报出刊+配图+主页同步 |
+| `aitown-quota-patrol` | 每 2 小时 | 额度巡检，观测站接口优先，Tibo 预告也上站 |
+| `aitown-weekly-optimization` | 每周一约 10:00 | 变现优化+SEO 周检 |
+| Worker cron | 08:30/20:30 | 早晚报邮件发送 |
+| Worker cron | 每 15 分钟 | 重置提醒检查发送 |
+
+### 账号与密钥位置（只记位置，不记值）
+
+- GitHub 令牌：Muse 安全存储 `custom.github-aitown`（仅本仓库 Contents 读写，无 Workflows 权限）。
+- GitHub Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`D1_DATABASE_ID`、`RESEND_API_KEY`。
+- Cloudflare Worker `aitown-reader` secrets：`RESEND_API_KEY`（workflow 注入）、`STATS_KEY`（64 位）。
+- Muse 安全存储 `custom.aitown-stats`：STATS_KEY 副本（403 未解）。
+- 账号归用户：Cloudflare、GitHub、Resend、Search Console、PayPal 企业账户、Gmail、PartnerStack。Muse 不持有密码；令牌均可撤销。
+- ads@aitown.work 经 Cloudflare Email Routing 转发用户 Gmail；改 DNS 勿动 MX。
+
+### 操作规范（用户要求：以后要做的事都写 md，任何人接手都知道）
+
+- 本文件为唯一交接入口；状态变化、待办增减及时更新本节并推 main（文档提交带 `[skip ci]`）。本地副本 `~/workspace/goals/aitown-work-100/files/aitown-todo.md` 同步。
+- 推代码前拉最新 main、查 Actions 无在途；仓根 `node build.mjs` + `source` 下 `node reader-test.mjs` 全过再推；部署后验证线上，不凭 SHA 推断。
+- 禁止跑 `collect.mjs` 全量重写 data.js；榜单/价格外科手术式更新，原榜日期如实标注。
+- 内容口径：官方与第三方观测分开，未公布写未公布，每条带来源链接与日期，禁止编造；Tibo 预告/暗示也要及时上站。
+- 配图科技高清写实、深色台面静物、无文字水印；订阅入口按钮式不挡阅读；榜单 Top 10。
+- 花钱、付费注册、对外发邮件/消息需用户确认；不向用户索要密码/验证码/卡号/密钥明文，走安全入口与 Secrets。
+- 目标约 $100/周，不做自媒体；流量靠搜索、目录、邮件名单；变现顺序赞助/返佣先行，付费层待名单验证。
