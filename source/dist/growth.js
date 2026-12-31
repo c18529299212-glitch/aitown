@@ -11,7 +11,7 @@ function promotionSlot(kind){
  const slot=siteOptions.slots[kind]
  if(!slot||safeUrl(slot.href)==='#'){
   if(kind!=='sponsor'||!onServer())return ''
-  return '<aside class="partner partner-open"><small>'+t('赞助位招募','Sponsorship available')+'</small><a href="/'+t('zh','en')+'/advertise/">'+t('在 Aitown 投放赞助，触达正在比较模型与订阅价格的开发者 →','Sponsor Aitown and reach developers comparing models and subscription prices →')+'</a></aside>'
+  return '<aside class="partner partner-open"><small>'+t('赞助位招募 · 早期价格','Sponsorship open · founding rates')+'</small><a href="/'+t('zh','en')+'/advertise/">'+t('在 Aitown 投放赞助，触达正在比较模型与订阅价格的开发者 →','Sponsor Aitown and reach developers comparing models and subscription prices →')+'</a></aside>'
  }
  const affiliate=kind==='affiliate'
  return '<aside class="partner"><small>'+ (affiliate?t('联盟推广 · 通过链接购买可能为本站带来佣金','Affiliate link · We may earn a commission on purchases'):t('付费赞助','Paid sponsorship'))+
@@ -40,7 +40,7 @@ function navigationLinks(){
  $('privacy').title=t('统计每日独立浏览器、阅读量、语言、来源域名及国家和地区，新访问时清理 30 天窗口外的数据。点击切换，尊重 DNT 和 GPC。','Daily browsers, views, language, referring domains and countries. 30 days, cleaned on new visits. Toggle analytics. DNT and GPC are honored.')
 }
 function renderExtras(p,q){
- $('join').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>'+t('订阅','Subscribe')+'</span>'
+ $('join').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>'+t('免费订阅','Subscribe free')+'</span>'
  $('join').setAttribute('aria-label',navLabels().subscribe)
  navigationLinks()
  observeRecommendations()
