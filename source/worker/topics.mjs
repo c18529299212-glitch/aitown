@@ -26,6 +26,8 @@ const topicPages=[
   summary:['Aitown 的读者是正在比较模型、订阅价格和 API 成本的开发者与 AI 重度用户。赞助位包括日报冠名、榜单固定位和订阅对比页推荐位，全部明确标注。','Aitown readers are developers and AI power users comparing models, subscription prices and API costs. Sponsorships include the daily briefing, rankings placement and the subscription comparison page, always clearly labeled.']},
  {key:'about/',short:['关于','About'],title:['关于 Aitown','About Aitown'],
   summary:['Aitown 是双语 AI 情报站：早晚报、GitHub 与模型榜单、订阅价格对比、额度重置日历和 API 成本计算器，价格与重置时间均链接官方来源并标注核查日期。','Aitown is a bilingual AI intelligence site: daily briefings, GitHub and model rankings, subscription price comparison, usage-reset calendar and an API cost calculator. Prices and reset times link to official sources with verification dates.']},
+ {key:'submit-tool/',short:['提交工具','Submit a tool'],title:['提交 AI 工具到 Aitown 目录：免费排队或 19 美元快速收录','Submit your AI tool to the Aitown directory: free queue or $19 fast listing'],summary:['把你的 AI 工具提交到 Aitown 双语工具目录：免费排队审核，或 19 美元快速收录 48 小时内上线。邮件提交，PayPal 付款。','Submit your AI tool to Aitown bilingual directory: free review queue, or $19 fast listing live within 48 hours. Submit by email, pay via PayPal.']},
+ {key:'data/',short:['数据产品','Data'],title:['AI 价格数据 CSV：订阅与 API 价格打包下载 9 美元','AI pricing data CSV: subscription and API prices, $9'],summary:['Aitown 核查的 AI 订阅价格、API 模型单价与工具价格打包成 CSV，含中文厂商价格与核查日期，9 美元邮件订购。','Aitown-verified AI subscription prices, API model prices and tool prices in one CSV, including Chinese vendors and verification dates. $9, order by email.']},
  {key:'tools/',short:['工具目录','Tools'],title:['AI 工具目录：价格、用途与适合人群','AI tools directory: prices, uses and who each tool fits'],
   summary:['精选 32 个与开发者和 AI 重度用户相关的工具：语音、视频、自动化、编程、研究与创作。价格核查于 2027-01-01，均为美元月付价（年付更低），下单前以官网为准。','Thirty-two tools for developers and AI power users: voice, video, automation, coding, research and creation. Prices checked 2027-01-01, USD monthly billing (annual is lower); confirm on the official site before paying.']}
 ]
@@ -45,12 +47,12 @@ function topicSource(url,label){
 function topicPage(item,d,en){
  const lang=(zh,english)=>en?english:zh,i=+en,locale=lang('zh','en'),prefix='/'+locale+'/'
  const topics=topicList(d)
- const nav=topics.filter(x=>!x.key.startsWith('guides/')).map(x=>`<a href="${prefix+x.key}"${x===item?' aria-current="page"':''}>${x.short[i]}</a>`).join('')
+ const nav=topics.filter(x=>!x.key.startsWith('guides/')&&x.key!=='submit-tool/'&&x.key!=='data/').map(x=>`<a href="${prefix+x.key}"${x===item?' aria-current="page"':''}>${x.short[i]}</a>`).join('')
  const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
  capturedFaq=[]
- const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):item.key==='guides/chatgpt-plus-vs-claude-pro/'?plusVsGuide(ctx):item.key==='guides/gemini-vs-chatgpt/'?geminiGuide(ctx):subscriptionGuide(ctx)
+ const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='submit-tool/'?submitGuide(ctx):item.key==='data/'?dataGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):item.key==='guides/chatgpt-plus-vs-claude-pro/'?plusVsGuide(ctx):item.key==='guides/gemini-vs-chatgpt/'?geminiGuide(ctx):subscriptionGuide(ctx)
  const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
   resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
  const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
@@ -144,6 +146,19 @@ function aboutGuide({lang:t,prefix}){
  <section class="tg-faq"><h2>${t('联系','Contact')}</h2><p>${mail}</p><p><a href="${prefix}advertise/">${t('广告与赞助合作','Advertising and sponsorship')}</a></p></section>`
 }
 
+function submitGuide({lang:t,prefix}){
+ const mail='<a href="mailto:ads@aitown.work?subject='+encodeURIComponent(t('Aitown 工具提交：产品名','Aitown tool submission: product name'))+'">ads@aitown.work</a>'
+ return `<section class="tg-faq"><h2>${t('两种收录方式','Two ways to get listed')}</h2><p>${t('免费排队：邮件提交，人工审核，按队列上线，不保证时间与位置。','Free queue: submit by email, human review, listed in queue order with no guaranteed timing or placement.')}</p><p>${t('快速收录 19 美元：48 小时内上线，含双语介绍、价格与适合人群，分类页展示 30 天。','Fast listing $19: live within 48 hours with bilingual intro, pricing and audience, shown in its category for 30 days.')}</p></section>
+ <section class="tg-faq"><h2>${t('怎么提交','How to submit')}</h2><p>${t('发邮件到','Email')} ${mail}${t('，写明：产品名、官网、定价页、一句话介绍、适合人群、选择免费还是快速收录。快速收录确认后我们发 PayPal 发票，付款后 48 小时内上线并回邮件确认链接。',' with: product name, website, pricing page, one-line intro, target audience, and free or fast listing. For fast listing we send a PayPal invoice; after payment your listing goes live within 48 hours and we email you the link.')}</p><p>${t('收录不影响榜单与价格核查独立性；付费收录会标注。拒绝虚假宣传、仿冒与违规产品。','Listings never affect rankings or price verification; paid listings are labeled. We reject deceptive, impersonating or non-compliant products.')}</p></section>
+ ${guideQuestions(t,[[t('19 美元包含什么？','What does $19 include?'),t('48 小时内上线、双语卡片、分类展示 30 天。续展或置顶另议。','Live within 48 hours, bilingual card, 30 days in category. Renewal or highlighting by arrangement.')],[t('免费排队要等多久？','How long is the free queue?'),t('不保证时间，审核通过按队列上线。','No guaranteed timing; approved tools are listed in queue order.')]])}`
+}
+function dataGuide({lang:t,prefix}){
+ const mail='<a href="mailto:ads@aitown.work?subject='+encodeURIComponent(t('订购 AI 价格数据 CSV（9 美元）','Order AI pricing data CSV ($9)'))+'">ads@aitown.work</a>'
+ return `<section class="tg-faq"><h2>${t('包含什么','What is included')}</h2><p>${t('一份 CSV：主流 AI 订阅套餐价格、API 模型输入输出单价、32 个 AI 工具价格，含 Kimi、MiniMax、DeepSeek 等中文厂商，每行标注核查日期与来源。适合做竞品分析、价格监控、内容选题。','One CSV: major AI subscription plan prices, API model input/output prices, and 32 AI tool prices, including Chinese vendors such as Kimi, MiniMax and DeepSeek, each row dated with its source. Built for competitor analysis, price monitoring and content research.')}</p></section>
+ <section class="tg-faq"><h2>${t('价格与订购','Price and ordering')}</h2><p>${t('9 美元一份。发邮件到',' $9 per copy. Email')} ${mail}${t(' 订购，我们发 PayPal 发票，付款后邮件发送 CSV。数据为核查日快照，厂商调价后以官网为准；需要定期更新版邮件说明。',' to order; we send a PayPal invoice and email the CSV after payment. Data is a snapshot at verification date; vendor prices prevail. Ask by email about recurring updates.')}</p></section>
+ ${guideQuestions(t,[[t('数据多新？','How fresh is the data?'),t('每行标注核查日期，订阅与工具价格每月核查，API 价格随榜单更新。','Each row carries its verification date; subscription and tool prices are checked monthly, API prices with ranking updates.')],[t('可以商用吗？','Can I use it commercially?'),t('可用于内部分析与内容创作，注明来源 Aitown；不得整包转售。','Internal analysis and content creation with Aitown attribution; no resale of the pack.')]])}`
+}
+
 // AI tools directory (32 tools). Prices checked 2027-01-01 against official pricing pages (USD, monthly billing unless noted).
 // AFFILIATE TODO: links below are plain official URLs. When affiliate accounts are approved,
 // replace each href with the affiliate link and add rel="sponsored nofollow noopener noreferrer".
@@ -213,7 +228,7 @@ function toolsGuide({lang:t,prefix}){
    const search=(name+' '+dz+' '+de+' '+fz+' '+fe+' '+gz+' '+ge).toLowerCase()
    return `<article class="tool-card" data-cat="${cat}" data-price="${price}" data-search="${markup(search)}"><div class="tool-card-head"><b>${name}</b><span class="tool-price-badge">${t(pz,pe)}</span></div><p class="tool-desc">${t(dz,de)}</p><p class="tool-fit"><span>${t('适合','Best for')}</span>${t(fz,fe)}</p><a class="tool-link" href="${url}" rel="${aff?'sponsored nofollow ':''}noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></article>`}).join('')
   return `<section class="tool-group"><h2>${t(gz,ge)}</h2><div class="tool-grid">${cards}</div></section>`}).join('')
- return filter+groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2027-01-01，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接为返佣链接，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2027-01-01, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links are affiliate links: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
+ return filter+groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2027-01-01，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接为返佣链接，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2027-01-01, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links are affiliate links: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}submit-tool/">${t('提交工具','Submit a tool')}</a> · <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
 }
 function priceGuide({lang:t,prefix}){
  const rows=[
