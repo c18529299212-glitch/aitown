@@ -1305,6 +1305,10 @@ const am1231Plates=new Map([["https://www.thehindu.com/sci-tech/technology/googl
 for(const [path,alt] of am1231Plates.values())compactCovers.set(path,alt)
 for(const [url,[path,alt]] of am1231Plates)eveningCovers.set(url,[path,alt])
 issuePlates.set('2026-12-31-am',am1231Plates.values().next().value[0])
+const pm1231Plates=new Map([["https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/", ["/art/news/briefing-1231-pm-01.jpg", ["深色台面上两枚玻璃封装芯片模块，蓝色光点从高处模块流入较小模块，背景有小型火箭模型。", "Two glass-encased chip modules on a dark desk, blue droplets streaming from the taller into the smaller, a model rocket behind."]]], ["https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/", ["/art/news/briefing-1231-pm-02.jpg", ["深色台面上玻璃罩护住小型服务器，红色探针臂停在罩外，琥珀警示灯反光。", "A small server under a glass dome on a dark desk, a red probe arm stopped outside, amber warning light reflecting."]]], ["https://qwen.ai/blog?id=qwen-image-3.5", ["/art/news/briefing-1231-pm-03.jpg", ["深色台面上一叠透明玻璃图层呈现微缩风景，顶层带透明棋盘格，旁放触控笔。", "A stack of transparent glass layers showing a miniature landscape on a dark desk, the top layer checkered, a stylus beside it."]]], ["https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html", ["/art/news/briefing-1231-pm-04.jpg", ["白色机器人手折叠小纸箱，身后一排整齐折好的料箱，深色背景暖光。", "A white robotic hand folds a small cardboard box, a row of folded boxes behind it in warm light."]]], ["https://www.ithome.com/1/049/674.htm", ["/art/news/briefing-1231-pm-05.jpg", ["录音麦克风旁立着半透明声波玻璃片，桌上有三颗发光圆球。", "A studio microphone beside translucent sound-wave glass panels and three glowing orbs on a dark desk."]]], ["https://github.com/OpenBMB/MiniCPM-o", ["/art/news/briefing-1231-pm-06.jpg", ["打开的磨砂玻璃盒里露出蓝色发光芯片，旁有显示波形图案的笔记本电脑与平板。", "An open frosted-glass box reveals a glowing blue chip beside a laptop and tablet showing waveform patterns."]]], ["https://stockanalysis.com/news/openai-hardware-chief-own-chip-fab/", ["/art/news/briefing-1231-pm-07.jpg", ["镊子夹起一片彩虹反光的硅晶圆，下方是装有芯片的深色托盘。", "Tweezers hold an iridescent silicon wafer above a dark tray of chip dies."]]]])
+for(const [path,alt] of pm1231Plates.values())compactCovers.set(path,alt)
+for(const [url,[path,alt]] of pm1231Plates)eveningCovers.set(url,[path,alt])
+issuePlates.set('2026-12-31-pm',pm1231Plates.values().next().value[0])
 // Deep-history plate refresh (2026-12-31): dark-desk still-life replacements for
 // the oldest edition-page artwork. Old files stay in place; only mappings move.
 const histimgPlates=new Map([
@@ -1320,6 +1324,7 @@ const histimgIssuePlates=new Map([
 function issuePlate(issue,entry){
  const histimg=histimgIssuePlates.get(issue.key+'|'+entry.url)
  if(histimg)return histimg
+ if(issue.key==='2026-12-31-pm')return pm1231Plates.get(entry.url)
  if(issue.key==='2026-12-31-am')return am1231Plates.get(entry.url)
  if(issue.key==='2026-12-29-pm')return pm1229Plates.get(entry.url)
  return issue.key==='2026-12-29-am'?morning1229Plates.get(entry.url):lateEditionPlates.get(entry.url)
