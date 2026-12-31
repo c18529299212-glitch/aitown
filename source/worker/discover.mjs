@@ -253,7 +253,7 @@ function discoveryPage(request,env,path,d){
  const projectMeta=record&&!record.source&&record.stars!=null?projectSearchMeta[record.url]?.[locale]:null
  const repeated=record?.source&&d.news.some(x=>x.url!==record.url&&x.title===record.title&&x.source!==record.source)
  const searchTitle=!slug?homeSearchTitle:(projectMeta?.title||(page.title+(repeated?' · '+record.source:'')))
- const url=origin+(alias?prefix+readingPath(alias):path),desc=searchSummary(projectMeta?.summary||page.summary||page.title),image=origin+(topic?'/art/guide-'+slug.slice(0,-1)+'-'+locale+'.jpg':cover||'/art/sentinel.webp')
+ const url=origin+(alias?prefix+readingPath(alias):path),desc=searchSummary(projectMeta?.summary||page.summary||page.title),image=origin+(topic&&['api-cost/','subscriptions/','usage-resets/'].includes(topic.key)?'/art/guide-'+slug.slice(0,-1)+'-'+locale+'.jpg':cover||'/art/sentinel.webp')
  const structured={'@context':'https://schema.org','@type':record?.source&&!record.person&&record.kind!=='community'?'NewsArticle':record?'Article':'CollectionPage',url,headline:!slug?homeSearchTitle:(projectMeta?.title||page.title),description:desc,inLanguage:locale,image,author:{'@type':'Organization',name:'Aitown'}}
  if(record?.key&&!record.snapshotOnly)structured.datePublished=d.newsAsOf===record.asof?record.key.slice(0,10):page.stamp
  structured['@id']=url+'#main'
