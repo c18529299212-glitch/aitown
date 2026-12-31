@@ -1,789 +1,837 @@
 [
-  {
-    "id": "openai-tibo-christmas-2026-round-5",
-    "brand": "OpenAI",
-    "source": "leader",
-    "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
-    "role": [
-      "OpenAI Codex 负责人",
-      "Head of Codex at OpenAI"
-    ],
-    "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
-    "url": "https://x.com/thsottiaux/status/2137714741552595054",
-    "kind": "notice",
-    "date": "2026-12-29T00:58:05.862Z",
-    "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
-    "calendar": {
-      "status": "announced",
-      "when": "2026-12-29",
-      "estimated": true,
-      "product": [
-        "Codex",
-        "Codex"
-      ],
-      "scope": [
-        "套餐、地区和额度窗口未公布",
-        "Plans, regions and usage windows unspecified"
-      ],
-      "url": "https://x.com/thsottiaux/status/2137714741552595054"
-    },
-    "title": [
-      "Tibo 预告太平洋时间 12 月 29 日再重置，具体时刻待定",
-      "Tibo signals another reset for Dec 29 Pacific time, with no exact hour"
-    ],
-    "body": [
-      "太平洋时间 12 月 28 日 16:58（北京时间 12 月 29 日 08:58），Codex 负责人 Tibo 在回复中表示“明天”会再次重置。沿用他前帖的太平洋时间理解，指当地 12 月 29 日，对应北京时间 29 日下午至 30 日下午。回复未重申时区，也未承诺沿用上一轮的 16:00 时点。",
-      "At 16:58 PST on Dec 28 (08:58 Beijing time on Dec 29), Codex lead Tibo said in a reply that another reset was planned for “tomorrow.” Using the Pacific time zone from his earlier post, that means Dec 29, spanning the afternoon of Dec 29 to the afternoon of Dec 30 in Beijing. The reply did not repeat the time zone or promise the same 16:00 target."
-    ],
-    "tip": [
-      "这条预告尚未确认到账。回复未说明涉及 Codex 或 ChatGPT 的哪些额度、适用套餐和地区、是否需手动领取或有效期。请在 Codex 桌面端「设置 → 用量与计费」查看余额和刷新时间，别按上一轮的时间安排任务。",
-      "Delivery remains unconfirmed. The reply did not specify which Codex or ChatGPT limits, plans or regions are covered, whether a manual claim is needed or when the offer expires. Check Settings → Usage & billing in Codex desktop before scheduling work around a reset."
-    ],
-    "phase": [
-      "预告 · 具体时刻待定",
-      "Announced · time unspecified"
-    ],
-    "context": {
-      "date": "2026-12-28T23:03:48.171Z",
-      "url": "https://x.com/thsottiaux/status/2137685978311720999"
-    }
+ {
+  "id": "openai-tibo-newyear-2027-round-6",
+  "brand": "OpenAI",
+  "source": "leader",
+  "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
+  "role": [
+   "OpenAI Codex 负责人",
+   "Head of Codex at OpenAI"
+  ],
+  "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
+  "url": "https://x.com/thsottiaux/status/2138488687654748540",
+  "kind": "notice",
+  "date": "2026-12-31T04:13:28Z",
+  "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+  "calendar": {
+   "status": "announced",
+   "when": "2027-01-01",
+   "estimated": true,
+   "product": [
+    "Codex",
+    "Codex"
+   ],
+   "scope": [
+    "套餐、地区和额度窗口未公布",
+    "Plans, regions and usage windows unspecified"
+   ],
+   "url": "https://x.com/thsottiaux/status/2138488687654748540"
   },
-  {
-    "id": "openai-tibo-christmas-2026-round-4",
-    "brand": "OpenAI",
-    "source": "leader",
-    "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
-    "role": [
-      "OpenAI Codex 负责人",
-      "Head of Codex at OpenAI"
-    ],
-    "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
-    "url": "https://x.com/thsottiaux/status/2137685978311720999",
-    "kind": "notice",
-    "date": "2026-12-28T23:03:48.171Z",
-    "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
-    "calendar": {
-      "status": "announced",
-      "when": "2026-12-28T16:00:00-08:00",
-      "estimated": true,
-      "product": [
-        "Codex",
-        "Codex"
-      ],
-      "scope": [
-        "套餐、地区和额度窗口未公布",
-        "Plans, regions and usage windows unspecified"
-      ],
-      "url": "https://x.com/thsottiaux/status/2137685978311720999"
-    },
-    "archived": true,
-    "title": [
-      "第四轮节日重置预告时间已过，尚未确认到账",
-      "Fourth holiday reset target passed without confirmation"
-    ],
-    "body": [
-      "太平洋时间 12 月 28 日 15:03（北京时间 12 月 29 日 07:03），Codex 负责人 Tibo 预告当日 16:00 PST 前会再重置一次，即北京时间 29 日 08:00 前。该时点已过，暂未找到他或 OpenAI 确认本轮完成的原文。 第三方追踪站时间戳存在差异：SI Resets 标为 provisional（23:25:00Z），codex-reset.com 标为 reset_observed（23:32:02Z，observation_sources 为空、reset_verification_status 为 pending），均不足以替代官方到账确认，故日历仅标预告。",
-      "At 15:03 PST on Dec 28 (07:03 Beijing time on Dec 29), Codex lead Tibo announced another reset by 16:00 PST that day (08:00 in Beijing on Dec 29). The target has passed. We found no confirmation from Tibo or OpenAI that this round was complete. Third-party trackers differ on observation times: SI Resets lists provisional (23:25:00Z) and codex-reset.com lists reset_observed (23:32:02Z, empty observation_sources, verification pending). Neither substitutes for confirmed receipt, so the calendar marks this Announced."
-    ],
-    "tip": [
-      "原帖未列出涉及的产品、套餐、地区、额度窗口、领取方式或有效期。随后提到的下一轮预告不能证明本轮到账。请在 Codex 桌面端「设置 → 用量与计费」核对剩余额度和刷新时间。",
-      "The post did not specify products, plans, regions, usage windows, redemption steps or expiry. The next announcement does not confirm this reset. Check your balance and next refresh in Codex desktop under Settings → Usage & billing."
-    ],
-    "phase": [
-      "预告时间已过 · 未确认",
-      "Target passed · unconfirmed"
-    ]
-  },
-  {
-    "id": "google-antigravity-gemini-dec28-2026",
-    "brand": "Google Antigravity",
-    "source": "leader",
-    "author": "Varun Mohan (@_mohansolo)",
-    "role": [
-      "Google Antigravity 负责人",
-      "Google Antigravity lead"
-    ],
-    "url": "https://x.com/_mohansolo/status/2137657618319728735",
-    "followUp": {
-      "date": "2026-12-28T21:16:53.389Z",
-      "url": "https://x.com/antigravity/status/2137659072765911178"
-    },
-    "kind": "notice",
-    "date": "2026-12-28T21:11:06.622Z",
-    "title": [
-      "Antigravity 再次启动 Gemini 额度重置，每周刷新时间不变",
-      "Antigravity starts another Gemini quota reset without changing weekly refresh"
-    ],
-    "body": [
-      "Varun Mohan (@_mohansolo) 于太平洋时间 12 月 28 日 13:11:06（2026-12-28T21:11:06.622Z / 北京时间 29 日 05:11:06）发帖称，正在为所有 Antigravity 用户再次重置 Gemini 额度（\"Resetting Gemini quota again...\"），保持原每周刷新时间不变，并提及年末 Neon 与 Helium 推送。@rodydavis（13:16:52 PT）与官方账号 @antigravity（13:16:53 PT）转发跟进。原帖为进行中表述，目前尚无单独完成确认帖、完成时间或分套餐/地区细则。",
-      "At 13:11:06 PT on Dec 28 (2026-12-28T21:11:06.622Z / 05:11:06 Beijing time on Dec 29), Varun Mohan (@_mohansolo) announced “Resetting Gemini quota again for all Antigravity users without changing weekly refresh time!” referencing a year-end push with Neon and Helium. @rodydavis (13:16:52 PT) and @antigravity (13:16:53 PT) echoed the post. Because the phrasing is in-progress with no separate completion post, completion time or regional/plan breakdown, this is marked Started · confirmation pending."
-    ],
-    "tip": [
-      "这是继 12 月 24 日之后的又一次临时重置启动。请勿将启动公告等同于本人已到账，建议打开 Antigravity 用量页核对当前余额及原每周刷新时间。 原帖仅涉及 Antigravity 内的 Gemini，未提及 Gemini App，也未说明是否需要手动领取或何时截止。",
-      "This follows the Dec 24 holiday reset. Do not treat a rollout announcement as individual credit; verify your balance and weekly refresh time in Antigravity. The post covers Gemini in Antigravity. It does not mention the Gemini app, a manual claim requirement or a deadline."
-    ],
-    "phase": [
-      "已启动 · 待确认",
-      "Started · confirmation pending"
-    ],
-    "calendar": {
-      "when": "2026-12-28T13:11:06-08:00",
-      "status": "started",
-      "url": "https://x.com/_mohansolo/status/2137657618319728735",
-      "scope": [
-        "原帖称面向全部 Antigravity 用户，分套餐/地区及完成时刻未公布",
-        "Post says all Antigravity users; plan/region breakdown and completion time unspecified"
-      ],
-      "product": [
-        "Antigravity · Gemini",
-        "Antigravity · Gemini"
-      ]
-    },
-    "identity": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
-  },
-  {
-    "id": "openai-tibo-christmas-2026-daily",
-    "brand": "OpenAI",
-    "source": "leader",
-    "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
-    "role": [
-      "OpenAI Codex 负责人",
-      "Head of Codex at OpenAI"
-    ],
-    "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
-    "url": "https://x.com/thsottiaux/status/2137338978378641753",
-    "kind": "notice",
-    "date": "2026-12-28T00:04:56Z",
-    "followUp": {
-      "date": "2026-12-26T06:43:00Z",
-      "url": "https://x.com/thsottiaux/status/2136714611739308541"
-    },
-    "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
-    "title": [
-      "Tibo 称第三轮节日重置于 16:00 PT 启动，到账待确认",
-      "Tibo reports third holiday reset triggered at 16:00 PT; confirmation pending"
-    ],
-    "body": [
-      "Tibo 于太平洋时间 12 月 27 日 16:04:56（00:04:56 UTC / 北京时间 28 日 08:04:56）发帖称 16:00 PT（北京时间 28 日 08:00）已触发操作，预计 10 到 15 分钟可见变化，但未确认完成或说明套餐范围。第三方 codex-reset.com 归档回执中存在 2026-12-28T00:02:32Z（16:02:32 PT）的 reset_observed 记录，但 observation_sources 为空、reset_verification_status 为 pending，且错误挂接第二轮原帖 2136995950824673692，不能作为第三轮已重置的确定性证据。Retro 标为 Completed 同样仅回链启动帖。",
-      "At 16:04:56 PT on Dec 27 (00:04:56 UTC / 08:04:56 Beijing time on Dec 28), Tibo posted that something was triggered at 16:00 PT (08:00 Beijing time) and might take 10 to 15 minutes to show up, with no completion confirmation or plan scope. The archived codex-reset.com receipt lists reset_observed at 2026-12-28T00:02:32Z (16:02:32 PT), but observation_sources is empty, reset_verification_status is pending, and it links round two tweet 2136995950824673692 instead of round three, so it cannot definitively confirm round-three execution. Retro labels this Completed by linking the same launch post."
-    ],
-    "tip": [
-      "第三轮适用套餐、地区、额度窗口、领取方式与有效期均未公布。此前的 Plus 确认仅适用于第二轮。请打开 Codex「设置 → 用量」核对本人余额和刷新时间。",
-      "Plans, regions, allowance windows, claim steps and expiry for the third round remain unspecified. The earlier Plus confirmation applied to round two. Check your balance and next refresh time in Codex Settings → Usage."
-    ],
-    "announcement": {
-      "date": "2026-12-26T06:40:00Z",
-      "url": "https://x.com/thsottiaux/status/2136713824992731588"
-    },
-    "estimate": {
-      "date": "2026-12-27T01:21:00Z",
-      "url": "https://x.com/thsottiaux/status/2136995950824673692"
-    },
-    "phase": [
-      "已启动 · 待确认",
-      "Started · confirmation pending"
-    ],
-    "calendar": {
-      "when": "2026-12-27T16:00:00-08:00",
-      "status": "started",
-      "url": "https://x.com/thsottiaux/status/2137338978378641753",
-      "scope": [
-        "适用套餐、地区和额度窗口未公布",
-        "Plans, regions and allowance windows unspecified"
-      ],
-      "product": [
-        "Codex",
-        "Codex"
-      ],
-      "observer": "https://codex-reset.com/"
-    },
-    "progress": {
-      "url": "https://codex-reset.com/"
-    }
-  },
-  {
-    "id": "openai-tibo-christmas-2026-round-2",
-    "brand": "OpenAI",
-    "source": "leader",
-    "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
-    "role": [
-      "OpenAI Codex 负责人",
-      "Head of Codex at OpenAI"
-    ],
-    "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
-    "url": "https://x.com/thsottiaux/status/2136995950824673692",
-    "kind": "auto",
-    "date": "2026-12-27T01:21:00Z",
-    "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
-    "title": [
-      "Tibo 确认第二轮圣诞重置中延迟的 Plus 额度已恢复",
-      "Tibo confirms the delayed Plus reset is complete"
-    ],
-    "body": [
-      "北京时间 12 月 26 日 06:49，Tibo 预告第二轮重置将在 27 日 08:00 前生效。27 日 06:21，他说再等约 15 分钟。到 09:21（太平洋时间 26 日 17:21），他确认 Plus 的重置一度受阻，现已完成。发帖时间并非每个账户的到账时间。",
-      "Tibo announced the second reset at 06:49 on Dec 26 Beijing time, targeting 08:00 on Dec 27. At 06:21 on Dec 27 he suggested waiting about 15 minutes. At 09:21 (17:21 PST on Dec 26), he confirmed that the delayed Plus reset was complete. The post does not establish when each account received it."
-    ],
-    "tip": [
-      "到「设置 → 用量」核对余额和下次刷新时间。自动重置无需领券，也不会存入重置券余额。此次确认仅提到 Plus，未列出地区、其他套餐或具体恢复了哪些五小时及每周额度。",
-      "Check your balance and next refresh in Settings → Usage. Automatic resets require no redemption and do not add a banked reset. Tibo named only Plus and did not specify regions, other plans or which five-hour or weekly limits were restored."
-    ],
-    "announcement": {
-      "date": "2026-12-25T22:49:00Z",
-      "url": "https://x.com/thsottiaux/status/2136595292728484104"
-    },
-    "progress": {
-      "date": "2026-12-26T22:21:00Z",
-      "url": "https://x.com/thsottiaux/status/2136950463580999714"
-    },
-    "followUp": {
-      "date": "2026-12-26T22:21:00Z",
-      "url": "https://x.com/thsottiaux/status/2136950577896870018"
-    }
-  },
-  {
-    "id": "openai-monthly-plus-pro-promo-credits-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "date": "2026-12-26",
-    "url": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
-    "kind": "boost",
-    "title": [
-      "部分月付 ChatGPT Plus 和 Pro 用户可获赠用量点数",
-      "OpenAI is testing bonus credits for some monthly ChatGPT Plus and Pro subscribers"
-    ],
-    "body": [
-      "OpenAI 在小范围测试赠送点数。符合条件的月付用户可能在第一次续费前收到点数，之后符合活动条件的续费付款也可能触发赠送。12 月 26 日（北京时间）更新的帮助页未公布测试开始时间、地区名单或统一赠送金额。",
-      "OpenAI is testing the offer with a small group of monthly subscribers. Depending on the offer, credits may arrive before the first renewal and again after qualifying renewal payments. The help page updated on Dec 26, Beijing time, gives no start time, list of regions or standard amount."
-    ],
-    "tip": [
-      "无需手动领取。到「设置 → 用量」查余额，到期时间以个人活动条款为准。赠送的是额外点数，不能据此认定五小时或每周额度已重置，也不能保证每次续费都有。",
-      "Credits appear automatically. Check Settings → Usage for your balance and the offer terms for expiration. A grant does not confirm a reset of your five-hour or weekly limit. A reward is not guaranteed at each renewal."
-    ]
-  },
-  {
-    "id": "openai-tibo-christmas-2026",
-    "brand": "OpenAI",
-    "source": "leader",
-    "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
-    "role": [
-      "OpenAI Codex 负责人",
-      "Head of Codex at OpenAI"
-    ],
-    "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
-    "url": "https://x.com/thsottiaux/status/2136595292728484104",
-    "kind": "notice",
-    "date": "2026-12-25T22:49:00Z",
-    "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
-    "title": [
-      "Tibo 更新首轮圣诞重置进展，称已大部分生效",
-      "Tibo says the first Christmas reset has mostly rolled out"
-    ],
-    "body": [
-      "Tibo 于太平洋时间 12 月 25 日 11:39（北京时间 26 日 03:39）预告首轮重置，原定北京时间 05:00 前生效。太平洋时间 14:49（北京时间 06:49），他引用原帖称重置已大部分生效，未公布全部完成的时间。",
-      "Tibo announced the first reset at 11:39 PST on Dec 25 (03:39 Beijing time on Dec 26), targeting 05:00 Beijing time. At 14:49 PST (06:49 Beijing time), he quoted the announcement and said most of the rollout was complete. He gave no time for full completion."
-    ],
-    "tip": [
-      "部分账户可能仍未恢复。原帖未说明涉及 Codex 或 ChatGPT 的哪些额度、套餐及地区，也未提及领取步骤或有效期。请在「设置 → 用量与计费」核对剩余额度和重置记录，暂时保留已有的重置券。",
-      "Some accounts may still be waiting. The post did not specify the Codex or ChatGPT limits, plans or regions covered, claim steps or an expiry. Check your balance and reset history in Settings → Usage & billing before redeeming an existing reset."
-    ],
-    "archived": true,
-    "announcement": {
-      "date": "2026-12-25T19:39:00Z",
-      "url": "https://x.com/thsottiaux/status/2136547424890200433"
-    },
-    "calendar": {
-      "status": "confirmed",
-      "when": "2026-12-25",
-      "product": [
-        "Codex",
-        "Codex"
-      ]
-    },
-    "phase": [
-      "已确认重置 · 大部分已生效",
-      "Reset confirmed · mostly rolled out"
-    ]
-  },
-  {
-    "id": "google-antigravity-gemini-holiday-2026",
-    "brand": "Google Antigravity",
-    "source": "leader",
-    "author": "Varun Mohan (@_mohansolo)",
-    "role": [
-      "Google Antigravity 负责人",
-      "Google Antigravity lead"
-    ],
-    "identity": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
-    "url": "https://x.com/_mohansolo/status/2136233307503525904",
-    "kind": "auto",
-    "date": "2026-12-24T22:51:00Z",
-    "followUp": {
-      "date": "2026-12-24T22:54:00Z",
-      "url": "https://x.com/antigravity/status/2136234006907883978"
-    },
-    "guide": "https://antigravity.google/docs/cli/commands/usage/",
-    "title": [
-      "Google Antigravity 圣诞重置 Gemini 额度，每周刷新时间不变",
-      "Google resets Gemini quota in Antigravity for the holidays, keeping the weekly schedule"
-    ],
-    "body": [
-      "北京时间 12 月 25 日 06:51（UTC 12 月 24 日 22:51），Varun Mohan 宣布重置 Antigravity 内的 Gemini 额度。06:54，官方账号引用原帖，展示了应用内的重置完成提示。即使原本还有两天才刷新，两天后仍会照常刷新。",
-      "At 22:51 UTC on Dec 24 (06:51 Beijing time on Dec 25), Varun Mohan announced a holiday reset of Gemini quota in Antigravity. Three minutes later, the official account showed an in-app reset confirmation. If your next weekly refresh was two days away, it still happens in two days."
-    ],
-    "tip": [
-      "官方未要求手动领取，也未列出适用套餐、地区或统一到账时刻。查看 Antigravity 输入框旁的圣诞帽提示，或在 Antigravity CLI 输入 /usage 核对 Gemini 额度。公告没有提到 Gemini App、API 或 Flow 积分。",
-      "No manual claim, eligible plans, regional list or exact rollout time was specified. Look for the Santa hat near the Antigravity prompt or run /usage in Antigravity CLI to check your Gemini quota. The announcement does not cover the Gemini app, API or Flow credits."
-    ],
-    "calendar": {
-      "status": "confirmed",
-      "when": "2026-12-24",
-      "product": [
-        "Antigravity · Gemini",
-        "Antigravity · Gemini"
-      ]
-    }
-  },
-  {
-    "id": "chatgpt-business-weekly-double-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "date": "2026-12-24",
-    "url": "https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits",
-    "guide": "https://help.openai.com/en/articles/8980713-sign-up-for-chatgpt-business",
-    "kind": "boost",
-    "title": [
-      "部分 ChatGPT Business 工作区的 ChatGPT 和 Codex 周额度翻倍至 12 月 31 日",
-      "Eligible ChatGPT Business workspaces get double weekly usage in ChatGPT and Codex through Dec 31"
-    ],
-    "body": [
-      "仅限 2026 年 11 月 23 日至 12 月 7 日新建的 Business 工作区。符合条件的 Standard 和 Premium 席位可享双倍周额度，包括在这些工作区内截至 12 月 31 日新增的符合条件的席位。旧工作区续订、重新激活或增席均不能获得这项加量。",
-      "Business workspaces created Nov 23–Dec 7, 2026 qualify for double the included weekly usage through Dec 31. This covers eligible Standard and Premium seats, including qualifying seats added to those workspaces through Dec 31. Renewing, reactivating or adding seats to an older workspace does not qualify it."
-    ],
-    "tip": [
-      "无需手动领取。先核对工作区创建日期，再到「设置 → 用量」查看周额度。Standard 仍有五小时上限，公告未提及清零已用额度。12 月 24 日更新的帮助页未列地区限制、首发时刻或截止时区，无法确定北京时间的具体截止时刻。",
-      "No claim step is required. Check the workspace creation date and Settings → Usage. Standard still has a five-hour cap. The offer does not announce a reset of prior usage. The Dec 24 help update lists no regional restrictions, original posting time or cutoff time zone, so the exact deadline in Beijing is unknown."
-    ]
-  },
-  {
-    "id": "chatgpt-business-fast-standard-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "date": "2026-12-24",
-    "url": "https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits",
-    "guide": "https://help.openai.com/en/articles/8980713-sign-up-for-chatgpt-business",
-    "kind": "change",
-    "announcement": {
-      "url": "https://x.com/thsottiaux/status/2125299248782778588",
-      "date": "2026-11-24T18:43:00Z"
-    },
-    "title": [
-      "ChatGPT Business 的 Fast 模式按标准速率扣量至 12 月 31 日",
-      "ChatGPT Business gets Fast mode at the Standard usage rate through Dec 31"
-    ],
-    "body": [
-      "截至 2026 年 12 月 31 日，Business 的 Standard 和 Premium 席位在 ChatGPT 和 Codex 中使用支持 Fast 的模型时，套餐额度和工作区点数均按标准速度扣减。新建、现有及重新激活的工作区都适用。活动结束后恢复 Fast 常规费率。",
-      "Through Dec 31, 2026, Business Standard and Premium seats can use Fast on supported models in ChatGPT and Codex at the Standard rate for both included usage and workspace credits. New, existing and reactivated workspaces qualify. Regular Fast rates resume afterward."
-    ],
-    "tip": [
-      "在支持的模型中选择 Fast 即可，无需领券。用量仍会扣减，周额度不会因此重置。Tibo 于太平洋时间 11 月 24 日 10:43（北京时间 25 日 02:43）公布优惠。12 月 24 日更新的帮助页未列地区限制或截止时区，无法确定北京时间的具体截止时刻。",
-      "Select Fast on a supported model. No voucher is required. Usage still counts and the weekly allowance does not reset. Tibo announced the offer Nov 24 at 10:43 PST (Nov 25, 02:43 Beijing). The Dec 24 help update gives no regional restrictions or cutoff time zone, so the exact deadline in Beijing is unknown."
-    ]
-  },
-  {
-    "id": "chatgpt-pro-ultrafast-62-credits-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "date": "2026-12-23",
-    "url": "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex",
-    "guide": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
-    "kind": "change",
-    "title": [
-      "ChatGPT Pro 部分模型的 Ultrafast 限时按标准费率 3 倍扣点，套餐内仍扣 6 倍",
-      "ChatGPT Pro Ultrafast on two GPT-6.2 models costs 3× in credits while included usage stays at 6×"
-    ],
-    "body": [
-      "Pro 200 和 Pro 500 均支持 GPT-6.2 Sol Work（在 Codex 中名为 GPT-6.2 Sol），Pro 500 还可在支持时选用 GPT-6.2 Astra。开启 Ultrafast 后，套餐内用量按同一模型标准速度的 6 倍计算。符合条件的点数支付请求按 3 倍扣点，优惠持续至太平洋时间 2027 年 2 月 28 日，3 月 1 日起恢复 6 倍。",
-      "Pro 200 and Pro 500 support GPT-6.2 Sol Work in ChatGPT (GPT-6.2 Sol in Codex). Pro 500 also supports GPT-6.2 Astra where available. With Ultrafast selected, included usage counts at 6× the same model’s Standard rate. Eligible requests paid with credits cost 3× Standard through Feb 28, 2027, then 6× from Mar 1 Pacific time."
-    ],
-    "tip": [
-      "在模型菜单里点闪电图标选择 Ultrafast，无需领券。购买点数不会解锁速度或重置周额度。太平洋时间 3 月 1 日零点对应北京时间当天 16:00，官方未注明具体切换时刻。北京时间 12 月 26 日查阅时，指引显示约 12 月 23 日更新，未列首发时刻或地区名单。",
-      "Select Ultrafast using the lightning icon. No claim is needed. Buying credits does not unlock speed options or reset weekly usage. Mar 1 Pacific time begins at 16:00 on Mar 1 in Beijing. No exact switchover time was given. Viewed Dec 26 Beijing time, the guide indicated an update around Dec 23, with no launch time or regional list."
-    ]
-  },
-  {
-    "id": "grok-bot-weekly-double-dec22",
-    "brand": "Grok Bot",
-    "source": "official",
-    "kind": "boost",
-    "date": "2026-12-22T23:02:58Z",
-    "url": "https://x.com/bot/status/2135511441415491678",
-    "announcement": {
-      "date": "2026-12-22T23:02:58Z",
-      "url": "https://x.com/bot/status/2135511441415491678"
-    },
-    "image": "https://x.com/bot/status/2135511441415491678/photo/1",
-    "followUp": {
-      "date": "2026-12-22T23:24:46Z",
-      "url": "https://x.com/elonmusk/status/2135516928831574522"
-    },
-    "guide": "https://docs.grok.com/grok-bot/settings-and-notifications",
-    "title": [
-      "Grok Bot 个人套餐周额度翻倍，持续至 1 月 4 日",
-      "Grok Bot doubles weekly limits for individual plans through January 4"
-    ],
-    "body": [
-      "Grok Bot 于太平洋时间 12 月 22 日 15:02（北京时间 12 月 23 日 07:02）宣布，周额度已翻倍，持续至 2027 年 1 月 4 日。正文称覆盖所有 Grok Bot 用户，配图只列个人套餐。团队和企业席位能否享受仍待确认。官方未列地区限制，也未公布具体起止时刻或截止时区。",
-      "Grok Bot announced on Dec 22 at 15:02 PST (Dec 23, 07:02 Beijing) that weekly limits had doubled through Jan 4, 2027. The post says all Grok Bot users, while its graphic specifies individual plans. Team and enterprise coverage remains unconfirmed. The post gives no regional restrictions, exact start or end time, or deadline time zone."
-    ],
-    "tip": [
-      "官方未要求手动领取，也未说明会清空已用额度。打开 Grok Bot 的「Usage & billing → Usage limits」查看本周用量和下次刷新时间。其他 Grok 产品的额度是否同步提高，公告没有说明。",
-      "No claim step was announced. A higher cap does not establish that prior usage was cleared. In Grok Bot, check Usage & billing → Usage limits for this week’s usage and your next refresh. The announcement does not confirm an increase for other Grok products."
-    ]
-  },
-  {
-    "id": "grok-bot-us-referral-dec19",
-    "brand": "Grok Bot",
-    "source": "official",
-    "kind": "boost",
-    "date": "2026-12-19T18:18:04Z",
-    "url": "https://spacexsi.com/legal/referral-program-terms",
-    "announcement": {
-      "date": "2026-12-19T18:18:04Z",
-      "url": "https://x.com/bot/status/2134352582831165901"
-    },
-    "followUp": {
-      "date": "2026-12-19T18:18:05Z",
-      "url": "https://x.com/bot/status/2134352585582940278"
-    },
-    "title": [
-      "Grok Bot 美国推荐活动，受邀新用户可试用 14 天",
-      "Grok Bot offers a 14-day trial to eligible US referrals"
-    ],
-    "body": [
-      "Grok Bot 于太平洋时间 12 月 19 日 10:18（北京时间 12 月 20 日 02:18）公布美国限定活动。符合条件的成年新用户须通过邀请链接，在网页端用美国发行的支付卡开通 14 天 X Premium 试用。每人限一次，官方未列统一截止日。试用期内取消会立即结束权益，未及时取消则按结账页价格自动按月收费。",
-      "On Dec 19 at 10:18 PST (Dec 20, 02:18 Beijing), Grok Bot announced a US-only offer. Eligible adult newcomers must use a referral link and a US-issued payment card on the web to start a one-time, 14-day X Premium trial. No program end date was given. Cancellation ends trial access immediately. Otherwise, billing renews monthly at the checkout price plus applicable tax."
-    ],
-    "tip": [
-      "先核对首笔扣款日。美国推荐人通常须在网页端用信用卡订阅 Premium、Super 或 Ultra 个人套餐满 24 小时，其他套餐以账户显示为准。好友须连接有效邮箱，部分奖励还要求首次付款。每位合格好友可带来 25 美元用量点数，每月最多 500 美元，入账后 12 个月到期。12 月 18 日的官方说明也解释了旧奖励。若好友在改发点数前已使用邀请链接，符合条件的推荐人会在好友首笔付款到账 7 天后获得一次重置，需在 6 个月内手动使用。",
-      "Check the first billing date. US referrers generally need at least 24 hours on an individual Premium, Super or Ultra plan bought online by credit card. Check your account for other eligible plans. Friends must connect a valid email account and may need to make a first payment. Each qualifying referral earns $25 in usage credits, capped at $500 a month and valid for 12 months. The Dec 18 guide says that if a friend used the link before the switch to credits, qualifying referrers instead receive one reset seven days after the first payment clears. Redeem it manually within six months."
-    ],
-    "guide": "https://docs.grok.com/x-subscription/referral-program#i-invited-a-friend-before-referrals-paid-credit-what-do-i-get"
-  },
-  {
-    "id": "codex-tibo-dec19",
-    "brand": "OpenAI",
-    "source": "leader",
-    "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
-    "role": [
-      "OpenAI Codex 负责人",
-      "Head of Codex at OpenAI"
-    ],
-    "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
-    "url": "https://x.com/thsottiaux/status/2134413765903069224",
-    "kind": "auto",
-    "date": "2026-12-19T22:21:00Z",
-    "archived": true,
-    "title": [
-      "Codex 重置有后续，Tibo 称额度已恢复至 100%",
-      "Codex update: Tibo reports usage back at 100%"
-    ],
-    "body": [
-      "Tibo 在北京时间 12 月 19 日 13:41 预告，预计 20 日 08:00 前重置。20 日 06:21（太平洋时间 19 日 14:21），他引用原帖称已恢复至 100%。这是发帖时间，实际重置时刻、适用套餐、地区和具体额度窗口均未公布。",
-      "Tibo previewed a reset at 13:41 Beijing time on Dec 19, expected by 08:00 on Dec 20. At 06:21 on Dec 20 (Dec 19, 14:21 PST), he quoted that post and reported a return to 100%. The exact reset time, eligible plans, regions and affected limits were not specified."
-    ],
-    "tip": [
-      "这次没有公布领取步骤或可留存的重置券。请在 Codex 用量页核对本人记录。不能由此推断所有账户都已恢复，或下一次何时重置。",
-      "No claim steps or banked reset were announced. Check your Codex usage history. The post does not establish universal coverage or a future reset schedule."
-    ],
-    "announcement": {
-      "date": "2026-12-19T05:41:00Z",
-      "url": "https://x.com/thsottiaux/status/2134162240869916889"
-    },
-    "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
-  },
-  {
-    "id": "chatgpt-business-december-plugin-credits-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "date": "2026-12-19",
-    "url": "https://help.openai.com/en/articles/20001514-chatgpt-business-plugin-credit-promotions",
-    "kind": "boost",
-    "title": [
-      "ChatGPT Business 12 月插件活动赠送工作区点数，到账后 30 天到期",
-      "December ChatGPT Business plugin offers grant workspace credits that expire after 30 days"
-    ],
-    "body": [
-      "面向符合条件的美国成员，Notion 每个工作区限领一次 50 美元。Adobe 每人 20 美元、Docusign 每人 50 美元，各限两人。OpenAI Real Estate Agent 每人 25 美元，限四人，地区看插件页。以上均为等值工作区点数。北京时间 12 月 26 日查阅时，帮助页显示约 12 月 19 日更新。各活动名额有限，未列统一截止时刻。",
-      "For eligible US members, Notion offers one $50 grant per workspace. Adobe offers $20 and Docusign $50 per member, each for up to two members. OpenAI Real Estate Agent offers $25 each for up to four members. Check its listing for regional availability. The help page viewed on Dec 26 Beijing time showed an update around Dec 19. Supplies are limited. There is no common deadline."
-    ],
-    "tip": [
-      "先在 Business 插件目录接受活动，再安装或连接。已安装或已连接的插件不符合条件。每名成员每项限领一次。用同一账号在同一工作区于接受后 7 天内完成指定任务，仅安装不算。审核通过后点数自动加到工作区，可用于符合条件的 ChatGPT 和 Codex 任务，不增加个人套餐额度或 API 余额。",
-      "Accept the offer in the Business plugin directory before installing or connecting. Existing installations or connections are ineligible. Complete a qualifying task within seven days using the same account and workspace. Each member can claim each offer once. Installation alone does not count. After approval, credits go to the workspace for eligible ChatGPT and Codex tasks. Your included limits and API balance stay unchanged."
-    ]
-  },
-  {
-    "id": "chatgpt-skydive-holiday-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "kind": "boost",
-    "date": "2026-12-18T20:55:00Z",
-    "end": "2027-01-02T10:00:00-08:00",
-    "url": "https://help.openai.com/en/articles/20001753-skydive-holiday-promo",
-    "announcement": {
-      "date": "2026-12-18T20:55:00Z",
-      "url": "https://x.com/ChatGPT/status/2134029835479499198"
-    },
-    "followUp": {
-      "date": "2026-12-19T21:45:00Z",
-      "url": "https://x.com/sama/status/2134404866571399541"
-    },
-    "title": [
-      "ChatGPT 节日赠送 Skydive 每周最多一小时，独立于 Codex 额度",
-      "ChatGPT offers up to one hour of Skydive per week, separate from Codex"
-    ],
-    "body": [
-      "ChatGPT 于太平洋时间 12 月 18 日 12:55（北京时间 19 日 04:55）宣布分批开放。Plus 适用于欧洲经济区、英国和瑞士以外的支持地区。Business 标准席位适用于该服务覆盖的所有地区。符合条件的用户自动获得 Windows 或 Mac 桌面端默认速度试用，无需领取。",
-      "ChatGPT announced a gradual rollout on Dec 18 at 12:55 PST (Dec 19, 04:55 Beijing). Plus is eligible in supported regions outside the EEA, UK and Switzerland. Business Standard seats qualify wherever Business is available. Access is automatic at default speed on Windows or Mac."
-    ],
-    "tip": [
-      "从首次使用起每七天刷新，统一在北京时间 2027 年 1 月 3 日 02:00（太平洋时间 1 月 2 日 10:00）结束，剩余时间失效。临近结束才首次使用可能只有一轮。打开桌面端侧栏查看 Skydive，不会扣减或重置常规 Codex 额度。",
-      "The hour renews every seven days from first use. All remaining time expires Jan 2, 2027 at 10:00 PST (Jan 3, 02:00 Beijing). Starting in the final week leaves no second hour. Check Skydive in the desktop sidebar. This neither spends nor resets your regular Codex allowance."
-    ]
-  },
-  {
-    "id": "claude-holiday-guest-2026",
-    "brand": "Claude",
-    "source": "official",
-    "kind": "boost",
-    "date": "2026-12-21",
-    "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
-    "title": [
-      "Claude 节日加赠访客通行证，好友可试用 Pro 7 天",
-      "Claude adds holiday guest passes for seven days of Pro"
-    ],
-    "body": [
-      "12 月 21 日节日活动说明未列发稿时刻。活动于太平洋时间 11:00（北京时间 22 日 03:00）开始，首几天陆续加发。符合条件的网页付费订阅满 31 天，Max 多 1 张、Ultra 多 2 张。按账单地排除欧盟、英国、瑞士、挪威、冰岛、列支敦士登、韩国、巴西、以色列、印度及印尼。官方未单列通行证领取截止时间。",
-      "The Dec 21 holiday guide gives no posting time. Distribution runs over the first days of the promotion starting at 11 am Pacific (Dec 22, 03:00 Beijing). Eligible web subscribers of at least 31 days get one extra pass on Max or two on Ultra. Billing in the EU, UK, Switzerland, Norway, Iceland, Liechtenstein, South Korea, Brazil, Israel, India or Indonesia is excluded. No separate claim deadline is specified."
-    ],
-    "tip": [
-      "查看账户里的访客通行证。好友须首次使用付费版并自行兑换，7 天后若未取消会按当地 Pro 价格续费。好友实际付费后，邀请人才有 10 美元用量点数，有效期一年。通行证不重置本人额度。",
-      "Check your guest passes. Friends new to paid Claude must redeem the trial and cancel to avoid renewal at local Pro pricing. A subsequent paid conversion earns the inviter $10 in usage credits valid for one year. Passes do not reset your limits."
-    ]
-  },
-  {
-    "id": "claude-holiday-reset-2026",
-    "brand": "Claude",
-    "source": "official",
-    "kind": "manual",
-    "date": "2026-12-21",
-    "start": "2026-12-21T19:00:00Z",
-    "end": "2026-12-25T08:00:00Z",
-    "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
-    "title": [
-      "Claude 节日赠送一次重置，需手动使用",
-      "Claude holiday reset requires a manual claim"
-    ],
-    "body": [
-      "北京时间 12 月 22 日 02:00 前已开通的符合条件的 Pro、Max、Ultra 订阅或团队席位，可在 12 月 25 日 15:59 前到「设置 → 用量」查看并使用。可恢复适用的五小时和每周额度，常规重置时间不变。部分机构和变更后的订阅不适用。",
-      "Eligible Pro, Max, Ultra and organization seats active before Dec 22 at 02:00 Beijing time can check Settings → Usage and redeem by Dec 25 at 15:59. This restores applicable five-hour and weekly limits without shifting the usual schedule. Plan changes and exclusions apply."
-    ],
-    "tip": [
-      "先看用量页有没有赠送按钮。新订阅即使享受双倍用量，也未必有这次重置。",
-      "Look for the reset in Usage. Qualifying for the wider holiday boost does not guarantee a reset."
-    ],
-    "calendar": {
-      "status": "banked",
-      "when": "2026-12-21T11:00:00-08:00",
-      "product": [
-        "Claude",
-        "Claude"
-      ]
-    }
-  },
-  {
-    "id": "claude-holiday-boost-2026",
-    "brand": "Claude",
-    "source": "official",
-    "kind": "boost",
-    "date": "2026-12-21",
-    "start": "2026-12-21T19:00:00Z",
-    "end": "2027-01-04T00:00:00Z",
-    "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
-    "title": [
-      "Claude 与 Claude Code 节日用量按一半计算",
-      "Holiday usage counts half as much in Claude and Claude Code"
-    ],
-    "body": [
-      "符合条件的 Pro、Max、Ultra、Team 及部分企业用户从北京时间 12 月 22 日 03:00 起，新增用量按一半计入适用限额。个人账号或组织须在当日 02:00 前创建。活动不清空已有用量，不覆盖 API 或另购点数。",
-      "Starting Dec 22 at 03:00 Beijing time, new usage counts at half rate for eligible Pro, Max, Ultra, Team and certain enterprise users. Accounts or organizations must predate 02:00 that day. Prior usage remains. API and purchased credits are excluded."
-    ],
-    "tip": [
-      "已经用完额度的人仍要等正常刷新，或使用账户里另行赠送的重置机会。",
-      "If you are already at the cap, wait for normal renewal or use an available reset."
-    ]
-  },
-  {
-    "id": "chatgpt-business-winback-credits-dec-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "date": "2026-12-17",
-    "url": "https://help.openai.com/en/articles/20001640-claiming-chatgpt-business-winback-credits",
-    "kind": "boost",
-    "end": "2026-12-31T23:59:00-08:00",
-    "title": [
-      "ChatGPT Business 定向回归活动，每个合格付费席位赠 625 点",
-      "ChatGPT Business winback offer grants 625 credits per qualifying paid seat"
-    ],
-    "body": [
-      "仅限收到明确赠点邮件的原工作区所有者。通过邮件入口，用收件账号在太平洋时间 2026 年 12 月 31 日 23:59（北京时间 2027 年 1 月 1 日 15:59）前购买符合条件的 Standard 或 Premium 席位，每席自动获赠 625 点，等值 25 美元。只计首个符合条件的工作区，不能叠加其他优惠。12 月 26 日查阅时，帮助页显示约 12 月 17 日更新，未列地区或首发时刻。",
-      "Only former workspace owners who received an explicit credit offer qualify. Use the email link and recipient account. Eligible Standard or Premium purchases by Dec 31, 2026 at 11:59 p.m. PST (Jan 1, 2027 at 15:59 Beijing time) earn 625 credits ($25 equivalent) per seat automatically. Only the first qualifying workspace counts, and offers cannot be combined. The help page viewed Dec 26 indicated an update around Dec 17, with no regional list or publication time."
-    ],
-    "tip": [
-      "截止时间只针对购买。同一工作区在期限内新增的合格付费席位也算，重新分配旧席位不算。点数由工作区共享，每笔自发放起 30 天到期。可在「工作区设置 → 账单」查余额。点数用于套餐额度耗尽后的合格用量，不抵扣订阅费，不重置套餐额度，也不能用于 API。",
-      "The deadline applies to purchases. Additional eligible paid seats in that workspace count by the same deadline. Reassigned seats do not. Each pooled grant expires 30 days after issue. Check Workspace settings → Billing. Credits cover eligible overages, not subscription fees or API use. Included limits do not reset."
-    ]
-  },
-  {
-    "id": "google-ai-ultra-coding-pilot-2026",
-    "brand": "Google AI Ultra",
-    "source": "official",
-    "kind": "boost",
-    "date": "2026-12-09",
-    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-    "announcement": {
-      "date": "2026-12-10T00:43:00Z",
-      "url": "https://x.com/Google/status/2130825738446078054"
-    },
-    "followUp": {
-      "date": "2026-12-10T00:43:00Z",
-      "url": "https://x.com/Google/status/2130825744674894310"
-    },
-    "guide": "https://aistudio.google.com/docs/google-ai-plan-in-other-apps",
-    "title": [
-      "Google AI Ultra 为第三方编程工具提供独立月额度，试点至 1 月 9 日",
-      "Google AI Ultra adds a separate monthly coding allowance through Jan 9"
-    ],
-    "body": [
-      "Google 于 12 月 9 日启动试点，太平洋时间 16:43（北京时间 10 日 08:43）发帖说明。仅限同时支持 Google AI Ultra 和 Gemini API 的地区。个人 Ultra 订阅者及付费家庭管理员可用个人 Gmail 账户参加。仅共享家庭权益的成员、Plus、Pro 及工作或教育账户不适用。",
-      "Google launched the pilot on Dec 9 and posted at 16:43 PST (Dec 10, 08:43 Beijing). It covers regions supporting both Google AI Ultra and the Gemini API. Individual Ultra subscribers and paying family managers can use a personal Gmail account. Shared family access alone, Plus, Pro, work and education accounts do not qualify."
-    ],
-    "tip": [
-      "在官方列出的 OpenCode、Hermes Agent 等工具内选择 Google AI Ultra 并连接个人账户。提示词和代码可能用于改进模型，请勿提交机密内容。所有参与工具和模型共用一份独立月额度，不影响 Antigravity、Gemini App 或 AI Studio 的额度。试点截至 2027 年 1 月 9 日，未公布具体时刻和时区，无法换算北京时间。",
-      "Select Google AI Ultra in a listed tool such as OpenCode or Hermes Agent and connect your personal account. Keep confidential material out of prompts and code, which may be used to improve models. All eligible tools and models share one monthly pool, separate from Antigravity, the Gemini app and AI Studio. The pilot runs through Jan 9, 2027. Google gave no cutoff time or time zone, so the exact Beijing deadline is unknown."
-    ]
-  },
-  {
-    "id": "chatgpt-plus-pro-adobe-credits-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "date": "2026-12-09",
-    "url": "https://help.openai.com/en/articles/20001729-chatgpt-plus-and-pro-plugin-credit-promotions",
-    "kind": "boost",
-    "title": [
-      "美国部分 ChatGPT Plus 和 Pro 用户完成 Adobe 任务可获 250 点",
-      "Eligible US ChatGPT Plus and Pro users can earn 250 credits for an Adobe task"
-    ],
-    "body": [
-      "每个符合条件的美国个人账号限领一次，250 点等值 10 美元。先在 ChatGPT 网页版或桌面版的插件目录接受优惠，再安装或连接 Adobe。接受后 7 天内，用同一账号在 ChatGPT 对话或 Codex 中让 Adobe 成功完成一项任务。仅安装或连接不算。",
-      "Eligible US personal accounts can earn 250 credits ($10 equivalent) once. Accept the offer in the ChatGPT web or desktop plugin directory before installing or connecting Adobe. Within seven days, use that account to have Adobe complete a task successfully in a ChatGPT conversation or in Codex. Installation or connection alone does not qualify."
-    ],
-    "tip": [
-      "接受优惠不会锁定名额。符合条件且仍有名额时，点数自动存入个人账户，到账后 30 天到期。到「设置 → 用量」查余额。此活动与 Business 工作区赠点分开。北京时间 12 月 26 日查阅时，帮助页显示约 12 月 9 日更新，未列首发时刻或统一截止时间。",
-      "Accepting does not reserve a reward. If you qualify while supplies last, credits arrive automatically and expire 30 days later. Check Settings → Usage. This offer is separate from Business workspace credits. Viewed Dec 26 Beijing time, the help page indicated an update around Dec 9, with no launch time or common deadline."
-    ]
-  },
-  {
-    "id": "chatgpt-business-lenovo-credits-2026",
-    "brand": "OpenAI",
-    "source": "official",
-    "date": "2026-12-01",
-    "url": "https://help.openai.com/en/articles/20001705-getting-chatgpt-business-credits-on-an-eligible-lenovo-pc",
-    "kind": "boost",
-    "title": [
-      "联想预装版 ChatGPT Business 赠点，已有工作区按户算，新工作区按席位算",
-      "Lenovo offers ChatGPT Business credits per existing workspace or per seat in a new one"
-    ],
-    "body": [
-      "仅限联想出厂预装 ChatGPT 的合格 Windows 电脑。在预装应用中登录并切换到已有的 Business 工作区，符合条件的工作区可一次性获赠等值 100 美元的共享点数。通过活动入口新建工作区，首次购买及创建后 90 天内增购的合格席位，每席可获等值 100 美元。两项优惠不能叠加。",
-      "Only eligible Windows PCs with ChatGPT preinstalled by Lenovo qualify. Sign in through the preinstalled app and switch to an eligible existing Business workspace for a single $100 credit grant to that workspace. New workspaces created through the offer can receive $100 in credits per qualifying seat bought at checkout or during the first 90 days. The offers cannot be combined."
-    ],
-    "tip": [
-      "使用 26.1117.31558 或更新版本。新建工作区须从预装应用发起升级，或由管理员使用指定邀请链接。90 天是购买席位的期限，每笔点数到账后 60 天到期。管理员可在账单页查余额，点数不抵订阅费，也不能用于 API。北京时间 12 月 26 日查阅时，帮助页显示约 12 月 1 日更新，未列地区、首发时刻或统一截止时间。",
-      "Use app version 26.1117.31558 or later. Start the upgrade in the preinstalled app or use its Ask your admin signup link. Each grant expires 60 days after issue. The 90 days apply to seat purchases. Admins can check Billing. Credits cannot pay subscription fees or fund API use. Viewed Dec 26 Beijing time, the page indicated an update around Dec 1 without a regional list, launch time or common deadline."
-    ]
-  },
-  {
-    "id": "claude-fable-52-resets-2026",
-    "brand": "Claude",
-    "source": "official",
-    "kind": "manual",
-    "date": "2026-11-09T19:04:00Z",
-    "end": "2027-03-08T23:59:00-08:00",
-    "url": "https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers",
-    "announcement": {
-      "date": "2026-11-09T19:04:00Z",
-      "url": "https://x.com/ClaudeDevs/status/2119868704544711108"
-    },
-    "guide": "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset",
-    "title": [
-      "Claude Fable 重置券可用至北京时间 2027 年 3 月 9 日 15:59",
-      "Claude Fable resets expire Mar 9, 2027 at 15:59 Beijing time"
-    ],
-    "body": [
-      "ClaudeDevs 于太平洋时间 11 月 9 日 11:04（北京时间 10 日 03:04）公布 Fable 5.2 活动。符合条件的 Max、Ultra、Team 高级席位及旧版按席位计费的 Enterprise 高级席位，按发布时距首次付费的时长获赠重置券。未满 6 个月可得 1 张，6 至 12 个月 2 张，超过 12 个月 3 张。通常须在北京时间 11 月 10 日 02:00 前付费并加入，部分试用除外。HIPAA 版不适用，未单列地区限制。",
-      "ClaudeDevs announced the Fable 5.2 offer on Nov 9 at 11:04 PST (Nov 10, 03:04 Beijing). Eligible Max, Ultra, Team premium and legacy seat-based Enterprise premium subscribers received one reset for under six months since first billing at launch, two for six to 12 months and three for longer. Billing and seat membership generally had to start before Nov 10 at 02:00 Beijing time. Trial exceptions apply. HIPAA-ready plans are excluded. No regional list was given."
-    ],
-    "tip": [
-      "在「设置 → 用量 → 额度重置」选择「Reset for free」，使用后无法撤销。每周额度只返还 Fable 用量，若有五小时额度则全部恢复。到期时间为太平洋时间 2027 年 3 月 8 日 23:59。Pro 和 Team 标准席位的券已于北京时间 2026 年 11 月 17 日 15:59 到期。这项奖励与圣诞重置分开。",
-      "In Settings → Usage → Limit resets, choose “Reset for free.” This cannot be undone. It restores only Fable usage against the weekly cap and refills the entire five-hour window if applicable. The deadline is Mar 8, 2027 at 23:59 PST. Pro and Team standard resets expired Nov 17, 2026 at 15:59 Beijing time. The holiday reset is separate."
-    ]
-  },
-  {
-    "id": "codex-business-nov24",
-    "expired": true,
-    "brand": "OpenAI",
-    "source": "official",
-    "kind": "manual",
-    "date": "2026-11-24",
-    "archived": true,
-    "url": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
-    "title": [
-      "ChatGPT Business 的 11 月重置赠送已过期",
-      "November ChatGPT Business reset expired"
-    ],
-    "body": [
-      "11 月 24 日面向部分 Business 账户发放的重置，自各账户收到之日起七天内有效。可在桌面端设置的用量和计费页面核对历史。",
-      "The Nov 24 grant for eligible Business accounts expired seven days after it was added to each account. Check the reset history in Usage & billing on desktop."
-    ],
-    "tip": [
-      "这是特定账户的历史赠送，不能据此推算下一次发放。",
-      "A past grant does not establish a future schedule."
-    ]
-  },
-  {
-    "id": "grok-bot-data-sharing-reset-2026",
-    "brand": "Grok Bot",
-    "source": "official",
-    "kind": "manual",
-    "date": "2026-11-13",
-    "archived": true,
-    "url": "https://grok.com/product/bot/changelog#2026-11-13",
-    "followUp": {
-      "date": "2026-12-07T08:42:00Z",
-      "url": "https://forum.cursor.com/t/manual-premium-usage-reset-button-missing/180109/5"
-    },
-    "guide": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
-    "title": [
-      "Grok Bot 曾提供一次手动重置，需同意将交互用于训练",
-      "Grok Bot offered a one-time reset to users who opted into training"
-    ],
-    "body": [
-      "11 月 13 日的更新日志写明，Grok Bot 桌面版 1.1.0 及以上用户达到用量上限时，如看到「Help us improve Grok Bot」提示，可选择「Allow」同意将交互用于训练并重置额度。日志仅标日期。12 月 7 日 08:42 UTC（北京时间 16:42），官方支持人员针对一个 Premium 账户确认，这项机会只能使用一次。",
-      "The Nov 13 release notes for Grok Bot desktop 1.1.0 and later describe a prompt at the usage limit. Choosing Allow under “Help us improve Grok Bot” shares interactions for training and resets the limit. The notes give no posting time. On Dec 7 at 08:42 UTC (16:42 Beijing time), support confirmed in a Premium account case that this was a one-time offer."
-    ],
-    "tip": [
-      "适用套餐、地区和截止时间没有完整清单，目前能否领取请看账户提示。先确认哪些交互会用于训练，涉及客户或工作资料时，未经授权请勿开启共享。没有证据表明反复切换开关能再次重置，或能永久提高周额度。",
-      "The full list of plans, regions, end date and current availability are unspecified. Check the prompt and what data would be shared. Keep sharing off for client or work data unless authorized. There is no evidence that toggling the setting grants another reset or permanently raises the weekly limit."
-    ]
+  "title": [
+   "Tibo 致歉并预告明天还有一轮重置",
+   "Tibo apologizes and signals one more reset tomorrow"
+  ],
+  "body": [
+   "北京时间 12 月 31 日 12:13，Tibo 发长帖为 12 月密集发布和反复重置致歉，承认说“今年最后一轮”时其实已排了下一轮，并以“See you tomorrow”结尾。按太平洋时间理解，下一轮指 1 月 1 日，具体时刻、套餐和额度窗口未公布。第三方追踪站推测 1 月 1 日 08:00 UTC 前，仅为观测推测，不是官方承诺。",
+   "At 12:13 Beijing time on Dec 31, Tibo apologized for December’s dense launches and repeated resets, admitted another reset was already scheduled when he called the previous one the last of the year, and closed with “See you tomorrow.” Read in Pacific time, that points to Jan 1, with no exact hour, plans or usage windows named. A tracker estimate of by 08:00 UTC on Jan 1 is third-party inference, not an official promise."
+  ],
+  "tip": [
+   "不要按推测时点安排任务。重置落地后到 Codex「设置 → 用量与计费」核对余额和刷新时间。",
+   "Do not schedule work around the estimated time. After it lands, check your balance and refresh time in Codex Settings → Usage & billing."
+  ],
+  "phase": [
+   "预告 · 具体时刻待定",
+   "Announced · time unspecified"
+  ],
+  "context": {
+   "date": "2026-12-30T01:37:03Z",
+   "url": "https://x.com/thsottiaux/status/2138086935554113935"
   }
+ },
+ {
+  "id": "openai-tibo-christmas-2026-round-5",
+  "brand": "OpenAI",
+  "source": "leader",
+  "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
+  "role": [
+   "OpenAI Codex 负责人",
+   "Head of Codex at OpenAI"
+  ],
+  "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
+  "url": "https://x.com/thsottiaux/status/2138086935554113935",
+  "kind": "auto",
+  "date": "2026-12-30T01:37:03Z",
+  "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+  "calendar": {
+   "status": "started",
+   "when": "2026-12-29T18:00:00-08:00",
+   "estimated": false,
+   "product": [
+    "Codex",
+    "Codex"
+   ],
+   "scope": [
+    "套餐、地区和额度窗口未公布",
+    "Plans, regions and usage windows unspecified"
+   ],
+   "url": "https://x.com/thsottiaux/status/2138086935554113935"
+  },
+  "title": [
+   "第五轮节日重置已启动，Tibo 称这是近期最后一轮",
+   "Fifth holiday reset started; Tibo calls it the last one for a bit"
+  ],
+  "body": [
+   "太平洋时间 12 月 29 日 17:37（北京时间 30 日 09:37），Codex 负责人 Tibo 发帖称第五轮重置正在推送，18:00 PST 前传播完成（北京时间 30 日 10:00），并说“Last one for a bit”（近期最后一轮）。第三方追踪站记录 02:00 UTC 到账，与官方传播时点一致，但官方未单独发完成确认帖，也未列套餐、地区和额度窗口。",
+   "At 17:37 PST on Dec 29 (09:37 Beijing time on Dec 30), Codex lead Tibo posted that the fifth reset was going out and would be propagated by 18:00 PST (10:00 Beijing time on Dec 30), calling it the “last one for a bit.” Third-party trackers logged arrival around 02:00 UTC, matching the official propagation target, but OpenAI published no separate completion post and named no plans, regions or usage windows."
+  ],
+  "tip": [
+   "到 Codex「设置 → 用量与计费」核对余额。自动重置无需领取，也不叠加重置券。此后 Tibo 于 12 月 31 日致歉并预告还有一轮，见最新条目。",
+   "Check Settings → Usage & billing in Codex. Automatic resets need no redemption and do not stack with banked resets. Tibo later apologized on Dec 31 and signaled one more round; see the latest entry."
+  ],
+  "phase": [
+   "已启动 · 官方称近期最后一轮",
+   "Started · last one for a bit"
+  ],
+  "context": {
+   "date": "2026-12-28T23:03:48.171Z",
+   "url": "https://x.com/thsottiaux/status/2137685978311720999"
+  }
+ },
+ {
+  "id": "openai-tibo-christmas-2026-round-4",
+  "brand": "OpenAI",
+  "source": "leader",
+  "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
+  "role": [
+   "OpenAI Codex 负责人",
+   "Head of Codex at OpenAI"
+  ],
+  "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
+  "url": "https://x.com/thsottiaux/status/2137685978311720999",
+  "kind": "notice",
+  "date": "2026-12-28T23:03:48.171Z",
+  "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+  "calendar": {
+   "status": "started",
+   "when": "2026-12-28T16:00:00-08:00",
+   "estimated": true,
+   "product": [
+    "Codex",
+    "Codex"
+   ],
+   "scope": [
+    "套餐、地区和额度窗口未公布",
+    "Plans, regions and usage windows unspecified"
+   ],
+   "url": "https://x.com/thsottiaux/status/2137685978311720999"
+  },
+  "title": [
+   "第四轮节日重置已按预告启动，官方完成确认缺失",
+   "Fourth holiday reset started as announced; no official completion post"
+  ],
+  "body": [
+   "太平洋时间 12 月 28 日 15:03（北京时间 12 月 29 日 07:03），Codex 负责人 Tibo 预告当日 16:00 PST 前会再重置一次，即北京时间 29 日 08:00 前。该时点已过，暂未找到他或 OpenAI 确认本轮完成的原文。 第三方追踪站时间戳存在差异：SI Resets 标为 provisional（23:25:00Z），codex-reset.com 标为 reset_observed（23:32:02Z，observation_sources 为空、reset_verification_status 为 pending），均不足以替代官方到账确认，故日历仅标预告。",
+   "At 15:03 PST on Dec 28 (07:03 Beijing time on Dec 29), Codex lead Tibo announced another reset by 16:00 PST that day (08:00 in Beijing on Dec 29). The target has passed. We found no confirmation from Tibo or OpenAI that this round was complete. Third-party trackers differ on observation times: SI Resets lists provisional (23:25:00Z) and codex-reset.com lists reset_observed (23:32:02Z, empty observation_sources, verification pending). Neither substitutes for confirmed receipt, so the calendar marks this Announced."
+  ],
+  "tip": [
+   "原帖未列出涉及的产品、套餐、地区、额度窗口、领取方式或有效期。随后提到的下一轮预告不能证明本轮到账。请在 Codex 桌面端「设置 → 用量与计费」核对剩余额度和刷新时间。",
+   "The post did not specify products, plans, regions, usage windows, redemption steps or expiry. The next announcement does not confirm this reset. Check your balance and next refresh in Codex desktop under Settings → Usage & billing."
+  ],
+  "phase": [
+   "预告时间已过 · 未确认",
+   "Target passed · unconfirmed"
+  ]
+ },
+ {
+  "id": "google-antigravity-gemini-dec28-2026",
+  "brand": "Google Antigravity",
+  "source": "leader",
+  "author": "Varun Mohan (@_mohansolo)",
+  "role": [
+   "Google Antigravity 负责人",
+   "Google Antigravity lead"
+  ],
+  "url": "https://x.com/_mohansolo/status/2137657618319728735",
+  "followUp": {
+   "date": "2026-12-28T21:16:53.389Z",
+   "url": "https://x.com/antigravity/status/2137659072765911178"
+  },
+  "kind": "notice",
+  "date": "2026-12-28T21:11:06.622Z",
+  "title": [
+   "Antigravity 再次启动 Gemini 额度重置，每周刷新时间不变",
+   "Antigravity starts another Gemini quota reset without changing weekly refresh"
+  ],
+  "body": [
+   "Varun Mohan (@_mohansolo) 于太平洋时间 12 月 28 日 13:11:06（2026-12-28T21:11:06.622Z / 北京时间 29 日 05:11:06）发帖称，正在为所有 Antigravity 用户再次重置 Gemini 额度（\"Resetting Gemini quota again...\"），保持原每周刷新时间不变，并提及年末 Neon 与 Helium 推送。@rodydavis（13:16:52 PT）与官方账号 @antigravity（13:16:53 PT）转发跟进。原帖为进行中表述，目前尚无单独完成确认帖、完成时间或分套餐/地区细则。",
+   "At 13:11:06 PT on Dec 28 (2026-12-28T21:11:06.622Z / 05:11:06 Beijing time on Dec 29), Varun Mohan (@_mohansolo) announced “Resetting Gemini quota again for all Antigravity users without changing weekly refresh time!” referencing a year-end push with Neon and Helium. @rodydavis (13:16:52 PT) and @antigravity (13:16:53 PT) echoed the post. Because the phrasing is in-progress with no separate completion post, completion time or regional/plan breakdown, this is marked Started · confirmation pending."
+  ],
+  "tip": [
+   "这是继 12 月 24 日之后的又一次临时重置启动。请勿将启动公告等同于本人已到账，建议打开 Antigravity 用量页核对当前余额及原每周刷新时间。 原帖仅涉及 Antigravity 内的 Gemini，未提及 Gemini App，也未说明是否需要手动领取或何时截止。",
+   "This follows the Dec 24 holiday reset. Do not treat a rollout announcement as individual credit; verify your balance and weekly refresh time in Antigravity. The post covers Gemini in Antigravity. It does not mention the Gemini app, a manual claim requirement or a deadline."
+  ],
+  "phase": [
+   "已启动 · 待确认",
+   "Started · confirmation pending"
+  ],
+  "calendar": {
+   "when": "2026-12-28T13:11:06-08:00",
+   "status": "started",
+   "url": "https://x.com/_mohansolo/status/2137657618319728735",
+   "scope": [
+    "原帖称面向全部 Antigravity 用户，分套餐/地区及完成时刻未公布",
+    "Post says all Antigravity users; plan/region breakdown and completion time unspecified"
+   ],
+   "product": [
+    "Antigravity · Gemini",
+    "Antigravity · Gemini"
+   ]
+  },
+  "identity": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
+ },
+ {
+  "id": "openai-tibo-christmas-2026-daily",
+  "brand": "OpenAI",
+  "source": "leader",
+  "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
+  "role": [
+   "OpenAI Codex 负责人",
+   "Head of Codex at OpenAI"
+  ],
+  "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
+  "url": "https://x.com/thsottiaux/status/2137338978378641753",
+  "kind": "notice",
+  "date": "2026-12-28T00:04:56Z",
+  "followUp": {
+   "date": "2026-12-26T06:43:00Z",
+   "url": "https://x.com/thsottiaux/status/2136714611739308541"
+  },
+  "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+  "title": [
+   "Tibo 称第三轮节日重置于 16:00 PT 启动，到账待确认",
+   "Tibo reports third holiday reset triggered at 16:00 PT; confirmation pending"
+  ],
+  "body": [
+   "Tibo 于太平洋时间 12 月 27 日 16:04:56（00:04:56 UTC / 北京时间 28 日 08:04:56）发帖称 16:00 PT（北京时间 28 日 08:00）已触发操作，预计 10 到 15 分钟可见变化，但未确认完成或说明套餐范围。第三方 codex-reset.com 归档回执中存在 2026-12-28T00:02:32Z（16:02:32 PT）的 reset_observed 记录，但 observation_sources 为空、reset_verification_status 为 pending，且错误挂接第二轮原帖 2136995950824673692，不能作为第三轮已重置的确定性证据。Retro 标为 Completed 同样仅回链启动帖。",
+   "At 16:04:56 PT on Dec 27 (00:04:56 UTC / 08:04:56 Beijing time on Dec 28), Tibo posted that something was triggered at 16:00 PT (08:00 Beijing time) and might take 10 to 15 minutes to show up, with no completion confirmation or plan scope. The archived codex-reset.com receipt lists reset_observed at 2026-12-28T00:02:32Z (16:02:32 PT), but observation_sources is empty, reset_verification_status is pending, and it links round two tweet 2136995950824673692 instead of round three, so it cannot definitively confirm round-three execution. Retro labels this Completed by linking the same launch post."
+  ],
+  "tip": [
+   "第三轮适用套餐、地区、额度窗口、领取方式与有效期均未公布。此前的 Plus 确认仅适用于第二轮。请打开 Codex「设置 → 用量」核对本人余额和刷新时间。",
+   "Plans, regions, allowance windows, claim steps and expiry for the third round remain unspecified. The earlier Plus confirmation applied to round two. Check your balance and next refresh time in Codex Settings → Usage."
+  ],
+  "announcement": {
+   "date": "2026-12-26T06:40:00Z",
+   "url": "https://x.com/thsottiaux/status/2136713824992731588"
+  },
+  "estimate": {
+   "date": "2026-12-27T01:21:00Z",
+   "url": "https://x.com/thsottiaux/status/2136995950824673692"
+  },
+  "phase": [
+   "已启动 · 待确认",
+   "Started · confirmation pending"
+  ],
+  "calendar": {
+   "when": "2026-12-27T16:00:00-08:00",
+   "status": "started",
+   "url": "https://x.com/thsottiaux/status/2137338978378641753",
+   "scope": [
+    "适用套餐、地区和额度窗口未公布",
+    "Plans, regions and allowance windows unspecified"
+   ],
+   "product": [
+    "Codex",
+    "Codex"
+   ],
+   "observer": "https://codex-reset.com/"
+  },
+  "progress": {
+   "url": "https://codex-reset.com/"
+  }
+ },
+ {
+  "id": "openai-tibo-christmas-2026-round-2",
+  "brand": "OpenAI",
+  "source": "leader",
+  "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
+  "role": [
+   "OpenAI Codex 负责人",
+   "Head of Codex at OpenAI"
+  ],
+  "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
+  "url": "https://x.com/thsottiaux/status/2136995950824673692",
+  "kind": "auto",
+  "date": "2026-12-27T01:21:00Z",
+  "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+  "title": [
+   "Tibo 确认第二轮圣诞重置中延迟的 Plus 额度已恢复",
+   "Tibo confirms the delayed Plus reset is complete"
+  ],
+  "body": [
+   "北京时间 12 月 26 日 06:49，Tibo 预告第二轮重置将在 27 日 08:00 前生效。27 日 06:21，他说再等约 15 分钟。到 09:21（太平洋时间 26 日 17:21），他确认 Plus 的重置一度受阻，现已完成。发帖时间并非每个账户的到账时间。",
+   "Tibo announced the second reset at 06:49 on Dec 26 Beijing time, targeting 08:00 on Dec 27. At 06:21 on Dec 27 he suggested waiting about 15 minutes. At 09:21 (17:21 PST on Dec 26), he confirmed that the delayed Plus reset was complete. The post does not establish when each account received it."
+  ],
+  "tip": [
+   "到「设置 → 用量」核对余额和下次刷新时间。自动重置无需领券，也不会存入重置券余额。此次确认仅提到 Plus，未列出地区、其他套餐或具体恢复了哪些五小时及每周额度。",
+   "Check your balance and next refresh in Settings → Usage. Automatic resets require no redemption and do not add a banked reset. Tibo named only Plus and did not specify regions, other plans or which five-hour or weekly limits were restored."
+  ],
+  "announcement": {
+   "date": "2026-12-25T22:49:00Z",
+   "url": "https://x.com/thsottiaux/status/2136595292728484104"
+  },
+  "progress": {
+   "date": "2026-12-26T22:21:00Z",
+   "url": "https://x.com/thsottiaux/status/2136950463580999714"
+  },
+  "followUp": {
+   "date": "2026-12-26T22:21:00Z",
+   "url": "https://x.com/thsottiaux/status/2136950577896870018"
+  }
+ },
+ {
+  "id": "openai-monthly-plus-pro-promo-credits-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "date": "2026-12-26",
+  "url": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
+  "kind": "boost",
+  "title": [
+   "部分月付 ChatGPT Plus 和 Pro 用户可获赠用量点数",
+   "OpenAI is testing bonus credits for some monthly ChatGPT Plus and Pro subscribers"
+  ],
+  "body": [
+   "OpenAI 在小范围测试赠送点数。符合条件的月付用户可能在第一次续费前收到点数，之后符合活动条件的续费付款也可能触发赠送。12 月 26 日（北京时间）更新的帮助页未公布测试开始时间、地区名单或统一赠送金额。",
+   "OpenAI is testing the offer with a small group of monthly subscribers. Depending on the offer, credits may arrive before the first renewal and again after qualifying renewal payments. The help page updated on Dec 26, Beijing time, gives no start time, list of regions or standard amount."
+  ],
+  "tip": [
+   "无需手动领取。到「设置 → 用量」查余额，到期时间以个人活动条款为准。赠送的是额外点数，不能据此认定五小时或每周额度已重置，也不能保证每次续费都有。",
+   "Credits appear automatically. Check Settings → Usage for your balance and the offer terms for expiration. A grant does not confirm a reset of your five-hour or weekly limit. A reward is not guaranteed at each renewal."
+  ]
+ },
+ {
+  "id": "openai-tibo-christmas-2026",
+  "brand": "OpenAI",
+  "source": "leader",
+  "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
+  "role": [
+   "OpenAI Codex 负责人",
+   "Head of Codex at OpenAI"
+  ],
+  "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
+  "url": "https://x.com/thsottiaux/status/2136595292728484104",
+  "kind": "notice",
+  "date": "2026-12-25T22:49:00Z",
+  "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+  "title": [
+   "Tibo 更新首轮圣诞重置进展，称已大部分生效",
+   "Tibo says the first Christmas reset has mostly rolled out"
+  ],
+  "body": [
+   "Tibo 于太平洋时间 12 月 25 日 11:39（北京时间 26 日 03:39）预告首轮重置，原定北京时间 05:00 前生效。太平洋时间 14:49（北京时间 06:49），他引用原帖称重置已大部分生效，未公布全部完成的时间。",
+   "Tibo announced the first reset at 11:39 PST on Dec 25 (03:39 Beijing time on Dec 26), targeting 05:00 Beijing time. At 14:49 PST (06:49 Beijing time), he quoted the announcement and said most of the rollout was complete. He gave no time for full completion."
+  ],
+  "tip": [
+   "部分账户可能仍未恢复。原帖未说明涉及 Codex 或 ChatGPT 的哪些额度、套餐及地区，也未提及领取步骤或有效期。请在「设置 → 用量与计费」核对剩余额度和重置记录，暂时保留已有的重置券。",
+   "Some accounts may still be waiting. The post did not specify the Codex or ChatGPT limits, plans or regions covered, claim steps or an expiry. Check your balance and reset history in Settings → Usage & billing before redeeming an existing reset."
+  ],
+  "archived": true,
+  "announcement": {
+   "date": "2026-12-25T19:39:00Z",
+   "url": "https://x.com/thsottiaux/status/2136547424890200433"
+  },
+  "calendar": {
+   "status": "confirmed",
+   "when": "2026-12-25",
+   "product": [
+    "Codex",
+    "Codex"
+   ]
+  },
+  "phase": [
+   "已确认重置 · 大部分已生效",
+   "Reset confirmed · mostly rolled out"
+  ]
+ },
+ {
+  "id": "google-antigravity-gemini-holiday-2026",
+  "brand": "Google Antigravity",
+  "source": "leader",
+  "author": "Varun Mohan (@_mohansolo)",
+  "role": [
+   "Google Antigravity 负责人",
+   "Google Antigravity lead"
+  ],
+  "identity": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+  "url": "https://x.com/_mohansolo/status/2136233307503525904",
+  "kind": "auto",
+  "date": "2026-12-24T22:51:00Z",
+  "followUp": {
+   "date": "2026-12-24T22:54:00Z",
+   "url": "https://x.com/antigravity/status/2136234006907883978"
+  },
+  "guide": "https://antigravity.google/docs/cli/commands/usage/",
+  "title": [
+   "Google Antigravity 圣诞重置 Gemini 额度，每周刷新时间不变",
+   "Google resets Gemini quota in Antigravity for the holidays, keeping the weekly schedule"
+  ],
+  "body": [
+   "北京时间 12 月 25 日 06:51（UTC 12 月 24 日 22:51），Varun Mohan 宣布重置 Antigravity 内的 Gemini 额度。06:54，官方账号引用原帖，展示了应用内的重置完成提示。即使原本还有两天才刷新，两天后仍会照常刷新。",
+   "At 22:51 UTC on Dec 24 (06:51 Beijing time on Dec 25), Varun Mohan announced a holiday reset of Gemini quota in Antigravity. Three minutes later, the official account showed an in-app reset confirmation. If your next weekly refresh was two days away, it still happens in two days."
+  ],
+  "tip": [
+   "官方未要求手动领取，也未列出适用套餐、地区或统一到账时刻。查看 Antigravity 输入框旁的圣诞帽提示，或在 Antigravity CLI 输入 /usage 核对 Gemini 额度。公告没有提到 Gemini App、API 或 Flow 积分。",
+   "No manual claim, eligible plans, regional list or exact rollout time was specified. Look for the Santa hat near the Antigravity prompt or run /usage in Antigravity CLI to check your Gemini quota. The announcement does not cover the Gemini app, API or Flow credits."
+  ],
+  "calendar": {
+   "status": "confirmed",
+   "when": "2026-12-24",
+   "product": [
+    "Antigravity · Gemini",
+    "Antigravity · Gemini"
+   ]
+  }
+ },
+ {
+  "id": "chatgpt-business-weekly-double-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "date": "2026-12-24",
+  "url": "https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits",
+  "guide": "https://help.openai.com/en/articles/8980713-sign-up-for-chatgpt-business",
+  "kind": "boost",
+  "title": [
+   "部分 ChatGPT Business 工作区的 ChatGPT 和 Codex 周额度翻倍至 12 月 31 日",
+   "Eligible ChatGPT Business workspaces get double weekly usage in ChatGPT and Codex through Dec 31"
+  ],
+  "body": [
+   "仅限 2026 年 11 月 23 日至 12 月 7 日新建的 Business 工作区。符合条件的 Standard 和 Premium 席位可享双倍周额度，包括在这些工作区内截至 12 月 31 日新增的符合条件的席位。旧工作区续订、重新激活或增席均不能获得这项加量。",
+   "Business workspaces created Nov 23–Dec 7, 2026 qualify for double the included weekly usage through Dec 31. This covers eligible Standard and Premium seats, including qualifying seats added to those workspaces through Dec 31. Renewing, reactivating or adding seats to an older workspace does not qualify it."
+  ],
+  "tip": [
+   "无需手动领取。先核对工作区创建日期，再到「设置 → 用量」查看周额度。Standard 仍有五小时上限，公告未提及清零已用额度。12 月 24 日更新的帮助页未列地区限制、首发时刻或截止时区，无法确定北京时间的具体截止时刻。",
+   "No claim step is required. Check the workspace creation date and Settings → Usage. Standard still has a five-hour cap. The offer does not announce a reset of prior usage. The Dec 24 help update lists no regional restrictions, original posting time or cutoff time zone, so the exact deadline in Beijing is unknown."
+  ]
+ },
+ {
+  "id": "chatgpt-business-fast-standard-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "date": "2026-12-24",
+  "url": "https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits",
+  "guide": "https://help.openai.com/en/articles/8980713-sign-up-for-chatgpt-business",
+  "kind": "change",
+  "announcement": {
+   "url": "https://x.com/thsottiaux/status/2125299248782778588",
+   "date": "2026-11-24T18:43:00Z"
+  },
+  "title": [
+   "ChatGPT Business 的 Fast 模式按标准速率扣量至 12 月 31 日",
+   "ChatGPT Business gets Fast mode at the Standard usage rate through Dec 31"
+  ],
+  "body": [
+   "截至 2026 年 12 月 31 日，Business 的 Standard 和 Premium 席位在 ChatGPT 和 Codex 中使用支持 Fast 的模型时，套餐额度和工作区点数均按标准速度扣减。新建、现有及重新激活的工作区都适用。活动结束后恢复 Fast 常规费率。",
+   "Through Dec 31, 2026, Business Standard and Premium seats can use Fast on supported models in ChatGPT and Codex at the Standard rate for both included usage and workspace credits. New, existing and reactivated workspaces qualify. Regular Fast rates resume afterward."
+  ],
+  "tip": [
+   "在支持的模型中选择 Fast 即可，无需领券。用量仍会扣减，周额度不会因此重置。Tibo 于太平洋时间 11 月 24 日 10:43（北京时间 25 日 02:43）公布优惠。12 月 24 日更新的帮助页未列地区限制或截止时区，无法确定北京时间的具体截止时刻。",
+   "Select Fast on a supported model. No voucher is required. Usage still counts and the weekly allowance does not reset. Tibo announced the offer Nov 24 at 10:43 PST (Nov 25, 02:43 Beijing). The Dec 24 help update gives no regional restrictions or cutoff time zone, so the exact deadline in Beijing is unknown."
+  ]
+ },
+ {
+  "id": "chatgpt-pro-ultrafast-62-credits-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "date": "2026-12-23",
+  "url": "https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex",
+  "guide": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
+  "kind": "change",
+  "title": [
+   "ChatGPT Pro 部分模型的 Ultrafast 限时按标准费率 3 倍扣点，套餐内仍扣 6 倍",
+   "ChatGPT Pro Ultrafast on two GPT-6.2 models costs 3× in credits while included usage stays at 6×"
+  ],
+  "body": [
+   "Pro 200 和 Pro 500 均支持 GPT-6.2 Sol Work（在 Codex 中名为 GPT-6.2 Sol），Pro 500 还可在支持时选用 GPT-6.2 Astra。开启 Ultrafast 后，套餐内用量按同一模型标准速度的 6 倍计算。符合条件的点数支付请求按 3 倍扣点，优惠持续至太平洋时间 2027 年 2 月 28 日，3 月 1 日起恢复 6 倍。",
+   "Pro 200 and Pro 500 support GPT-6.2 Sol Work in ChatGPT (GPT-6.2 Sol in Codex). Pro 500 also supports GPT-6.2 Astra where available. With Ultrafast selected, included usage counts at 6× the same model’s Standard rate. Eligible requests paid with credits cost 3× Standard through Feb 28, 2027, then 6× from Mar 1 Pacific time."
+  ],
+  "tip": [
+   "在模型菜单里点闪电图标选择 Ultrafast，无需领券。购买点数不会解锁速度或重置周额度。太平洋时间 3 月 1 日零点对应北京时间当天 16:00，官方未注明具体切换时刻。北京时间 12 月 26 日查阅时，指引显示约 12 月 23 日更新，未列首发时刻或地区名单。",
+   "Select Ultrafast using the lightning icon. No claim is needed. Buying credits does not unlock speed options or reset weekly usage. Mar 1 Pacific time begins at 16:00 on Mar 1 in Beijing. No exact switchover time was given. Viewed Dec 26 Beijing time, the guide indicated an update around Dec 23, with no launch time or regional list."
+  ]
+ },
+ {
+  "id": "grok-bot-weekly-double-dec22",
+  "brand": "Grok Bot",
+  "source": "official",
+  "kind": "boost",
+  "date": "2026-12-22T23:02:58Z",
+  "url": "https://x.com/bot/status/2135511441415491678",
+  "announcement": {
+   "date": "2026-12-22T23:02:58Z",
+   "url": "https://x.com/bot/status/2135511441415491678"
+  },
+  "image": "https://x.com/bot/status/2135511441415491678/photo/1",
+  "followUp": {
+   "date": "2026-12-22T23:24:46Z",
+   "url": "https://x.com/elonmusk/status/2135516928831574522"
+  },
+  "guide": "https://docs.grok.com/grok-bot/settings-and-notifications",
+  "title": [
+   "Grok Bot 个人套餐周额度翻倍，持续至 1 月 4 日",
+   "Grok Bot doubles weekly limits for individual plans through January 4"
+  ],
+  "body": [
+   "Grok Bot 于太平洋时间 12 月 22 日 15:02（北京时间 12 月 23 日 07:02）宣布，周额度已翻倍，持续至 2027 年 1 月 4 日。正文称覆盖所有 Grok Bot 用户，配图只列个人套餐。团队和企业席位能否享受仍待确认。官方未列地区限制，也未公布具体起止时刻或截止时区。",
+   "Grok Bot announced on Dec 22 at 15:02 PST (Dec 23, 07:02 Beijing) that weekly limits had doubled through Jan 4, 2027. The post says all Grok Bot users, while its graphic specifies individual plans. Team and enterprise coverage remains unconfirmed. The post gives no regional restrictions, exact start or end time, or deadline time zone."
+  ],
+  "tip": [
+   "官方未要求手动领取，也未说明会清空已用额度。打开 Grok Bot 的「Usage & billing → Usage limits」查看本周用量和下次刷新时间。其他 Grok 产品的额度是否同步提高，公告没有说明。",
+   "No claim step was announced. A higher cap does not establish that prior usage was cleared. In Grok Bot, check Usage & billing → Usage limits for this week’s usage and your next refresh. The announcement does not confirm an increase for other Grok products."
+  ]
+ },
+ {
+  "id": "grok-bot-us-referral-dec19",
+  "brand": "Grok Bot",
+  "source": "official",
+  "kind": "boost",
+  "date": "2026-12-19T18:18:04Z",
+  "url": "https://spacexsi.com/legal/referral-program-terms",
+  "announcement": {
+   "date": "2026-12-19T18:18:04Z",
+   "url": "https://x.com/bot/status/2134352582831165901"
+  },
+  "followUp": {
+   "date": "2026-12-19T18:18:05Z",
+   "url": "https://x.com/bot/status/2134352585582940278"
+  },
+  "title": [
+   "Grok Bot 美国推荐活动，受邀新用户可试用 14 天",
+   "Grok Bot offers a 14-day trial to eligible US referrals"
+  ],
+  "body": [
+   "Grok Bot 于太平洋时间 12 月 19 日 10:18（北京时间 12 月 20 日 02:18）公布美国限定活动。符合条件的成年新用户须通过邀请链接，在网页端用美国发行的支付卡开通 14 天 X Premium 试用。每人限一次，官方未列统一截止日。试用期内取消会立即结束权益，未及时取消则按结账页价格自动按月收费。",
+   "On Dec 19 at 10:18 PST (Dec 20, 02:18 Beijing), Grok Bot announced a US-only offer. Eligible adult newcomers must use a referral link and a US-issued payment card on the web to start a one-time, 14-day X Premium trial. No program end date was given. Cancellation ends trial access immediately. Otherwise, billing renews monthly at the checkout price plus applicable tax."
+  ],
+  "tip": [
+   "先核对首笔扣款日。美国推荐人通常须在网页端用信用卡订阅 Premium、Super 或 Ultra 个人套餐满 24 小时，其他套餐以账户显示为准。好友须连接有效邮箱，部分奖励还要求首次付款。每位合格好友可带来 25 美元用量点数，每月最多 500 美元，入账后 12 个月到期。12 月 18 日的官方说明也解释了旧奖励。若好友在改发点数前已使用邀请链接，符合条件的推荐人会在好友首笔付款到账 7 天后获得一次重置，需在 6 个月内手动使用。",
+   "Check the first billing date. US referrers generally need at least 24 hours on an individual Premium, Super or Ultra plan bought online by credit card. Check your account for other eligible plans. Friends must connect a valid email account and may need to make a first payment. Each qualifying referral earns $25 in usage credits, capped at $500 a month and valid for 12 months. The Dec 18 guide says that if a friend used the link before the switch to credits, qualifying referrers instead receive one reset seven days after the first payment clears. Redeem it manually within six months."
+  ],
+  "guide": "https://docs.grok.com/x-subscription/referral-program#i-invited-a-friend-before-referrals-paid-credit-what-do-i-get"
+ },
+ {
+  "id": "codex-tibo-dec19",
+  "brand": "OpenAI",
+  "source": "leader",
+  "author": "Thibault “Tibo” Sottiaux (@thsottiaux)",
+  "role": [
+   "OpenAI Codex 负责人",
+   "Head of Codex at OpenAI"
+  ],
+  "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
+  "url": "https://x.com/thsottiaux/status/2134413765903069224",
+  "kind": "auto",
+  "date": "2026-12-19T22:21:00Z",
+  "archived": true,
+  "title": [
+   "Codex 重置有后续，Tibo 称额度已恢复至 100%",
+   "Codex update: Tibo reports usage back at 100%"
+  ],
+  "body": [
+   "Tibo 在北京时间 12 月 19 日 13:41 预告，预计 20 日 08:00 前重置。20 日 06:21（太平洋时间 19 日 14:21），他引用原帖称已恢复至 100%。这是发帖时间，实际重置时刻、适用套餐、地区和具体额度窗口均未公布。",
+   "Tibo previewed a reset at 13:41 Beijing time on Dec 19, expected by 08:00 on Dec 20. At 06:21 on Dec 20 (Dec 19, 14:21 PST), he quoted that post and reported a return to 100%. The exact reset time, eligible plans, regions and affected limits were not specified."
+  ],
+  "tip": [
+   "这次没有公布领取步骤或可留存的重置券。请在 Codex 用量页核对本人记录。不能由此推断所有账户都已恢复，或下一次何时重置。",
+   "No claim steps or banked reset were announced. Check your Codex usage history. The post does not establish universal coverage or a future reset schedule."
+  ],
+  "announcement": {
+   "date": "2026-12-19T05:41:00Z",
+   "url": "https://x.com/thsottiaux/status/2134162240869916889"
+  },
+  "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
+ },
+ {
+  "id": "chatgpt-business-december-plugin-credits-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "date": "2026-12-19",
+  "url": "https://help.openai.com/en/articles/20001514-chatgpt-business-plugin-credit-promotions",
+  "kind": "boost",
+  "title": [
+   "ChatGPT Business 12 月插件活动赠送工作区点数，到账后 30 天到期",
+   "December ChatGPT Business plugin offers grant workspace credits that expire after 30 days"
+  ],
+  "body": [
+   "面向符合条件的美国成员，Notion 每个工作区限领一次 50 美元。Adobe 每人 20 美元、Docusign 每人 50 美元，各限两人。OpenAI Real Estate Agent 每人 25 美元，限四人，地区看插件页。以上均为等值工作区点数。北京时间 12 月 26 日查阅时，帮助页显示约 12 月 19 日更新。各活动名额有限，未列统一截止时刻。",
+   "For eligible US members, Notion offers one $50 grant per workspace. Adobe offers $20 and Docusign $50 per member, each for up to two members. OpenAI Real Estate Agent offers $25 each for up to four members. Check its listing for regional availability. The help page viewed on Dec 26 Beijing time showed an update around Dec 19. Supplies are limited. There is no common deadline."
+  ],
+  "tip": [
+   "先在 Business 插件目录接受活动，再安装或连接。已安装或已连接的插件不符合条件。每名成员每项限领一次。用同一账号在同一工作区于接受后 7 天内完成指定任务，仅安装不算。审核通过后点数自动加到工作区，可用于符合条件的 ChatGPT 和 Codex 任务，不增加个人套餐额度或 API 余额。",
+   "Accept the offer in the Business plugin directory before installing or connecting. Existing installations or connections are ineligible. Complete a qualifying task within seven days using the same account and workspace. Each member can claim each offer once. Installation alone does not count. After approval, credits go to the workspace for eligible ChatGPT and Codex tasks. Your included limits and API balance stay unchanged."
+  ]
+ },
+ {
+  "id": "chatgpt-skydive-holiday-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "kind": "boost",
+  "date": "2026-12-18T20:55:00Z",
+  "end": "2027-01-02T10:00:00-08:00",
+  "url": "https://help.openai.com/en/articles/20001753-skydive-holiday-promo",
+  "announcement": {
+   "date": "2026-12-18T20:55:00Z",
+   "url": "https://x.com/ChatGPT/status/2134029835479499198"
+  },
+  "followUp": {
+   "date": "2026-12-19T21:45:00Z",
+   "url": "https://x.com/sama/status/2134404866571399541"
+  },
+  "title": [
+   "ChatGPT 节日赠送 Skydive 每周最多一小时，独立于 Codex 额度",
+   "ChatGPT offers up to one hour of Skydive per week, separate from Codex"
+  ],
+  "body": [
+   "ChatGPT 于太平洋时间 12 月 18 日 12:55（北京时间 19 日 04:55）宣布分批开放。Plus 适用于欧洲经济区、英国和瑞士以外的支持地区。Business 标准席位适用于该服务覆盖的所有地区。符合条件的用户自动获得 Windows 或 Mac 桌面端默认速度试用，无需领取。",
+   "ChatGPT announced a gradual rollout on Dec 18 at 12:55 PST (Dec 19, 04:55 Beijing). Plus is eligible in supported regions outside the EEA, UK and Switzerland. Business Standard seats qualify wherever Business is available. Access is automatic at default speed on Windows or Mac."
+  ],
+  "tip": [
+   "从首次使用起每七天刷新，统一在北京时间 2027 年 1 月 3 日 02:00（太平洋时间 1 月 2 日 10:00）结束，剩余时间失效。临近结束才首次使用可能只有一轮。打开桌面端侧栏查看 Skydive，不会扣减或重置常规 Codex 额度。",
+   "The hour renews every seven days from first use. All remaining time expires Jan 2, 2027 at 10:00 PST (Jan 3, 02:00 Beijing). Starting in the final week leaves no second hour. Check Skydive in the desktop sidebar. This neither spends nor resets your regular Codex allowance."
+  ]
+ },
+ {
+  "id": "claude-holiday-guest-2026",
+  "brand": "Claude",
+  "source": "official",
+  "kind": "boost",
+  "date": "2026-12-21",
+  "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+  "title": [
+   "Claude 节日加赠访客通行证，好友可试用 Pro 7 天",
+   "Claude adds holiday guest passes for seven days of Pro"
+  ],
+  "body": [
+   "12 月 21 日节日活动说明未列发稿时刻。活动于太平洋时间 11:00（北京时间 22 日 03:00）开始，首几天陆续加发。符合条件的网页付费订阅满 31 天，Max 多 1 张、Ultra 多 2 张。按账单地排除欧盟、英国、瑞士、挪威、冰岛、列支敦士登、韩国、巴西、以色列、印度及印尼。官方未单列通行证领取截止时间。",
+   "The Dec 21 holiday guide gives no posting time. Distribution runs over the first days of the promotion starting at 11 am Pacific (Dec 22, 03:00 Beijing). Eligible web subscribers of at least 31 days get one extra pass on Max or two on Ultra. Billing in the EU, UK, Switzerland, Norway, Iceland, Liechtenstein, South Korea, Brazil, Israel, India or Indonesia is excluded. No separate claim deadline is specified."
+  ],
+  "tip": [
+   "查看账户里的访客通行证。好友须首次使用付费版并自行兑换，7 天后若未取消会按当地 Pro 价格续费。好友实际付费后，邀请人才有 10 美元用量点数，有效期一年。通行证不重置本人额度。",
+   "Check your guest passes. Friends new to paid Claude must redeem the trial and cancel to avoid renewal at local Pro pricing. A subsequent paid conversion earns the inviter $10 in usage credits valid for one year. Passes do not reset your limits."
+  ]
+ },
+ {
+  "id": "claude-holiday-reset-2026",
+  "brand": "Claude",
+  "source": "official",
+  "kind": "manual",
+  "date": "2026-12-21",
+  "start": "2026-12-21T19:00:00Z",
+  "end": "2026-12-25T08:00:00Z",
+  "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+  "title": [
+   "Claude 节日赠送一次重置，需手动使用",
+   "Claude holiday reset requires a manual claim"
+  ],
+  "body": [
+   "北京时间 12 月 22 日 02:00 前已开通的符合条件的 Pro、Max、Ultra 订阅或团队席位，可在 12 月 25 日 15:59 前到「设置 → 用量」查看并使用。可恢复适用的五小时和每周额度，常规重置时间不变。部分机构和变更后的订阅不适用。",
+   "Eligible Pro, Max, Ultra and organization seats active before Dec 22 at 02:00 Beijing time can check Settings → Usage and redeem by Dec 25 at 15:59. This restores applicable five-hour and weekly limits without shifting the usual schedule. Plan changes and exclusions apply."
+  ],
+  "tip": [
+   "先看用量页有没有赠送按钮。新订阅即使享受双倍用量，也未必有这次重置。",
+   "Look for the reset in Usage. Qualifying for the wider holiday boost does not guarantee a reset."
+  ],
+  "calendar": {
+   "status": "banked",
+   "when": "2026-12-21T11:00:00-08:00",
+   "product": [
+    "Claude",
+    "Claude"
+   ]
+  }
+ },
+ {
+  "id": "claude-holiday-boost-2026",
+  "brand": "Claude",
+  "source": "official",
+  "kind": "boost",
+  "date": "2026-12-21",
+  "start": "2026-12-21T19:00:00Z",
+  "end": "2027-01-04T00:00:00Z",
+  "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+  "title": [
+   "Claude 与 Claude Code 节日用量按一半计算",
+   "Holiday usage counts half as much in Claude and Claude Code"
+  ],
+  "body": [
+   "符合条件的 Pro、Max、Ultra、Team 及部分企业用户从北京时间 12 月 22 日 03:00 起，新增用量按一半计入适用限额。个人账号或组织须在当日 02:00 前创建。活动不清空已有用量，不覆盖 API 或另购点数。",
+   "Starting Dec 22 at 03:00 Beijing time, new usage counts at half rate for eligible Pro, Max, Ultra, Team and certain enterprise users. Accounts or organizations must predate 02:00 that day. Prior usage remains. API and purchased credits are excluded."
+  ],
+  "tip": [
+   "已经用完额度的人仍要等正常刷新，或使用账户里另行赠送的重置机会。",
+   "If you are already at the cap, wait for normal renewal or use an available reset."
+  ]
+ },
+ {
+  "id": "chatgpt-business-winback-credits-dec-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "date": "2026-12-17",
+  "url": "https://help.openai.com/en/articles/20001640-claiming-chatgpt-business-winback-credits",
+  "kind": "boost",
+  "end": "2026-12-31T23:59:00-08:00",
+  "title": [
+   "ChatGPT Business 定向回归活动，每个合格付费席位赠 625 点",
+   "ChatGPT Business winback offer grants 625 credits per qualifying paid seat"
+  ],
+  "body": [
+   "仅限收到明确赠点邮件的原工作区所有者。通过邮件入口，用收件账号在太平洋时间 2026 年 12 月 31 日 23:59（北京时间 2027 年 1 月 1 日 15:59）前购买符合条件的 Standard 或 Premium 席位，每席自动获赠 625 点，等值 25 美元。只计首个符合条件的工作区，不能叠加其他优惠。12 月 26 日查阅时，帮助页显示约 12 月 17 日更新，未列地区或首发时刻。",
+   "Only former workspace owners who received an explicit credit offer qualify. Use the email link and recipient account. Eligible Standard or Premium purchases by Dec 31, 2026 at 11:59 p.m. PST (Jan 1, 2027 at 15:59 Beijing time) earn 625 credits ($25 equivalent) per seat automatically. Only the first qualifying workspace counts, and offers cannot be combined. The help page viewed Dec 26 indicated an update around Dec 17, with no regional list or publication time."
+  ],
+  "tip": [
+   "截止时间只针对购买。同一工作区在期限内新增的合格付费席位也算，重新分配旧席位不算。点数由工作区共享，每笔自发放起 30 天到期。可在「工作区设置 → 账单」查余额。点数用于套餐额度耗尽后的合格用量，不抵扣订阅费，不重置套餐额度，也不能用于 API。",
+   "The deadline applies to purchases. Additional eligible paid seats in that workspace count by the same deadline. Reassigned seats do not. Each pooled grant expires 30 days after issue. Check Workspace settings → Billing. Credits cover eligible overages, not subscription fees or API use. Included limits do not reset."
+  ]
+ },
+ {
+  "id": "google-ai-ultra-coding-pilot-2026",
+  "brand": "Google AI Ultra",
+  "source": "official",
+  "kind": "boost",
+  "date": "2026-12-09",
+  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+  "announcement": {
+   "date": "2026-12-10T00:43:00Z",
+   "url": "https://x.com/Google/status/2130825738446078054"
+  },
+  "followUp": {
+   "date": "2026-12-10T00:43:00Z",
+   "url": "https://x.com/Google/status/2130825744674894310"
+  },
+  "guide": "https://aistudio.google.com/docs/google-ai-plan-in-other-apps",
+  "title": [
+   "Google AI Ultra 为第三方编程工具提供独立月额度，试点至 1 月 9 日",
+   "Google AI Ultra adds a separate monthly coding allowance through Jan 9"
+  ],
+  "body": [
+   "Google 于 12 月 9 日启动试点，太平洋时间 16:43（北京时间 10 日 08:43）发帖说明。仅限同时支持 Google AI Ultra 和 Gemini API 的地区。个人 Ultra 订阅者及付费家庭管理员可用个人 Gmail 账户参加。仅共享家庭权益的成员、Plus、Pro 及工作或教育账户不适用。",
+   "Google launched the pilot on Dec 9 and posted at 16:43 PST (Dec 10, 08:43 Beijing). It covers regions supporting both Google AI Ultra and the Gemini API. Individual Ultra subscribers and paying family managers can use a personal Gmail account. Shared family access alone, Plus, Pro, work and education accounts do not qualify."
+  ],
+  "tip": [
+   "在官方列出的 OpenCode、Hermes Agent 等工具内选择 Google AI Ultra 并连接个人账户。提示词和代码可能用于改进模型，请勿提交机密内容。所有参与工具和模型共用一份独立月额度，不影响 Antigravity、Gemini App 或 AI Studio 的额度。试点截至 2027 年 1 月 9 日，未公布具体时刻和时区，无法换算北京时间。",
+   "Select Google AI Ultra in a listed tool such as OpenCode or Hermes Agent and connect your personal account. Keep confidential material out of prompts and code, which may be used to improve models. All eligible tools and models share one monthly pool, separate from Antigravity, the Gemini app and AI Studio. The pilot runs through Jan 9, 2027. Google gave no cutoff time or time zone, so the exact Beijing deadline is unknown."
+  ]
+ },
+ {
+  "id": "chatgpt-plus-pro-adobe-credits-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "date": "2026-12-09",
+  "url": "https://help.openai.com/en/articles/20001729-chatgpt-plus-and-pro-plugin-credit-promotions",
+  "kind": "boost",
+  "title": [
+   "美国部分 ChatGPT Plus 和 Pro 用户完成 Adobe 任务可获 250 点",
+   "Eligible US ChatGPT Plus and Pro users can earn 250 credits for an Adobe task"
+  ],
+  "body": [
+   "每个符合条件的美国个人账号限领一次，250 点等值 10 美元。先在 ChatGPT 网页版或桌面版的插件目录接受优惠，再安装或连接 Adobe。接受后 7 天内，用同一账号在 ChatGPT 对话或 Codex 中让 Adobe 成功完成一项任务。仅安装或连接不算。",
+   "Eligible US personal accounts can earn 250 credits ($10 equivalent) once. Accept the offer in the ChatGPT web or desktop plugin directory before installing or connecting Adobe. Within seven days, use that account to have Adobe complete a task successfully in a ChatGPT conversation or in Codex. Installation or connection alone does not qualify."
+  ],
+  "tip": [
+   "接受优惠不会锁定名额。符合条件且仍有名额时，点数自动存入个人账户，到账后 30 天到期。到「设置 → 用量」查余额。此活动与 Business 工作区赠点分开。北京时间 12 月 26 日查阅时，帮助页显示约 12 月 9 日更新，未列首发时刻或统一截止时间。",
+   "Accepting does not reserve a reward. If you qualify while supplies last, credits arrive automatically and expire 30 days later. Check Settings → Usage. This offer is separate from Business workspace credits. Viewed Dec 26 Beijing time, the help page indicated an update around Dec 9, with no launch time or common deadline."
+  ]
+ },
+ {
+  "id": "chatgpt-business-lenovo-credits-2026",
+  "brand": "OpenAI",
+  "source": "official",
+  "date": "2026-12-01",
+  "url": "https://help.openai.com/en/articles/20001705-getting-chatgpt-business-credits-on-an-eligible-lenovo-pc",
+  "kind": "boost",
+  "title": [
+   "联想预装版 ChatGPT Business 赠点，已有工作区按户算，新工作区按席位算",
+   "Lenovo offers ChatGPT Business credits per existing workspace or per seat in a new one"
+  ],
+  "body": [
+   "仅限联想出厂预装 ChatGPT 的合格 Windows 电脑。在预装应用中登录并切换到已有的 Business 工作区，符合条件的工作区可一次性获赠等值 100 美元的共享点数。通过活动入口新建工作区，首次购买及创建后 90 天内增购的合格席位，每席可获等值 100 美元。两项优惠不能叠加。",
+   "Only eligible Windows PCs with ChatGPT preinstalled by Lenovo qualify. Sign in through the preinstalled app and switch to an eligible existing Business workspace for a single $100 credit grant to that workspace. New workspaces created through the offer can receive $100 in credits per qualifying seat bought at checkout or during the first 90 days. The offers cannot be combined."
+  ],
+  "tip": [
+   "使用 26.1117.31558 或更新版本。新建工作区须从预装应用发起升级，或由管理员使用指定邀请链接。90 天是购买席位的期限，每笔点数到账后 60 天到期。管理员可在账单页查余额，点数不抵订阅费，也不能用于 API。北京时间 12 月 26 日查阅时，帮助页显示约 12 月 1 日更新，未列地区、首发时刻或统一截止时间。",
+   "Use app version 26.1117.31558 or later. Start the upgrade in the preinstalled app or use its Ask your admin signup link. Each grant expires 60 days after issue. The 90 days apply to seat purchases. Admins can check Billing. Credits cannot pay subscription fees or fund API use. Viewed Dec 26 Beijing time, the page indicated an update around Dec 1 without a regional list, launch time or common deadline."
+  ]
+ },
+ {
+  "id": "claude-fable-52-resets-2026",
+  "brand": "Claude",
+  "source": "official",
+  "kind": "manual",
+  "date": "2026-11-09T19:04:00Z",
+  "end": "2027-03-08T23:59:00-08:00",
+  "url": "https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers",
+  "announcement": {
+   "date": "2026-11-09T19:04:00Z",
+   "url": "https://x.com/ClaudeDevs/status/2119868704544711108"
+  },
+  "guide": "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset",
+  "title": [
+   "Claude Fable 重置券可用至北京时间 2027 年 3 月 9 日 15:59",
+   "Claude Fable resets expire Mar 9, 2027 at 15:59 Beijing time"
+  ],
+  "body": [
+   "ClaudeDevs 于太平洋时间 11 月 9 日 11:04（北京时间 10 日 03:04）公布 Fable 5.2 活动。符合条件的 Max、Ultra、Team 高级席位及旧版按席位计费的 Enterprise 高级席位，按发布时距首次付费的时长获赠重置券。未满 6 个月可得 1 张，6 至 12 个月 2 张，超过 12 个月 3 张。通常须在北京时间 11 月 10 日 02:00 前付费并加入，部分试用除外。HIPAA 版不适用，未单列地区限制。",
+   "ClaudeDevs announced the Fable 5.2 offer on Nov 9 at 11:04 PST (Nov 10, 03:04 Beijing). Eligible Max, Ultra, Team premium and legacy seat-based Enterprise premium subscribers received one reset for under six months since first billing at launch, two for six to 12 months and three for longer. Billing and seat membership generally had to start before Nov 10 at 02:00 Beijing time. Trial exceptions apply. HIPAA-ready plans are excluded. No regional list was given."
+  ],
+  "tip": [
+   "在「设置 → 用量 → 额度重置」选择「Reset for free」，使用后无法撤销。每周额度只返还 Fable 用量，若有五小时额度则全部恢复。到期时间为太平洋时间 2027 年 3 月 8 日 23:59。Pro 和 Team 标准席位的券已于北京时间 2026 年 11 月 17 日 15:59 到期。这项奖励与圣诞重置分开。",
+   "In Settings → Usage → Limit resets, choose “Reset for free.” This cannot be undone. It restores only Fable usage against the weekly cap and refills the entire five-hour window if applicable. The deadline is Mar 8, 2027 at 23:59 PST. Pro and Team standard resets expired Nov 17, 2026 at 15:59 Beijing time. The holiday reset is separate."
+  ]
+ },
+ {
+  "id": "codex-business-nov24",
+  "expired": true,
+  "brand": "OpenAI",
+  "source": "official",
+  "kind": "manual",
+  "date": "2026-11-24",
+  "archived": true,
+  "url": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+  "title": [
+   "ChatGPT Business 的 11 月重置赠送已过期",
+   "November ChatGPT Business reset expired"
+  ],
+  "body": [
+   "11 月 24 日面向部分 Business 账户发放的重置，自各账户收到之日起七天内有效。可在桌面端设置的用量和计费页面核对历史。",
+   "The Nov 24 grant for eligible Business accounts expired seven days after it was added to each account. Check the reset history in Usage & billing on desktop."
+  ],
+  "tip": [
+   "这是特定账户的历史赠送，不能据此推算下一次发放。",
+   "A past grant does not establish a future schedule."
+  ]
+ },
+ {
+  "id": "grok-bot-data-sharing-reset-2026",
+  "brand": "Grok Bot",
+  "source": "official",
+  "kind": "manual",
+  "date": "2026-11-13",
+  "archived": true,
+  "url": "https://grok.com/product/bot/changelog#2026-11-13",
+  "followUp": {
+   "date": "2026-12-07T08:42:00Z",
+   "url": "https://forum.cursor.com/t/manual-premium-usage-reset-button-missing/180109/5"
+  },
+  "guide": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
+  "title": [
+   "Grok Bot 曾提供一次手动重置，需同意将交互用于训练",
+   "Grok Bot offered a one-time reset to users who opted into training"
+  ],
+  "body": [
+   "11 月 13 日的更新日志写明，Grok Bot 桌面版 1.1.0 及以上用户达到用量上限时，如看到「Help us improve Grok Bot」提示，可选择「Allow」同意将交互用于训练并重置额度。日志仅标日期。12 月 7 日 08:42 UTC（北京时间 16:42），官方支持人员针对一个 Premium 账户确认，这项机会只能使用一次。",
+   "The Nov 13 release notes for Grok Bot desktop 1.1.0 and later describe a prompt at the usage limit. Choosing Allow under “Help us improve Grok Bot” shares interactions for training and resets the limit. The notes give no posting time. On Dec 7 at 08:42 UTC (16:42 Beijing time), support confirmed in a Premium account case that this was a one-time offer."
+  ],
+  "tip": [
+   "适用套餐、地区和截止时间没有完整清单，目前能否领取请看账户提示。先确认哪些交互会用于训练，涉及客户或工作资料时，未经授权请勿开启共享。没有证据表明反复切换开关能再次重置，或能永久提高周额度。",
+   "The full list of plans, regions, end date and current availability are unspecified. Check the prompt and what data would be shared. Keep sharing off for client or work data unless authorized. There is no evidence that toggling the setting grants another reset or permanently raises the weekly limit."
+  ]
+ }
 ]
