@@ -1,0 +1,248 @@
+[
+ {
+  "row": {
+   "url": "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece",
+   "time": "2026-12-29T00:00:00+00:00",
+   "channel": "the",
+   "source": "The Hindu",
+   "id": "google-gemini-code-exfiltration-dec29",
+   "kind": "media",
+   "checked": "2026-12-31",
+   "title": "Google confirms attacker copied code from two Gemini models in a test environment",
+   "summary": "Google disclosed on December 29 that an attacker exploited a vulnerability involving an employee credential on December 24–25 to enter a standalone cloud testing environment and copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, two widely available models. Google says it blocked the access, found no signs of model tampering, insider involvement or unauthorized access to customer, user or training data, and is working with law enforcement. Alphabet filed a Form 8-K on the material cybersecurity incident the same day."
+  },
+  "translation": {
+   "original": "Google confirms attacker copied code from two Gemini models in a test environment",
+   "title": "Google 确认攻击者从测试环境复制了两款 Gemini 模型的代码",
+   "titleEn": "Google confirms attacker copied code from two Gemini models in a test environment",
+   "summary": "Google 于 12 月 29 日披露，攻击者在 12 月 24 日至 25 日利用与员工凭据有关的漏洞进入一个独立的云测试环境，复制了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个已公开版本的部分代码。Google 称已阻断访问，未发现模型被篡改、内部人员参与，或客户、用户与训练数据被未授权访问的迹象，并正与执法部门合作。Alphabet 同日向美国证交会提交了重大网络安全事件的 8-K 文件。",
+   "summaryEn": "Google disclosed on December 29 that an attacker exploited a vulnerability involving an employee credential on December 24–25 to enter a standalone cloud testing environment and copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, two widely available models. Google says it blocked the access, found no signs of model tampering, insider involvement or unauthorized access to customer, user or training data, and is working with law enforcement. Alphabet filed a Form 8-K on the material cybersecurity incident the same day.",
+   "sections": [
+    {
+     "heading": "发生了什么",
+     "headingEn": "What happened",
+     "body": "Google 于 12 月 29 日披露，攻击者在 12 月 24 日至 25 日利用与员工凭据有关的漏洞进入一个独立的云测试环境，复制了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个已公开版本的部分代码。Google 称已阻断访问，未发现模型被篡改、内部人员参与，或客户、用户与训练数据被未授权访问的迹象，并正与执法部门合作。Alphabet 同日向美国证交会提交了重大网络安全事件的 8-K 文件。",
+     "bodyEn": "Google disclosed on December 29 that an attacker exploited a vulnerability involving an employee credential on December 24–25 to enter a standalone cloud testing environment and copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, two widely available models. Google says it blocked the access, found no signs of model tampering, insider involvement or unauthorized access to customer, user or training data, and is working with law enforcement. Alphabet filed a Form 8-K on the material cybersecurity incident the same day."
+    },
+    {
+     "heading": "如何解读",
+     "headingEn": "How to read it",
+     "body": "Google 只说被复制的是“代码”，未说明是否包含模型权重、数量多少或攻击者身份。把“代码被复制”写成“模型被盗”是过度推断，需等后续披露。",
+     "bodyEn": "Google said only that “code” was copied. It has not said whether weights were included, how much was taken, or who the attacker was. Calling this a stolen model would overstate the disclosure."
+    }
+   ],
+   "links": [
+    [
+     "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece",
+     "原出处",
+     "Primary source"
+    ]
+   ]
+  }
+ },
+ {
+  "row": {
+   "url": "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+   "time": "2026-12-29T14:50:00+00:00",
+   "channel": "bytedance",
+   "source": "ByteDance Seed",
+   "id": "bytedance-seedworld-1-0-preview",
+   "kind": "company",
+   "checked": "2026-12-31",
+   "title": "ByteDance Seed launches SeedWorld 1.0 Preview, a programmable world model for invited enterprises",
+   "summary": "ByteDance’s Seed team launched SeedWorld 1.0 Preview on the evening of December 29, calling it a programmable world model: spatial layout, object motion, camera viewpoint and event logic can be controlled separately, with real-time keyboard, mouse and language interaction, and a robotics-adapted variant for training. Seed says it surpassed previous best published results on five public benchmarks (data as of December 15). Access is limited to invited enterprise partners with a waitlist; there is no public API, weights or price, and parameter count, resolution, frame rate and latency are unpublished."
+  },
+  "translation": {
+   "original": "ByteDance Seed launches SeedWorld 1.0 Preview, a programmable world model for invited enterprises",
+   "title": "字节跳动 Seed 发布 SeedWorld 1.0 Preview，可编程世界模型先向受邀企业开放",
+   "titleEn": "ByteDance Seed launches SeedWorld 1.0 Preview, a programmable world model for invited enterprises",
+   "summary": "字节跳动 Seed 团队 12 月 29 日晚发布 SeedWorld 1.0 Preview，称其为“可编程世界模型”：空间布局、物体运动、相机视角与事件逻辑可分别控制，并可通过键盘、鼠标与语言指令实时交互，还被改造成机器人训练环境。官方称其在五项公开基准上超过此前最佳结果（数据截至 12 月 15 日）。目前仅向受邀企业伙伴开放，项目页提供候补名单；无公开 API、权重与价格，参数量、分辨率、帧率与延迟未公布。",
+   "summaryEn": "ByteDance’s Seed team launched SeedWorld 1.0 Preview on the evening of December 29, calling it a programmable world model: spatial layout, object motion, camera viewpoint and event logic can be controlled separately, with real-time keyboard, mouse and language interaction, and a robotics-adapted variant for training. Seed says it surpassed previous best published results on five public benchmarks (data as of December 15). Access is limited to invited enterprise partners with a waitlist; there is no public API, weights or price, and parameter count, resolution, frame rate and latency are unpublished.",
+   "sections": [
+    {
+     "heading": "发生了什么",
+     "headingEn": "What happened",
+     "body": "字节跳动 Seed 团队 12 月 29 日晚发布 SeedWorld 1.0 Preview，称其为“可编程世界模型”：空间布局、物体运动、相机视角与事件逻辑可分别控制，并可通过键盘、鼠标与语言指令实时交互，还被改造成机器人训练环境。官方称其在五项公开基准上超过此前最佳结果（数据截至 12 月 15 日）。目前仅向受邀企业伙伴开放，项目页提供候补名单；无公开 API、权重与价格，参数量、分辨率、帧率与延迟未公布。",
+     "bodyEn": "ByteDance’s Seed team launched SeedWorld 1.0 Preview on the evening of December 29, calling it a programmable world model: spatial layout, object motion, camera viewpoint and event logic can be controlled separately, with real-time keyboard, mouse and language interaction, and a robotics-adapted variant for training. Seed says it surpassed previous best published results on five public benchmarks (data as of December 15). Access is limited to invited enterprise partners with a waitlist; there is no public API, weights or price, and parameter count, resolution, frame rate and latency are unpublished."
+    },
+    {
+     "heading": "如何解读",
+     "headingEn": "How to read it",
+     "body": "五项基准均为厂商自报、无独立复现，且普通用户与开发者暂时无法使用。评估时应把演示效果与可复现性分开。",
+     "bodyEn": "All five benchmarks are vendor-reported with no independent replication, and neither the public nor developers can use it yet. Treat demo quality and reproducibility as separate questions."
+    }
+   ],
+   "links": [
+    [
+     "https://seed.bytedance.com/en/blog/world-model-seedworld-launch",
+     "原出处",
+     "Primary source"
+    ]
+   ]
+  }
+ },
+ {
+  "row": {
+   "url": "https://www.channelnewsasia.com/business/ant-group-founded-ai-firm-robbyant-raises-840-million-in-funding-round-6740536",
+   "time": "2026-12-29T02:07:00+00:00",
+   "channel": "cna",
+   "source": "CNA · Reuters",
+   "id": "robbyant-series-a-6bn-yuan",
+   "kind": "media",
+   "checked": "2026-12-31",
+   "title": "Ant Group’s Robbyant raises 6 billion yuan in Series A for embodied foundation models",
+   "summary": "Robbyant, the embodied-AI company founded by Ant Group, announced on December 29 a 6 billion yuan Series A backed by more than 20 strategic and financial investors, with Ant Group also participating. The company says the funds will go mainly to embodied-native foundation models and commercial deployment. Founded in December 2024, it did not disclose a valuation; Reuters cited sources putting it above 20 billion yuan, which the company has not confirmed."
+  },
+  "translation": {
+   "original": "Ant Group’s Robbyant raises 6 billion yuan in Series A for embodied foundation models",
+   "title": "蚂蚁灵波完成 60 亿元 A 轮融资，用于具身原生基础模型与商业化落地",
+   "titleEn": "Ant Group’s Robbyant raises 6 billion yuan in Series A for embodied foundation models",
+   "summary": "蚂蚁集团孵化的具身智能公司蚂蚁灵波（Robbyant）12 月 29 日宣布完成 60 亿元人民币 A 轮融资，20 余家产业与财务投资人参与，蚂蚁集团持续参投。公司称资金主要用于具身原生基础模型研发与商业化落地。公司成立于 2024 年 12 月，未公布估值；路透引述知情人士称估值超过 200 亿元，该数字未经公司确认。",
+   "summaryEn": "Robbyant, the embodied-AI company founded by Ant Group, announced on December 29 a 6 billion yuan Series A backed by more than 20 strategic and financial investors, with Ant Group also participating. The company says the funds will go mainly to embodied-native foundation models and commercial deployment. Founded in December 2024, it did not disclose a valuation; Reuters cited sources putting it above 20 billion yuan, which the company has not confirmed.",
+   "sections": [
+    {
+     "heading": "发生了什么",
+     "headingEn": "What happened",
+     "body": "蚂蚁集团孵化的具身智能公司蚂蚁灵波（Robbyant）12 月 29 日宣布完成 60 亿元人民币 A 轮融资，20 余家产业与财务投资人参与，蚂蚁集团持续参投。公司称资金主要用于具身原生基础模型研发与商业化落地。公司成立于 2024 年 12 月，未公布估值；路透引述知情人士称估值超过 200 亿元，该数字未经公司确认。",
+     "bodyEn": "Robbyant, the embodied-AI company founded by Ant Group, announced on December 29 a 6 billion yuan Series A backed by more than 20 strategic and financial investors, with Ant Group also participating. The company says the funds will go mainly to embodied-native foundation models and commercial deployment. Founded in December 2024, it did not disclose a valuation; Reuters cited sources putting it above 20 billion yuan, which the company has not confirmed."
+    },
+    {
+     "heading": "如何解读",
+     "headingEn": "How to read it",
+     "body": "60 亿元与投资人数量来自公司声明；200 亿元估值仅为匿名知情人士说法，且公司未披露收入与客户数，不能据此判断商业化进度。",
+     "bodyEn": "The 6 billion yuan and investor count come from the company. The 20 billion yuan valuation rests on unnamed sources, and no revenue or customer figures were disclosed."
+    }
+   ],
+   "links": [
+    [
+     "https://www.channelnewsasia.com/business/ant-group-founded-ai-firm-robbyant-raises-840-million-in-funding-round-6740536",
+     "原出处",
+     "Primary source"
+    ]
+   ]
+  }
+ },
+ {
+  "row": {
+   "url": "https://github.com/dkaraush/tinyasr",
+   "time": "2026-12-29T12:33:00+00:00",
+   "channel": "github",
+   "source": "GitHub",
+   "id": "tinyasr-apache-2-0-license",
+   "kind": "project",
+   "checked": "2026-12-31",
+   "title": "Telegram’s TinyASR offline speech recognition moves to Apache 2.0",
+   "summary": "Telegram’s on-device speech recognition library TinyASR changed its code and model license from GPL-3.0 to Apache 2.0 on December 29. It pairs a Rust library with 38 INT4-quantized language packs covering 75 languages and script variants, each about 30–38 MiB, running offline on mobile, desktop and in the browser via WebAssembly. Models are hosted under the TelegramMessenger account on Hugging Face."
+  },
+  "translation": {
+   "original": "Telegram’s TinyASR offline speech recognition moves to Apache 2.0",
+   "title": "Telegram 的 TinyASR 离线语音识别改用 Apache 2.0 许可",
+   "titleEn": "Telegram’s TinyASR offline speech recognition moves to Apache 2.0",
+   "summary": "Telegram 的端侧语音识别库 TinyASR 于 12 月 29 日将代码与模型许可由 GPL-3.0 改为 Apache 2.0。项目由 Rust 库与 38 个 INT4 量化语言包组成，覆盖 75 种语言与文字变体，单个语言包约 30–38 MiB，可在手机、桌面与浏览器（WebAssembly）离线运行，模型托管于 Hugging Face 的 TelegramMessenger 账号下。",
+   "summaryEn": "Telegram’s on-device speech recognition library TinyASR changed its code and model license from GPL-3.0 to Apache 2.0 on December 29. It pairs a Rust library with 38 INT4-quantized language packs covering 75 languages and script variants, each about 30–38 MiB, running offline on mobile, desktop and in the browser via WebAssembly. Models are hosted under the TelegramMessenger account on Hugging Face.",
+   "sections": [
+    {
+     "heading": "发生了什么",
+     "headingEn": "What happened",
+     "body": "Telegram 的端侧语音识别库 TinyASR 于 12 月 29 日将代码与模型许可由 GPL-3.0 改为 Apache 2.0。项目由 Rust 库与 38 个 INT4 量化语言包组成，覆盖 75 种语言与文字变体，单个语言包约 30–38 MiB，可在手机、桌面与浏览器（WebAssembly）离线运行，模型托管于 Hugging Face 的 TelegramMessenger 账号下。",
+     "bodyEn": "Telegram’s on-device speech recognition library TinyASR changed its code and model license from GPL-3.0 to Apache 2.0 on December 29. It pairs a Rust library with 38 INT4-quantized language packs covering 75 languages and script variants, each about 30–38 MiB, running offline on mobile, desktop and in the browser via WebAssembly. Models are hosted under the TelegramMessenger account on Hugging Face."
+    },
+    {
+     "heading": "如何解读",
+     "headingEn": "How to read it",
+     "body": "改用 Apache 2.0 后闭源与商业应用可直接集成，但准确率数据来自项目自有基准，集成前应在目标语言与噪声环境下自测。",
+     "bodyEn": "Apache 2.0 lets closed-source and commercial apps ship it, but accuracy figures are the project’s own benchmarks. Test on your target languages and noise conditions first."
+    }
+   ],
+   "links": [
+    [
+     "https://github.com/dkaraush/tinyasr",
+     "原出处",
+     "Primary source"
+    ]
+   ]
+  }
+ },
+ {
+  "row": {
+   "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+   "time": "2026-12-29T00:00:00+00:00",
+   "channel": "engadget",
+   "source": "Engadget",
+   "id": "five-ai-ceos-house-hearing-feb9",
+   "kind": "media",
+   "checked": "2026-12-31",
+   "title": "Five AI CEOs to testify on AI safety before the US House on February 9",
+   "summary": "Incoming House Energy and Commerce Committee chair Frank Pallone announced on December 29 that Sam Altman of OpenAI, Dario Amodei of Anthropic, Sundar Pichai of Google, Mark Zuckerberg of Meta and Elon Musk of SpaceX will testify on AI safety before the committee on February 9, 2027. All five reportedly agreed to appear without subpoenas. It is the first tech-executive hearing announced for the new Congress."
+  },
+  "translation": {
+   "original": "Five AI CEOs to testify on AI safety before the US House on February 9",
+   "title": "五位 AI 公司 CEO 将于 2 月 9 日在美国众议院就 AI 安全作证",
+   "titleEn": "Five AI CEOs to testify on AI safety before the US House on February 9",
+   "summary": "美国众议院能源与商业委员会候任主席 Frank Pallone 12 月 29 日宣布，OpenAI 的 Sam Altman、Anthropic 的 Dario Amodei、Google 的 Sundar Pichai、Meta 的 Mark Zuckerberg 与 SpaceX 的 Elon Musk 将于 2027 年 2 月 9 日就 AI 安全在该委员会作证。据报道五人均已同意出席，无需传票。这将是新一届国会首场宣布的科技高管听证会。",
+   "summaryEn": "Incoming House Energy and Commerce Committee chair Frank Pallone announced on December 29 that Sam Altman of OpenAI, Dario Amodei of Anthropic, Sundar Pichai of Google, Mark Zuckerberg of Meta and Elon Musk of SpaceX will testify on AI safety before the committee on February 9, 2027. All five reportedly agreed to appear without subpoenas. It is the first tech-executive hearing announced for the new Congress.",
+   "sections": [
+    {
+     "heading": "发生了什么",
+     "headingEn": "What happened",
+     "body": "美国众议院能源与商业委员会候任主席 Frank Pallone 12 月 29 日宣布，OpenAI 的 Sam Altman、Anthropic 的 Dario Amodei、Google 的 Sundar Pichai、Meta 的 Mark Zuckerberg 与 SpaceX 的 Elon Musk 将于 2027 年 2 月 9 日就 AI 安全在该委员会作证。据报道五人均已同意出席，无需传票。这将是新一届国会首场宣布的科技高管听证会。",
+     "bodyEn": "Incoming House Energy and Commerce Committee chair Frank Pallone announced on December 29 that Sam Altman of OpenAI, Dario Amodei of Anthropic, Sundar Pichai of Google, Mark Zuckerberg of Meta and Elon Musk of SpaceX will testify on AI safety before the committee on February 9, 2027. All five reportedly agreed to appear without subpoenas. It is the first tech-executive hearing announced for the new Congress."
+    },
+    {
+     "heading": "如何解读",
+     "headingEn": "How to read it",
+     "body": "听证会是监管意向信号，不等于法案已提出或通过。关注点应放在证词承诺与后续立法文本，而非出席名单本身。",
+     "bodyEn": "A hearing signals regulatory intent, not enacted law. Watch the testimony commitments and any bill text that follows, not just the witness list."
+    }
+   ],
+   "links": [
+    [
+     "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+     "原出处",
+     "Primary source"
+    ]
+   ]
+  }
+ },
+ {
+  "row": {
+   "url": "https://biz.chosun.com/en/en-it/2026/12/30/5QYOMBA5QJEQZGLGJDU5JM6WAI/",
+   "time": "2026-12-30T05:04:21+00:00",
+   "channel": "chosunbiz",
+   "source": "ChosunBiz",
+   "id": "big-three-70-models-2026",
+   "kind": "media",
+   "checked": "2026-12-31",
+   "title": "Year in review: OpenAI, Anthropic and Google released over 70 AI models in 2026",
+   "summary": "ChosunBiz tallied official blogs and other public materials on December 30 and counted about 73 general-purpose and specialized AI models released this year by OpenAI, Anthropic and Google — roughly one every five days, or nearly 150 including variants. Google released the most at 38, followed by OpenAI with 26 and Anthropic with 9."
+  },
+  "translation": {
+   "original": "Year in review: OpenAI, Anthropic and Google released over 70 AI models in 2026",
+   "title": "盘点：OpenAI、Anthropic 与 Google 今年发布逾 70 款 AI 模型",
+   "titleEn": "Year in review: OpenAI, Anthropic and Google released over 70 AI models in 2026",
+   "summary": "韩国《朝鲜日报》英文版 12 月 30 日盘点官方博客等公开材料称，OpenAI、Anthropic 与 Google 今年共发布约 73 款通用与专用 AI 模型，平均每五天一款；计入同系列不同性能、尺寸与用途的变体，接近 150 款。其中 Google 最多，38 款；OpenAI 26 款；Anthropic 9 款。",
+   "summaryEn": "ChosunBiz tallied official blogs and other public materials on December 30 and counted about 73 general-purpose and specialized AI models released this year by OpenAI, Anthropic and Google — roughly one every five days, or nearly 150 including variants. Google released the most at 38, followed by OpenAI with 26 and Anthropic with 9.",
+   "sections": [
+    {
+     "heading": "发生了什么",
+     "headingEn": "What happened",
+     "body": "韩国《朝鲜日报》英文版 12 月 30 日盘点官方博客等公开材料称，OpenAI、Anthropic 与 Google 今年共发布约 73 款通用与专用 AI 模型，平均每五天一款；计入同系列不同性能、尺寸与用途的变体，接近 150 款。其中 Google 最多，38 款；OpenAI 26 款；Anthropic 9 款。",
+     "bodyEn": "ChosunBiz tallied official blogs and other public materials on December 30 and counted about 73 general-purpose and specialized AI models released this year by OpenAI, Anthropic and Google — roughly one every five days, or nearly 150 including variants. Google released the most at 38, followed by OpenAI with 26 and Anthropic with 9."
+    },
+    {
+     "heading": "如何解读",
+     "headingEn": "How to read it",
+     "body": "这是媒体按公开材料做的统计，口径取决于何为“一款模型”，变体是否单列会大幅改变总数。引用时应注明统计方法。",
+     "bodyEn": "This is a media tally from public materials. The total depends heavily on what counts as one model and whether variants are listed separately, so cite the method with the number."
+    }
+   ],
+   "links": [
+    [
+     "https://biz.chosun.com/en/en-it/2026/12/30/5QYOMBA5QJEQZGLGJDU5JM6WAI/",
+     "原出处",
+     "Primary source"
+    ]
+   ]
+  }
+ }
+]
