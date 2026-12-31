@@ -15,7 +15,7 @@
   "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
   "calendar": {
    "status": "announced",
-   "when": "2027-01-01",
+   "when": "2026-12-31",
    "estimated": true,
    "product": [
     "Codex",
@@ -28,24 +28,28 @@
    "url": "https://x.com/thsottiaux/status/2138488687654748540"
   },
   "title": [
-   "Tibo 致歉并预告明天还有一轮重置",
-   "Tibo apologizes and signals one more reset tomorrow"
+   "Tibo 致歉并明确确认：明天重置",
+   "Tibo apologizes, then confirms: “Tomorrow = Reset”"
   ],
   "body": [
-   "北京时间 12 月 31 日 12:13，Tibo 发长帖为 12 月密集发布和反复重置致歉，承认说“今年最后一轮”时其实已排了下一轮，并以“See you tomorrow”结尾。按太平洋时间理解，下一轮指 1 月 1 日，具体时刻、套餐和额度窗口未公布。第三方追踪站推测 1 月 1 日 08:00 UTC 前，仅为观测推测，不是官方承诺。",
-   "At 12:13 Beijing time on Dec 31, Tibo apologized for December’s dense launches and repeated resets, admitted another reset was already scheduled when he called the previous one the last of the year, and closed with “See you tomorrow.” Read in Pacific time, that points to Jan 1, with no exact hour, plans or usage windows named. A tracker estimate of by 08:00 UTC on Jan 1 is third-party inference, not an official promise."
+   "北京时间 12 月 31 日 12:13（太平洋时间 12 月 30 日 20:13），Tibo 发长帖为 12 月密集发布和反复重置致歉，承认说“今年最后一轮”时其实已排了下一轮，并以“See you tomorrow”结尾。按他发帖时的太平洋日期，“明天”是太平洋时间 12 月 31 日（北京时间 12 月 31 日 16:00 至 1 月 1 日 16:00）。北京时间 13:36（太平洋时间 12 月 30 日 21:36）他又回复“Tomorrow = Reset”，把预告明确确认了一次。截至本轮巡检，尚无启动或完成确认，具体时刻、套餐、地区和额度窗口未公布。第三方追踪站给出的 2027-01-01T08:00Z 是太平洋 12 月 31 日结束的午夜边界推测，不是官方承诺，也不是 1 月 1 日白天。",
+   "At 12:13 Beijing time on Dec 31 (20:13 PST on Dec 30), Tibo apologized for December’s dense launches and repeated resets, admitted another reset was already scheduled when he called the previous one the last of the year, and closed with “See you tomorrow.” Counted from his Pacific posting date, “tomorrow” is Dec 31 Pacific time (16:00 Beijing time on Dec 31 to 16:00 on Jan 1). At 13:36 Beijing time (21:36 PST on Dec 30) he replied “Tomorrow = Reset,” explicitly reconfirming the preview. As of this check there is no start or completion confirmation, and no exact hour, plans, regions or usage windows have been named. A tracker’s 2027-01-01T08:00Z is an inferred end-of-Dec-31 Pacific midnight boundary, not an official promise and not daytime on Jan 1."
   ],
   "tip": [
    "不要按推测时点安排任务。重置落地后到 Codex「设置 → 用量与计费」核对余额和刷新时间。",
    "Do not schedule work around the estimated time. After it lands, check your balance and refresh time in Codex Settings → Usage & billing."
   ],
   "phase": [
-   "预告 · 具体时刻待定",
-   "Announced · time unspecified"
+   "预告已明确确认 · 太平洋 12 月 31 日，时刻待定",
+   "Announced and reconfirmed · Dec 31 Pacific, time unspecified"
   ],
   "context": {
    "date": "2026-12-30T01:37:03Z",
    "url": "https://x.com/thsottiaux/status/2138086935554113935"
+  },
+  "followUp": {
+   "date": "2026-12-31T05:36:44Z",
+   "url": "https://x.com/thsottiaux/status/2138509638547222619"
   }
  },
  {
