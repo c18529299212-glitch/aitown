@@ -123,7 +123,7 @@ const dailyEditions = (() => {
     document.title=t(selected.title,selected.titleEn||selected.title)+' · '+mast(selected)+' · Aitown'
     return '<div class="ed-layout ed-'+period(selected)+'">'+masthead+
       '<div class="ed-report">'+(body||'<div class="ed-zero">'+t('本期暂无条目','No stories in this issue')+'</div>')+
-      (take?'<section class="ed-note"><h2>'+icon('news',21)+t('本期观察','The takeaway')+'</h2><p>'+take+'</p></section>':'')+'</div>'+
+      (take?'<section class="ed-note"><h2>'+icon('news',21)+t('本期观察','The takeaway')+'</h2><p>'+take+'</p></section>':'')+promotionSlot('sponsor')+subscribeModule('edition')+'</div>'+
       '<div class="ed-rail"><a class="ed-follow" href="#subscribe">'+t('用 RSS 订阅早晚报','Follow briefings by RSS')+' →</a>'+archive(list,selected)+bullets+'</div></div>'
   }
   document.addEventListener('click',event=>{
