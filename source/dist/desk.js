@@ -32,7 +32,7 @@ function mediaDescription(task,rows){
 let newsFilter='all',newsCompany='OpenAI',newsItems=null,newsError=false
 const deskTabs=(type,items,value)=>'<div class="desk-tabs">'+items.map(([key,label])=>'<button data-desk="'+type+'" data-key="'+key+'" aria-pressed="'+(value===key)+'">'+label+'</button>').join('')+'</div>'
 function deskAction(k){
- if(k.desk==='rating')ratingView=k.key
+ if(k.desk==='rating'){ratingView=k.key;boardExpanded=false}
  if(k.desk==='company')newsCompany=k.key
  if(k.desk==='news')newsFilter=k.key
  if(k.desk==='read-all')unreadResets().forEach(markResetRead)
