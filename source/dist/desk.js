@@ -123,9 +123,10 @@ function resetPage(){
    ${external(r.url,t('查看原文','Original source'))} ${r.estimate?external(r.estimate.url,t('预告时间依据','Original target')):''} ${r.identity?external(r.identity,t('身份依据','Role source')):''}</article>`
  }
  return `<div class="desk"><div class="desk-top"><div><small>Aitown &nbsp; / &nbsp; ${t('用量动态','UPDATES')}</small><h1>${t('AI 工具额度何时重置？','When do AI usage limits reset?')}</h1></div><a href="#arena" class="link">${t('对比订阅套餐','Compare plans')}</a></div>
+ ${subscribeModule('resets')}
  ${promotionSlot('sponsor')}
  <reset-calendar lang="${en?'en':'zh'}"></reset-calendar>
- ${announcementStream(en?'en':'zh',esc)}${subscribeModule('resets')}
+ ${announcementStream(en?'en':'zh',esc)}
  <details class="archive-fold" id="reset-filter-panel"${document.getElementById?.('reset-filter-panel')?.open?' open':''}><summary>${t('筛选公告与查看历史','Filter notices and browse history')}</summary>
  <p><a href="/${en?'en':'zh'}/usage-resets/#archive">${t('完整历史与证据','All historical records and sources')}</a> · <a href="/${en?'en':'zh'}/usage-resets/#quota-overview-title">${t('近期重置进度','Recent reset updates')}</a></p>
  <p class="desk-meta">${t('按美西事件日排列，发帖时间对照北京时间。预告不代表已到账，个人剩余额度及刷新时间以账户用量页为准。','Events use Pacific dates. Post times include Beijing time. Announcements do not guarantee a grant. Check your own account for remaining usage and refresh times.')} <a class="guide-open" href="/${en?'en':'zh'}/usage-resets/">${t('各家重置时间及公告','Reset times and announcements')}</a></p>
