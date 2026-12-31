@@ -24,7 +24,10 @@ const textRatings=[
 [121,"Qwen3.8-27B","Alibaba","Apache 2.0","1,435± 4","103 – 137","https://arena.ai/leaderboard/chat/text/models/qwen3.8-27b-at81"],
 [303,"Granite 4.1 8B","IBM","Apache 2.0","1,304± 10","282 – 317","https://arena.ai/leaderboard/chat/text/models/granite-4.1-8b-6pkw"]
 ]
-let ratingView='all'
+let ratingView='all',boardExpanded=false
+const boardRows=rows=>boardExpanded?rows:rows.slice(0,10)
+const labBadge=lab=>{const ini=String(lab||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase()||'?';let h=0;for(const c of String(lab))h=(h*31+c.charCodeAt(0))%360;return `<span class="lab-badge" style="--hue:${h}" aria-hidden="true">${esc(ini)}</span>`}
+const boardMore=total=>total>10?`<button class="more board-more" data-expand-board="1" aria-expanded="${boardExpanded}">${boardExpanded?t('收起，只看前 10','Show top 10 only'):t('展开全部 '+total+' 款','Show all '+total)}</button>`:''
 function ratingTabs(){
  return deskTabs('rating',[['all',t('总榜','Overall')],['closed',t('闭源榜','Closed')],['open',t('开源榜','Open')],['hf',t('下载趋势','HF trends')]],ratingView)
 }
@@ -35,7 +38,7 @@ function textBoard(){
  const list=textRatings.filter(r=>inRatingView(r[3]!=='Proprietary'))
  return `<section class="box ratings"><div class="desk-top"><h2>${t('大模型 · 文本对话','Language models · Chat')}</h2>${external('https://arena.ai/leaderboard/chat/text','Arena ↗')}</div>
  <p class="desk-meta">${t('2026-12-24 · 选录 23 款模型，按匿名对战偏好分排序。保留原榜名次，开源按 MIT 或 Apache 2.0 许可筛选。分差较小时可展开查看排名区间。','Dec 24, 2026 · 23 selected models by blind chat preference. Original ranks shown. Open includes MIT and Apache 2.0. Expand to compare rank ranges.')}</p>
- ${list.map(([rank,name,lab,license,score,range,url])=>`<details><summary><b>#${rank}</b><span>${esc(name)}<small>${esc(lab)} · ${license==='Proprietary'?t('闭源','Closed'):esc(license)}</small></span><strong>${score.replace('±',' ±')}</strong></summary><div>${t('原榜排名区间','Rank range')} ${range} · ${external(url,t('模型评分详情','Score details'))}</div></details>`).join('')}</section>`
+ ${boardRows(list).map(([rank,name,lab,license,score,range,url])=>`<details><summary><b>#${rank}</b><span class="rated-name">${labBadge(lab)}<span>${esc(name)}<small>${esc(lab)} · ${license==='Proprietary'?t('闭源','Closed'):esc(license)}</small></span></span><strong>${score.replace('±',' ±')}</strong></summary><div>${t('原榜排名区间','Rank range')} ${range} · ${external(url,t('模型评分详情','Score details'))}</div></details>`).join('')}${boardMore(list.length)}</section>`
 }
 const mediaSources={
  video:['video/leaderboard/text-to-video','video/leaderboard/image-to-video'],
@@ -45,7 +48,7 @@ const mediaSources={
  'text-to-audio':['music/leaderboard/instrumental']
 }
 function mediaName(name,lab,open){
- return `<span class="rated-name">${esc(name)}<small>${esc(lab)} · ${open?t('开放权重','Open weights'):t('闭源','Closed')}</small></span>`
+ return `<span class="rated-name">${labBadge(lab)}<span>${esc(name)}<small>${esc(lab)} · ${open?t('开放权重','Open weights'):t('闭源','Closed')}</small></span></span>`
 }
 // Both source boards use Kling 3.0 1080p (Pro) as the 1000-point anchor.
 // Rank before filtering. Equal scores share a place and incomplete pairs stay unranked.
@@ -72,18 +75,18 @@ function videoRows(){
  <b>${r.rank?'#'+r.rank:'—'}</b>${mediaName(r.name,r.lab,r.open)}
  ${cell(textLabel,r.text)}${cell(imageLabel,r.image)}
  <strong><small>${t('综合','Average')}</small>${r.score===null?t('单项','N/A'):num(r.score)}</strong>
- </summary><div>${breakdown(t('文生视频','Text to video'),r.text)}${breakdown(t('图生视频','Image to video'),r.image)}</div></details>`).join('')
+ </summary><div>${breakdown(t('文生视频','Text to video'),r.text)}${breakdown(t('图生视频','Image to video'),r.image)}</div></details>`)
 }
 function speechRecognitionRows(){
  const rows=mediaRatings['automatic-speech-recognition'].map(([name,lab,open,score,speed])=>({name,lab,open,score,speed}))
  return sampleRanks(rows,true).filter(r=>inRatingView(r.open)).map(r=>`<details>
  <summary><b>#${r.rank}</b>${mediaName(r.name,r.lab,r.open)}<strong>${r.score.toFixed(2)}%</strong></summary>
- <div>${t('每秒可转写的音频时长（中位数）','Audio transcribed per second (median)')} · ${r.speed} ${t('秒','seconds')}</div></details>`).join('')
+ <div>${t('每秒可转写的音频时长（中位数）','Audio transcribed per second (median)')} · ${r.speed} ${t('秒','seconds')}</div></details>`)
 }
 function preferenceRows(task){
  return mediaRatings[task].filter(r=>inRatingView(r[3])).map(([rank,name,lab,open,elo,margin,range,samples])=>`<details>
  <summary><b>#${rank}</b>${mediaName(name,lab,open)}<strong>${num(elo)}${margin?' ± '+margin:''}</strong></summary>
- <div>${t('原榜排名区间','Rank range')} ${range} · ${t('样本数','Samples')} ${num(samples)}${margin?'':t(' · 基准模型',' · Anchor model')}</div></details>`).join('')
+ <div>${t('原榜排名区间','Rank range')} ${range} · ${t('样本数','Samples')} ${num(samples)}${margin?'':t(' · 基准模型',' · Anchor model')}</div></details>`)
 }
 function ratingBoard(task){
  if(task==='llm')return textBoard()
@@ -101,5 +104,5 @@ function ratingBoard(task){
   t('按盲测偏好分 Elo 排序，保留原榜名次。展开查看排名区间和样本数。','Ranked by blind preference Elo with original ranks. Expand for rank ranges and sample sizes.')
  return `<section class="box ratings"><div class="desk-top"><h2>${labels[task]}</h2><div class="rating-sources">${source}</div></div>
  <p class="desk-meta">2026-12-27 · ${t('选录 ','Sample of ')}${mediaRatings[task].length}${t(' 款。',' models. ')}${method} ${t('开源榜按开放权重收录，商用须核对许可。','Open means weights are available. Check commercial terms.')}</p>
- ${video?videoRows():asr?speechRecognitionRows():preferenceRows(task)}</section>`
+ ${(()=>{const rows=video?videoRows():asr?speechRecognitionRows():preferenceRows(task);return boardRows(rows).join('')+boardMore(rows.length)})()}</section>`
 }
