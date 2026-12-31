@@ -1,3 +1,6 @@
+// The slim first-paint snapshot drops the duplicated original title and
+// marks the row edited instead; the full snapshot keeps the title check.
+function editedTranslation(row,item){return !!row&&(row.edited===true||row.original===item?.title)}
 // Both the client and Worker use the same durable, locale-independent suffix.
 function readingPath(item){
  // Preserve the established permalink when the source feed omits the final slash.
@@ -18,8 +21,8 @@ function readingPath(item){
 // but reuse the edited story only while the current feed title still matches.
 function profileStory(snapshot,profile){
  const tr=snapshot.translations?.[profile.url]
- if(!tr?.sections?.length)return profile
- const source=snapshot.news.find(row=>row.url===profile.url&&row.id===profile.id&&row.title===tr.original)
+ if(!tr?.sections?.length&&!tr?.hasSections)return profile
+ const source=snapshot.news.find(row=>row.url===profile.url&&row.id===profile.id&&(tr.edited||row.title===tr.original))
  return source?{...profile,title:source.title,time:source.time}:profile
 }
 // A discussion can refer to a story we covered, or a project may have its own
@@ -1385,7 +1388,7 @@ function storyMoment(data,x){
   'ling-33-flash':['2026-12-26'],
   'worldflow-motion':['2026-12-21']
  }
- const tr=data.translations?.[x.url],info=tr?.original===x.title?tr?.sourceInfo:null
+ const tr=data.translations?.[x.url],info=editedTranslation(tr,x)?tr?.sourceInfo:null
  const manual=Object.hasOwn(known,x.id)?known[x.id]:
   x.dawn&&['03','04','05','06','13','14','15'].includes(x.dawn)?[x.time]:null
  const date=(x.standalone?x.time:null)||manual?.[0]||(info?.published?info.published+(/^\d\d:\d\d$/.test(info.publishedUtc)?'T'+info.publishedUtc+':00Z':''):(!x.checked?x.time:null))
@@ -1564,7 +1567,7 @@ const reviewedMorningSources=new Set([
 ])
 function reviewedHeadline(data,item){
  return !!(item.standalone||item.dawn||item.night||item.morning||item.afternoon||item.evening||item.noon||reviewedMorningSources.has(item.id)||
-  (data.translations?.[item.url]?.original===item.title&&data.translations[item.url].sections?.length))
+  (editedTranslation(data.translations?.[item.url],item)&&(data.translations[item.url].sections?.length||data.translations[item.url].hasSections)))
 }
 function homepageNews(data){
  const recent=x=>reviewedHeadline(data,x)&&headlineTime(data,x)>Date.parse(data.asof)-7*86400000
@@ -1578,7 +1581,7 @@ function homepageCovers(data){
   const url=(item.original||item.url).replace(/\/$/,'')
   const image=coverPath(item)
   const copy=data.translations?.[item.url]
-  const edited=(copy?.original===item.title&&copy.sections?.length)||(item.focus&&item.deck)
+  const edited=(editedTranslation(copy,item)&&(copy.sections?.length||copy.hasSections))||(item.focus&&item.deck)
   if(!edited||!image||image.startsWith('/art/print/')||links.has(url)||art.has(image))continue
   links.add(url)
   art.add(image)
