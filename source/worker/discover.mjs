@@ -131,7 +131,10 @@ const projectSearchMeta={
 function discoveryPage(request,env,path,d){
  const origin=configuredOrigin(env)||new URL(request.url).origin
  if(path==='/en'||path==='/zh')return new Response(null,{status:301,headers:{Location:path+'/'+new URL(request.url).search}})
- const send=(body,mime='text/html',status=200)=>new Response(request.method==='HEAD'?null:body,{status,headers:{'Content-Type':mime+'; charset=utf-8','Cache-Control':'private, no-store'}})
+ const send=(body,mime='text/html',status=200)=>{
+  if(status!==200)return new Response(request.method==='HEAD'?null:body,{status,headers:{'Content-Type':mime+'; charset=utf-8','Cache-Control':'private, no-store'}})
+  return cachedText(request,body,mime+'; charset=utf-8')
+ }
  if(path==='/robots.txt')return send(indexAllowed(env)?'User-agent: *\nAllow: /$\nAllow: /*.js$\nAllow: /*.css$\nAllow: /zh/\nAllow: /en/\nAllow: /art/\nAllow: /style.css\nAllow: /growth.css\nAllow: /sitemap.xml\nAllow: /feed-\nAllow: /indexnow-*.txt$\nDisallow: /\nSitemap: '+origin+'/sitemap.xml\n':files['/robots.txt'][1],'text/plain')
  const en=path.startsWith('/en/')||path==='/feed-en.xml',lang=(cn,eng)=>en?eng:cn
  const locale=lang('zh','en'),prefix='/'+locale+'/',alternate=lang('/en/','/zh/')
