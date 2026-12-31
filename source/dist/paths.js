@@ -1337,6 +1337,32 @@ const histimgIssuePlates=new Map([
  ['2026-12-23-pm|https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B',histimgPlates.get('https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B')],
  ['2026-12-26-am|https://huggingface.co/zai-org/GLM-5.4',histimgPlates.get('https://huggingface.co/zai-org/GLM-5.4')]
 ])
+// Final deep-history batch (2027-01-01): oldest four editions' remaining 7
+// unique images + 9 print-SVG fallback projects. Old files stay; mappings move.
+const histimg0101Plates=new Map([
+ ["project:https://github.com/NVIDIA/NOCA",["/art/news/histimg-0101-01.jpg",["暗桌上玻璃隔离罩内的小型工作站，罩外黄铜检查镜头，一根编织线缆连到第二台迷你主机","A small workstation under a glass dome on a dark desk, a brass inspection lens outside, one braided cable to a second mini host"]]],
+ ["https://github.com/NVIDIA/NOCA",["/art/news/histimg-0101-01.jpg",["暗桌上玻璃隔离罩内的小型工作站，罩外黄铜检查镜头，一根编织线缆连到第二台迷你主机","A small workstation under a glass dome on a dark desk, a brass inspection lens outside, one braided cable to a second mini host"]]],
+ ["https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day",["/art/news/histimg-0101-02.jpg",["深色木托盘里五枚无字金属键帽整齐排开，旁放合上的笔记本电脑与黄铜齿轮","Five blank metal keycaps in a dark wooden tray beside a closed laptop and brass gears"]]],
+ ["https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report",["/art/news/histimg-0101-03.jpg",["开裂的深色电路板上金属补丁片已铆合，数处裂口透琥珀光，镊子夹着下一块补丁片","Metal patch plates riveted over a cracked dark circuit board, amber light in remaining cracks, tweezers holding the next patch"]]],
+ ["https://huggingface.co/LoyalAI/loyal-6gb",["/art/news/histimg-0101-04.jpg",["暗桌上打开的金属盒中层叠压缩的发光芯片层，旁有卡尺与小型迷你主机","Layered compressed glowing chip layers in an open metal case beside calipers and a mini host"]]],
+ ["https://latent.space/p/ainews-openhands-micro1",["/art/news/histimg-0101-05.jpg",["深色台面上空白玻璃数据薄片叠成一摞挂无字黄铜价签，旁有天平与密封金属盒","A stack of blank glass data plates with a blank brass price tag beside scales and a sealed metal box"]]],
+ ["https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude",["/art/news/histimg-0101-06.jpg",["暗色桌面上无字笔记本与三枚空白圆环卡片，薄荷绿对勾瓷片旁放黑屏手机","A blank notebook and three blank ring cards on a dark desk, a mint check tile beside a dark-screen phone"]]],
+ ["https://latent.space/p/greptile",["/art/news/histimg-0101-07.jpg",["两根铜缆经黄铜闸门开关相连、绿色指示灯亮起，旁放大镜压着一排空白审查卡","Two copper cables joined through a brass gate switch with a green indicator, a magnifier over blank review cards"]]],
+ ["project:https://github.com/wzc520pyfm/open-intelligent-ui",["/art/news/histimg-0101-08.jpg",["暗桌上空白玻璃界面瓷片悬浮拼装成面板，旁放触控笔与散落的未用瓷片","Blank glass interface tiles assembling into a panel above a dark desk, stylus and spare tiles beside"]]],
+ ["project:https://github.com/yungSNAT/reformed-agent",["/art/news/histimg-0101-09.jpg",["紧凑金属智能体方盒只连一根编织线缆，旁边两卷闲置线缆被推到暗处","A compact metal agent box on one braided cable, two idle cable coils pushed into shadow"]]],
+ ["project:https://github.com/thom-heinrich/piratecontextprotocol",["/art/news/histimg-0101-10.jpg",["黄铜链环串起迷你终端盒、相机镜头与记忆模块，置于深色石板桌","Brass chain links joining a mini terminal box, camera lens and memory module on dark slate"]]],
+ ["project:https://github.com/cursor/plugins",["/art/news/histimg-0101-11.jpg",["金属基座上插着数枚可拆卸空白模块块，一枚正被镊子插入插槽","Removable blank modules in a metal base, one being inserted with tweezers"]]],
+ ["project:https://github.com/OpenBMB/VoxCPM",["/art/news/histimg-0101-12.jpg",["录音麦克风旁立半透明声波玻璃片，白瓷扬声器锥前浮一圈发光波纹","Translucent sound-wave glass beside a studio microphone, a glowing ripple before a white speaker cone"]]],
+ ["project:https://github.com/coreyhaines31/marketingskills",["/art/news/histimg-0101-13.jpg",["黄铜漏斗下空白卡片逐级收拢成一摞，旁有放大镜与无数字金属柱状块","Blank cards narrowing into a stack under a brass funnel beside a magnifier and blank metal bars"]]],
+ ["project:https://github.com/obra/superpowers",["/art/news/histimg-0101-14.jpg",["木质工具托上层叠无字技能卡与精密工具，中央一枚发光核心方块","Layered blank skill cards and precision tools on a wooden tray around a glowing core block"]]],
+ ["project:https://github.com/physicsdolphin/nv-uefi-unlocker",["/art/news/histimg-0101-15.jpg",["暗桌上显卡旁放黄铜钥匙与打开的挂锁，固件芯片在检查镜头下泛光","A graphics card beside a brass key and open padlock, firmware chip gleaming under an inspection lens"]]],
+ ["project:https://github.com/togg53192-cmd/jailbreaks",["/art/news/histimg-0101-16.jpg",["芯片模块外一圈弯折黄铜笼栅与断开的锁扣，旁叠一摞空白卡片","Bent brass cage bars and a broken clasp around a chip module beside a stack of blank cards"]]]
+])
+for(const [key,[path,alt]] of histimg0101Plates){eveningCovers.set(key,[path,alt]);compactCovers.set(path,alt)}
+for(const [issue,url] of [['2026-12-22-pm','https://github.com/NVIDIA/NOCA'],['2026-12-23-pm','https://github.com/NVIDIA/NOCA'],['2026-12-22-pm','https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/'],['2026-12-23-am','https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/'],['2026-12-23-am','https://huggingface.co/LoyalAI/loyal-6gb'],['2026-12-23-pm','https://latent.space/p/ainews-openhands-micro1/'],['2026-12-26-am','https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/'],['2026-12-26-am','https://latent.space/p/greptile/']]){
+ const plate=histimg0101Plates.get(url)||histimg0101Plates.get('project:'+url.replace(/\/$/,''))
+ if(plate)histimgIssuePlates.set(issue+'|'+url,plate)
+}
 function issuePlate(issue,entry){
  const histimg=histimgIssuePlates.get(issue.key+'|'+entry.url)
  if(histimg)return histimg
