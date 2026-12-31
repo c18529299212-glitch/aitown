@@ -4,6 +4,8 @@ const mailEnv=env=>{const pick=k=>{try{return env[k]}catch{}};return {...readerO
 const promoEnv=env=>{const pick=k=>{try{return env[k]}catch{}};const out={...readerOnly};for(const k of ['SPONSOR_ENABLED','SPONSOR_URL','SPONSOR_LABEL','SPONSOR_LABEL_EN','AFFILIATE_ENABLED','AFFILIATE_URL','AFFILIATE_LABEL','AFFILIATE_LABEL_EN'])out[k]=pick(k);return out}
 export default {
  async fetch(request,env={}){
+  const reqUrl=new URL(request.url)
+  if(reqUrl.hostname==='www.aitown.work')return new Response(null,{status:301,headers:{Location:'https://aitown.work'+reqUrl.pathname+reqUrl.search,'Cache-Control':'private, no-store'}})
   return secure(request,async r=>{
    const path=new URL(r.url).pathname
    if(path==='/api/visit')return recordTraffic(r,env)
