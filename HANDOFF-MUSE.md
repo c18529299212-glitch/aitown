@@ -169,8 +169,8 @@
 - **赞助外联**：首批 5 封已于 2026-12-31 晚经用户 Gmail 发出——Muart、NeatAPI、Kie.ai、Atlas Cloud、WaveSpeedAI，$50/期 founding 价。草稿在 Muse 侧 `~/workspace/proactivity/aitown-sponsor-first-batch.md`，20 家名单与模板在 `~/workspace/goals/aitown-work-100/files/aitown-sponsor-outreach.md`。赞助槽位已接线，无赞助时显示招募占位；真赞助只需设 `SPONSOR_*` 变量。
 - **返佣**：ElevenLabs 已通过并上线（工具目录链接已换返佣链接，带 `rel="sponsored nofollow"`，披露文案已更新；toolDirectory 条目末尾加标记 `1` 即自动带 sponsored）。Murf 已提交待审核（20%，24 个月，PartnerStack）。n8n 申请被拒（新站，偏好创作者，流量起来再申）。Writesonic 申请页 affiliates.writesonic.com 一直卡住，未提交。HeyGen 现为创作者计划（需 5000+ 粉丝、排除 SEO/博客推广），不申请。
 - **收款**：PayPal 已注册并升级企业账户（个人卖家），可发发票/要求付款；「开具」曾 404，可用「要求付款」代替或换浏览器。绑借记卡提现未确认。
-- **SEO**：2 篇长尾指南上线——`/en/guides/ai-subscription-prices/`（AI 订阅价格对比）、`/en/guides/codex-usage-resets/`（Codex 额度重置说明），双语、进 sitemap、带 FAQ 与内链。sitemap 已加 lastmod（2526 处）。首页与 /en/ 标题重复已修（/en/、/zh/ 改为归档目录标题）。www 重定向代码已加（301 到主域），但 www DNS 未配，见待办。
-- **历史旧图**：主页 14 张已全部科技高清写实；深层批次已替换 8+10 张。剩余见待办。
+- **SEO**：4 篇长尾指南上线——`/en/guides/ai-subscription-prices/`、`/en/guides/codex-usage-resets/`、`/en/guides/chatgpt-plus-vs-claude-pro/`、`/en/guides/gemini-vs-chatgpt/`（后两篇 2027-01-01 上线），双语、进 sitemap、带 FAQ 与内链。模型名口径：GPT-6.3 Astra / Claude Opus·Sonnet 5.6 / Gemini Helium 为当前主力，旧名勿写；三家额度均 5 小时+周、官方不公布固定条数。sitemap 已加 lastmod（2526 处）。首页与 /en/ 标题重复已修（/en/、/zh/ 改为归档目录标题）。www 重定向代码已加（301 到主域），但 www DNS 未配，见待办。
+- **历史旧图**：主页 14 张已全部科技高清写实；深层批次 8+10 张，2027-01-01 最后一批 16 张（最老 4 期剩余 7 张唯一图 + 9 张 print-SVG 兜底项目，`histimg-0101-01..16`，映射在 paths.js `histimg0101Plates`）已替换。旧图待办清零。
 - **谷歌热词**：2026-12-31 数据 ChatGPT 100 / Gemini 47 / Claude 23，三家占 AI 搜索 94%，Claude 同比 +450%。已加入午班排程：每天查 Google Trends AI 上升热词，记入候选文件「热词」节，突破词建议 SEO 选题。SEO 文章围绕三大家长尾写。
 - **额度**：圣诞五轮（12-25~29 太平洋）已落地；第 6 轮 Tibo 12-31 预告（「Tomorrow = Reset」，指太平洋 12-31），截至 2026-12-31 22:26 巡检仍未启动，盯落地。
 - **Gmail**：已连接 Muse，赞助邮件由此发出；回复在 Gmail 查。
@@ -182,8 +182,7 @@
 3. **Writesonic 重试**：换浏览器/时段再试 affiliates 页；通过后同上换链接。
 4. **www DNS（用户操作）**：Cloudflare 给 www 加 DNS 记录并绑 Worker 路由，代码 301 已就绪。
 5. **PartnerStack 多重验证**：2027-01-14 前开启，否则佣金与支付设置被锁（用户操作）。
-6. **历史旧图剩余**：最老 4 期剩 7 张唯一图、深层图解 9 张，下一批替换，旧文件保留。
-7. **工具目录扩容**：16 → 30+，优先有返佣的工具；价格标注核查日期。
+7. **工具目录返佣申请**：目录已扩至 32 个（2027-01-01，卡片网格+分类筛选语音/视频/图像/写作/编程/自动化/研究+站内搜索+价格区间，价格核查 2027-01-01）。新增 Speechify/Jasper/DeepL/Fireflies/Otter/Replit/Lovable/Bolt/v0/Windsurf/Leonardo/Ideogram/Kling/Luma/Zapier/Airtable。有返佣优先申请：Speechify 30%、Fireflies 最高30%、Lovable 最高$100/订阅、Ideogram 20%、Zapier $100/付费客户、Otter、Airtable（PartnerStack）；通过后 toolDirectory 换链接+标记1。
 8. **SEO 文章持续**：围绕 ChatGPT/Gemini/Claude 长尾（价格对比、额度、Plus vs Pro），结合每日热词与 Search Console 点击加深。
 9. **流量统计 403 未解**：`/api/stats?days=7` 需 `Authorization: Bearer <STATS_KEY>`（Worker secret，64 位，Codex 实测 200）；Muse 侧密钥存安全存储 `custom.aitown-stats`，helper `~/workspace/custom-connectors/custom.aitown-stats/bin/stats.py`，请求仍 403，疑密钥注入或 Cloudflare 拦截 Muse 出口。无密钥请求返回 404 符合预期。暂靠 Codex/用户截图看流量。
 10. **其他**：PayPal 绑借记卡确认；隐私页上线状态确认；ASR 榜源更新；参考价覆盖扩容（现精确匹配 3/31）；collect/digest 断言根治；部署门禁/冒烟/死链巡检。
