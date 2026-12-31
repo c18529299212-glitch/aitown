@@ -123,6 +123,7 @@ function resetPage(){
    ${external(r.url,t('查看原文','Original source'))} ${r.estimate?external(r.estimate.url,t('预告时间依据','Original target')):''} ${r.identity?external(r.identity,t('身份依据','Role source')):''}</article>`
  }
  return `<div class="desk"><div class="desk-top"><div><small>Aitown &nbsp; / &nbsp; ${t('用量动态','UPDATES')}</small><h1>${t('AI 工具额度何时重置？','When do AI usage limits reset?')}</h1></div><a href="#arena" class="link">${t('对比订阅套餐','Compare plans')}</a></div>
+ ${subscribeModule('resets')}${promotionSlot('sponsor')}
  <reset-calendar lang="${en?'en':'zh'}"></reset-calendar>
  ${announcementStream(en?'en':'zh',esc)}
  <details class="archive-fold" id="reset-filter-panel"${document.getElementById?.('reset-filter-panel')?.open?' open':''}><summary>${t('筛选公告与查看历史','Filter notices and browse history')}</summary>
