@@ -232,7 +232,7 @@ function info(x){
  return {category:cat,label,intro,body,example,caution}
 }
 const primarySections=['home','editions','github','models','arena','resets','topics']
-const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),subscribe:typeof siteOptions!=='undefined'&&siteOptions.reader?t('订阅 RSS','RSS feeds'):t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
+const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),subscribe:t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
 const families={arena:'arena',latest:'home',discover:'home',subscribe:'subscribe',pulse:'home',editions:'editions',project:'github',models:'models',model:'models',voice:'home',topic:'topics',story:'home',voices:'home',companies:'home',api:'arena'}
 const active=()=>families[page().split('/')[0]]||page()
 const empty=()=>'<div class="empty">'+t('这里暂时没有内容','No matching entries')+'</div>'
@@ -640,7 +640,7 @@ function searchView(query){
    const names=e.labels||[v?.title||zh[r.id]?.[0]||r.title,v?.titleEn||r.title]
    if(hit(names,e.key,'七日热榜 Pulse'))add('pulse/'+e.key,t('话题','Topic')+' · #'+e.rank,t(...names))
  }
- for(const [path,cn,eng] of [['saved','我的收藏','Bookmarks'],['latest','最新快讯','Latest'],['resets','额度重置','Usage resets'],['arena','订阅对比','Subscriptions'],['api','调用成本','API costs'],['subscribe','订阅早晚报','RSS'],...lanes.map(([k,,cn,eng])=>['discover/'+k,cn,eng])]){
+ for(const [path,cn,eng] of [['saved','我的收藏','Bookmarks'],['latest','最新快讯','Latest'],['resets','额度重置','Usage resets'],['arena','订阅对比','Subscriptions'],['api','调用成本','API costs'],['subscribe','邮件订阅','Subscribe'],...lanes.map(([k,,cn,eng])=>['discover/'+k,cn,eng])]){
    if(hit(cn,eng))add(path,t('栏目','Section'),t(cn,eng))
  }
  if(typeof textRatings!=='undefined'&&typeof mediaRatings!=='undefined'){
