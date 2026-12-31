@@ -152,3 +152,22 @@ nav a.reset-unread::before{right:-9px;top:calc(50% - 11px);width:7px;height:7px;
 @media(max-width:920px){.desk-meta .guide-open{display:flex;width:fit-content;min-height:44px;margin-top:10px}}
 .project-reading{padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
 .project-reading .labels{display:flex;margin:10px 0 0;flex-wrap:wrap}
+
+/* API reference price column on the text model board */
+.text-ratings summary,.rated-head{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(92px,auto) auto 12px;align-items:center;gap:10px}
+.rated-head{padding:8px 0 4px;color:#a1b4c6;font-size:.8rem;font-weight:600}
+.rated-head span:nth-child(3),.rated-head span:nth-child(4){text-align:right}
+.rated-price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent)}
+.rated-price small{font-size:.72rem;margin-top:2px}
+.rated-price.none{color:#a1b4c6;font-weight:400}
+.rated-price a{color:var(--accent);text-decoration:none}
+.rated-price a:hover{text-decoration:underline}
+.price-note{margin:12px 0 0}
+.price-note a{color:var(--accent)}
+@media(max-width:600px){
+ .text-ratings summary,.rated-head{grid-template-columns:32px minmax(0,1fr) auto auto 10px;gap:6px}
+ .rated-price{font-size:.78rem}
+ .rated-price small{display:none}
+ .rated-head{font-size:.72rem}
+}
+.price-chip{color:var(--accent);white-space:nowrap}
