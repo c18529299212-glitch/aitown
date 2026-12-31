@@ -11,13 +11,16 @@ export default {
    if(r.method==='POST'&&['/api/mail/subscribe','/api/mail/confirm','/api/mail/delete'].includes(path))return serve(r,mailEnv(env))
    if(!['GET','HEAD'].includes(r.method))return new Response(null,{status:405})
    if(path==='/api/status')return json({revision:baseData.editorVersion||baseData.asof})
-   if(!['/','/data-extra.json','/api/settings','/api/mail/status','/api/mail/preview'].includes(path)
+   if(!['/','/data-extra.json','/api/settings','/api/mail/status','/api/mail/preview','/api/mail/reset-status'].includes(path)
       &&!path.startsWith('/art/print/')&&!Object.hasOwn(files,path)&&!isDiscoveryPath(path))return new Response(null,{status:404})
    return serve(r,path.startsWith('/api/mail/')?mailEnv(env):path==='/api/settings'?promoEnv(env):readerOnly)
   },new URL(request.url).origin===readerOnly.SITE_ORIGIN)
  },
  async scheduled(event,env={},ctx){
   const e=mailEnv(env)
-  ctx.waitUntil(dispatchMail(e,await current(e)))
+  // Briefing cron sends editions; the 15-minute cron checks reset-news
+  // for new reset previews/landings and alerts resets-topic subscribers.
+  if(event.cron==='30 0,12 * * *')ctx.waitUntil(dispatchMail(e,await current(e)))
+  else ctx.waitUntil(dispatchResetMail(e,JSON.parse(files['/reset-news.json'][1])))
  }
 }
