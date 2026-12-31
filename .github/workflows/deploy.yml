@@ -36,3 +36,13 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.177.0"
           command: deploy --config reader.production.jsonc
+      - name: Set Resend sending key on aitown-reader
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: |
+          set +x
+          : "${RESEND_API_KEY:?Missing RESEND_API_KEY}"
+          printf '%s' "$RESEND_API_KEY" | env -u RESEND_API_KEY pnpm exec wrangler secret put RESEND_API_KEY --name aitown-reader --config reader.production.jsonc
