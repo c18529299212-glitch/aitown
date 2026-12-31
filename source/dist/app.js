@@ -247,9 +247,11 @@ function item(x,i,mini=false,max=0,field=''){
  const digit=(['today','gain'].includes(mode)&&number>=0?'+':'')+num(number)
  const bar=max>0&&number>=0?'<span class="scale"><i style="--w:'+Math.min(100,number*100/max)+'%"></i></span>':''
  const rank=i===null?'':'<span class="rank '+(i<3?'hot':'')+'">'+String(i+1).padStart(2,'0')+'</span>'
+ const apiPrice=!isGH&&!mini&&!x.task&&typeof priceFor==='function'?priceFor(x.title):null
+ const priceTag=apiPrice?' <span class="chip price-chip" title="'+t('API 参考价 输入/输出 · 美元/百万 Token · OpenRouter 快照 ','API reference price input/output · USD per 1M tokens · OpenRouter snapshot ')+priceDate()+'">API '+pricePair(apiPrice)+' $/1M</span>':''
  return '<div class="listing '+(mini?'little':'')+'"><a '+link(x)+'>'+rank+
  '<div class="coverlet">'+artwork(x,false,true)+'</div><div class="spec"><div class="name" title="'+esc(x.title)+'">'+esc(name)+'</div><div class="meta">'+esc([owner,x.lang].filter(Boolean).join(' · '))+
- (!mini?' <span class="chip">'+esc(a.label)+'</span>':'')+'</div></div><div class="metric"><b>'+(isGH?icon('star',14):'')+digit+'</b><small>'+label+'</small>'+bar+'</div><div class="pitch">'+(x.lastSeen?'<span class="chip">'+t('归档 ','Archived ')+sourceDate(x.lastSeen)+'</span> ':'')+esc((isGH&&projectGuide(x,en)?.pitch)||a.intro)+'</div></a>'+(mini?'':pin(x))+'</div>'
+ (!mini?' <span class="chip">'+esc(a.label)+'</span>':'')+priceTag+'</div></div><div class="metric"><b>'+(isGH?icon('star',14):'')+digit+'</b><small>'+label+'</small>'+bar+'</div><div class="pitch">'+(x.lastSeen?'<span class="chip">'+t('归档 ','Archived ')+sourceDate(x.lastSeen)+'</span> ':'')+esc((isGH&&projectGuide(x,en)?.pitch)||a.intro)+'</div></a>'+(mini?'':pin(x))+'</div>'
 }
 const list=xs=>xs.length?xs.map(x=>item(x,null)).join(''):empty()
 function sectionTitle(title,href,label=t('查看全部','View all')){
@@ -303,7 +305,7 @@ function ranking(models,mini){
  return controls+'<section class="box ranking '+(models?'llms':'repos')+'">'+sectionTitle(title,mini?(models?'models':board===3?'github/24h':'github'):'',t('完整榜单','Full list'))+tab+
  (fallback?growthNotice(disabled.length?'failed':d.growthStatus,rows.length):!mini?descLine(txt):'')+(stale&&!media?descLine(t('本轮信源未更新，详见数据说明。','Refresh incomplete. See sources.')):'')+
  (!mini&&!media&&rows.length?chips('facet',[['all',t('全部','All')],...types.map(k=>[k,t(...headings[k])])],facet):'')+
- (rows.length?arr.slice(0,mini?5:!boardExpanded?10:arr.length).map((x,i)=>item(x,rows.indexOf(x),mini,max,field)).join(''):fallback?'':empty())+(!mini?boardMore(arr.length):'')+'</section>'+(!models&&!mini?projectReading():'')
+ (rows.length?arr.slice(0,mini?5:!boardExpanded?10:arr.length).map((x,i)=>item(x,rows.indexOf(x),mini,max,field)).join(''):fallback?'':empty())+(!mini?boardMore(arr.length):'')+(models&&!mini&&!media&&typeof priceNote==='function'?priceNote():'')+'</section>'+(!models&&!mini?projectReading():'')
 }
 function moreNews(items){
  const extra=items.slice(8,limit)
