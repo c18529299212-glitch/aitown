@@ -1,16 +1,22 @@
 // Content stays read-only. Traffic uses its own isolated binding.
 const readerOnly={PUBLIC_READ_ONLY:'true',SITE_ORIGIN:'https://aitown.work',SEARCH_INDEXING:'true',INCLUDE_HOME:true,ANALYTICS_ENABLED:'false',BUCKET:{get:async()=>null}}
+const mailEnv=env=>{const pick=k=>{try{return env[k]}catch{}};return {...readerOnly,READERSHIP:pick('READERSHIP'),MAIL_ENABLED:pick('MAIL_ENABLED')||'true',MAIL_FROM:pick('MAIL_FROM')||'briefing@aitown.work',MAIL_ORIGIN:'https://aitown.work',RESEND_API_KEY:pick('RESEND_API_KEY')}}
 export default {
  async fetch(request,env={}){
   return secure(request,async r=>{
    const path=new URL(r.url).pathname
    if(path==='/api/visit')return recordTraffic(r,env)
    if(path==='/api/traffic')return trafficReport(r,env)
+   if(r.method==='POST'&&['/api/mail/subscribe','/api/mail/confirm','/api/mail/delete'].includes(path))return serve(r,mailEnv(env))
    if(!['GET','HEAD'].includes(r.method))return new Response(null,{status:405})
    if(path==='/api/status')return json({revision:baseData.editorVersion||baseData.asof})
    if(!['/','/api/settings','/api/mail/status','/api/mail/preview'].includes(path)
       &&!path.startsWith('/art/print/')&&!Object.hasOwn(files,path)&&!isDiscoveryPath(path))return new Response(null,{status:404})
-   return serve(r,readerOnly)
+   return serve(r,path.startsWith('/api/mail/')?mailEnv(env):readerOnly)
   },new URL(request.url).origin===readerOnly.SITE_ORIGIN)
+ },
+ async scheduled(event,env={},ctx){
+  const e=mailEnv(env)
+  ctx.waitUntil(dispatchMail(e,await current(e)))
  }
 }
