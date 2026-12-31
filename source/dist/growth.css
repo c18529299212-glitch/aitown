@@ -198,3 +198,14 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 .detail-actions{display:flex;align-items:center;gap:10px}
 .detail-actions .out{background:none;color:var(--note);font-size:.875rem;padding:0 3px;min-height:40px}
 @media(max-width:360px){.detail-actions{gap:4px}.detail-actions .out{font-size:.8rem}}
+
+.partner-open{border-style:solid;border-color:#24504d;background:linear-gradient(120deg,#0d2b2e,#0b1620)}
+.sub-module{margin:20px 0;padding:20px;border:1px solid #24504d;border-radius:14px;background:linear-gradient(120deg,#0d2b2e,#0b1620)}
+.sub-module h2{margin:0 0 8px;font-size:1.15rem}
+.sub-module p{margin:0 0 14px;color:var(--note);line-height:1.65}
+.sub-form{display:grid;gap:12px}
+.sub-form .sub-email{display:grid;gap:6px;font-size:.92rem}
+.sub-form input[type=email]{padding:11px 13px;font-size:1rem;color:var(--ink);background:#0b1016;border:1px solid #384755;border-radius:9px}
+.sub-form .sub-check{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;color:var(--note);line-height:1.55}
+.sub-form .sub-result{margin:0;color:var(--accent);font-size:.92rem}
+.sub-form .sub-result:empty{display:none}
