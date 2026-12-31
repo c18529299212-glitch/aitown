@@ -1,5 +1,5 @@
 function isDiscoveryPath(path){
- return /^\/(?:robots\.txt$|sitemap\.xml$|feed-(?:zh|en)\.xml$|(?:zh|en)(?:$|\/))/.test(path)
+ return /^\/(?:robots\.txt$|llms\.txt$|sitemap\.xml$|feed-(?:zh|en)\.xml$|(?:zh|en)(?:$|\/))/.test(path)
 }
 const fromFile=name=>JSON.parse(files['/'+name+'.js'][1].replace(/^[^=]+=/,'').replace(/;?\s*$/,''))
 let readingSeeds
@@ -19,11 +19,11 @@ function newsTitle(d,x,en,seed){
  return !en&&Object.hasOwn(seed.cn,x.id)?seed.cn[x.id][0]||x.title:x.title
 }
 
-function subscribeSnippet(en,reset){
+function subscribeSnippet(en,reset,sponsor=true){
  const lang=(cn,eng)=>en?eng:cn
- return '<section class="sub-module"><div class="sub-copy"><h2>'+(reset?lang('额度重置，第一时间知道','Know the moment quotas reset'):lang('订阅 AI 早晚报','Get the AI briefing by email'))+'</h2><p>'+(reset?lang('Tibo 等厂商的重置预告和到账，邮件通知你。免费，随时退订。','Reset previews and grants from Tibo and other providers, by email. Free, unsubscribe anytime.'):lang('每天早晚两期，双语，免费。确认后才开始投递，随时退订。','Morning and evening issues, bilingual and free. Delivery starts after you confirm.'))+'</p></div>'+
- '<a class="sub-cta" href="/?lang='+lang('zh','en')+'#subscribe/'+(reset?'resets':'briefing')+'">'+(reset?lang('订阅重置提醒','Subscribe to reset alerts'):lang('订阅早晚报','Subscribe to the briefing'))+' →</a></section>'+
- '<aside class="partner partner-open"><small>'+lang('赞助位招募','Sponsorship available')+'</small><a href="/'+lang('zh','en')+'/advertise/">'+lang('在 Aitown 投放赞助，触达正在比较模型与订阅价格的开发者 →','Sponsor Aitown and reach developers comparing models and subscription prices →')+'</a></aside>'
+ return '<section class="sub-module"><div class="sub-copy"><h2>'+(reset?lang('额度重置，第一时间知道','Know the moment quotas reset'):lang('5 分钟看完今天的 AI 大事','The day in AI, in five minutes'))+'</h2><p>'+(reset?lang('Tibo 等厂商一发重置预告或到账确认，就邮件通知你，不用刷 X 等消息。免费，只发你选的分类，随时退订。','When Tibo or another provider previews or grants a reset, we email you. No need to watch X. Free, only what you pick, unsubscribe anytime.'):lang('早晚两期双语简报：模型、价格、额度与开源项目，每条都带来源链接。免费，只发你选的分类，随时退订。','Morning and evening briefings in English and Chinese: models, prices, usage limits and open-source projects, every item sourced. Free, only what you pick, unsubscribe anytime.'))+'</p></div>'+
+ '<a class="sub-cta" href="/?lang='+lang('zh','en')+'#subscribe/'+(reset?'resets':'briefing')+'">'+(reset?lang('免费订阅重置提醒','Get free reset alerts'):lang('免费订阅早晚报','Subscribe free'))+' →</a></section>'+
+ (sponsor?'<aside class="partner partner-open"><small>'+lang('赞助位招募 · 早期价格','Sponsorship open · founding rates')+'</small><a href="/'+lang('zh','en')+'/advertise/">'+lang('在 Aitown 投放赞助，触达正在比较模型与订阅价格的开发者 →','Sponsor Aitown and reach developers comparing models and subscription prices →')+'</a></aside>':'')
 }
 function localizedPage(d,x,en,seed){
  const lang=(cn,eng)=>en?eng:cn, word=(r,key)=>lang(r[key],r[key+'En'])
@@ -128,6 +128,26 @@ const projectSearchMeta={
   en:{title:'Graphify 0.9.136: Trace removed dependencies with --history',summary:'Adds optional --history (graphify-out/history.json) across valid time, transaction time and git commit, plus history cite with selector and optional --at-commit.'}
  }
 }
+function llmsText(origin,d){
+ const topics=topicList(d)
+ const issue=d.editions?.[0]
+ const line=(label,url,note)=>'- ['+label+']('+origin+url+')'+(note?': '+note:'')
+ return '# Aitown\n\n'+
+ '> Aitown (aitown.work) is a bilingual (English / 简体中文) AI intelligence site: morning and evening AI briefings, GitHub and language-model rankings, AI subscription price comparison, a usage-limit reset calendar, an API cost calculator, a token counter and an AI tools directory. Prices and reset times link to official sources and carry verification dates; third-party observations are labeled separately from provider announcements. Sponsored and affiliate links are labeled and never affect rankings.\n\n'+
+ 'Aitown 是双语 AI 情报站：早晚报、GitHub 与模型榜单、订阅价格对比、额度重置日历、API 成本计算器、Token 计数器与 AI 工具目录。价格与重置时间均链接官方来源并标注核查日期，第三方观测与官方公告分开呈现。\n\n'+
+ '## Key pages (English)\n\n'+topics.map(x=>line(x.title[1],'/en/'+x.key,x.summary[1])).join('\n')+'\n\n'+
+ '## 重要页面（中文）\n\n'+topics.map(x=>line(x.title[0],'/zh/'+x.key,x.summary[0])).join('\n')+'\n\n'+
+ '## Briefings\n\n'+
+ line('English briefing index','/en/','All morning/evening issues and stories')+'\n'+
+ line('中文早晚报目录','/zh/','全部早晚报与报道')+'\n'+
+ (issue?line('Latest issue: '+issue.titleEn,'/en/'+readingPath(issue),'')+'\n'+line('最新一期：'+issue.title,'/zh/'+readingPath(issue),'')+'\n':'')+
+ line('RSS (English)','/feed-en.xml','')+'\n'+line('RSS（中文）','/feed-zh.xml','')+'\n\n'+
+ '## Data and citation\n\n'+
+ '- Cite the specific page URL and its verification date; prices, limits and reset times change often.\n'+
+ '- Reset previews, grants and confirmations are distinct phases on the usage-resets page; do not report a preview as a completed reset.\n'+
+ '- Contact: ads@aitown.work (advertising and corrections).\n'+
+ '- Sitemap: '+origin+'/sitemap.xml\n'
+}
 function discoveryPage(request,env,path,d){
  const origin=configuredOrigin(env)||new URL(request.url).origin
  if(path==='/en'||path==='/zh')return new Response(null,{status:301,headers:{Location:path+'/'+new URL(request.url).search}})
@@ -135,7 +155,12 @@ function discoveryPage(request,env,path,d){
   if(status!==200)return new Response(request.method==='HEAD'?null:body,{status,headers:{'Content-Type':mime+'; charset=utf-8','Cache-Control':'private, no-store'}})
   return cachedText(request,body,mime+'; charset=utf-8')
  }
- if(path==='/robots.txt')return send(indexAllowed(env)?'User-agent: *\nAllow: /$\nAllow: /*.js$\nAllow: /*.css$\nAllow: /zh/\nAllow: /en/\nAllow: /art/\nAllow: /style.css\nAllow: /growth.css\nAllow: /sitemap.xml\nAllow: /feed-\nAllow: /indexnow-*.txt$\nDisallow: /\nSitemap: '+origin+'/sitemap.xml\n':files['/robots.txt'][1],'text/plain')
+ if(path==='/robots.txt'){
+  const allows='Allow: /$\nAllow: /*.js$\nAllow: /*.css$\nAllow: /zh/\nAllow: /en/\nAllow: /art/\nAllow: /style.css\nAllow: /growth.css\nAllow: /sitemap.xml\nAllow: /llms.txt\nAllow: /feed-\nAllow: /indexnow-*.txt$\nDisallow: /\n'
+  const aiSearch=['OAI-SearchBot','Claude-SearchBot','PerplexityBot'].map(bot=>'User-agent: '+bot+'\n'+allows).join('\n')
+  return send(indexAllowed(env)?'User-agent: *\n'+allows+'\n'+aiSearch+'Sitemap: '+origin+'/sitemap.xml\n':files['/robots.txt'][1],'text/plain')
+ }
+ if(path==='/llms.txt')return send(llmsText(origin,d),'text/plain')
  const en=path.startsWith('/en/')||path==='/feed-en.xml',lang=(cn,eng)=>en?eng:cn
  const locale=lang('zh','en'),prefix='/'+locale+'/',alternate=lang('/en/','/zh/')
  const channel=lang('早晚报','Daily briefings')
@@ -167,7 +192,7 @@ function discoveryPage(request,env,path,d){
    const rec=records.get(slug)
    return dayOf(rec?.asof||rec?.date||rec?.checked)||dayOf(d.asof)
   }
-  if(env.INCLUDE_HOME)xml=xml.replace('<loc>'+markup(origin)+'/</loc>','<loc>'+markup(origin)+'/</loc><lastmod>'+dayOf(d.asof)+'</lastmod>')
+  if(env.INCLUDE_HOME)xml=xml.replace('<loc>'+markup(origin)+'/</loc>','<loc>'+markup(origin)+'/</loc><lastmod>'+dayOf(d.asof)+'</lastmod>'+[['en','/'],['zh','/?lang=zh'],['x-default','/']].map(([code,target])=>'<xhtml:link rel="alternate" hreflang="'+code+'" href="'+markup(origin+target)+'"/>').join(''))
   for(const slug of slugs)for(const locale of ['zh','en']){
    const href=code=>markup(origin+'/'+code+'/'+slug)
    const lm=lastmod(slug)
@@ -259,18 +284,22 @@ function discoveryPage(request,env,path,d){
  }
  const projectMeta=record&&!record.source&&record.stars!=null?projectSearchMeta[record.url]?.[locale]:null
  const repeated=record?.source&&d.news.some(x=>x.url!==record.url&&x.title===record.title&&x.source!==record.source)
- const searchTitle=!slug?lang('AI 早晚报归档与阅读目录','AI Briefings Archive & Reading Index'):(projectMeta?.title||(page.title+(repeated?' · '+record.source:'')))
+ const searchTitle=!slug?lang('AI 早晚报归档与阅读目录','AI Briefings Archive & Reading Index'):(projectMeta?.title||(page.title+(repeated?' · '+record.source:record&&!record.source&&!record.key?lang(record.stars!=null?' · GitHub 项目选读':' · 模型详情',record.stars!=null?' · GitHub project guide':' · Model profile'):'')))
  const url=origin+(alias?prefix+readingPath(alias):path),desc=searchSummary(projectMeta?.summary||page.summary||page.title),image=origin+(topic&&['api-cost/','subscriptions/','usage-resets/'].includes(topic.key)?'/art/guide-'+slug.slice(0,-1)+'-'+locale+'.jpg':cover||'/art/sentinel.webp')
- const structured={'@context':'https://schema.org','@type':record?.source&&!record.person&&record.kind!=='community'?'NewsArticle':record?'Article':'CollectionPage',url,headline:!slug?lang('AI 早晚报归档与阅读目录','AI Briefings Archive & Reading Index'):(projectMeta?.title||page.title),description:desc,inLanguage:locale,image,author:{'@type':'Organization',name:'Aitown'}}
+ const structured={'@context':'https://schema.org','@type':record?.source&&!record.person&&record.kind!=='community'?'NewsArticle':record?'Article':'CollectionPage',url,headline:!slug?lang('AI 早晚报归档与阅读目录','AI Briefings Archive & Reading Index'):(projectMeta?.title||page.title),description:desc,inLanguage:locale,image,author:{'@type':'Organization','@id':origin+'/#organization',name:'Aitown',url:origin+'/'}}
  if(record?.key&&!record.snapshotOnly)structured.datePublished=d.newsAsOf===record.asof?record.key.slice(0,10):page.stamp
  structured['@id']=url+'#main'
- structured.publisher={'@type':'Organization',name:'Aitown',url:origin+'/'}
+ structured.publisher={'@type':'Organization','@id':origin+'/#organization',name:'Aitown',url:origin+'/',email:'ads@aitown.work'}
  if(record)structured.mainEntityOfPage=url
  if(topic){
   structured.name=page.title
   structured.relatedLink=topics.filter(x=>x!==topic).map(x=>origin+prefix+x.key)
-  if(topic.key==='api-cost/')structured.mainEntity={'@type':'WebApplication',name:page.title,url,applicationCategory:'FinanceApplication',operatingSystem:'Web'}
+  if(topic.key.startsWith('guides/'))structured['@type']='Article'
+  if(topic.key==='about/')structured['@type']='AboutPage'
+  if(topic.key==='api-cost/'||topic.key==='token-counter/')structured.mainEntity={'@type':'WebApplication',name:page.title,url,applicationCategory:'FinanceApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}
+  if(topic.key==='tools/'&&page.itemList?.length)structured.mainEntity={'@type':'ItemList',name:page.title,numberOfItems:page.itemList.length,itemListElement:page.itemList.map((item,i)=>({'@type':'ListItem',position:i+1,name:item[0],url:item[1]}))}
  }
+ const faqSchema=page.faq?.length?{'@context':'https://schema.org','@type':'FAQPage',inLanguage:locale,mainEntity:page.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}:null
  // Guide images are bilingual title cards. Describe the actual artwork and keep
  // the metadata on the same asset as the original Open Graph image.
  const imageAlt=topic?({
@@ -325,8 +354,8 @@ function discoveryPage(request,env,path,d){
   (published?'<meta property="article:published_time" content="'+published+'">':'')+
   (imageAlt?'<meta property="og:image:alt" content="'+markup(imageAlt)+'"><meta name="twitter:image" content="'+markup(image)+'"><meta name="twitter:image:alt" content="'+markup(imageAlt)+'">':'')+
   (topic?'<meta property="og:site_name" content="Aitown"><meta property="og:locale" content="'+lang('zh_CN','en_US')+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':'')+
-  '<script type="application/ld+json">'+JSON.stringify(structured).replaceAll('<','\\u003c')+'</script><script type="application/ld+json">'+JSON.stringify(crumbs).replaceAll('<','\\u003c')+'</script>'+'<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/growth.css">'+(topic?'<link rel="stylesheet" href="/topics.css">':'')+(topic?.key==='subscriptions/'?'<link rel="stylesheet" href="/subscriptions.css">':'')+(topic?.key==='usage-resets/'?'<link rel="stylesheet" href="/reset-calendar.css">':'')+'</head><body>'+
+  [structured,crumbs,...(faqSchema?[faqSchema]:[])].map(x=>'<script type="application/ld+json">'+JSON.stringify(x).replaceAll('<','\\u003c')+'</script>').join('')+'<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/growth.css">'+(topic?'<link rel="stylesheet" href="/topics.css">':'')+(topic?.key==='subscriptions/'?'<link rel="stylesheet" href="/subscriptions.css">':'')+(topic?.key==='usage-resets/'?'<link rel="stylesheet" href="/reset-calendar.css">':'')+'</head><body>'+
   '<main class="'+(topic?'topic-page':'read-page')+'"><div class="head"><a class="brand" href="/?lang='+locale+'#home">Aitown</a><a class="link" href="'+prefix+'">'+lang('阅读目录','Index')+'</a><a class="link" hreflang="'+lang('en','zh')+'" href="'+alternate+markup(alias?readingPath(alias):slug)+'">'+lang('English','中文')+'</a></div>'+
   (page.original?'<article class="report">':'<article>')+tools+heading+((record?.key||topic?.key==='usage-resets/')?subscribeSnippet(en,topic?.key==='usage-resets/'):'')+publishedLine+(cover?coverPicture(cover,'<img class="edition-plate" src="'+markup(cover)+'" alt="'+markup(imageAlt)+'" width="960" height="540">'):'')+(illustration?'<small class="art-caption">'+markup(illustration)+'</small>':'')+page.body+
-  (page.refs?'<div class="read-refs"><h2 id="references" tabindex="-1">'+lang('原始链接','Sources')+'</h2>'+page.refs+'</div>':'')+onward+'</article><footer><button id="reader-privacy" type="button"></button></footer></main>'+(topic?.key==='api-cost/'?'<script src="/costs.js"></script><script src="/topic-calculator.js"></script>':'')+(topic?.key==='token-counter/'?'<script src="/costs.js"></script><script src="/token-counter.js"></script>':'')+(topic?.key==='tools/'?'<script src="/tools-directory.js"></script>':'')+(topic?.key==='subscriptions/'?'<script src="/plans.js"></script><script src="/plan-ui.js"></script>':'')+(topic?.key==='usage-resets/'?'<script src="/reset-context.js"></script><script src="/reset-calendar.js"></script>':'')+(record?'<script src="/share.js"></script>':'')+'<script src="/visits.js"></script></body></html>')
+  (page.refs?'<div class="read-refs"><h2 id="references" tabindex="-1">'+lang('原始链接','Sources')+'</h2>'+page.refs+'</div>':'')+((record?.source||(topic&&!['advertise/','about/','usage-resets/'].includes(topic.key)))?subscribeSnippet(en,false,false):'')+onward+'</article><footer><button id="reader-privacy" type="button"></button></footer></main>'+(topic?.key==='api-cost/'?'<script src="/costs.js"></script><script src="/topic-calculator.js"></script>':'')+(topic?.key==='token-counter/'?'<script src="/costs.js"></script><script src="/token-counter.js"></script>':'')+(topic?.key==='tools/'?'<script src="/tools-directory.js"></script>':'')+(topic?.key==='subscriptions/'?'<script src="/plans.js"></script><script src="/plan-ui.js"></script>':'')+(topic?.key==='usage-resets/'?'<script src="/reset-context.js"></script><script src="/reset-calendar.js"></script>':'')+(record?'<script src="/share.js"></script>':'')+'<script src="/visits.js"></script></body></html>')
 }
