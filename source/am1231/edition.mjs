@@ -1,0 +1,18 @@
+import {readFileSync} from 'node:fs'
+import {sourceKey} from '../noon/edition.mjs'
+const load=name=>JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'))
+const articles=load('articles.json')
+const briefing=load('briefing.json')
+// Muse takeover batch, 2026-12-31 morning. Idempotent: safe to re-run.
+export function addAm1231(data){
+ if(!data.editions.some(x=>x.key===briefing.key))data.editions.unshift(structuredClone(briefing))
+ const additions=[]
+ for(const {row,translation} of articles){
+  const key=sourceKey(row.url)
+  if([...data.news,...data.archive].some(x=>x.id===row.id||sourceKey(x.url)===key))continue
+  additions.push(structuredClone(row))
+  data.translations[row.url]=structuredClone(translation)
+ }
+ data.news.unshift(...additions)
+ return data
+}
