@@ -49,6 +49,7 @@ function topicPage(item,d,en){
  const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
+ capturedFaq=[]
  const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):item.key==='guides/chatgpt-plus-vs-claude-pro/'?plusVsGuide(ctx):item.key==='guides/gemini-vs-chatgpt/'?geminiGuide(ctx):subscriptionGuide(ctx)
  const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
   resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
@@ -60,7 +61,7 @@ function topicPage(item,d,en){
  const caseTitle=lang('实际案例','Case studies')
  const caseList=item.key==='subscriptions/'?'<details id="cases"><summary>'+caseTitle+'</summary>'+cases+'</details>':'<h2>'+caseTitle+'</h2>'+cases
  const body=content+(cases?'<section class="tg-cases">'+caseList+'</section>':'')+`<div class="tg-next"><b>${lang('相关专题','Related guides')}</b>${extra}<a href="${prefix}">${lang('阅读目录','All stories')}</a></div>`
- return {title:item.title[i],summary:item.summary[i],heading,body}
+ return {title:item.title[i],summary:item.summary[i],heading,body,faq:capturedFaq,itemList:item.key==='tools/'?toolDirectory.flatMap(([, ,tools])=>tools.map(([name,url])=>[name,url])):undefined}
 }
 
 
@@ -124,10 +125,17 @@ function tokenGuide({lang:t,en,d,prefix}){
  ])}`
 }
 function advertiseGuide({lang:t,prefix}){
- const mail='<a href="mailto:ads@aitown.work">ads@aitown.work</a>'
- return `<section class="tg-faq"><h2>${t('为什么在 Aitown 投放','Why sponsor Aitown')}</h2><p>${t('读者来这里做购买决定：比较 ChatGPT、Claude、Gemini、Grok 的订阅价格，试算 API 成本，查额度重置时间。双语内容同时触达英文与中文 AI 用户，适合海外工具触达中文市场，也适合中国 AI 产品出海。','Readers come here to decide what to buy: comparing ChatGPT, Claude, Gemini and Grok subscription prices, estimating API costs and checking usage-reset times. Bilingual coverage reaches English and Chinese AI users, for overseas tools entering the Chinese market and Chinese AI products going global.')}</p></section>
- <section class="tg-faq"><h2>${t('赞助形式','Sponsorship options')}</h2><p>${t('日报冠名：早晚报顶部位置，标识加简短介绍加链接。','Daily briefing sponsor: top placement in the morning/evening briefing with logo, short intro and link.')}</p><p>${t('榜单固定位：GitHub 与模型榜单页固定展示一周。','Rankings placement: fixed slot on the GitHub and model ranking pages for one week.')}</p><p>${t('订阅对比页推荐位：在价格对比页的推荐位置展示，明确标注赞助。','Comparison page placement: featured slot on the subscription price comparison page, clearly labeled as sponsored.')}</p><p>${t('工具收录：AI 工具目录收录与置顶，适合新品发布。','Tool listing: AI tool directory listing and highlighting, suited to product launches.')}</p></section>
- <section class="tg-faq"><h2>${t('价格与联系','Rates and contact')}</h2><p>${t('起步价：日报主赞助位 50 美元/期起，周包有折扣。流量增长后价格上调，早期赞助商续订锁定当前价。','Introductory rates: main briefing slot from $50 per issue, weekly packages discounted. Rates rise as traffic grows; early sponsors lock in current pricing for renewals.')}</p><p>${t('联系邮箱','Contact')}: ${mail}。${t('请写明产品、目标用户和期望日期，两个工作日内回复。','Tell us your product, target audience and preferred dates. We reply within two business days.')}</p><p>${t('所有赞助与联盟链接都会明确标注，不影响榜单与价格核查的独立性。','All sponsored and affiliate links are clearly labeled and never affect rankings or price verification.')}</p></section>`
+ const mail='<a href="mailto:ads@aitown.work?subject='+encodeURIComponent(t('Aitown 赞助咨询','Aitown sponsorship inquiry'))+'">ads@aitown.work</a>'
+ const cta='<p><a class="sub-cta" href="mailto:ads@aitown.work?subject='+encodeURIComponent(t('Aitown 赞助咨询：产品与期望日期','Aitown sponsorship: product and preferred dates'))+'">'+t('邮件咨询档期','Email us about dates')+' →</a></p>'
+ return `<section class="tg-faq"><h2>${t('为什么在 Aitown 投放','Why sponsor Aitown')}</h2><p>${t('读者来这里做购买决定：比较 ChatGPT、Claude、Gemini、Grok 的订阅价格，试算 API 成本，查额度重置时间。双语内容同时触达英文与中文 AI 用户，适合海外工具触达中文市场，也适合中国 AI 产品出海。','Readers come here to decide what to buy: comparing ChatGPT, Claude, Gemini and Grok subscription prices, estimating API costs and checking usage-reset times. Bilingual coverage reaches English and Chinese AI users, for overseas tools entering the Chinese market and Chinese AI products going global.')}</p><p>${t('先说清规模：Aitown 还在早期，流量不大。我们不卖曝光量，卖的是意图——读者正拿着信用卡比较套餐和工具时看到你。早期价格低，续订锁价；流量起来后新客涨价，老客不变。','Up front about scale: Aitown is early and traffic is still small. We do not sell impressions; we sell intent, reaching readers while they compare plans and tools with a card in hand. Founding rates are low and locked for renewals; new sponsors pay more as traffic grows.')}</p></section>
+ <section class="tg-faq"><h2>${t('赞助形式','Sponsorship options')}</h2><p>${t('日报冠名：早晚报顶部位置，标识加简短介绍加链接，50 美元/期起。','Daily briefing sponsor: top placement in the morning/evening briefing with logo, short intro and link, from $50 per issue.')}</p><p>${t('榜单固定位：GitHub 与模型榜单页固定展示一周。','Rankings placement: fixed slot on the GitHub and model ranking pages for one week.')}</p><p>${t('订阅对比页推荐位：在价格对比页的推荐位置展示，明确标注赞助。','Comparison page placement: featured slot on the subscription price comparison page, clearly labeled as sponsored.')}</p><p>${t('工具收录：AI 工具目录收录与置顶，适合新品发布。','Tool listing: AI tool directory listing and highlighting, suited to product launches.')}</p><p>${t('周包有折扣；具体位置与档期邮件确认，不在页面上虚标库存。','Weekly packages are discounted. Exact placement and dates are confirmed by email; we do not fake inventory on this page.')}</p></section>
+ <section class="tg-faq"><h2>${t('适合谁，不适合谁','Who it fits, and who it does not')}</h2><p>${t('适合：AI 工具、API 服务、开发者产品的新品发布与获客，尤其是需要中文与英文双语用户的产品。不适合：需要大曝光量品牌广告、或要求改排名与价格核查结论的投放——后者我们直接拒绝。','Fits: launches and acquisition for AI tools, API services and developer products, especially those wanting both Chinese and English users. Does not fit: mass-reach brand campaigns, or any placement that asks us to change rankings or price verification. We decline the latter outright.')}</p></section>
+ <section class="tg-faq"><h2>${t('怎么合作','How it works')}</h2><p>${t('1. 发邮件写明产品、目标用户和期望日期，两个工作日内回复。2. 确认位置、文案与链接，我们发 PayPal 发票。3. 付款后按期上线，全部标注「赞助」，到期可续订并锁定早期价。','1. Email us your product, target audience and preferred dates; we reply within two business days. 2. We confirm placement, copy and link, then send a PayPal invoice. 3. After payment your slot runs on schedule, always labeled as sponsored, with founding-rate renewals.')}</p>${cta}</section>
+ <section class="tg-faq"><h2>${t('价格与联系','Rates and contact')}</h2><p>${t('起步价：日报主赞助位 50 美元/期起。流量增长后价格上调，早期赞助商续订锁定当前价。','Introductory rates: main briefing slot from $50 per issue. Rates rise as traffic grows; early sponsors lock in current pricing for renewals.')}</p><p>${t('联系邮箱','Contact')}: ${mail}。</p><p>${t('所有赞助与联盟链接都会明确标注，不影响榜单与价格核查的独立性。','All sponsored and affiliate links are clearly labeled and never affect rankings or price verification.')}</p></section>
+ ${guideQuestions(t,[
+  [t('流量有多大？','How much traffic do you get?'),t('还在早期增长阶段，我们不夸大数字。邮件里可以如实说明当前量级与读者构成，你再判断是否值得用早期价占位。','We are early and growing, and we will not inflate numbers. Ask by email and we will share current scale and reader mix honestly, so you can judge whether a founding slot is worth it.')],
+  [t('可以只投一期试试吗？','Can we try a single issue?'),t('可以。日报赞助 50 美元/期起，先投一期看点击与注册，再决定是否续订锁价。','Yes. Briefing sponsorship starts at $50 for one issue. Test clicks and signups first, then decide on a locked-rate renewal.')],
+  [t('赞助会影响排名吗？','Does sponsorship affect rankings?'),t('不会。赞助与联盟链接全部标注，榜单排序和价格核查独立进行。','No. Sponsored and affiliate links are labeled, and rankings and price checks stay independent.')]])}`
 }
 function aboutGuide({lang:t,prefix}){
  const mail='<a href="mailto:ads@aitown.work">ads@aitown.work</a>'
@@ -295,7 +303,9 @@ function geminiGuide({lang:t,prefix}){
   [t('哪个能生成视频？','Which can generate video?'),t('Gemini 付费档含视频生成；ChatGPT 无视频生成，只有图片与 GIF。','Gemini paid tiers include video generation; ChatGPT has no video generation, only images and GIFs.')],
   [t('额度哪家更宽松？','Whose limits are looser?'),t('官方都不公布固定条数。ChatGPT Instant 文本不限量，轻聊天更宽松；Gemini 一切计入计算额度，但触限后可继续用 Flash-Lite 对话。','Neither publishes fixed counts. ChatGPT Instant text is unlimited, looser for light chat; Gemini counts everything, but Flash-Lite chat continues after you hit the cap.')]])}`
 }
+let capturedFaq=[]
 function guideQuestions(t,rows){
+ capturedFaq=rows
  return `<section class="tg-faq"><h2>${t('常见问题','Common questions')}</h2>${rows.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
 }
 function apiGuide({lang:t,en,d,locale}){
