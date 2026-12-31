@@ -14,6 +14,10 @@ const topicPages=[
   summary:['查看四家 AI 订阅的个人月费和年费、团队席位价、企业报价，再按相同用量比较 API 成本。','Compare monthly and annual personal prices, team seats and enterprise quotes from four providers. Check API costs for the same workload below.']},
  {key:'token-counter/',short:['Token 计数','Token counter'],title:['Token 计数器与 AI 成本估算：粘贴文本算 Token 和费用','Token counter and AI cost calculator: count tokens and estimate cost'],
   summary:['粘贴文本估算 Token 数量，中英文分别估算，再按 GPT、Claude、Gemini、Grok 等模型价格算每次和批量调用成本。纯浏览器计算，文本不上传。','Paste text to estimate token count for English and Chinese, then compare per-call and bulk API cost across GPT, Claude, Gemini and Grok models. Runs in your browser; text is never uploaded.']},
+ {key:'guides/ai-subscription-prices/',short:['订阅价格指南','Subscription price guide'],title:['AI 订阅价格对比指南 2027：ChatGPT、Claude、Gemini、Grok 多少钱，哪个值得买','AI subscription prices compared 2027: ChatGPT vs Claude vs Gemini vs Grok, and which plan is worth it'],
+  summary:['ChatGPT Plus 20 美元、Claude Pro 20 美元、Google AI Pro 19.99 美元、Grok Premium 30 美元——价格接近，额度与功能差别很大。本指南用本站核查的价格与额度规则，帮你按用量选套餐。','ChatGPT Plus is $20, Claude Pro is $20, Google AI Pro is $19.99 and Grok Premium is $30 — similar prices, very different limits. This guide uses Aitown-verified prices and limit rules to help you pick by usage.']},
+ {key:'guides/codex-usage-resets/',short:['Codex 重置指南','Codex reset guide'],title:['Codex 额度重置说明：5 小时与每周上限、临时重置怎么查','Codex usage limits explained: 5-hour and weekly caps, and how temporary resets work'],
+  summary:['Codex 用量和 ChatGPT 共用额度：Plus 有 5 小时与每周上限，Pro 以周额度为主；节日临时重置由 OpenAI 员工预告、启动、落地分阶段公布。本指南讲清规则与查法。','Codex usage shares your ChatGPT allowance: Plus has 5-hour and weekly caps, Pro is mainly weekly. Holiday bonus resets are announced, started and confirmed in stages. This guide explains the rules and how to check.']},
  {key:'advertise/',short:['广告合作','Advertise'],title:['在 Aitown 投放广告与赞助','Advertise and sponsor on Aitown'],
   summary:['Aitown 的读者是正在比较模型、订阅价格和 API 成本的开发者与 AI 重度用户。赞助位包括日报冠名、榜单固定位和订阅对比页推荐位，全部明确标注。','Aitown readers are developers and AI power users comparing models, subscription prices and API costs. Sponsorships include the daily briefing, rankings placement and the subscription comparison page, always clearly labeled.']},
  {key:'about/',short:['关于','About'],title:['关于 Aitown','About Aitown'],
@@ -37,11 +41,11 @@ function topicSource(url,label){
 function topicPage(item,d,en){
  const lang=(zh,english)=>en?english:zh,i=+en,locale=lang('zh','en'),prefix='/'+locale+'/'
  const topics=topicList(d)
- const nav=topics.map(x=>`<a href="${prefix+x.key}"${x===item?' aria-current="page"':''}>${x.short[i]}</a>`).join('')
+ const nav=topics.filter(x=>!x.key.startsWith('guides/')).map(x=>`<a href="${prefix+x.key}"${x===item?' aria-current="page"':''}>${x.short[i]}</a>`).join('')
  const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
- const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):subscriptionGuide(ctx)
+ const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):subscriptionGuide(ctx)
  const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
   resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
  const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
@@ -161,6 +165,49 @@ function toolsGuide({lang:t,prefix}){
    `<p><b>${name}</b> · ${t(pz,pe)}<br>${t(dz,de)}<br>${t('适合','Best for')}: ${t(fz,fe)} <a href="${url}" rel="${aff?'sponsored nofollow ':''}noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></p>`).join('')
   return `<section class="tg-faq"><h2>${t(gz,ge)}</h2>${cards}</section>`}).join('')
  return groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2026-12-31，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接为返佣链接，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2026-12-31, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links are affiliate links: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
+}
+function priceGuide({lang:t,prefix}){
+ const rows=[
+  ['ChatGPT Go','$8','—',t('消息、上传与图片生成加量，可能显示广告','More messages, uploads and images; ads may appear')],
+  ['ChatGPT Plus','$20','—',t('进阶推理、深度研究，含 Codex；5 小时与每周上限','Advanced reasoning, deep research, Codex included; 5-hour and weekly caps')],
+  ['ChatGPT Pro','$100 / $200 / $500','—',t('与 Codex 共用周额度，无 5 小时上限，档位越高周额度越多','Weekly allowance shared with Codex, no 5-hour cap; higher tiers get more weekly usage')],
+  ['Claude Pro','$20','$200/年',t('含 Claude Code，5 小时与每周用量管理','Claude Code included; 5-hour and weekly limits')],
+  ['Claude Max / Ultra','$100 / $200','—',t('用量为 Pro 的 5 倍 / 每周 10 倍','5× Pro usage / 10× weekly usage')],
+  ['Google AI Plus','$4.99 起','$49.99/年起',t('Gemini 助手与云存储打包','Gemini help bundled with cloud storage')],
+  ['Google AI Pro','$19.99','$199.99/年',t('深度研究、更高 Antigravity 限额，含 5 TB 存储','Deep Research, higher Antigravity limits, 5 TB storage')],
+  ['Google AI Ultra','$99.99 / $199.99','—',t('Gemini 用量为 Pro 的 5 倍 / 20 倍','5× / 20× Pro Gemini usage')],
+  ['Grok Plus / Premium','$8 / $30','$80 / $300',t('X 订阅，Chat 与 Build 共用额度；Premium 用量 4 倍','X Subscription, shared Chat/Build usage; Premium is 4×')],
+  ['Grok Super / Ultra','$100 / $200','$1,000 / $2,000',t('用量为 Plus 的 15 倍 / 50 倍，高峰优先','15× / 50× Plus usage, peak priority')]]
+ const table=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')
+ return `<section class="tg-copy"><h2>${t('先看价格表','The price table first')}</h2>
+ <p>${t('下表为美元个人套餐价，本站核查于 ','USD personal plan prices, verified by Aitown on ')}${planChecked}${t('，地区价与税费以官网为准。完整套餐（含团队与企业价）见','; regional pricing and taxes follow the official sites. Full plans including team and enterprise: ')}<a href="${prefix}subscriptions/">${t('订阅价格对比','subscription price comparison')}</a>${t('。','.')}</p>
+ <table class="tg-rates"><thead><tr><th scope="col">${t('套餐','Plan')}</th><th scope="col">${t('月付','Monthly')}</th><th scope="col">${t('年付','Annual')}</th><th scope="col">${t('关键差别','Key difference')}</th></tr></thead><tbody>${table}</tbody></table></section>
+ <section class="tg-copy"><h2>${t('20 美元档怎么选','Choosing in the $20 tier')}</h2>
+ <p>${t('ChatGPT Plus、Claude Pro、Google AI Pro 都在 20 美元上下，差别不在价格在额度和生态。写代码为主：Claude Pro 含 Claude Code，Plus 含 Codex，两者都是 5 小时加每周双上限，重度编程一天就能撞墙，撞墙频率决定你要不要升 100 美元档。日常问答、写作、读文件：Plus 的深度研究与生态最全。已经在用 Gmail 和 Google Drive：AI Pro 把 5 TB 存储和 Gemini 助手打包，等于存储白送。','ChatGPT Plus, Claude Pro and Google AI Pro all sit near $20; the difference is limits and ecosystem, not price. For coding, Claude Pro includes Claude Code and Plus includes Codex, both with 5-hour plus weekly caps that heavy coding hits fast — how often you hit them decides whether the $100 tier is worth it. For everyday Q&A, writing and documents, Plus has the broadest feature set. If you already live in Gmail and Drive, AI Pro bundles 5 TB of storage, effectively free.')}</p>
+ <p>${t('预算敏感先看低价档：ChatGPT Go 和 Grok Plus 都是 8 美元，Google AI Plus 4.99 美元起。低价档适合轻度用户，但推理模型与编程工具的额度明显缩水。','On a budget, look at the entry tiers first: ChatGPT Go and Grok Plus are $8, Google AI Plus starts at $4.99. They suit light users, but reasoning-model and coding-tool allowances shrink a lot.')}</p></section>
+ <section class="tg-copy"><h2>${t('什么时候升 100 美元档','When the $100 tier pays off')}</h2>
+ <p>${t('判断标准只有一个：你每周有几次因为额度停工。Plus 和 Pro 基础档的周上限对全职用 AI 写代码的人通常不够，ChatGPT Pro 与 Claude Max 把周额度放大数倍且去掉或放宽 5 小时上限。偶尔撞墙可以等重置——先看','One test: how often each week do limits stop your work? Base tiers rarely cover full-time AI coding; ChatGPT Pro and Claude Max multiply weekly allowance and drop or relax the 5-hour cap. If you only hit limits occasionally, wait for the reset — check ')}<a href="${prefix}usage-resets/">${t('额度重置时间','usage reset times')}</a>${t('，节日还有临时加量重置。','; holiday bonus resets help too.')}</p>
+ <p>${t('订阅不含 API。把模型接进自己程序按 Token 另付，先用','Subscriptions never include API usage. Wiring a model into your own program is billed per token — estimate first with the ')}<a href="${prefix}api-cost/">${t('API 成本计算器','API cost calculator')}</a>${t('和',' and ')}<a href="${prefix}token-counter/">${t('Token 计数器','token counter')}</a>${t('试算，再决定订阅还是按量付费。',' before choosing subscription vs pay-as-you-go.')}</p></section>
+ <section class="tg-copy"><h2>${t('省钱要点','Ways to pay less')}</h2>
+ <p>${t('年付通常省约 17%：Claude Pro 年付 200 美元、Google AI Pro 年付 199.99 美元、Grok 年付约十个月价。但 AI 套餐半年一变，年付锁定前先确认这家是你主力。双订阅用户可以只保留一家 20 美元档，另一家用低价档或 API 按量补。更多工具价格见','Annual billing typically saves ~17%: Claude Pro $200/yr, Google AI Pro $199.99/yr, Grok about ten months for a year. But AI plans change every few months — commit annually only to your main provider. If you pay for two, keep one at $20 and drop the other to an entry tier or API pay-as-you-go. More tool prices in the ')}<a href="${prefix}tools/">${t('AI 工具目录','AI tools directory')}</a>${t('。','.')}</p></section>
+ ${guideQuestions(t,[
+  [t('ChatGPT Plus 和 Claude Pro 哪个更值？','ChatGPT Plus or Claude Pro — which is better value?'),t('同价 20 美元。编程选含 Claude Code 的 Claude Pro 或含 Codex 的 Plus，看你常用哪个智能体；通用任务与生态选 Plus；两者额度都是 5 小时加每周双上限。','Both are $20. For coding pick Claude Pro (Claude Code) or Plus (Codex), whichever agent you use; for general tasks and ecosystem pick Plus. Both cap usage per 5 hours and per week.')],
+  [t('订阅包含 API 额度吗？','Does a subscription include API credits?'),t('不包含。ChatGPT Plus 与 OpenAI API、Claude Pro 与 Anthropic API 都是分开计费。','No. ChatGPT Plus vs the OpenAI API and Claude Pro vs the Anthropic API are billed separately.')],
+  [t('价格多久变一次？','How often do prices change?'),t('本站每日核查官网并标注日期，变动会更新订阅对比页并在日报提及。','Aitown re-checks official pricing daily with dates shown; changes update the comparison page and appear in the briefing.')]])}`
+}
+function codexGuide({lang:t,prefix}){
+ return `<section class="tg-copy"><h2>${t('Codex 额度怎么算','How Codex limits work')}</h2>
+ <p>${t('Codex 没有单独订阅：用量计入你的 ChatGPT 套餐额度，与聊天共用。Plus 档有 5 小时窗口上限和每周上限双重约束，长任务和并行智能体消耗最快；Pro 档以周额度为主、无 5 小时上限，100/200/500 美元三档周额度递增。各档价格见','Codex has no separate subscription: usage draws from your ChatGPT plan allowance, shared with chat. Plus has both a 5-hour window cap and a weekly cap; long tasks and parallel agents burn fastest. Pro tiers are mainly weekly with no 5-hour cap, and weekly allowance rises across the $100/$200/$500 tiers. Prices: ')}<a href="${prefix}subscriptions/">${t('订阅价格对比','subscription prices')}</a>${t('。','.')}</p>
+ <p>${t('撞到上限时，账户页会显示下次刷新时间——先查自己的账户，再看公告。临时重置可能只覆盖部分套餐或部分窗口，公告说重置不等于你的额度立刻回满。','When you hit a cap, your account shows the next reset time — check that first, then announcements. A temporary reset may cover only some plans or windows; an announcement does not mean your allowance refills instantly.')}</p></section>
+ <section class="tg-copy"><h2>${t('临时重置是什么','What temporary resets are')}</h2>
+ <p>${t('2026 年圣诞期间，OpenAI 员工 Tibo 在 X 上连续五轮预告并启动 Codex 额度重置（太平洋时间 12 月 25–29 日），12 月 31 日又预告新年还有一轮。流程通常分三段：预告（see you tomorrow 之类暗示）、启动（开始传播）、落地（用户实际到账）。本站把三段分开标注，官方原帖与第三方观测分开呈现，实时进度见','Over Christmas 2026, OpenAI staffer Tibo announced and started five rounds of Codex usage resets on X (Pacific Dec 25–29), then signaled one more for New Year on Dec 31. The pattern has three stages: preview (hints like “see you tomorrow”), start (rollout begins) and landing (users actually see it). Aitown labels each stage separately and keeps official posts apart from tracker observations — live status on the ')}<a href="${prefix}usage-resets/">${t('额度重置页','usage resets page')}</a>${t('。','.')}</p>
+ <p>${t('其他厂商也有类似动作：Claude 有节日半价计数与一次性重置，Google Antigravity 12 月 28 日做过 Gemini 额度重置，Grok 周限临时翻倍。规则各不相同，别把一家的口径套到另一家。','Other providers do similar things: Claude ran holiday half-rate counting and a one-time reset, Google Antigravity reset Gemini quotas on Dec 28, and Grok temporarily doubled weekly limits. Rules differ per provider — do not apply one provider’s terms to another.')}</p></section>
+ <section class="tg-copy"><h2>${t('怎么第一时间知道','How to hear about resets first')}</h2>
+ <p>${t('预告往往比落地早半天到一天，知道预告就能安排大任务等重置后跑。本站在','Previews often land half a day to a day before the reset itself, so knowing early lets you schedule big tasks after it. Aitown posts previews on the ')}<a href="${prefix}usage-resets/">${t('重置页','resets page')}</a>${t('更新预告与原帖链接，也可以订阅邮件提醒，预告和落地都会通知。日常用量规划配合',' with source links, and email alerts notify you at preview and landing. For day-to-day planning, pair this with the ')}<a href="${prefix}tools/">${t('AI 工具目录','AI tools directory')}</a>${t('看替代工具，或用 API 按量兜底：',' for alternatives, or API pay-as-you-go as overflow: ')}<a href="${prefix}api-cost/">${t('API 成本计算器','API cost calculator')}</a>${t('。','.')}</p></section>
+ ${guideQuestions(t,[
+  [t('Codex 额度多久重置一次？','How often does Codex usage reset?'),t('常规是 5 小时窗口滚动刷新加每周上限刷新（Plus）；Pro 以周刷新为主。临时重置是额外加量，时间不固定，以官方预告为准。','Regularly: a rolling 5-hour window plus a weekly cap refresh on Plus; Pro is mainly weekly. Temporary resets are bonus refills on no fixed schedule — follow official previews.')],
+  [t('重置后额度立刻回满吗？','Does a reset refill instantly?'),t('不一定。启动到全量传播常需数小时，覆盖套餐与窗口以公告为准，账户页的下次刷新时间最准。','Not always. Rollout can take hours and coverage varies by plan and window; your account’s next-reset time is authoritative.')],
+  [t('Plus 不够用怎么办？','What if Plus is not enough?'),t('先看重置节奏安排任务；每周多次停工再考虑 Pro 100 美元档，或用 API 按量补充。','Schedule around resets first; if limits stop you several times a week, consider the $100 Pro tier or API overflow.')]])}`
 }
 function guideQuestions(t,rows){
  return `<section class="tg-faq"><h2>${t('常见问题','Common questions')}</h2>${rows.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
