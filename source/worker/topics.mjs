@@ -134,7 +134,7 @@ function aboutGuide({lang:t,prefix}){
 // Disclosure copy on the page already states some links may become affiliate links.
 const toolDirectory=[
  ['语音与音频','Voice & audio',[
-  ['ElevenLabs','https://elevenlabs.io/pricing','Starter $6/月，Creator $22/月','Starter $6/mo, Creator $22/mo','最自然的 AI 配音与声音克隆，支持中文，API 成熟。','Most natural AI voiceover and voice cloning, Chinese supported, mature API.','做视频配音、播客、有声内容和语音应用的人。','Video creators, podcasters and voice-app builders.'],
+  ['ElevenLabs','https://try.elevenlabs.io/829eqazsby4o','Starter $6/月，Creator $22/月','Starter $6/mo, Creator $22/mo','最自然的 AI 配音与声音克隆，支持中文，API 成熟。','Most natural AI voiceover and voice cloning, Chinese supported, mature API.','做视频配音、播客、有声内容和语音应用的人。','Video creators, podcasters and voice-app builders.',1],
   ['Murf AI','https://murf.ai/pricing','Creator $29/月（年付 $19/月）','Creator $29/mo ($19/mo annual)','模板化配音工作室，音色库大，上手快。','Template-based voiceover studio with a large voice library.','要快速给演示、课程配旁白的团队。','Teams narrating demos and training courses.'],
   ['Suno','https://suno.com/pricing','Pro $10/月（年付 $8/月）','Pro $10/mo ($8/mo annual)','一句话生成带人声的完整歌曲，付费含商用权。','Full songs with vocals from one prompt; paid plans include commercial rights.','要背景音乐、短视频配乐的创作者。','Creators needing background music and short-video tracks.']]],
  ['视频','Video',[
@@ -157,10 +157,10 @@ const toolDirectory=[
 ]
 function toolsGuide({lang:t,prefix}){
  const groups=toolDirectory.map(([gz,ge,tools])=>{
-  const cards=tools.map(([name,url,pz,pe,dz,de,fz,fe])=>
-   `<p><b>${name}</b> · ${t(pz,pe)}<br>${t(dz,de)}<br>${t('适合','Best for')}: ${t(fz,fe)} <a href="${url}" rel="noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></p>`).join('')
+  const cards=tools.map(([name,url,pz,pe,dz,de,fz,fe,aff])=>
+   `<p><b>${name}</b> · ${t(pz,pe)}<br>${t(dz,de)}<br>${t('适合','Best for')}: ${t(fz,fe)} <a href="${url}" rel="${aff?'sponsored nofollow ':''}noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></p>`).join('')
   return `<section class="tg-faq"><h2>${t(gz,ge)}</h2>${cards}</section>`}).join('')
- return groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2026-12-31，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接未来可能包含返佣，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2026-12-31, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links may become affiliate links in future: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
+ return groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2026-12-31，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接为返佣链接，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2026-12-31, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links are affiliate links: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
 }
 function guideQuestions(t,rows){
  return `<section class="tg-faq"><h2>${t('常见问题','Common questions')}</h2>${rows.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
