@@ -9,7 +9,9 @@ const topicPages=[
  {key:'advertise/',short:['广告合作','Advertise'],title:['在 Aitown 投放广告与赞助','Advertise and sponsor on Aitown'],
   summary:['Aitown 的读者是正在比较模型、订阅价格和 API 成本的开发者与 AI 重度用户。赞助位包括日报冠名、榜单固定位和订阅对比页推荐位，全部明确标注。','Aitown readers are developers and AI power users comparing models, subscription prices and API costs. Sponsorships include the daily briefing, rankings placement and the subscription comparison page, always clearly labeled.']},
  {key:'about/',short:['关于','About'],title:['关于 Aitown','About Aitown'],
-  summary:['Aitown 是双语 AI 情报站：早晚报、GitHub 与模型榜单、订阅价格对比、额度重置日历和 API 成本计算器，价格与重置时间均链接官方来源并标注核查日期。','Aitown is a bilingual AI intelligence site: daily briefings, GitHub and model rankings, subscription price comparison, usage-reset calendar and an API cost calculator. Prices and reset times link to official sources with verification dates.']}
+  summary:['Aitown 是双语 AI 情报站：早晚报、GitHub 与模型榜单、订阅价格对比、额度重置日历和 API 成本计算器，价格与重置时间均链接官方来源并标注核查日期。','Aitown is a bilingual AI intelligence site: daily briefings, GitHub and model rankings, subscription price comparison, usage-reset calendar and an API cost calculator. Prices and reset times link to official sources with verification dates.']},
+ {key:'tools/',short:['工具目录','Tools'],title:['AI 工具目录：价格、用途与适合人群','AI tools directory: prices, uses and who each tool fits'],
+  summary:['精选 16 个与开发者和 AI 重度用户相关的工具：语音、视频、自动化、编程、研究与创作。价格核查于 2026-12-31，均为美元月付价（年付更低），下单前以官网为准。','Sixteen tools for developers and AI power users: voice, video, automation, coding, research and creation. Prices checked 2026-12-31, USD monthly billing (annual is lower); confirm on the official site before paying.']}
 ]
 function caseGuides(id){
  if(id==='deepseek-image-search'||id==='model-studio-december-cutoff')return ['api-cost/']
@@ -31,7 +33,7 @@ function topicPage(item,d,en){
  const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
- const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):subscriptionGuide(ctx)
+ const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):subscriptionGuide(ctx)
  const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
   resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
  const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
@@ -56,6 +58,41 @@ function aboutGuide({lang:t,prefix}){
  return `<section class="tg-faq"><h2>${t('Aitown 是什么','What Aitown is')}</h2><p>${t('Aitown 跟踪 AI 新闻、模型排名、开源项目和订阅价格，中英文双语，每日更新。早晚两期日报、GitHub 与语言模型榜单、订阅套餐对比、额度重置日历、API 成本计算器，都在这里。','Aitown tracks AI news, model rankings, open-source projects and subscription pricing in English and Chinese, updated daily: morning and evening briefings, GitHub and language-model rankings, subscription plan comparison, a usage-reset calendar and an API cost calculator.')}</p></section>
  <section class="tg-faq"><h2>${t('数据原则','How we handle data')}</h2><p>${t('每个价格和重置时间都链接官方来源并标注核查日期；第三方观测与官方公告分开呈现；赞助与联盟链接明确标注，不影响排名。','Every price and reset time links to its official source with a verification date. Third-party observations are shown separately from official announcements. Sponsored and affiliate links are labeled and never affect rankings.')}</p></section>
  <section class="tg-faq"><h2>${t('联系','Contact')}</h2><p>${mail}</p><p><a href="${prefix}advertise/">${t('广告与赞助合作','Advertising and sponsorship')}</a></p></section>`
+}
+
+// AI tools directory. Prices checked 2026-12-31 against official pricing pages (USD, monthly billing unless noted).
+// AFFILIATE TODO: links below are plain official URLs. When affiliate accounts are approved,
+// replace each href with the affiliate link and add rel="sponsored nofollow noopener noreferrer".
+// Disclosure copy on the page already states some links may become affiliate links.
+const toolDirectory=[
+ ['语音与音频','Voice & audio',[
+  ['ElevenLabs','https://elevenlabs.io/pricing','Starter $6/月，Creator $22/月','Starter $6/mo, Creator $22/mo','最自然的 AI 配音与声音克隆，支持中文，API 成熟。','Most natural AI voiceover and voice cloning, Chinese supported, mature API.','做视频配音、播客、有声内容和语音应用的人。','Video creators, podcasters and voice-app builders.'],
+  ['Murf AI','https://murf.ai/pricing','Creator $29/月（年付 $19/月）','Creator $29/mo ($19/mo annual)','模板化配音工作室，音色库大，上手快。','Template-based voiceover studio with a large voice library.','要快速给演示、课程配旁白的团队。','Teams narrating demos and training courses.'],
+  ['Suno','https://suno.com/pricing','Pro $10/月（年付 $8/月）','Pro $10/mo ($8/mo annual)','一句话生成带人声的完整歌曲，付费含商用权。','Full songs with vocals from one prompt; paid plans include commercial rights.','要背景音乐、短视频配乐的创作者。','Creators needing background music and short-video tracks.']]],
+ ['视频','Video',[
+  ['HeyGen','https://www.heygen.com/pricing','Creator $29/月（年付 $24/月）','Creator $29/mo ($24/mo annual)','数字人出镜视频，口型与多语言配音强，适合营销。','Avatar presenter video with strong lip-sync and multilingual dubbing, built for marketing.','做产品介绍、广告、社媒视频的人。','Product demos, ads and social video makers.'],
+  ['Synthesia','https://www.synthesia.io/pricing','Starter $19/月（年付 $14/月）','Starter $19/mo ($14/mo annual)','企业级数字人视频，偏培训与内部沟通。','Enterprise avatar video, focused on training and internal comms.','做培训、入职、合规视频的公司。','Companies making training and onboarding video.'],
+  ['Runway','https://runwayml.com/pricing','Standard $15/月（年付 $12/月）','Standard $15/mo ($12/mo annual)','文生视频与图生视频的标杆，额度按秒消耗。','Benchmark text/image-to-video; credits burn by the second.','做广告片、MV、概念短片的创作者。','Ad, music-video and concept-film creators.'],
+  ['Descript','https://www.descript.com/pricing','Hobbyist $24/月（年付 $16/月）','Hobbyist $24/mo ($16/mo annual)','改文字稿就是剪视频，播客与访谈剪辑神器。','Edit video by editing the transcript; great for podcasts and interviews.','每周发播客、访谈、教程的人。','Weekly podcast, interview and tutorial publishers.']]],
+ ['自动化与效率','Automation & productivity',[
+  ['n8n','https://n8n.io/pricing','Starter $20/月（年付）','Starter $20/mo billed annually','开源工作流自动化，可自托管，AI 节点齐全。','Open-source workflow automation, self-hostable, full AI nodes.','开发者和想把 AI 接进业务流程的团队。','Developers wiring AI into business workflows.'],
+  ['Make','https://www.make.com/en/pricing','Core $16/月（年付 $11/月）','Core $16/mo ($11/mo annual)','可视化自动化，连接器多，非技术用户友好。','Visual automation with many connectors, friendly to non-developers.','运营、市场和中小团队。','Ops, marketing and small teams.'],
+  ['Gamma','https://gamma.app/pricing','Plus $9/月（年付）','Plus $9/mo billed annually','AI 生成演示稿与文档，排版完成度高。','AI-generated decks and docs with polished layout.','常做汇报、路演、方案的人。','People who present and pitch often.'],
+  ['Notion AI','https://www.notion.com/pricing','Business $20/席位/月（年付，含 AI）','Business $20/seat/mo annual, AI included','笔记、数据库与 AI 在同一工作区，完整 AI 需 Business。','Notes, databases and AI in one workspace; full AI needs Business.','已用 Notion 管项目和知识库的团队。','Teams already running projects in Notion.']]],
+ ['编程与研究','Coding & research',[
+  ['Cursor','https://cursor.com/pricing','Plus $8/月，Premium $30/月','Plus $8/mo, Premium $30/mo','AI 原生代码编辑器，智能体改代码体验领先。','AI-native code editor with leading agentic editing.','每天写代码的开发者。','Developers who code daily.'],
+  ['Muse','https://github.com/features/copilot/plans','Pro $10/月，Pro+ $39/月','Pro $10/mo, Pro+ $39/mo','编辑器内补全、聊天与代码审查，性价比高。','In-editor completion, chat and code review at a low seat price.','在 VS Code/JetBrains 里干活的开发者。','Developers living in VS Code or JetBrains.'],
+  ['Perplexity','https://www.perplexity.ai/pro','Pro $20/月（年付 $17/月）','Pro $20/mo ($17/mo annual)','带引用来源的 AI 搜索，查资料快且可核源。','AI search with cited sources; fast, verifiable research.','做调研、写报告、核事实的人。','Research, reports and fact-checking.'],
+  ['Writesonic','https://writesonic.com/pricing','Essentials $99/月（年付 $79/月）','Essentials $99/mo ($79/mo annual)','已转型 AI 搜索可见度（GEO）监测，看品牌在 AI 回答里的曝光。','Now an AI search-visibility (GEO) tracker for brand presence in AI answers.','关心品牌在 ChatGPT 等回答里排名的市场团队。','Marketing teams tracking brand rank in AI answers.']]],
+ ['图像','Images',[
+  ['Midjourney','https://www.midjourney.com/plans','Basic $10/月（年付 $8/月）','Basic $10/mo ($8/mo annual)','AI 图像质感标杆，风格化与封面图强，无免费版。','Benchmark image quality for stylised art and covers; no free plan.','做封面、海报、视觉概念的创作者。','Cover, poster and visual-concept creators.']]]
+]
+function toolsGuide({lang:t,prefix}){
+ const groups=toolDirectory.map(([gz,ge,tools])=>{
+  const cards=tools.map(([name,url,pz,pe,dz,de,fz,fe])=>
+   `<p><b>${name}</b> · ${t(pz,pe)}<br>${t(dz,de)}<br>${t('适合','Best for')}: ${t(fz,fe)} <a href="${url}" rel="noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></p>`).join('')
+  return `<section class="tg-faq"><h2>${t(gz,ge)}</h2>${cards}</section>`}).join('')
+ return groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2026-12-31，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接未来可能包含返佣，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2026-12-31, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links may become affiliate links in future: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
 }
 function guideQuestions(t,rows){
  return `<section class="tg-faq"><h2>${t('常见问题','Common questions')}</h2>${rows.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
