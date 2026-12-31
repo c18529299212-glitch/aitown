@@ -9,7 +9,10 @@ function articleLink(x){
 }
 function promotionSlot(kind){
  const slot=siteOptions.slots[kind]
- if(!slot||safeUrl(slot.href)==='#')return ''
+ if(!slot||safeUrl(slot.href)==='#'){
+  if(kind!=='sponsor'||!onServer())return ''
+  return '<aside class="partner partner-open"><small>'+t('赞助位招募','Sponsorship available')+'</small><a href="/'+t('zh','en')+'/advertise/">'+t('在 Aitown 投放赞助，触达正在比较模型与订阅价格的开发者 →','Sponsor Aitown and reach developers comparing models and subscription prices →')+'</a></aside>'
+ }
  const affiliate=kind==='affiliate'
  return '<aside class="partner"><small>'+ (affiliate?t('联盟推广 · 通过链接购买可能为本站带来佣金','Affiliate link · We may earn a commission on purchases'):t('付费赞助','Paid sponsorship'))+
  '</small><a target="_blank" rel="sponsored nofollow noopener noreferrer" href="'+safeUrl(slot.href)+'">'+esc(t(slot.label,slot.labelEn))+'</a></aside>'
