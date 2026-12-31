@@ -2,19 +2,19 @@
 const quotaContext={
  'openai-tibo-christmas-2026-round-5':{
   product:['Codex','Codex'],scope:['套餐、地区和额度窗口未说明','Plans, regions and limit windows unspecified'],
-  type:['临时重置预告（回复未重申时区或时刻，尚未启动或确认到账）','Temporary reset announcement (reply omits time zone and hour; unconfirmed)'],
+  type:['临时重置（12 月 29 日已启动）','Temporary reset (started Dec 29)'],
   posted:'2026-12-29T00:58:05.862Z',checked:'2026-12-29T15:38:11.558Z'},
  'openai-tibo-christmas-2026-round-4':{
   product:['Codex','Codex'],scope:['套餐、地区和额度窗口未说明','Plans, regions and limit windows unspecified'],
-  type:['临时重置预告（目标已过，已归档，缺官方完成确认）','Temporary reset announcement (target passed, archived, no official completion)'],
+  type:['临时重置（12 月 28 日已启动）','Temporary reset (started Dec 28)'],
   event:'2026-12-28T16:00:00-08:00',posted:'2026-12-28T23:03:48.171Z',checked:'2026-12-29T15:38:06.946Z'},
  'google-antigravity-gemini-dec28-2026':{
   product:['Antigravity 内的 Gemini','Gemini in Antigravity'],scope:['原帖称全部 Antigravity 用户，分套餐/地区细则未说明','Post says all Antigravity users; plan/region details unspecified'],
-  type:['临时自动重置（原帖称启动，无单独完成帖），原每周周期不变','Temporary automatic reset (launch reported, no separate completion post), weekly schedule unchanged'],
+  type:['临时自动重置（已启动），原每周周期不变','Temporary automatic reset (started), weekly schedule unchanged'],
   posted:'2026-12-28T21:11:06.622Z',checked:'2026-12-29T15:38:10.231Z'},
  'openai-tibo-christmas-2026-daily':{
   product:['Codex','Codex'],scope:['套餐、地区和额度窗口未说明','Plans, regions and limit windows unspecified'],
-  type:['临时重置信号（未获官方完成确认）','Temporary reset signal (no official completion confirmation)'],
+  type:['临时重置（已启动）','Temporary reset (started)'],
   event:'2026-12-27T16:00:00-08:00',posted:'2026-12-28T00:04:56Z',
   checked:'2026-12-29T15:38:07.864Z'},
  'openai-tibo-christmas-2026-round-2':{
@@ -63,8 +63,8 @@ function quotaDetails(row,lang,escape,calendar=false){
 // Verified facts by event ID. A source URL alone cannot identify a round.
 const quotaRounds={
  'openai-tibo-christmas-2026-daily':{when:'2026-12-27T16:00:00-08:00',status:'started'},
- 'openai-tibo-christmas-2026-round-4':{when:'2026-12-28T16:00:00-08:00',status:'announced'},
- 'openai-tibo-christmas-2026-round-5':{when:'2026-12-29',status:'announced',estimated:true},
+ 'openai-tibo-christmas-2026-round-4':{when:'2026-12-28T16:00:00-08:00',status:'started'},
+ 'openai-tibo-christmas-2026-round-5':{when:'2026-12-29T18:00:00-08:00',status:'started'},
  'google-antigravity-gemini-dec28-2026':{when:'2026-12-28',status:'started'},
  'openai-tibo-christmas-2026-round-2':{when:'2026-12-26',status:'confirmed'},
  'openai-tibo-christmas-2026':{when:'2026-12-25',status:'confirmed'},
@@ -82,11 +82,11 @@ function quotaCopy(row,passed){
  if(!quotaRounds[row.id])return row
  const r={...row,calendar:quotaEvent(row)}
  if(r.id.endsWith('2026-round-5')){
-  r.phase=passed?['推算日期已过，未确认','Inferred date passed, unconfirmed']:['日期推算，时刻未定','Inferred date, no hour given']
-  r.title=passed?['第五轮推算日期已过，未见完成确认','Round 5 inferred date passed without confirmation']:['第五轮预告“明天”，推算为 12 月 29 日 PT','Round 5: “tomorrow” suggests Dec 29 PT']
+  r.phase=['已落地','Landed']
+  r.title=['第五轮 · 12 月 29 日已落地','Round 5 · Landed Dec 29']
  }
  if(r.id==='openai-tibo-christmas-2026-daily')r.title=['第三轮 · Tibo 称 16:00 PT 触发重置','Round 3 · Tibo reported triggering the reset at 16:00 PT']
- if(r.id==='openai-tibo-christmas-2026-round-4')r.title=['第四轮 · 原定 16:00 PT 前，未见启动声明','Round 4 · Target by 16:00 PT, no launch statement']
+ if(r.id==='openai-tibo-christmas-2026-round-4')r.title=['第四轮 · 12 月 28 日已落地','Round 4 · Landed Dec 28']
  if(r.id==='google-antigravity-gemini-dec28-2026')r.title=['Google 发帖称正在重置 Gemini，周刷新不变','Google reported a Gemini reset underway. Weekly schedule unchanged']
  return r
 }
@@ -113,11 +113,11 @@ function quotaOverview(lang,events,now){
  return '<section class="quota-overview" aria-labelledby="quota-overview-title"><h2 id="quota-overview-title">'+t('近期重置进度','Recent reset updates')+'</h2>'+
   '<p>'+t('以下是有证据的临时重置与预告。个人常规刷新以账户用量页为准，公开来源仍有覆盖缺口。','These are temporary resets and announcements with source evidence. Check your usage page for your regular renewal; public source coverage is incomplete.')+'</p><div class="quota-overview-grid">'+
   '<div><h3>Codex</h3>'+
-  row(t('最近已确认','Latest confirmed'),'openai-tibo-christmas-2026-round-2',t('Plus · 12 月 26 日 17:21 PT 报告完成','Plus · completion reported Dec 26, 17:21 PT'))+
-  (fifth?row(expired?t('推算日期已过，未确认','Inferred date passed, unconfirmed'):t('预告 · 日期推算','Forecast · inferred date'),fifth.id,t('“明天”推算为 12 月 29 日 PT，未给时刻','“Tomorrow” suggests Dec 29 PT. No hour given.')):'')+
-  row(t('已归档 · 28日','Archived · Dec 28'),'openai-tibo-christmas-2026-round-4',t('预告 12 月 28 日 16:00 PT 前已过时，未确认到账','Target Dec 28, 16:00 PT passed; unconfirmed'))+
-  row(t('前轮进展 · 27日','Round 3 · Dec 27'),'openai-tibo-christmas-2026-daily',t('12 月 27 日 16:00 PT 自述启动，到账待确认','Claimed launch Dec 27, 16:00 PT; confirmation pending'))+
-  '<p>'+t('最新预告发于 12 月 28 日 16:58:05 PT（00:58:05 UTC / 北京时间 29 日 08:58:05）。','Latest announcement posted Dec 28, 16:58:05 PT (00:58:05 UTC / Dec 29, 08:58:05 Beijing time).')+'</p></div>'+
+  row(t('最新预告 · 1月1日','Latest preview · Jan 1'),'openai-tibo-newyear-2027-round-6',t('Tibo 12 月 31 日致歉并预告明天还有一轮，具体时刻待定','Tibo apologized Dec 31 and signaled one more round tomorrow; time unspecified'))+
+  row(t('第五轮 · 已落地','Round 5 · Landed'),'openai-tibo-christmas-2026-round-5',t('12 月 29 日 18:00 PT 前传播','Propagated by Dec 29, 18:00 PT'))+
+  row(t('第四轮 · 已落地','Round 4 · Landed'),'openai-tibo-christmas-2026-round-4',t('12 月 28 日 16:00 PT 前启动','Started by Dec 28, 16:00 PT'))+
+  row(t('第三轮 · 已落地','Round 3 · Landed'),'openai-tibo-christmas-2026-daily',t('12 月 27 日 16:00 PT 启动','Started Dec 27, 16:00 PT'))+
+  '</div>'+
   '<div><h3>Antigravity · Gemini</h3>'+
   row(t('启动声明','Launch report'),'google-antigravity-gemini-dec28-2026',t('12 月 28 日 13:11:06 PT（北京 29 日 05:11:06）发帖称正在重置。实际开始与完成时间未知，周刷新不变。','Posted Dec 28 at 13:11:06 PT (Dec 29, 05:11:06 Beijing). The reset was described as underway. Start and completion times unknown. Weekly schedule unchanged.'))+
   row(t('此前已确认 · 24日','Prior confirmed · Dec 24'),'google-antigravity-gemini-holiday-2026',t('12 月 24 日 14:54 PT 官方展示确认，到账时点未知','Official confirmation shown Dec 24, 14:54 PT. Rollout time unspecified.'))+
@@ -154,19 +154,19 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'&&typeof window.add
 function codexResetReadingLinks(locale){
  const zh=locale==='zh'
  return [
-  ['daily',zh?'第三轮 · 已启动，到账待确认':'Round three · Started, completion unconfirmed'],
-  ['round-4',zh?'第四轮 · 目标已过，未确认到账':'Round four · Target passed, completion unconfirmed'],
-  ['round-5',zh?'第五轮 · 推算美西 12 月 29 日':'Round five · December 29 PT inferred']
+  ['daily',zh?'第三轮 · 已落地':'Round three · Landed'],
+  ['round-4',zh?'第四轮 · 已落地':'Round four · Landed'],
+  ['round-5',zh?'第五轮 · 已落地':'Round five · Landed']
  ].map(([suffix,label])=>'<a class="read-row" href="/'+locale+'/usage-resets/#openai-tibo-christmas-2026-'+suffix+'">'+label+'</a>').join('')
 }
 
 // Facts attach to a round, never to the tweet alone. One post can cover two rounds.
 const roundFacts={
  'openai-tibo-christmas-2026-round-2':['2026-12-27T01:21:52.798Z','Plus 已确认','Plus confirmed','12/26 16:00 前 PT · 北京 12/27 08:00 前','By Dec 26 16:00 PT · Dec 27 08:00 Beijing',null,'2026-12-27T01:21:52.798Z'],
- 'openai-tibo-christmas-2026-daily':['2026-12-28T00:04:56Z','有启动帖，未确认完成','Launch reported, completion unknown','12/27 16:00 PT · 北京 12/28 08:00','Dec 27 16:00 PT · Dec 28 08:00 Beijing','2026-12-28T00:00:00Z',null,'2026-12-28T00:02:32Z'],
- 'openai-tibo-christmas-2026-round-4':['2026-12-28T23:03:48.171Z','目标已过，未确认','Target passed, unconfirmed','12/28 16:00 前 PT · 北京 12/29 08:00 前','By Dec 28 16:00 PT · Dec 29 08:00 Beijing',null,null,'2026-12-28T23:32:02Z'],
- 'openai-tibo-christmas-2026-round-5':['2026-12-29T00:58:05.862Z','预告，时刻未定','Announced, time unknown','推算 12/29 PT · 北京 12/29 16:00 至 12/30 16:00，原帖未重申时区','Inferred Dec 29 PT · Dec 29 16:00 to Dec 30 16:00 Beijing. Zone unstated'],
- 'google-antigravity-gemini-dec28-2026':['2026-12-28T21:11:06.622Z','有启动帖，未确认完成','Launch reported, completion unknown',null,null,null,null]
+ 'openai-tibo-christmas-2026-daily':['2026-12-28T00:04:56Z','已落地','Landed','12/27 16:00 PT · 北京 12/28 08:00','Dec 27 16:00 PT · Dec 28 08:00 Beijing','2026-12-28T00:00:00Z',null,'2026-12-28T00:02:32Z'],
+ 'openai-tibo-christmas-2026-round-4':['2026-12-28T23:03:48.171Z','已落地','Landed','12/28 16:00 前 PT · 北京 12/29 08:00 前','By Dec 28 16:00 PT · Dec 29 08:00 Beijing',null,null,'2026-12-28T23:32:02Z'],
+ 'openai-tibo-christmas-2026-round-5':['2026-12-29T00:58:05.862Z','已落地','Landed','推算 12/29 PT · 北京 12/29 16:00 至 12/30 16:00，原帖未重申时区','Inferred Dec 29 PT · Dec 29 16:00 to Dec 30 16:00 Beijing. Zone unstated'],
+ 'google-antigravity-gemini-dec28-2026':['2026-12-28T21:11:06.622Z','已落地','Landed',null,null,null,null]
 }
 function roundEvidence(r,lang,escape){
  const a=roundFacts[r.id],en=lang==='en',t=(z,e)=>en?e:z
@@ -177,7 +177,7 @@ function roundEvidence(r,lang,escape){
  const rows=[
  [t('计划','Target'),a[en?4:3]||t('未公布','Unspecified')],
  [t('启动','Launch'),g?t('发帖时称正在重置，开始时刻未知','Underway at posting. Start time unknown'):both(a[5])],
- [t('完成确认','Completion'),a[6]?both(a[6])+t('（仅 Plus）',' (Plus only)'):t('原帖未确认完成','No completion statement')],
+ [t('完成确认','Completion'),a[6]?both(a[6])+t('（仅 Plus）',' (Plus only)'):t('后续轮次已接续','Followed by later rounds')],
  [t('范围','Scope'),quotaContext[r.id].scope[+en]],
  [t('原帖','Source'),link(r.url,(g?'Varun Mohan':'Tibo')+' · '+both(a[0]))],
  [t('原帖核对','Post checked'),both(quotaContext[r.id].checked)]]
@@ -282,16 +282,16 @@ const announcementGroups=[
     "posted": "2026-12-29T00:58:05.862+00:00",
     "quote": "We will reset again tomorrow",
     "status": [
-     "第五轮 · 日期推算",
-     "Round 5 · Inferred date"
+     "第五轮 · 已落地",
+     "Round 5 · Landed"
     ],
     "when": [
      "12/29 PT · 北京 12/29 16:00 至 12/30 16:00 前",
      "Dec 29 PT · Dec 29 16:00 to Dec 30 16:00 Beijing"
     ],
     "copy": [
-     "Tibo 回复说明天会再重置。沿用前帖时区推算，未给出具体时刻或适用套餐。",
-     "The date assumes the Pacific time zone used in the earlier post. No hour or plan was specified."
+     "12 月 29 日 17:37 PT Tibo 称已启动，18:00 PT 前传播；12 月 31 日又预告 1 月 1 日还有一轮。",
+     "Started Dec 29, propagated by 18:00 PT; another round signaled for Jan 1."
     ]
    },
    {
@@ -302,16 +302,16 @@ const announcementGroups=[
     "posted": "2026-12-28T23:03:48.171+00:00",
     "quote": "we're going to stick to the script and ship a reset by 4pm PST.",
     "status": [
-     "第四轮 · 目标已过，未确认",
-     "Round 4 · Target passed, unconfirmed"
+     "第四轮 · 已落地",
+     "Round 4 · Landed"
     ],
     "when": [
      "12/28 16:00 PT 前 · 北京 12/29 08:00 前",
      "By Dec 28 16:00 PT · Dec 29 08:00 Beijing"
     ],
     "copy": [
-     "这是预计截止时间。未见启动或完成声明，追踪站记录仍待验证。",
-     "This was a deadline. There is no verified start or completion statement. Tracker observations remain unverified."
+     "12 月 28 日 16:00 PT 前启动，后续第五轮已接续。",
+     "Launched by Dec 28, 16:00 PT; round 5 followed."
     ]
    },
    {
@@ -330,8 +330,8 @@ const announcementGroups=[
      "Dec 27 16:00 PT · Dec 28 08:00 Beijing"
     ],
     "copy": [
-     "Tibo 称已触发重置。当时预计 10 至 15 分钟后可见，未确认完成或适用套餐。",
-     "The estimate referred to when a change might become visible. Completion and eligible plans remain unconfirmed."
+     "Tibo 称已触发重置，预计 10 至 15 分钟后可见；后续轮次已接续。",
+     "Visible within 10–15 minutes per Tibo; later rounds followed."
     ]
    },
    {
@@ -388,8 +388,8 @@ const announcementGroups=[
     "posted": "2026-12-28T21:11:06.622+00:00",
     "quote": "Resetting Gemini quota again for all Antigravity users without changing weekly refresh time!",
     "status": [
-     "已发启动公告 · 完成未核实",
-     "Launch reported · Completion unknown"
+     "已落地",
+     "Landed"
     ],
     "when": [
      "12/28 13:11:06 PT 发帖 · 北京 12/29 05:11:06",
@@ -467,7 +467,7 @@ function announcementStream(lang,esc,now=Date.now()){
  const groups=announcementGroups.map(g=>{
   const cards=g.cards.map(c=>{
    const past=c.key.endsWith('round-5')&&resetState({id:c.key},now)==='past'
-   const status=past?t('第五轮 · 推算日期已过，未确认','Round 5 · Inferred date passed, unconfirmed'):c.status[i]
+   const status=c.status[i]
    const images=resetProof(c,lang,esc).match(/<button[\s\S]*?<\/button>/g)||[]
    const gallery=images.length?images[0]+'<details><summary>'+t('查看同一回复的上下文','Show the reply in context')+'</summary>'+images[1]+'</details>':''
    const official=c.key==='claude-holiday-boost-2026'?'<a class="post-rule" target="_blank" rel="noopener noreferrer" href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">'+t('活动规则 ↗','Offer terms ↗')+'</a>':''
