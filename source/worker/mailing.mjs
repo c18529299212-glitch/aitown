@@ -107,7 +107,10 @@ const signalistMail=(()=>{
  const management=(origin,id,row)=>origin+'/#subscribe/delete/'+id+'.'+row.remove
  async function subscribe(env,request,form){
   const email=typeof form.email==='string'?form.email.trim().toLowerCase():''
-  if(!address(email)||!['am','pm','both'].includes(form.frequency)||!['zh','en'].includes(form.lang)||form.consent!==true)return fail('invalid')
+  const topics=Array.isArray(form.topics)?[...new Set(form.topics.filter(x=>['am','pm','resets'].includes(x)))]
+   :form.frequency==='both'?['am','pm']:['am','pm'].includes(form.frequency)?[form.frequency]:[]
+  const frequency=topics.includes('am')&&topics.includes('pm')?'both':topics.includes('am')?'am':topics.includes('pm')?'pm':'none'
+  if(!address(email)||!topics.length||!['zh','en'].includes(form.lang)||form.consent!==true)return fail('invalid')
   const now=Date.now(),b=store(env),secret=await salt(b)
   const ip=await hash(secret+'|sender|'+(request.headers.get('cf-connecting-ip')||'unknown'))
   if(!await allowance(b,ip,now))return fail('limited',429)
@@ -123,12 +126,13 @@ const signalistMail=(()=>{
   }
   const row=value||{email,remove:nonce()},token=nonce()
   row.requested=now
-  row.pending={digest:await hash(token),lang:form.lang,frequency:form.frequency,expires:now+24*hour}
+  row.pending={digest:await hash(token),lang:form.lang,frequency,topics,expires:now+24*hour}
   const reservation=await put(b,key,row,etag)
   if(!reservation)return fail('retry',409)
   const en=form.lang==='en'
   const title=en?'Confirm your Aitown subscription':'确认 Aitown 邮件订阅'
-  const choice=({am:['仅早报','Morning only'],pm:['仅晚报','Evening only'],both:['早报和晚报','Morning and evening']})[form.frequency][+en]
+  const labels={am:['早报','Morning briefing'],pm:['晚报','Evening briefing'],resets:['额度重置提醒','Usage reset alerts']}
+  const choice=topics.map(x=>labels[x][+en]).join(en?', ':'、')
   const body=frame(form.lang,title,'<p>'+choice+' · '+(en?'English':'简体中文')+'</p><p>'+
    (en?'Open the link and confirm within 24 hours. If you did not request this, ignore this email.':'请在 24 小时内打开链接并确认。若非本人操作，请忽略这封邮件。')+'</p><p>'+
    anchor(env.MAIL_ORIGIN+'/#subscribe/confirm/'+id+'.'+token,en?'Review and confirm':'查看并确认')+'</p><p>'+
@@ -155,7 +159,7 @@ const signalistMail=(()=>{
    }
    const pending=row?.pending
    if(!pending||pending.expires<=Date.now()||pending.digest!==await hash(code))return fail('invalid_link',410)
-   row.active={lang:pending.lang,frequency:pending.frequency,consentAt:row.requested,confirmedAt:Date.now()}
+   row.active={lang:pending.lang,frequency:pending.frequency,topics:pending.topics||(pending.frequency==='both'?['am','pm']:[pending.frequency]),consentAt:row.requested,confirmedAt:Date.now()}
    delete row.pending
    if(await put(b,key,row,etag))return reply({state:'confirmed'})
   }
