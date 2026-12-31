@@ -70,8 +70,14 @@ async function recordVisit(req,env){
   // the receipt insert has the write marker, including under concurrent retries.
   const guard=' WHERE EXISTS(SELECT 1 FROM readership_receipts WHERE day=? AND kind=? AND event=? AND writer=?)'
   const guarded=(sql,args=[],suffix='')=>db.prepare(sql+guard+suffix).bind(...args,day,kind,event,write)
-  const statements=['readership','readership_hourly','readership_hourly_browsers','readership_receipts'].map(table=>
-   db.prepare('DELETE FROM '+table+' WHERE day < ?').bind(cutoff))
+  const statements=[
+   "CREATE TABLE IF NOT EXISTS readership(day TEXT NOT NULL,dimension TEXT NOT NULL CHECK(dimension IN ('browser','country','language','page','source')),label TEXT NOT NULL,n INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(day,dimension,label)) WITHOUT ROWID",
+   "CREATE TABLE IF NOT EXISTS readership_hourly(day TEXT NOT NULL,hour INTEGER NOT NULL CHECK(hour BETWEEN 0 AND 23),dimension TEXT NOT NULL CHECK(dimension IN ('eligible','suspected_bot','confirmed_bot','exposure','click','read')),label TEXT NOT NULL,n INTEGER NOT NULL DEFAULT 1,PRIMARY KEY(day,hour,dimension,label)) WITHOUT ROWID",
+   'CREATE TABLE IF NOT EXISTS readership_hourly_browsers(day TEXT NOT NULL,hour INTEGER NOT NULL CHECK(hour BETWEEN 0 AND 23),browser TEXT NOT NULL,PRIMARY KEY(day,hour,browser)) WITHOUT ROWID',
+   "CREATE TABLE IF NOT EXISTS readership_receipts(day TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('view','exposure','click','read')),event TEXT NOT NULL,writer TEXT NOT NULL,PRIMARY KEY(day,kind,event),UNIQUE(kind,event)) WITHOUT ROWID"
+  ].map(sql=>db.prepare(sql))
+  statements.push(...['readership','readership_hourly','readership_hourly_browsers','readership_receipts'].map(table=>
+   db.prepare('DELETE FROM '+table+' WHERE day < ?').bind(cutoff)))
   const receipt='INSERT OR IGNORE INTO readership_receipts SELECT ?,?,?,?'
   statements.push(kind==='read'
    ?db.prepare(receipt+" WHERE EXISTS(SELECT 1 FROM readership_receipts WHERE kind='click' AND event=?)").bind(day,kind,event,write,event)
@@ -93,4 +99,43 @@ async function recordVisit(req,env){
   const result=await db.batch(statements)
   return empty(result.every(x=>x.success)?204:503)
  }catch{return empty(503)}
+}
+// Protected read-only traffic report. Requires STATS_KEY Worker secret (>=32 chars);
+// without it the route is indistinguishable from a missing page.
+async function readershipReport(req,env){
+ const key=env.STATS_KEY
+ if(req.method!=='GET'||!key||key.length<32||req.headers.get('authorization')!=='Bearer '+key)
+  return new Response(null,{status:404})
+ const db=env.READERSHIP
+ if(!db)return new Response(null,{status:503})
+ const url=new URL(req.url)
+ const days=Math.min(30,Math.max(1,Number(url.searchParams.get('days'))||1))
+ const today=readershipDay(Date.now())
+ const from=readershipDay(Date.now()-(days-1)*86400000)
+ try{
+  const rows=(await db.prepare(
+   "SELECT day,dimension,label,n FROM readership WHERE day>=? AND day<=? AND dimension!='browser' ORDER BY day,dimension,n DESC"
+  ).bind(from,today).all()).results||[]
+  const uvRows=(await db.prepare(
+   "SELECT day,COUNT(*) AS uv FROM readership WHERE day>=? AND day<=? AND dimension='browser' GROUP BY day"
+  ).bind(from,today).all()).results||[]
+  const hourly=(await db.prepare(
+   "SELECT day,hour,SUM(n) AS n FROM readership_hourly WHERE day>=? AND day<=? AND dimension='eligible' GROUP BY day,hour ORDER BY day,hour"
+  ).bind(from,today).all()).results||[]
+  const uv=Object.fromEntries(uvRows.map(r=>[r.day,r.uv]))
+  const byDay={}
+  for(const r of rows){
+   const d=byDay[r.day]??={day:r.day,pv:0,uv:uv[r.day]||0,pages:[],sources:[],countries:[],languages:[]}
+   if(r.dimension==='page'){d.pv+=r.n;if(d.pages.length<20)d.pages.push([r.label,r.n])}
+   else if(r.dimension==='source'&&d.sources.length<20)d.sources.push([r.label,r.n])
+   else if(r.dimension==='country'&&d.countries.length<20)d.countries.push([r.label,r.n])
+   else if(r.dimension==='language')d.languages.push([r.label,r.n])
+  }
+  for(const day of Object.keys(uv))byDay[day]??={day,pv:0,uv:uv[day],pages:[],sources:[],countries:[],languages:[]}
+  const hours={}
+  for(const r of hourly)(hours[r.day]??=[]).push([r.hour,r.n])
+  const report=Object.values(byDay).sort((a,b)=>a.day<b.day?-1:1)
+   .map(d=>({...d,hourly:hours[d.day]||[]}))
+  return json({from,to:today,days:report})
+ }catch{return new Response(null,{status:503})}
 }
