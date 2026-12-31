@@ -123,3 +123,31 @@ const signalistInbox=(()=>{
 })()
 function mailingPage(){return signalistInbox.pageView()}
 function initMailing(){return signalistInbox.init()}
+
+function subscribeModule(context){
+ const reset=context==='resets'
+ return '<section class="sub-module box" data-sub-module><h2>'+(reset?t('额度重置了，邮件通知你','Get reset alerts by email'):t('订阅 AI 早晚报','Get the AI briefing by email'))+'</h2><p>'+(reset?t('Tibo 等厂商的重置预告和到账，汇总进早晚报发到你邮箱。免费，随时退订。','Reset previews and grants from Tibo and other providers, summarized in the morning and evening briefings. Free, unsubscribe anytime.'):t('每天早晚两期，双语，免费。确认后才开始投递，随时退订。','Morning and evening issues, bilingual and free. Delivery starts after you confirm. Unsubscribe anytime.'))+'</p>'+
+ '<form class="sub-form"><label class="sub-email">'+t('邮箱地址','Email address')+'<input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>'+
+ '<label class="sub-check"><input type="checkbox" name="consent" required><span>'+t('我同意 Aitown 保存订阅资料并发送确认信和简报。','I agree to Aitown storing my subscription and sending confirmation and briefings.')+'</span></label>'+
+ '<button class="mail-primary" type="submit">'+t('发送确认信','Send confirmation')+'</button><p class="sub-result" role="status"></p></form></section>'
+}
+function initSubscribeModules(){
+ document.querySelectorAll('[data-sub-module]').forEach(root=>{
+  if(root.dataset.ready)return;root.dataset.ready='1'
+  const form=root.querySelector('form'),result=root.querySelector('.sub-result'),button=form.querySelector('button')
+  form.onsubmit=async e=>{
+   e.preventDefault()
+   if(!form.elements.consent.checked)return
+   button.disabled=true;result.textContent=t('正在处理…','Working…')
+   try{
+    const res=await fetch('/api/mail/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:form.elements.email.value,frequency:'both',lang:t('zh','en'),consent:true})})
+    const value=await res.json().catch(()=>({}))
+    if(!res.ok)throw Error(res.status===429?'limited':value.error)
+    result.textContent=t('已受理，请查收确认信，确认后开始投递。','Request received. Check your inbox and confirm to start delivery.')
+    form.elements.email.value='';form.elements.consent.checked=false
+   }catch(err){
+    result.textContent=err.message==='limited'?t('申请过于频繁，请稍后重试。','Too many requests. Try again later.'):err.message==='invalid'?t('请检查邮箱格式。','Check your email address.'):t('未能确认请求成功，请稍后再试。','Unable to confirm success. Please try again later.')
+   }finally{button.disabled=false}
+  }
+ })
+}
