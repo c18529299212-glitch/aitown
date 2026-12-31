@@ -293,7 +293,7 @@ function ranking(models,mini){
  t('GitHub 的 llm 主题前 30，按累计星数排序。','Top 30 for GitHub topic:llm by lifetime stars.'),
  t('llm 主题中创建日期晚于 ','Repositories tagged llm created after ')+d.since+t('，按累计星数排序。',', by total stars.'),
  t('仅列出两次都进入 LLM 总榜或新项目榜、且星数净增的仓库。','Only repositories present in both LLM samples with a net gain in stars.')+
- (d.growthBase?' '+[d.growthBase,d.asof].map(at=>esc(at.slice(5,16).replace('T',' '))).join(' → ')+' UTC':'')]
+ (d.growthBase?' '+[d.growthBase,d.growthAsOf||d.asof].map(at=>esc(at.slice(5,16).replace('T',' '))).join(' → ')+' UTC':'')]
  const txt=media?mediaDescription(task,rows):models?t('Hugging Face 文本生成趋势榜前 30 款模型，可按近 30 天下载量或喜欢数重排。趋势分反映关注度，并不衡量能力。','Hugging Face’s top 30 trending text generators. Sort within this sample by 30-day downloads or likes. Trend scores measure interest.'):explanations[board]
  const facet=media?'all':facets[models?'models':'github']
  const arr=mini||facet==='all'?rows:rows.filter(x=>info(x).category===facet)
@@ -662,7 +662,7 @@ function home(){
  if(second)latest.push(second)
  const labels=[t('全部','All'),'OpenAI','DeepMind','Hugging Face','Anthropic',t('媒体','Media')]
  const stories=feed===0?frontStories.filter(x=>x.standalone||!latest.some(y=>y.x.url===x.url)):hotStories.filter(x=>feed===5?x.kind==='media':feed?x.source.includes(labels[feed]):x.url!==news[0]?.url)
- return '<h1 class="rc-sr">'+ t('AI 热点、模型榜与开源项目','AI news, model rankings and open source')+'</h1>'+newsViews()+'<div class="grid"><div class="home-main">'+feature()+timeline(latest)+subscribeModule('home')+editionStrip()+
+ return '<h1 class="rc-sr">'+ t('AI 热点、模型榜与开源项目','AI news, model rankings and open source')+'</h1>'+newsViews()+'<div class="grid"><div class="home-main">'+feature()+timeline(latest)+editionStrip()+subscribeModule('home')+
  '<section class="feed home-news"><div class="head"><h2><span class="hot">'+icon('news')+'</span>'+(feed?t('最新动态','Latest'):t('更多资讯','More stories'))+'</h2>'+tabs('feed',labels,feed)+'</div>'+'<div class="cards">'+storyCards(stories.slice(0,8))+'</div></section></div><aside class="home-side">'+
  ranking(false,true)+pulseStrip()+planStrip()+promotionSlot('sponsor')+ranking(true,true)+resetStrip()+'<a class="link" href="/'+(en?'en':'zh')+'/usage-resets/">'+ t('查 ChatGPT、Codex 额度重置时间','Check ChatGPT and Codex reset times')+'</a>'+arenaUI.rateStrip()+'</aside>'+moreNews(stories)+'</div>'
 }
