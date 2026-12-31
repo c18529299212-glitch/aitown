@@ -18,7 +18,11 @@ for (const f of await readdir('dist',{recursive:true,withFileTypes:true})){
 const prefix="window.SNAPSHOT="
 const snapshot=JSON.parse(files['/data.js'][1].slice(prefix.length))
 // A reader build must reproduce the reviewed snapshot without consulting the live queue.
-const expected=githubChanges(snapshot,snapshot.history||[])
+// Growth may be sampled after the editorial asof (surgical chart refresh);
+// validate against the growth sample time, not the edition timestamp.
+const growthSnapshot=snapshot.growthAsOf?{...snapshot,asof:snapshot.growthAsOf,
+ reports:snapshot.reports.map(r=>['repos','launch'].includes(r.key)?{...r,at:snapshot.growthAsOf}:r)}:snapshot
+const expected=githubChanges(growthSnapshot,snapshot.history||[])
 if(!isDeepStrictEqual(snapshot.growth,expected.growth)||snapshot.growthStatus&&
    ['growthStatus','growthBase','growthCompared','hours'].some(k=>snapshot[k]!==expected[k]))
  throw Error('GitHub growth does not match the reviewed samples')
