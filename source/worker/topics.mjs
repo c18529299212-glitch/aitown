@@ -6,6 +6,8 @@ const topicPages=[
   summary:['查询 ChatGPT、Codex、Claude、Gemini 和 Grok 的额度刷新周期。按太平洋时间查月历，对照北京时间、厂商原帖与第三方记录，分清预告、启动和完成。','Check reset times for ChatGPT, Codex, Claude, Gemini and Grok. Compare Pacific and Beijing times, provider announcements and tracker reports.']},
  {key:'subscriptions/',short:['订阅对比','Subscriptions'],title:['ChatGPT、Claude、Gemini 和 Grok 订阅价格对比','ChatGPT vs Claude vs Gemini vs Grok subscription prices'],
   summary:['查看四家 AI 订阅的个人月费和年费、团队席位价、企业报价，再按相同用量比较 API 成本。','Compare monthly and annual personal prices, team seats and enterprise quotes from four providers. Check API costs for the same workload below.']},
+ {key:'token-counter/',short:['Token 计数','Token counter'],title:['Token 计数器与 AI 成本估算：粘贴文本算 Token 和费用','Token counter and AI cost calculator: count tokens and estimate cost'],
+  summary:['粘贴文本估算 Token 数量，中英文分别估算，再按 GPT、Claude、Gemini、Grok 等模型价格算每次和批量调用成本。纯浏览器计算，文本不上传。','Paste text to estimate token count for English and Chinese, then compare per-call and bulk API cost across GPT, Claude, Gemini and Grok models. Runs in your browser; text is never uploaded.']},
  {key:'advertise/',short:['广告合作','Advertise'],title:['在 Aitown 投放广告与赞助','Advertise and sponsor on Aitown'],
   summary:['Aitown 的读者是正在比较模型、订阅价格和 API 成本的开发者与 AI 重度用户。赞助位包括日报冠名、榜单固定位和订阅对比页推荐位，全部明确标注。','Aitown readers are developers and AI power users comparing models, subscription prices and API costs. Sponsorships include the daily briefing, rankings placement and the subscription comparison page, always clearly labeled.']},
  {key:'about/',short:['关于','About'],title:['关于 Aitown','About Aitown'],
@@ -33,7 +35,7 @@ function topicPage(item,d,en){
  const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
- const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):subscriptionGuide(ctx)
+ const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):subscriptionGuide(ctx)
  const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
   resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
  const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
@@ -47,6 +49,28 @@ function topicPage(item,d,en){
  return {title:item.title[i],summary:item.summary[i],heading,body}
 }
 
+
+function tokenGuide({lang:t,en,d,prefix}){
+ const models=(d.arena?.models||[]).slice(0,40)
+ const data=models.map(({name,input,output,context,max,tiers})=>({name,input,output,context,max,tiers}))
+ const sample=t('把你的提示词、文章或代码粘贴到这里，立刻估算 Token 数和各模型成本。','Paste your prompt, article or code here to estimate tokens and model costs instantly.')
+ const rows=models.slice(0,12).map(m=>`<tr><th scope="row">${markup(m.name)}</th><td>${markup(costAmount(m.input))}</td><td>${markup(costAmount(m.output))}</td><td data-cost>—</td></tr>`).join('')
+ return `<section id="token-tool" class="tg-panel" data-models="${markup(JSON.stringify(data))}">
+ <div class="tg-line"><h2>${t('粘贴文本，算 Token 和钱','Paste text, count tokens and cost')}</h2><span>${t('纯浏览器计算 · 不上传','In-browser · nothing uploaded')}</span></div>
+ <label>${t('文本','Text')}<textarea id="token-text" rows="8" style="width:100%" placeholder="${markup(sample)}"></textarea></label>
+ <div class="tg-fields"><label>${t('每次输出 Token','Output tokens per call')}<input id="token-output" type="number" min="0" max="1000000" value="500"></label>
+ <label>${t('调用次数','API calls')}<input id="token-calls" type="number" min="1" max="100000000" value="1000"></label></div>
+ <p id="token-stats" aria-live="polite">${t('输入文本后显示字符数、中文/英文估算 Token 和总估算。','Token estimates for Chinese and English appear as you type.')}</p>
+ <table class="tg-rates"><thead><tr><th scope="col">${t('模型','Model')}</th><th scope="col">${t('输入 $/百万','Input $/M')}</th><th scope="col">${t('输出 $/百万','Output $/M')}</th><th scope="col">${t('预估总价','Estimated total')}</th></tr></thead><tbody id="token-rows">${rows}</tbody></table>
+ <p class="tg-note">${t('估算方法：英文约 4 字符 1 Token，中文约 1.25 字符 1 Token，数字和标点单独计。不同模型分词器结果可差 10–30%，账单以厂商为准。价格来自 OpenRouter 快照。','Estimate: English ~4 chars per token, Chinese ~1.25 chars per token, digits and punctuation counted separately. Tokenizers vary 10–30% by model; your invoice follows the provider. Prices from an OpenRouter snapshot.')} <a href="${prefix}api-cost/">${t('完整 API 成本计算器','Full API cost calculator')}</a></p>
+ </section>
+ <section class="tg-copy"><h2>${t('Token 是什么，为什么按 Token 收费？','What is a token and why are you billed by it?')}</h2>
+ <p>${t('模型把文本切成 Token 处理，英文一个 Token 约 0.75 个单词，中文一个 Token 约 1–2 个汉字。输入和输出分别计价，长对话历史、系统提示和文件内容都算输入。先用上面的工具估算提示词长度，再决定选哪个模型、要不要压缩上下文。','Models split text into tokens: one token is about 0.75 English words or 1–2 Chinese characters. Input and output are billed separately, and history, system prompts and file text all count as input. Estimate your prompt here before choosing a model or trimming context.')}</p></section>
+ ${guideQuestions(t,[
+  [t('中文为什么更贵？','Why does Chinese cost more?'),t('多数分词器以英文为主，中文每字占的 Token 更多，同样信息量中文提示词往往比英文贵。双语产品可考虑英文系统提示加中文输出。','Most tokenizers are English-first, so Chinese text uses more tokens per unit of meaning. Bilingual products often save with English system prompts and Chinese output.')],
+  [t('估算准吗？','How accurate is this?'),t('适合预算量级判断，误差通常 10–30%。精确计数请用各厂商的 tokenizer 或 API 返回的 usage 字段。','Good for budget magnitude, typically within 10–30%. For exact counts use each provider tokenizer or the usage field in API responses.')]
+ ])}`
+}
 function advertiseGuide({lang:t,prefix}){
  const mail='<a href="mailto:ads@aitown.work">ads@aitown.work</a>'
  return `<section class="tg-faq"><h2>${t('为什么在 Aitown 投放','Why sponsor Aitown')}</h2><p>${t('读者来这里做购买决定：比较 ChatGPT、Claude、Gemini、Grok 的订阅价格，试算 API 成本，查额度重置时间。双语内容同时触达英文与中文 AI 用户，适合海外工具触达中文市场，也适合中国 AI 产品出海。','Readers come here to decide what to buy: comparing ChatGPT, Claude, Gemini and Grok subscription prices, estimating API costs and checking usage-reset times. Bilingual coverage reaches English and Chinese AI users, for overseas tools entering the Chinese market and Chinese AI products going global.')}</p></section>
