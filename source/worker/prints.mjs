@@ -135,5 +135,5 @@ function servePrint(path,request,d){
  }
  const item=printIndex.entries.get(path)
  if(!item)return new Response('Not found',{status:404})
- return new Response(request.method==='HEAD'?null:printArt(item),{headers:{'Content-Type':'image/svg+xml; charset=utf-8','Cache-Control':'private, max-age=86400'}})
+ return new Response(request.method==='HEAD'?null:printArt(item),{headers:{'Content-Type':'image/svg+xml; charset=utf-8','Cache-Control':'public, max-age=2592000, stale-while-revalidate=86400'}})
 }
