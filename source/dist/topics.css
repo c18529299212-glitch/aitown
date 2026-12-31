@@ -108,3 +108,11 @@
 .topic-page h1 span{display:inline-block}
 .tg-cases a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--accent);overflow-wrap:anywhere}
 .tg-cases a:hover{text-decoration:underline;text-underline-offset:.22em}
+
+/* API reference price column on the models guide */
+.tg-rates .tg-price{white-space:nowrap;color:var(--accent)}
+.tg-rates .tg-price a{color:var(--accent)}
+@media(max-width:600px){
+ .tg-rates th[scope=row]{overflow-wrap:anywhere}
+ .tg-rates .tg-price{font-size:.82rem}
+}
