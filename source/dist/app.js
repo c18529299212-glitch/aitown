@@ -304,7 +304,7 @@ function ranking(models,mini){
  return controls+(!models&&!mini?projectReading():'')+'<section class="box ranking '+(models?'llms':'repos')+'">'+sectionTitle(title,mini?(models?'models':board===3?'github/24h':'github'):'',t('完整榜单','Full list'))+tab+
  (fallback?growthNotice(disabled.length?'failed':d.growthStatus,rows.length):!mini?descLine(txt):'')+(stale&&!media?descLine(t('本轮信源未更新，详见数据说明。','Refresh incomplete. See sources.')):'')+
  (!mini&&!media&&rows.length?chips('facet',[['all',t('全部','All')],...types.map(k=>[k,t(...headings[k])])],facet):'')+
- (rows.length?arr.slice(0,mini?5:rows.length).map((x,i)=>item(x,rows.indexOf(x),mini,max,field)).join(''):fallback?'':empty())+'</section>'
+ (rows.length?arr.slice(0,mini?5:models&&!boardExpanded?10:arr.length).map((x,i)=>item(x,rows.indexOf(x),mini,max,field)).join(''):fallback?'':empty())+(models&&!mini?boardMore(arr.length):'')+'</section>'
 }
 function moreNews(items){
  const extra=items.slice(8,limit)
@@ -898,12 +898,13 @@ document.addEventListener('click',e=>{
   }
  }
  else if(k.feed!==undefined){feed=+k.feed;limit=8}
- else if(k.facet)facets[page()==='models'?'models':'github']=k.facet
- else if(k.sortmodel!==undefined)sortModel=+k.sortmodel
+ else if(k.facet){facets[page()==='models'?'models':'github']=k.facet;boardExpanded=false}
+ else if(k.sortmodel!==undefined){sortModel=+k.sortmodel;boardExpanded=false}
  else if(k.desk){deskAction(k)}
  else if(k.topic){topic=k.topic;limit=8}
  else if(k.slide!==undefined){changeSlide(+k.slide,true);return}
  else if(k.play){togglePlay();return}
+ else if(k.expandBoard!==undefined)boardExpanded=!boardExpanded
  else if(k.more)limit+=10
  else return
  render()
