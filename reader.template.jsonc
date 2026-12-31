@@ -12,7 +12,7 @@
     "not_found_handling": "none"
   },
   "vars": {"MAIL_ENABLED":"true","MAIL_FROM":"briefing@aitown.work","MAIL_ORIGIN":"https://aitown.work"},
-  "triggers": {"crons": ["30 0,12 * * *"]},
+  "triggers": {"crons": ["30 0,12 * * *", "*/15 * * * *"]},
   "d1_databases": [
     {
       "binding": "READERSHIP",
