@@ -1,6 +1,6 @@
 'use strict'
 const rulesChecked='2026-12-24'
-const planChecked='2026-12-27'
+const planChecked='2026-12-31'
 // USD list prices, in integer cents. Annual totals and 12-month commitments
 // are distinct from a monthly subscription. A missing price is never zero.
 const planBook=(()=>{
