@@ -61,6 +61,17 @@
 3. 用 helper 依次推批次文件、`digest.mjs`、`paths.js` 和图片到 `main`，触发自动部署。
 4. 等 Actions 成功，验证 aitown.work 出现新一期且主页资讯流更新，再中文汇报。
 
+## 榜单与价格刷新（日报班次顺带）
+
+早报班次出刊时顺带刷新以下四项，晚报只在早报失败时补刷。全部外科手术式更新，禁止用 `collect.mjs` 全量重写 `dist/data.js`（与 digest 断言冲突）。推前先拉最新 `main`、查 Actions 无在途；`data.js` 若被并行任务改动，先合并最新再替换字段。改完仓根 `node build.mjs` + `source` 下 `node reader-test.mjs` 全过再推，部署后验证线上 `https://aitown.work/data.js` 的 `arena.asof` 为当天。
+
+1. **API 价格**（OpenRouter catalog）：`cd source && node collect-arena.mjs`。只替换 `dist/data.js` 的 `arena` 字段并同步种子 `dist/arena-data.js`，打印调价/新增/下线模型；采集失败退出且不写文件，沿用旧快照并在汇报中说明。速度样本（endpoint throughput）可能为 0，不影响价格。
+2. **文本榜**（Arena Text）：`cd source && node collect-ratings.mjs`。数据源是 Arena 官方 HF 数据集 `lmarena-ai/leaderboard-dataset`（`text_style_control` 配置、`latest` split、`overall` 类别，经 datasets-server filter API 分页拉取）；选录总榜前 15 + 脚本内 `EXTRAS` 策展名单，排名区间按置信区间重叠计算（与 arena.ai 显示一致），模型详情链接按名称保留旧值、新进榜模型暂链榜单主页。**原榜发布日常比当天旧几天（如 2026-12-31 刷新时最新发布为 12-28），页面日期必须写原榜发布日，禁止标成当天。**
+3. **媒体下载趋势**（Hugging Face）：`cd source && node collect-media.mjs`，重写 `dist/media-models.js`（6 类各 8 款）。
+4. **媒体评分**（Artificial Analysis）：无公开数据集/API，手工转录原榜表格到 `dist/media-ratings.js`，并同步 `dist/ratings.js` 里媒体榜 meta 日期。榜单 URL 见 `ratings.js` 的 `mediaSources`（视频文生/图生、文生图、语音合成、音乐）；选录口径为各榜前列 + 既有策展名单，新进前 12（音乐新榜首）补入，开放权重以原榜 HF/GitHub 图标为准。**ASR 榜原站只有图表、无表格可转录**，保留旧行并单独标注其日期，不要把 ASR 日期跟着其他榜一起改新；AA FAQ 只给前五名 WER、无速度因子，不足以更新整行。
+
+刷新后在日报汇报里写明四项各自的日期与模型数；哪项失败或原榜未更新（如文本榜发布日未变）要明说，不要用旧数据冒充新刷新。
+
 ## 额度重置巡检
 
 - 排程 `aitown-quota-patrol`，每 2 小时一次。
