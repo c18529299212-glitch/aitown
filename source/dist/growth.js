@@ -39,7 +39,7 @@ function navigationLinks(){
 function renderExtras(p,q){
  $('join').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>'+t('订阅','Subscribe')+'</span>'
  if(siteOptions.reader)$('join').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span>RSS</span>'
- $('join').setAttribute('aria-label',siteOptions.reader?t('订阅早晚报 RSS','Follow briefings by RSS'):navLabels().subscribe)
+ $('join').setAttribute('aria-label',navLabels().subscribe)
  navigationLinks()
  observeRecommendations()
  if(q||p===lastRoute)return
