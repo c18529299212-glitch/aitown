@@ -138,3 +138,11 @@
 - 赞助/联盟开关变量在代码中有提示，reader 下是否真正接线启用前需核实。
 - 额度数据官方完成确认帖常缺失，到账靠第三方观测；各轮适用套餐官方常未公布，站上保持标注。
 - GitHub 令牌无 Workflows 权限：`.github/workflows/` 改动需用户或 Codex 提交。
+
+## SEO 每周监测（2026-12-31 建立）
+
+- 归属：并入周优化排程 `aitown-weekly-optimization`（每周一约 10:00），不单独建排程。Search Console 已验证但无 API，Muse 用公开检查法，用户不定期报告 Search Console 数字补录。
+- 基线（2026-12-31）：Search Console 已索引 763 页、未索引 206 页、搜索点击 4 次（用户报告）；sitemap.xml 共 1243 个 URL（news 866、project 176、model 156、edition 22、专题/栏目 22、根页 1，无 lastmod）；robots.txt 白名单制正常；抽查 8 页 title/description/canonical/hreflang 均正常；site: 查询在公开搜索工具中无结果，收录有但曝光极低。
+- 每周检查项：① `site:aitown.work` 及带词查询（token counter/tools/usage resets）记录出现页面，无结果只记工具结果不下未收录结论；② sitemap URL 总数与分类增减、抽查本周新页是否进 sitemap；③ robots 白名单与 Sitemap 行，新增根路径先加白名单；④ 抽 5–8 页查 200/title/description/canonical 自指/hreflang 互指/无 noindex；⑤ 真实路径专题页（tools/token-counter/advertise/about/usage-resets/subscriptions/api-cost）收录情况，`#` 锚点路由改造后重点看榜单/模型/社区页开始收录；⑥ 结果追加对比表，异常在周汇报置顶。
+- 对比表与完整清单：Muse 侧 `~/workspace/goals/aitown-work-100/hidden_files/seo-weekly.md`（含基线明细与每周一行对比表）。
+- 已知 SEO 问题：根 `/` 无 hreflang；`www.aitown.work` 无法访问无跳转；sitemap 无 lastmod；榜单/模型/社区 `#` 锚点路由不进 sitemap（真实路径改造待定顺序，见变现现状与下一步）。
