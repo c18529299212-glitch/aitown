@@ -46,17 +46,3 @@ jobs:
           set +x
           : "${RESEND_API_KEY:?Missing RESEND_API_KEY}"
           printf '%s' "$RESEND_API_KEY" | env -u RESEND_API_KEY pnpm exec wrangler secret put RESEND_API_KEY --name aitown-reader --config reader.production.jsonc
-      - name: Check Resend authentication without recipients
-        env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-        run: |
-          node --input-type=module <<'JS'
-          const r = await fetch('https://api.resend.com/emails', {
-            method: 'POST', redirect: 'error', body: '{}',
-            headers: {Authorization: 'Bearer ' + process.env.RESEND_API_KEY.trim(),
-              'Content-Type':'application/json', 'User-Agent':'Aitown/1.0 (+https://aitown.work)'}
-          })
-          const {name} = await r.json().catch(()=>({}))
-          const safe = ['validation_error','invalid_api_key','restricted_api_key','missing_api_key','application_error','invalid_from_address','rate_limit_exceeded']
-          console.log('Recipient-free check:',r.status,safe.includes(name)?name:'other')
-          JS

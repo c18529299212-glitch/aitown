@@ -25,6 +25,7 @@ try{
   calls++
   assert.equal(url,'https://api.resend.com/emails')
   assert.ok(options.headers['User-Agent'])
+  assert.equal(options.redirect,'manual')
   if(calls===1)return new Response(null,{status:503})
   token=JSON.parse(options.body).html.match(/confirm\/([a-f0-9.]+)/)[1]
   return Response.json({id:'mock'})

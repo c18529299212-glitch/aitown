@@ -90,7 +90,7 @@ const signalistMail=(()=>{
   const timer=setTimeout(()=>controller.abort(),9000)
   try{
    const response=await fetch('https://api.resend.com/emails',{
-    method:'POST',redirect:'error',signal:controller.signal,
+    method:'POST',redirect:'manual',signal:controller.signal,
     headers:{'User-Agent':'Aitown/1.0 (+https://aitown.work)',Authorization:'Bearer '+env.RESEND_API_KEY.trim(),'Content-Type':'application/json','Idempotency-Key':key},
     body:JSON.stringify({from:'Aitown <'+env.MAIL_FROM+'>',to:[email],subject:subject.replace(/[\r\n]/g,' '),html})
    })
