@@ -84,7 +84,7 @@ const signalistMail=(()=>{
   const footer=manage?anchor(esc(manage),en?'Unsubscribe and delete my data':'退订并删除我的订阅资料'):(en?'Preview only · no subscriber data':'预览版 · 不包含订阅者信息')
   return frame(lang,pick(issue,'title',lang),'<small>'+edition+'</small><p>'+text(issue,'lead')+'</p>'+sections+'<p style="background:#173239;padding:16px;border-radius:10px">'+text(issue,'takeaway')+'</p><p style="font-size:14px;color:#b4c2d0">'+footer+'</p>')
  }
- async function send(env,email,subject,html,key){
+ async function send(env,email,subject,html,key,text){
   if(!ready(env))return false
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),9000)
@@ -92,7 +92,7 @@ const signalistMail=(()=>{
    const response=await fetch('https://api.resend.com/emails',{
     method:'POST',redirect:'manual',signal:controller.signal,
     headers:{'User-Agent':'Aitown/1.0 (+https://aitown.work)',Authorization:'Bearer '+env.RESEND_API_KEY.trim(),'Content-Type':'application/json','Idempotency-Key':key},
-    body:JSON.stringify({from:'Aitown <'+env.MAIL_FROM+'>',to:[email],subject:subject.replace(/[\r\n]/g,' '),html})
+    body:JSON.stringify({from:'Aitown <'+env.MAIL_FROM+'>',to:[email],subject:subject.replace(/[\r\n]/g,' '),html,...(text?{text}:{})})
    })
    if(!response.ok){
     console.warn('Resend request failed',response.status)
@@ -170,6 +170,12 @@ const signalistMail=(()=>{
   if(!url.pathname.startsWith('/api/mail/'))return fail('missing',404)
   if(request.method==='GET'){
    if(op==='status')return reply({enabled})
+   if(op==='reset-status'){
+    const b=store(env),state=b?(await get(b,prefix+'reset-state')).value:null
+    const day=new Date().toISOString().slice(0,10)
+    return reply({enabled,seeded:!!state,pending:(state?.queue||[]).map(x=>x.key),
+     sentToday:state?.day===day?state.sentToday||0:0,last:state?.last||null})
+   }
    if(op==='preview'){
     const edition=latest(data),lang=url.searchParams.get('lang')==='en'?'en':'zh'
     return edition?reply({key:edition.key,lang,html:issueBody(edition,lang)}):fail('no_issue',404)
@@ -233,7 +239,155 @@ const signalistMail=(()=>{
   await put(b,cursorKey,report.more?after:null,cursor.etag)
   return report
  }
- return {route,dispatch,ready}
+ // Usage-reset alerts. The Worker cron (every 15 minutes) compares the
+ // bundled reset-news feed with D1 state, so the quota patrol only has to
+ // publish reset-news.json as usual: same event id, calendar.status moving
+ // announced -> started -> confirmed. Each event id + phase is queued once
+ // (rank guard), each subscriber row records the keys already sent, and
+ // Resend idempotency keys cover ambiguous retries. Boost/change items are
+ // not resets and never alert. Caps keep the Resend free tier (100/day for
+ // confirmations + briefings + alerts) from being exhausted by alerts.
+ const resetRanks={announced:1,banked:2,started:2,confirmed:3}
+ const resetPhase=r=>{
+  if(!r||r.archived||r.expired||typeof r.id!=='string'||!r.id)return null
+  if(Object.hasOwn(resetRanks,r.calendar?.status))return r.calendar.status
+  if(r.kind==='notice')return 'announced'
+  if(r.kind==='auto'||r.kind==='manual')return 'started'
+  return null
+ }
+ const bi=(v,lang)=>Array.isArray(v)?String(v[lang==='en'?1:0]||v[0]||''):String(v||'')
+ const clip=(v,n=4000)=>typeof v==='string'?v.slice(0,n):v
+ function resetSnapshot(r,phase){
+  const pair=v=>Array.isArray(v)?v.slice(0,2).map(x=>clip(String(x||''),1000)):undefined
+  return {id:r.id,phase,brand:clip(String(r.brand||''),80),url:clip(String(r.url||''),500),
+   date:clip(String(r.date||''),40),title:pair(r.title),body:pair(r.body),tip:pair(r.tip),
+   calendar:r.calendar?{status:r.calendar.status,when:clip(String(r.calendar.when||''),40),
+    product:pair(r.calendar.product),scope:pair(r.calendar.scope)}:undefined}
+ }
+ function resetBody(env,event,lang,manage){
+  const en=lang==='en'
+  const label={announced:en?'Reset preview':'重置预告',started:en?'Reset started':'重置已启动',
+   confirmed:en?'Reset confirmed':'重置已确认',banked:en?'Reset grant available':'重置资格已到账'}[event.phase]
+  const title=bi(event.title,lang)||label
+  const product=bi(event.calendar?.product,lang),scope=bi(event.calendar?.scope,lang)
+  const when=event.calendar?.when||''
+  const meta=[event.brand,product,when&&(en?'When: ':'时间：')+when,scope].filter(Boolean)
+  const page=env.MAIL_ORIGIN+'/'+(en?'en':'zh')+'/usage-resets/'
+  const link=source(event.url)
+  const html=frame(lang,label+' · '+title,
+   '<small>'+esc(meta.join(' · '))+'</small><p>'+esc(bi(event.body,lang))+'</p>'+
+   (bi(event.tip,lang)?'<p style="background:#173239;padding:16px;border-radius:10px">'+esc(bi(event.tip,lang))+'</p>':'')+
+   '<p>'+anchor(esc(page),en?'All usage resets on Aitown':'Aitown 额度重置总览')+
+   (link?' · '+anchor(link,en?'Original source':'查看原文'):'')+'</p>'+
+   '<p style="font-size:14px;color:#b4c2d0">'+anchor(esc(manage),en?'Unsubscribe and delete my data':'退订并删除我的订阅资料')+'</p>')
+  const text=[label+' · '+title,meta.join(' · '),bi(event.body,lang),bi(event.tip,lang),
+   (en?'All usage resets: ':'额度重置总览：')+page,
+   ...(link?[(en?'Original source: ':'原文：')+event.url]:[]),
+   (en?'Unsubscribe and delete my data: ':'退订并删除我的订阅资料：')+manage].filter(Boolean).join('\n\n')
+  return {subject:'Aitown · '+label+' · '+(event.brand?event.brand+' · ':'')+title,html,text}
+ }
+ async function dispatchReset(env,events,opts={}){
+  if(!ready(env))return {enabled:false}
+  const now=opts.now||Date.now(),perRun=opts.perRun??10,dailyCap=opts.dailyCap??60,dry=!!opts.dryRun
+  const day=new Date(now).toISOString().slice(0,10),b=store(env),stateKey=prefix+'reset-state'
+  const saved=await get(b,stateKey)
+  let state=saved.value,etag=saved.etag
+  const report={enabled:true,seeded:!!state,seededNow:false,queued:[],accepted:0,failed:0,pending:0,wouldSend:0}
+  const feed=[...new Map((Array.isArray(events)?events:[]).map(r=>[r?.id,r])).values()]
+   .map(r=>({r,phase:resetPhase(r)})).filter(x=>x.phase)
+  if(!state){
+   // First run: baseline everything already published so old rounds never
+   // blast, but still queue fresh (<=24h) events subscribers opted in for.
+   state={seededAt:now,ranks:{},queue:[],done:{},day,sentToday:0,last:null}
+   report.seededNow=true
+  }
+  if(state.day!==day){state.day=day;state.sentToday=0}
+  for(const {r,phase} of feed){
+   const rank=resetRanks[phase]
+   if(rank<=(state.ranks[r.id]||0))continue
+   state.ranks[r.id]=rank
+   const key=r.id+'|'+phase,age=now-Date.parse(r.date)
+   const fresh=report.seededNow?age>=0&&age<=24*hour:!(age>7*24*hour)
+   if(!fresh||state.done[key]||state.queue.some(x=>x.key===key))continue
+   state.queue.push({key,event:resetSnapshot(r,phase),queuedAt:now,cursor:null,accepted:0,failures:{}})
+   report.queued.push(key)
+  }
+  const eligible=row=>!!row?.active&&Array.isArray(row.active.topics)&&row.active.topics.includes('resets')
+  if(dry){
+   const item=state.queue[0]
+   if(item){
+    let after=null
+    for(let page=0;page<20;page++){
+     const list=await b.list({prefix:people,limit:100,...(after?{startAfter:after}:{})})
+     for(const obj of list.objects){
+      after=obj.key
+      const {value:row}=await get(b,obj.key)
+      if(eligible(row)&&!(row.resetSent||[]).includes(item.key))report.wouldSend++
+     }
+     if(!list.truncated)break
+    }
+   }
+   report.pending=state.queue.length
+   return report
+  }
+  const persist=async()=>{
+   const next=await put(b,stateKey,state,etag)
+   if(!next)return false
+   etag=next.etag
+   return true
+  }
+  if(!await persist())return {...report,busy:true,pending:state.queue.length}
+  while(state.queue.length&&report.accepted<perRun&&state.sentToday<dailyCap){
+   const item=state.queue[0]
+   const list=await b.list({prefix:people,limit:50,...(item.cursor?{startAfter:item.cursor}:{})})
+   let blocked=false,exhausted=!list.truncated
+   for(const obj of list.objects){
+    const key=obj.key
+    const {value:row,etag:rowEtag}=await get(b,key)
+    if(!eligible(row)||(row.resetSent||[]).includes(item.key)){item.cursor=key;continue}
+    if(report.accepted>=perRun||state.sentToday>=dailyCap){exhausted=false;break}
+    if(row.lease?.until>now){blocked=true;exhausted=false;break}
+    row.lease={until:now+5*60000,issue:'reset:'+item.key}
+    if(!await put(b,key,row,rowEtag)){blocked=true;exhausted=false;break}
+    const id=key.slice(people.length),lang=row.active.lang==='en'?'en':'zh'
+    const mail=resetBody(env,item.event,lang,management(env.MAIL_ORIGIN,id,row))
+    const ok=await send(env,row.email,mail.subject,mail.html,
+     'reset-'+id+'-'+await hash(item.key),mail.text)
+    for(let retry=0;retry<2;retry++){
+     const member=await get(b,key)
+     if(!member.value||member.value.lease?.issue!=='reset:'+item.key||member.value.remove!==row.remove)break
+     delete member.value.lease
+     if(ok)member.value.resetSent=[...(member.value.resetSent||[]),item.key].slice(-12)
+     if(await put(b,key,member.value,member.etag))break
+    }
+    if(ok){
+     report.accepted++;item.accepted++;state.sentToday++;item.cursor=key
+     if(report.accepted<perRun&&state.sentToday<dailyCap)
+      await new Promise(resolve=>setTimeout(resolve,550))
+    }else{
+     report.failed++
+     item.failures[id]=(item.failures[id]||0)+1
+     // A permanently rejected address must not block the queue forever.
+     if(item.failures[id]>=3)item.cursor=key
+     else{blocked=true;exhausted=false;break}
+    }
+   }
+   if(exhausted){
+    state.queue.shift()
+    state.done[item.key]={at:now,accepted:item.accepted}
+    const doneKeys=Object.keys(state.done)
+    for(const old of doneKeys.slice(0,Math.max(0,doneKeys.length-100)))delete state.done[old]
+   }
+   if(!await persist())return {...report,busy:true,pending:state.queue.length}
+   if(blocked||!exhausted)break
+  }
+  report.pending=state.queue.length
+  state.last={at:now,accepted:report.accepted,failed:report.failed,pending:report.pending,
+   queued:report.queued,sentToday:state.sentToday}
+  await persist()
+  return report
+ }
+ return {route,dispatch,dispatchReset,ready}
 })()
 export function mailingEnabled(env){return signalistMail.ready(env)}
 export async function mailingRoute(request,env,data){
@@ -242,5 +396,9 @@ export async function mailingRoute(request,env,data){
 }
 export async function dispatchMail(env,data){
  try{return await signalistMail.dispatch(env,data)}
+ catch{return {error:'unavailable'}}
+}
+export async function dispatchResetMail(env,events,opts){
+ try{return await signalistMail.dispatchReset(env,events,opts)}
  catch{return {error:'unavailable'}}
 }
