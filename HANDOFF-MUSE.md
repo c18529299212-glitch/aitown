@@ -68,6 +68,7 @@
 - **用户口径：Tibo 说的重要信息都要更新，有预告、有期待。** 重置预告、暗示（如「see you tomorrow」）、致歉/解释、额度政策变化、新模型/新功能预告，即使只是预告也要及时上站，不要等落地。额度页条目标 phase 为预告，写清原话与出处；重大预告同时进下一期日报候选。理由：读者靠预告做期待和安排，这正是关注点。
 - 数据口径：官方原帖与第三方观测严格分开；同事件保持 ID；未证实过期归档保留；套餐/地区/额度窗口未公布就写未公布；观测站时间推测不得写成官方承诺；找不到原帖标观测/未证实，禁止编造。
 - 数据文件 `source/dist/reset-news.json`；改后跑 `node reset-calendar-test.mjs`、`node reset-feed.mjs`（在 `source/`），构建 + reader-test，推送部署，验证 https://aitown.work/en/usage-resets/ 。
+- **重置提醒邮件（2026-12-31 上线）：巡检不需要调用任何接口、也不需要鉴权密钥。** 照常把新预告/落地写进 `reset-news.json` 并部署即可：同事件保持同一 `id`，`calendar.status` 按 `announced`（预告）→ `started`（已启动）→ `confirmed`（已确认）推进（`banked` 为重置资格到账）；没有 calendar 时 `kind=notice` 按预告、`auto/manual` 按已启动处理，`boost/change`（加量/规则调整）不发提醒。Worker 每 15 分钟的 cron 对比打包内的 reset-news 与 D1 状态（`mail_kv` 的 `mail/v1/reset-state`），新事件或 phase 推进时自动给 topics 含 `resets` 的已确认订阅者发双语提醒（按订阅语言，带原文链接、额度页链接、退订删除链接）。防重复：事件 `id+phase` 只入队一次（phase 只进不退），订阅者行记录已发 key，Resend 幂等键兜底；首次上线时旧事件只做基线不群发，仅 24 小时内的新鲜事件会发；之后新补录的 7 天前历史事件也不发。限额保护 Resend 免费额度（100 封/天，确认信+日报+提醒共用）：提醒每轮最多 10 封、每天（UTC）最多 60 封，超限排队到下一轮/次日；单地址连续失败 3 次跳过，不堵队列。状态检查：https://aitown.work/api/mail/reset-status 返回 seeded/pending/sentToday/last（仅聚合，不含订阅者信息）。改提醒逻辑后跑 `node reset-mail-test.mjs`（在 `source/`，含 dry-run 断言，不真发信）。
 - 背景实例：2026-12-25~29 Tibo 圣诞连重置 5 波，第 5 轮称「近期最后一轮」，12-31 中午发帖致歉并预告 1 月 1 日还有一轮——预告与反转都已上站。
 
 ## 邮件订阅
@@ -75,6 +76,7 @@
 - 服务商 Resend，域名 aitown.work 已验证（Cloudflare 一键 DNS），发件地址 `briefing@aitown.work`。
 - 复用站内原有邮件组件（double opt-in、退订删除、限流、隐私说明），接管时补齐三处：订阅者存现有 D1 新表 `mail_kv`（无 R2 时自动用 D1）；reader 入口放行 `POST /api/mail/subscribe|confirm|delete`；前端 `#subscribe` 页显示中英文订阅表单（语言/频率/同意勾选）+ RSS，导航与页脚入口为「邮件订阅 / Subscribe」。
 - 自动发刊：Worker cron trigger `30 0,12 * * *`（UTC），即北京时间 08:30 / 20:30 把早晚报发给已确认订阅者。配置在 `reader.template.jsonc` 的 triggers 与 vars（`MAIL_FROM`、`MAIL_ORIGIN`）。
+- 订阅分类 topics 含 `am`（早报）/`pm`（晚报）/`resets`（额度重置提醒），偏好存在订阅者行 `active.topics`；只选 resets 的人不收日报。重置提醒发送机制、巡检写法与限额见「额度重置巡检」节（Worker cron `*/15 * * * *` 对比 reset-news 自动发，巡检不需调用接口）。
 - 密钥：`RESEND_API_KEY` 存在 GitHub 仓库 Secrets，由 deploy workflow 在部署时注入 Worker secret（不打印到日志）。状态检查：https://aitown.work/api/mail/status 返回 `{"enabled":true}` 为启用；无 key 时表单禁用、端点返回 disabled，优雅降级。
 - 隐私：只存邮箱、语言、频率、同意/确认时间、投递状态；未确认不发信；每封带退订删除链接；未确认申请 24 小时过期；同邮箱 1 小时内不重发确认信。
 
