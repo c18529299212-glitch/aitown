@@ -49,7 +49,15 @@
 .ratings{margin-top:16px;padding:clamp(14px,2vw,26px)}
 .ratings h2{margin:0;font-size:1.2rem}
 .ratings details{border-top:1px solid #273442}
-.ratings summary{display:grid;grid-template-columns:54px minmax(0,1fr) auto 12px;overflow-wrap:anywhere;align-items:center;gap:10px;cursor:pointer;padding:15px 0;font-weight:600}
+.ratings summary{display:grid;grid-template-columns:54px minmax(0,1fr) auto 12px;overflow-wrap:anywhere;align-items:center;gap:10px;cursor:pointer;padding:11px 0;font-weight:600}
+.ratings details:nth-of-type(-n+3) summary>b{color:#f5c451}
+.ratings strong{text-align:right;white-space:nowrap}
+.board-more{justify-content:center;cursor:pointer}
+.rated-name{display:flex;align-items:center;gap:10px;min-width:0}
+.lab-badge{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;letter-spacing:.02em;color:hsl(var(--hue) 85% 78%);background:hsl(var(--hue) 45% 22%);box-shadow:inset 0 0 0 1px hsl(var(--hue) 60% 45% / .55)}
+@media(max-width:600px){.lab-badge{width:28px;height:28px;font-size:.64rem}}
+.llms .listing a{padding:14px 0}
+.board-more:hover{border-color:var(--accent);color:var(--accent)}
 .ratings summary::-webkit-details-marker{display:none}
 .ratings summary:after{content:'+'}
 .ratings details[open] summary:after{content:'−'}
