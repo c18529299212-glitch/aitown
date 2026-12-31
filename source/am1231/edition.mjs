@@ -10,9 +10,11 @@ export function addAm1231(data){
  for(const {row,translation} of articles){
   const key=sourceKey(row.url)
   if([...data.news,...data.archive].some(x=>x.id===row.id||sourceKey(x.url)===key))continue
-  additions.push(structuredClone(row))
-  data.translations[row.url]=structuredClone(translation)
+  additions.push({...structuredClone(row),standalone:true,illustration:true,kind:row.kind==='project'?'company':row.kind})
+  data.translations[row.url]={...structuredClone(translation),credit:['Aitown 采编 · 依据来源原文核对','Aitown newsroom · checked against the source']}
  }
  data.news.unshift(...additions)
+ const asof='2026-12-31T00:00:00.000Z'
+ if(!data.asof||data.asof<asof)data.asof=asof
  return data
 }
