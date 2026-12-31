@@ -27,6 +27,7 @@ if(new Set(order).size!==order.length||order.includes(undefined))throw Error('Am
 const archivedPlates=merged.archive.filter(x=>x.illustration).map(x=>x.url)
 const overlay=`
 for(const x of baseData.archive)if(x.source&&${JSON.stringify(archivedPlates)}.includes(x.url))x.illustration=true
+baseData.asof=${JSON.stringify(merged.asof)}
 baseData.selectedProjects=${JSON.stringify(merged.selectedProjects)}
 baseData.eveningGuides=${JSON.stringify(merged.eveningGuides)}
 baseData.editions=${JSON.stringify(merged.editions)}
