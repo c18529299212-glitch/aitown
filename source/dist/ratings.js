@@ -25,6 +25,28 @@ const textRatings=[
 [303,"Granite 4.1 8B","IBM","Apache 2.0","1,304± 10","282 – 317","https://arena.ai/leaderboard/chat/text/models/granite-4.1-8b-6pkw"]
 ]
 let ratingView='all',boardExpanded=false
+// API reference prices from the OpenRouter snapshot in the arena catalogue.
+// Exact normalized-name matches only: a different version must never inherit a price.
+const priceKey=name=>String(name||'').replace(/\([^)]*\)/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
+const priceCatalogue=()=>d.arena?.models?.length?d.arena:window.ARENA_SEED
+let priceIndex=null
+function priceFor(name){
+ const cat=priceCatalogue();if(!cat?.models?.length)return null
+ if(!priceIndex||priceIndex.asof!==cat.asof){
+  const map=new Map()
+  for(const m of cat.models){map.set(priceKey(m.name),m);map.set(priceKey(String(m.id||'').split('/')[1]),m)}
+  priceIndex={asof:cat.asof,map}
+ }
+ return priceIndex.map.get(priceKey(String(name||'').split('/').at(-1)))||null
+}
+const priceDate=()=>String(priceCatalogue()?.asof||'').slice(0,10)
+const pricePair=m=>costAmount(m.input)+' / '+costAmount(m.output)
+function priceCell(name){
+ const m=priceFor(name)
+ if(m)return `<span class="rated-price" title="${t('输入 / 输出 · 美元/百万 Token','Input / output · USD per 1M tokens')}">${pricePair(m)}<small>${t('输入/输出 $/1M','in/out $/1M')}</small></span>`
+ return `<span class="rated-price none"><a href="/${t('zh','en')}/api-cost/">${t('查 API 价','API prices')} →</a><small>${t('暂无参考价','No reference price')}</small></span>`
+}
+const priceNote=()=>'<p class="desk-meta price-note">'+t('API 参考价为输入/输出美元单价（$/百万 Token），来自 OpenRouter 快照（'+priceDate()+'）。未收录的模型可到 ','API reference prices are input/output USD per 1M tokens from the OpenRouter snapshot ('+priceDate()+'). For models without a price, see the ')+'<a href="/'+t('zh','en')+'/api-cost/">'+t('API 成本页','API cost page')+'</a>'+t(' 查全部单价与用量试算。',' for all rates and a cost calculator.')+'</p>'
 const boardRows=rows=>boardExpanded?rows:rows.slice(0,10)
 const labBadge=lab=>{const ini=String(lab||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase()||'?';let h=0;for(const c of String(lab))h=(h*31+c.charCodeAt(0))%360;return `<span class="lab-badge" style="--hue:${h}" aria-hidden="true">${esc(ini)}</span>`}
 const boardMore=total=>total>10?`<button class="more board-more" data-expand-board="1" aria-expanded="${boardExpanded}">${boardExpanded?t('收起，只看前 10','Show top 10 only'):t('展开全部 '+total+' 款','Show all '+total)}</button>`:''
@@ -36,9 +58,10 @@ function inRatingView(open){
 }
 function textBoard(){
  const list=textRatings.filter(r=>inRatingView(r[3]!=='Proprietary'))
- return `<section class="box ratings"><div class="desk-top"><h2>${t('大模型 · 文本对话','Language models · Chat')}</h2>${external('https://arena.ai/leaderboard/chat/text','Arena ↗')}</div>
+ return `<section class="box ratings text-ratings"><div class="desk-top"><h2>${t('大模型 · 文本对话','Language models · Chat')}</h2>${external('https://arena.ai/leaderboard/chat/text','Arena ↗')}</div>
  <p class="desk-meta">${t('2026-12-24 · 选录 23 款模型，按匿名对战偏好分排序。保留原榜名次，开源按 MIT 或 Apache 2.0 许可筛选。分差较小时可展开查看排名区间。','Dec 24, 2026 · 23 selected models by blind chat preference. Original ranks shown. Open includes MIT and Apache 2.0. Expand to compare rank ranges.')}</p>
- ${boardRows(list).map(([rank,name,lab,license,score,range,url])=>`<details><summary><b>#${rank}</b><span class="rated-name">${labBadge(lab)}<span>${esc(name)}<small>${esc(lab)} · ${license==='Proprietary'?t('闭源','Closed'):esc(license)}</small></span></span><strong>${score.replace('±',' ±')}</strong></summary><div>${t('原榜排名区间','Rank range')} ${range} · ${external(url,t('模型评分详情','Score details'))}</div></details>`).join('')}${boardMore(list.length)}</section>`
+ <div class="rated-head" aria-hidden="true"><span>${t('名次','Rank')}</span><span>${t('模型','Model')}</span><span>${t('API 参考价','API reference price')}</span><span>${t('评分','Score')}</span><span></span></div>
+ ${boardRows(list).map(([rank,name,lab,license,score,range,url])=>`<details><summary><b>#${rank}</b><span class="rated-name">${labBadge(lab)}<span>${esc(name)}<small>${esc(lab)} · ${license==='Proprietary'?t('闭源','Closed'):esc(license)}</small></span></span>${priceCell(name)}<strong>${score.replace('±',' ±')}</strong></summary><div>${t('原榜排名区间','Rank range')} ${range} · ${(()=>{const m=priceFor(name);return m?t('API 参考价 输入 ','API reference price: input ')+costAmount(m.input)+t(' / 输出 ',' / output ')+costAmount(m.output)+t('（$/百万 Token，OpenRouter 快照 ',' (USD per 1M tokens, OpenRouter snapshot ')+t('）· ',') · ')+external('https://openrouter.ai/'+m.id,'OpenRouter'):t('暂无 API 参考价，','No API reference price yet. ')+'<a href="/'+t('zh','en')+'/api-cost/">'+t('到 API 成本页查全部单价','See all rates on the API cost page')+'</a>'})()} · ${external(url,t('模型评分详情','Score details'))}</div></details>`).join('')}${boardMore(list.length)}${priceNote()}</section>`
 }
 const mediaSources={
  video:['video/leaderboard/text-to-video','video/leaderboard/image-to-video'],
