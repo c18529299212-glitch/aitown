@@ -5,7 +5,7 @@ const signalistInbox=(()=>{
     const url='/feed-'+lang+'.xml',label=lang==='en'?'English':'简体中文'
     return '<div class="feed-copy"><a href="'+url+'">'+label+' RSS ↗</a><button data-copy="'+url+'" aria-live="polite">'+t('复制地址','Copy URL')+'</button></div>'
   })
-  return '<section class="rss-options"><h1>'+t('订阅早晚报','Follow the briefings')+'</h1><p>'+t('在 RSS 阅读器中添加下方链接，可收到已发布的早晚报。邮件投递尚未开启。','Add a feed to your RSS reader for published morning and evening issues. Email delivery is off.')+'</p>'+rows.join('')+'</section>'
+  return '<section class="rss-options"><h1>'+t('订阅早晚报','Follow the briefings')+'</h1><p>'+t('在 RSS 阅读器中添加下方链接，可收到已发布的早晚报。也可以在下方订阅邮件。','Add a feed to your RSS reader, or subscribe by email below.')+'</p>'+rows.join('')+'</section>'
  }
  const choice=()=>location.hash.match(/^#subscribe\/(confirm|delete)\/([a-f0-9]{64}\.[a-f0-9]{64})$/)
  const language=()=>t('zh','en')
@@ -21,9 +21,7 @@ const signalistInbox=(()=>{
    '<label class="mail-check"><input type="checkbox" required name="consent"><span>'+t('我同意 Aitown 保存订阅资料，并通过 Resend 向我发送确认信和所选简报。','I agree to Aitown storing my subscription and sending confirmation and selected issues via Resend.')+'</span></label>'+
    '<button class="mail-primary" type="submit">'+t('发送确认信','Send confirmation')+'</button></fieldset></form>'
   const review='<p>'+ (action==='delete'?t('确认后会停止后续投递，并从本站删除邮箱和订阅偏好。已发送的邮件无法撤回。','This stops future delivery and removes your email and preferences from this site. Sent messages cannot be recalled.'):t('确认后将按申请时选择的语言和频率接收简报。非本人申请请直接关闭本页。','Confirm the language and delivery settings in your request. If you did not request this, close this page.'))+'</p><button class="mail-primary" id="mail-review" disabled>'+caption+'</button>'
-  if(typeof siteOptions!=='undefined'&&siteOptions.reader&&!action)return '<div id="mail-page"><section class="mail-settings box">'+feeds()+
-   '<a class="mail-back" href="#editions">'+t('阅读最新一期及往期','Latest issue and archive')+' →</a><div id="mail-status" hidden></div></section>'+
-   '<section class="mail-preview box"><div class="head"><h2>'+t('最新一期','Latest issue')+'</h2><button id="mail-save" disabled>'+t('导出 HTML','Download HTML')+'</button></div><p id="mail-hint"></p><div id="mail-frame" class="rss-issue"></div></section></div>'
+
   return '<div id="mail-page"><section class="mail-settings box"><div class="mail-logo" aria-hidden="true"><svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="2" width="32"><rect x="2" y="3" rx="4" width="34" height="24"/><path d="M3 6l16 12L35 6"/></svg></div><h1>'+caption+'</h1>'+
    '<div id="mail-status" role="status">'+t('正在检查投递服务…','Checking mail service…')+'</div>'+(action?review:form)+
    '<p id="mail-result" role="status"></p><details><summary>'+t('确认、变更与隐私','Confirmation, changes and privacy')+'</summary>'+
@@ -109,7 +107,6 @@ const signalistInbox=(()=>{
    }
   }
   preview()
-  if(typeof siteOptions!=='undefined'&&siteOptions.reader&&!auth)return
   let service
   try{service=await api('status')}catch{}
   if(!root.isConnected)return
