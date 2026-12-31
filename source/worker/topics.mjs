@@ -69,11 +69,23 @@ function githubGuide({lang:t,d,prefix}){
 }
 function modelsGuide({lang:t,d,prefix}){
  const arena=(d.arena?.models||[]).slice(0,31)
+ const priceDate=String(d.arena?.asof||'').slice(0,10)
  const priceRows=arena.map((m,j)=>`<tr><td>${j+1}</td><th scope="row">${markup(m.name)}</th><td>${markup(costAmount(m.input))}</td><td>${markup(costAmount(m.output))}</td><td>${Number(m.context||0).toLocaleString('en-US')}</td></tr>`).join('')
  const num=v=>Number(v||0).toLocaleString('en-US')
  const hf=(d.models||[]).slice(0,30)
- return `<section><h2>${t('大模型 API 价格榜','LLM API price ranking')}</h2><p>${t('每百万 Token 美元单价，来自 OpenRouter 快照。','USD per million tokens, OpenRouter snapshot.')}</p><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('模型','Model')}</th><th scope="col">${t('输入','Input')}</th><th scope="col">${t('输出','Output')}</th><th scope="col">${t('上下文','Context')}</th></tr></thead><tbody>${priceRows}</tbody></table></section>`
-  +(hf.length?`<section><h2>${t('开源模型下载榜（Hugging Face）','Open models by downloads (Hugging Face)')}</h2><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('模型','Model')}</th><th scope="col">${t('下载量','Downloads')}</th><th scope="col">${t('许可证','License')}</th></tr></thead><tbody>${rankRows(hf,'downloads',num)}</tbody></table></section>`:'')
+ // Exact normalized-name matches only, same rule as the SPA board: never
+ // attach another version's price to a Hugging Face listing.
+ const priceKey=name=>String(name||'').replace(/\([^)]*\)/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
+ const prices=new Map()
+ for(const m of d.arena?.models||[]){prices.set(priceKey(m.name),m);prices.set(priceKey(String(m.id||'').split('/')[1]),m)}
+ const hfRows=hf.map((x,j)=>{
+  const m=prices.get(priceKey(String(x.title||'').split('/').at(-1)))
+  const price=m?markup(costAmount(m.input))+' / '+markup(costAmount(m.output))
+   :`<a href="${prefix}api-cost/">${t('查 API 价','API prices')} →</a>`
+  return `<tr><td>${j+1}</td><th scope="row"><a href="${markup(x.url)}" rel="noopener noreferrer" target="_blank">${markup(x.title)}</a>${x.desc?'<small>'+markup(x.desc)+'</small>':''}</th><td>${num(x.downloads)}</td><td class="tg-price">${price}</td><td>${markup(x.license||'')}</td></tr>`
+ }).join('')
+ return `<section><h2>${t('大模型 API 价格榜','LLM API price ranking')}</h2><p>${t('每百万 Token 美元单价，来自 OpenRouter 快照（','USD per million tokens, OpenRouter snapshot (')}${markup(priceDate)}${t('）。',' ).').replace(' ).',').')}</p><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('模型','Model')}</th><th scope="col">${t('输入','Input')}</th><th scope="col">${t('输出','Output')}</th><th scope="col">${t('上下文','Context')}</th></tr></thead><tbody>${priceRows}</tbody></table></section>`
+  +(hf.length?`<section><h2>${t('开源模型下载榜（Hugging Face）','Open models by downloads (Hugging Face)')}</h2><p>${t('API 参考价为输入/输出美元单价（$/百万 Token），来自 OpenRouter 快照（','API reference prices are input/output USD per 1M tokens from the OpenRouter snapshot (')}${markup(priceDate)}${t('）；未收录的模型请到 API 成本页查全部单价。',' ); models without a price link to the full API cost page.').replace(' );',');')}</p><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('模型','Model')}</th><th scope="col">${t('下载量','Downloads')}</th><th scope="col">${t('API 参考价 输入/输出 $/1M','API reference price in/out $/1M')}</th><th scope="col">${t('许可证','License')}</th></tr></thead><tbody>${hfRows}</tbody></table></section>`:'')
   +`<p class="tg-note"><a href="${prefix}api-cost/">${t('API 成本计算器','API cost calculator')}</a> · <a href="${prefix}token-counter/">${t('Token 计数器','Token counter')}</a> · <a href="${prefix}subscriptions/">${t('订阅价格对比','Subscription prices')}</a></p>`
 }
 function communityGuide({lang:t,en,d,prefix}){
