@@ -217,3 +217,17 @@
 - 配图科技高清写实、深色台面静物、无文字水印；订阅入口按钮式不挡阅读；榜单 Top 10。
 - 花钱、付费注册、对外发邮件/消息需用户确认；不向用户索要密码/验证码/卡号/密钥明文，走安全入口与 Secrets。
 - 目标约 $100/周，不做自媒体；流量靠搜索、目录、邮件名单；变现顺序赞助/返佣先行，付费层待名单验证。
+
+## 状态更新（2027-01-01 凌晨，技能优化批次）
+
+用新装技能（seo-audit / ai-seo / schema / cro / copywriting / frontend-design / site-architecture）做了一轮全站优化并部署：
+
+- **llms.txt 上线**：`/llms.txt` 双语站点说明 + 全部专题页链接 + 引用口径（`discover.mjs` 的 `llmsText`，随专题页自动更新）；robots.txt 加 `Allow: /llms.txt`。
+- **AI 搜索爬虫放行**：OAI-SearchBot / Claude-SearchBot / PerplexityBot 可抓公开发现页（`security.mjs` + robots 专属组）；GPTBot / ClaudeBot 等训练爬虫仍 403。改爬虫策略前先想清搜索曝光与抓取成本。
+- **首页**：补 hreflang（en=/、zh=/?lang=zh、x-default=/，sitemap 根条目同步）、og:site_name/locale、Organization+WebSite @graph 结构化数据、爬虫可见内链补齐工具/Token/指南/About/Advertise。
+- **结构化数据**：专题页 FAQ 自动输出 FAQPage（`topics.mjs` guideQuestions 捕获 + `discover.mjs` 输出，Advertise 新增 3 条 FAQ）；工具目录 ItemList（32 个）；Token 计数器补 WebApplication；指南页 Article、About 页 AboutPage；publisher/author 带 @id 与邮箱。
+- **重复 title 清零**：项目/模型页搜索标题加语言后缀（GitHub 项目选读 / GitHub project guide 等），1267 个 sitemap URL 审计：无缺 description、重复 title 116 组→0。title>70 字符约 360 条多为新闻原题，未截断。
+- **订阅转化**：订阅模块文案改为价值主张（「5 分钟看完今天的 AI 大事」「不用刷 X 等消息」+ 免费/只发所选/随时退订），CTA「免费订阅」；文章页与专题页（除 Advertise/About/额度页）文末新增订阅按钮模块，不挡阅读；订阅页标题/价值说明/按钮/微文案优化；页眉按钮「免费订阅」。
+- **Advertise 文案重写**：如实写早期规模、不卖曝光卖意图、适合/不适合、合作三步（邮件→PayPal 发票→标注上线）、FAQ、预填主题的邮件 CTA。不夸大流量口径保持。
+- **视觉克制 polish**：订阅模块/CTA、工具卡 hover、分类 chip、FAQ 分隔、订阅页按钮，含 prefers-reduced-motion。
+- 构建与 reader-test 全过（1267 URL）；推送方式：多文件前几笔带 `[skip ci]` 攒批，最后一笔触发一次部署。
