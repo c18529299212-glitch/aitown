@@ -12,7 +12,7 @@ const perMinute = {read:240, heavy:72, write:10, visit:60}
 const heavyPath = /^(?:\/(?:api\/)?(?:export|download|snapshot)s?(?:\/|$)|\/(?:data|projects|voices|models|trending)\.js$)|\.(?:webp|avif|png|zip|gz|csv|json|pdf)$/i
 // Match explicit crawler product names only. curl, urllib and hosted agents
 // may legitimately use service endpoints. User-Agent is not an identity.
-const crawler = /\b(?:googlebot|bingbot|baiduspider|yandexbot|petalbot|bytespider|ccbot|ahrefsbot|semrushbot|dotbot|mj12bot|gptbot|claudebot|oai-searchbot|scrapy|amazonbot|applebot|meta-externalagent)\b/i
+const crawler = /\b(?:googlebot|bingbot|baiduspider|yandexbot|petalbot|bytespider|ccbot|ahrefsbot|semrushbot|dotbot|mj12bot|gptbot|claudebot|oai-searchbot|claude-searchbot|perplexitybot|scrapy|amazonbot|applebot|meta-externalagent)\b/i
 const maxJson = 64 * 1024
 const appPolicy = [
  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'",
@@ -109,14 +109,14 @@ export async function secure(request, handler,allowIndex=false){
  }
  const readable=allowIndex&&['GET','HEAD'].includes(request.method)
  const searchAsset=readable&&/^\/[a-z0-9.-]+\.(?:js|css)$/.test(path)&&Object.hasOwn(files,path)
- const discoverable=readable && (path==='/' || /^\/(?:(?:zh|en)(?:$|\/)|sitemap\.xml$|robots\.txt$|feed-(?:zh|en)\.xml$|art\/|style\.css$|growth\.css$)/.test(path))
+ const discoverable=readable && (path==='/' || /^\/(?:(?:zh|en)(?:$|\/)|sitemap\.xml$|robots\.txt$|llms\.txt$|feed-(?:zh|en)\.xml$|art\/|style\.css$|growth\.css$)/.test(path))
  const agent=request.headers.get('user-agent')||''
  // The only additional crawler route proves site ownership. Keep the key out of the source.
  const key=readable && origin==='https://aitown.work' && request.url===origin+path &&
   /^\/(indexnow-[a-f0-9]{64})\.txt$/.exec(path)?.[1]
  const proof=key && Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key))),
   x=>x.toString(16).padStart(2,'0')).join('')==='632da167de97a46c679e43ce9c06827854374fe2ea78943607bc946cb7c4dd60'
- if(!proof&&crawler.test(agent)&&!((discoverable||searchAsset)&&/\b(?:googlebot|bingbot|baiduspider|applebot)\b/i.test(agent)))return reject(403,'Automated crawling is disabled')
+ if(!proof&&crawler.test(agent)&&!((discoverable||searchAsset)&&/\b(?:googlebot|bingbot|baiduspider|applebot|oai-searchbot|claude-searchbot|perplexitybot)\b/i.test(agent)))return reject(403,'Automated crawling is disabled')
  const write=!['GET','HEAD','OPTIONS'].includes(request.method)
  const wait=await edgeDelay(request,write?(path==='/api/visit'?'visit':'write'):heavyPath.test(path)?'heavy':'read')
  if(wait)return reject(429,'Too many requests',wait)
