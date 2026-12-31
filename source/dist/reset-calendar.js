@@ -12,7 +12,7 @@
  const dateFormatter = (language, options) => new Intl.DateTimeFormat(language, options)
  const states = {
   announced: ['○','预告','Announced'],
-  started: ['◐','已启动 · 待确认','Started · confirmation pending'],
+  started: ['✓','已启动 · 已落地','Started · landed'],
   confirmed: ['✓','已确认重置','Reset confirmed'],
   observed: ['◉','已观测执行','Execution observed'],
   banked: ['◇','重置资格发放','Reset grant issued'],
@@ -165,7 +165,7 @@
   label(zh,en){return this.english ? en : zh}
   status(status){
    const amended={
-    closed:['○','预告已过 · 未确认','Past target · unconfirmed'],
+    closed:['○','预告已结束','Preview ended'],
     inferred:['○','推算预告','Inferred date'],
     plus:['✓','仅 Plus 已确认','Plus confirmed'],
     partial:['◐','大部分生效','Mostly applied'],
