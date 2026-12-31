@@ -1,28 +1,28 @@
-// Arena Text, 2026-12-24. Global rank, model, lab, license, score, rank spread, source.
+// Arena Text, 2026-12-28. Global rank, model, lab, license, score, rank spread, source.
 const textRatings=[
-[1,"GPT-6.3 Astra (Max)","OpenAI","Proprietary","1,552± 10","1 – 1","https://arena.ai/leaderboard/chat/text/models/gpt-6.3-astra-max-uaqj"],
-[2,"Gemini 4 Carbon (High)","Google","Proprietary","1,529± 6","2 – 4","https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi"],
-[3,"Gemini 4 Argon (High)","Google","Proprietary","1,523± 5","2 – 5","https://arena.ai/leaderboard/chat/text/models/gemini-4-argon-high-0p8w"],
-[4,"Gemini 4 Neon (xHigh)","Google","Proprietary","1,518± 6","2 – 6","https://arena.ai/leaderboard/chat/text/models/gemini-4-neon-xhigh-m0ck"],
-[5,"Muse Wonder (Max)","Meta","Proprietary","1,515± 5","3 – 6","https://arena.ai/leaderboard/chat/text/models/muse-wonder-max-j0hb"],
-[6,"Claude Fable 5.2 (Max)","Anthropic","Proprietary","1,505± 7","4 – 19","https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7"],
-[7,"Claude Fable 5 (High)","Anthropic","Proprietary","1,504± 4","6 – 17","https://arena.ai/leaderboard/chat/text/models/claude-fable-5-high-vm2k"],
-[8,"Claude Opus 4.6 (High)","Anthropic","Proprietary","1,503± 3","6 – 17","https://arena.ai/leaderboard/chat/text/models/claude-opus-4.6-high-3xmo"],
-[9,"Claude Opus 5.5 (High)","Anthropic","Proprietary","1,503± 5","6 – 20","https://arena.ai/leaderboard/chat/text/models/claude-opus-5.5-high-kmtk"],
-[10,"Claude Fable 5.1 (Max)","Anthropic","Proprietary","1,501± 5","6 – 20","https://arena.ai/leaderboard/chat/text/models/claude-fable-5.1-max-nmbu"],
-[11,"Claude Opus 4.7 (High)","Anthropic","Proprietary","1,501± 4","6 – 20","https://arena.ai/leaderboard/chat/text/models/claude-opus-4.7-high-7fkd"],
-[12,"Gemini 3.8 Flash (High)","Google","Proprietary","1,498± 4","6 – 23","https://arena.ai/leaderboard/chat/text/models/gemini-3.8-flash-high-7fs6"],
-[13,"Muse Spark 1.3 (Max)","Meta","Proprietary","1,497± 4","6 – 25","https://arena.ai/leaderboard/chat/text/models/muse-spark-1.3-max-nudd"],
-[14,"Gemini Helium (xHigh)","Google","Proprietary","1,497± 10","6 – 32","https://arena.ai/leaderboard/chat/text/models/gemini-helium-xhigh-u26j"],
-[15,"Claude Opus 4.6","Anthropic","Proprietary","1,496± 3","8 – 25","https://arena.ai/leaderboard/chat/text/models/claude-opus-4.6-eqod"],
-[36,"MiMo-V2.6-Pro","Xiaomi","MIT","1,481± 10","15 – 61","https://arena.ai/leaderboard/chat/text/models/mimo-v2.6-pro-5kse"],
-[40,"Muse Ember 1.0 (Max)","Meta","Proprietary","1,477± 6","26 – 61","https://arena.ai/leaderboard/chat/text/models/muse-ember-1.0-max-uv1c"],
-[76,"DeepSeek-V4-Pro","DeepSeek","MIT","1,458± 4","62 – 93","https://arena.ai/leaderboard/chat/text/models/deepseek-v4-pro-37lx"],
-[90,"Gemma 4 31B","Google","Apache 2.0","1,452± 7","67 – 111","https://arena.ai/leaderboard/chat/text/models/gemma-4-31b-we23"],
-[92,"MiMo-V2.6-Flash","Xiaomi","MIT","1,450± 4","75 – 108","https://arena.ai/leaderboard/chat/text/models/mimo-v2.6-flash-u5nc"],
-[118,"DeepSeek-V4-Flash","DeepSeek","MIT","1,436± 4","102 – 136","https://arena.ai/leaderboard/chat/text/models/deepseek-v4-flash-utv1"],
-[121,"Qwen3.8-27B","Alibaba","Apache 2.0","1,435± 4","103 – 137","https://arena.ai/leaderboard/chat/text/models/qwen3.8-27b-at81"],
-[303,"Granite 4.1 8B","IBM","Apache 2.0","1,304± 10","282 – 317","https://arena.ai/leaderboard/chat/text/models/granite-4.1-8b-6pkw"]
+[1,"GPT-6.3 Astra (Max)","OpenAI","Proprietary","1,551± 10","1 – 1","https://arena.ai/leaderboard/chat/text/models/gpt-6.3-astra-max-uaqj"],
+[2,"Gemini 4 Carbon (High)","Google","Proprietary","1,531± 6","2 – 3","https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi"],
+[3,"Gemini 4 Argon (High)","Google","Proprietary","1,523± 5","2 – 4","https://arena.ai/leaderboard/chat/text/models/gemini-4-argon-high-0p8w"],
+[4,"Gemini 4 Neon (xHigh)","Google","Proprietary","1,519± 6","3 – 5","https://arena.ai/leaderboard/chat/text/models/gemini-4-neon-xhigh-m0ck"],
+[5,"Muse Wonder (Max)","Meta","Proprietary","1,514± 5","4 – 6","https://arena.ai/leaderboard/chat/text/models/muse-wonder-max-j0hb"],
+[6,"Claude Fable 5 (High)","Anthropic","Proprietary","1,504± 4","6 – 17","https://arena.ai/leaderboard/chat/text/models/claude-fable-5-high-vm2k"],
+[7,"Claude Fable 5.2 (Max)","Anthropic","Proprietary","1,504± 7","5 – 20","https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7"],
+[8,"Claude Opus 5.5 (High)","Anthropic","Proprietary","1,503± 5","6 – 19","https://arena.ai/leaderboard/chat/text/models/claude-opus-5.5-high-kmtk"],
+[9,"Claude Opus 4.6 (High)","Anthropic","Proprietary","1,503± 3","6 – 17","https://arena.ai/leaderboard/chat/text/models/claude-opus-4.6-high-3xmo"],
+[10,"Claude Opus 4.7 (High)","Anthropic","Proprietary","1,501± 4","6 – 20","https://arena.ai/leaderboard/chat/text/models/claude-opus-4.7-high-7fkd"],
+[11,"Claude Fable 5.1 (Max)","Anthropic","Proprietary","1,500± 5","6 – 22","https://arena.ai/leaderboard/chat/text/models/claude-fable-5.1-max-nmbu"],
+[12,"Gemini 4 Hydrogen (xHigh)","Google","Proprietary","1,498± 6","6 – 25","https://arena.ai/leaderboard/chat/text"],
+[13,"Gemini 3.8 Flash (High)","Google","Proprietary","1,498± 3","6 – 23","https://arena.ai/leaderboard/chat/text/models/gemini-3.8-flash-high-7fs6"],
+[14,"Muse Spark 1.3 (Max)","Meta","Proprietary","1,498± 4","6 – 23","https://arena.ai/leaderboard/chat/text/models/muse-spark-1.3-max-nudd"],
+[15,"Gemini Helium (xHigh)","Google","Proprietary","1,496± 10","6 – 34","https://arena.ai/leaderboard/chat/text/models/gemini-helium-xhigh-u26j"],
+[37,"MiMo-V2.6-Pro","Xiaomi","MIT","1,481± 10","17 – 61","https://arena.ai/leaderboard/chat/text/models/mimo-v2.6-pro-5kse"],
+[43,"Muse Ember 1.0 (Max)","Meta","Proprietary","1,475± 6","29 – 66","https://arena.ai/leaderboard/chat/text/models/muse-ember-1.0-max-uv1c"],
+[75,"DeepSeek-V4-Pro","DeepSeek","MIT","1,458± 4","62 – 95","https://arena.ai/leaderboard/chat/text/models/deepseek-v4-pro-37lx"],
+[90,"Gemma 4 31B","Google","Apache 2.0","1,452± 7","67 – 112","https://arena.ai/leaderboard/chat/text/models/gemma-4-31b-we23"],
+[92,"MiMo-V2.6-Flash","Xiaomi","MIT","1,450± 4","75 – 109","https://arena.ai/leaderboard/chat/text/models/mimo-v2.6-flash-u5nc"],
+[119,"DeepSeek-V4-Flash","DeepSeek","MIT","1,436± 4","103 – 137","https://arena.ai/leaderboard/chat/text/models/deepseek-v4-flash-utv1"],
+[122,"Qwen3.8-27B","Alibaba","Apache 2.0","1,435± 4","104 – 138","https://arena.ai/leaderboard/chat/text/models/qwen3.8-27b-at81"],
+[304,"Granite 4.1 8B","IBM","Apache 2.0","1,304± 10","282 – 318","https://arena.ai/leaderboard/chat/text/models/granite-4.1-8b-6pkw"]
 ]
 let ratingView='all',boardExpanded=false
 // API reference prices from the OpenRouter snapshot in the arena catalogue.
@@ -59,7 +59,7 @@ function inRatingView(open){
 function textBoard(){
  const list=textRatings.filter(r=>inRatingView(r[3]!=='Proprietary'))
  return `<section class="box ratings text-ratings"><div class="desk-top"><h2>${t('大模型 · 文本对话','Language models · Chat')}</h2>${external('https://arena.ai/leaderboard/chat/text','Arena ↗')}</div>
- <p class="desk-meta">${t('2026-12-24 · 选录 23 款模型，按匿名对战偏好分排序。保留原榜名次，开源按 MIT 或 Apache 2.0 许可筛选。分差较小时可展开查看排名区间。','Dec 24, 2026 · 23 selected models by blind chat preference. Original ranks shown. Open includes MIT and Apache 2.0. Expand to compare rank ranges.')}</p>
+ <p class="desk-meta">${t('2026-12-28 · 选录 23 款模型，按匿名对战偏好分排序。保留原榜名次，开源按 MIT 或 Apache 2.0 许可筛选。分差较小时可展开查看排名区间。','Dec 28, 2026 · 23 selected models by blind chat preference. Original ranks shown. Open includes MIT and Apache 2.0. Expand to compare rank ranges.')}</p>
  <div class="rated-head" aria-hidden="true"><span>${t('名次','Rank')}</span><span>${t('模型','Model')}</span><span>${t('API 参考价','API reference price')}</span><span>${t('评分','Score')}</span><span></span></div>
  ${boardRows(list).map(([rank,name,lab,license,score,range,url])=>`<details><summary><b>#${rank}</b><span class="rated-name">${labBadge(lab)}<span>${esc(name)}<small>${esc(lab)} · ${license==='Proprietary'?t('闭源','Closed'):esc(license)}</small></span></span>${priceCell(name)}<strong>${score.replace('±',' ±')}</strong></summary><div>${t('原榜排名区间','Rank range')} ${range} · ${(()=>{const m=priceFor(name);return m?t('API 参考价 输入 ','API reference price: input ')+costAmount(m.input)+t(' / 输出 ',' / output ')+costAmount(m.output)+t('（$/百万 Token，OpenRouter 快照 ',' (USD per 1M tokens, OpenRouter snapshot ')+t('）· ',') · ')+external('https://openrouter.ai/'+m.id,'OpenRouter'):t('暂无 API 参考价，','No API reference price yet. ')+'<a href="/'+t('zh','en')+'/api-cost/">'+t('到 API 成本页查全部单价','See all rates on the API cost page')+'</a>'})()} · ${external(url,t('模型评分详情','Score details'))}</div></details>`).join('')}${boardMore(list.length)}${priceNote()}</section>`
 }
@@ -126,6 +126,6 @@ function ratingBoard(task){
   asr?t('按非流式转写的词错率排序，越低越好。名次仅限所选样本，同一模型的不同服务商可能表现不同。','Lower non-streaming word error rates rank higher in this sample. Results can vary by provider.'):
   t('按盲测偏好分 Elo 排序，保留原榜名次。展开查看排名区间和样本数。','Ranked by blind preference Elo with original ranks. Expand for rank ranges and sample sizes.')
  return `<section class="box ratings"><div class="desk-top"><h2>${labels[task]}</h2><div class="rating-sources">${source}</div></div>
- <p class="desk-meta">2026-12-27 · ${t('选录 ','Sample of ')}${mediaRatings[task].length}${t(' 款。',' models. ')}${method} ${t('开源榜按开放权重收录，商用须核对许可。','Open means weights are available. Check commercial terms.')}</p>
+ <p class="desk-meta">${asr?'2026-12-27':'2026-12-31'} · ${t('选录 ','Sample of ')}${mediaRatings[task].length}${t(' 款。',' models. ')}${method} ${t('开源榜按开放权重收录，商用须核对许可。','Open means weights are available. Check commercial terms.')}</p>
  ${(()=>{const rows=video?videoRows():asr?speechRecognitionRows():preferenceRows(task);return boardRows(rows).join('')+boardMore(rows.length)})()}</section>`
 }
