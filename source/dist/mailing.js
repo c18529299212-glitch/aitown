@@ -8,25 +8,32 @@ const signalistInbox=(()=>{
   return '<section class="rss-options"><h1>'+t('订阅早晚报','Follow the briefings')+'</h1><p>'+t('在 RSS 阅读器中添加下方链接，可收到已发布的早晚报。也可以在下方订阅邮件。','Add a feed to your RSS reader, or subscribe by email below.')+'</p>'+rows.join('')+'</section>'
  }
  const choice=()=>location.hash.match(/^#subscribe\/(confirm|delete)\/([a-f0-9]{64}\.[a-f0-9]{64})$/)
+ const preset=()=>location.hash==='#subscribe/resets'?['resets']:['am','pm']
  const language=()=>t('zh','en')
  const dropdown=(name,entries)=>'<select name="'+name+'">'+entries.map(([value,label])=>'<option value="'+value+'"'+(value===language()?' selected':'')+'>'+label+'</option>').join('')+'</select>'
  function pageView(){
   const action=choice()?.[1]
-  const caption=action==='delete'?t('退订并删除资料','Unsubscribe and erase data'):action?t('确认邮件订阅','Confirm subscription'):t('订阅 AI 早晚报','Subscribe to the AI briefing')
+  const caption=action==='delete'?t('退订并删除资料','Unsubscribe and erase data'):action?t('确认邮件订阅','Confirm subscription'):t('订阅邮件提醒','Subscribe by email')
   document.title=caption+' · Aitown'
+  const picked=preset()
+  const cat=(value,cn,eng,noteCn,noteEng)=>'<label class="mail-cat"><input type="checkbox" name="topic" value="'+value+'"'+(picked.includes(value)?' checked':'')+'><span><b>'+t(cn,eng)+'</b><small>'+t(noteCn,noteEng)+'</small></span></label>'
   const form='<form id="mail-form" method="post" action="#subscribe" autocomplete="off">'+
    '<label>'+t('邮件语言','Email language')+dropdown('lang',[['zh','简体中文'],['en','English']])+'</label>'+
-   '<label>'+t('接收频率','Delivery')+dropdown('frequency',[['both',t('每日早晚各一期','Morning and evening')],['am',t('仅早报','Mornings only')],['pm',t('仅晚报','Evenings only')]])+'</label>'+
+   '<fieldset class="mail-cats"><legend>'+t('订阅分类（可多选）','What to receive (pick any)')+'</legend>'+
+   cat('am','早报','Morning briefing','每天早上汇总隔夜 AI 大事','Overnight AI news, every morning')+
+   cat('pm','晚报','Evening briefing','每天晚上汇总当天进展','The day in AI, every evening')+
+   cat('resets','额度重置提醒','Usage reset alerts','Tibo 等厂商重置预告和到账时通知','When Tibo and other providers preview or grant resets')+
+   '</fieldset>'+
    '<fieldset disabled><label>'+t('邮箱地址','Email address')+'<input type="email" autocomplete="email" name="email" maxlength="254" required></label>'+
    '<label class="mail-check"><input type="checkbox" required name="consent"><span>'+t('我同意 Aitown 保存订阅资料，并通过 Resend 向我发送确认信和所选简报。','I agree to Aitown storing my subscription and sending confirmation and selected issues via Resend.')+'</span></label>'+
    '<button class="mail-primary" type="submit">'+t('发送确认信','Send confirmation')+'</button></fieldset></form>'
-  const review='<p>'+ (action==='delete'?t('确认后会停止后续投递，并从本站删除邮箱和订阅偏好。已发送的邮件无法撤回。','This stops future delivery and removes your email and preferences from this site. Sent messages cannot be recalled.'):t('确认后将按申请时选择的语言和频率接收简报。非本人申请请直接关闭本页。','Confirm the language and delivery settings in your request. If you did not request this, close this page.'))+'</p><button class="mail-primary" id="mail-review" disabled>'+caption+'</button>'
+  const review='<p>'+ (action==='delete'?t('确认后会停止后续投递，并从本站删除邮箱和订阅偏好。已发送的邮件无法撤回。','This stops future delivery and removes your email and preferences from this site. Sent messages cannot be recalled.'):t('确认后将按申请时选择的语言和分类接收邮件。非本人申请请直接关闭本页。','Confirm the language and categories in your request. If you did not request this, close this page.'))+'</p><button class="mail-primary" id="mail-review" disabled>'+caption+'</button>'
 
   return '<div id="mail-page"><section class="mail-settings box"><div class="mail-logo" aria-hidden="true"><svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="2" width="32"><rect x="2" y="3" rx="4" width="34" height="24"/><path d="M3 6l16 12L35 6"/></svg></div><h1>'+caption+'</h1>'+
    '<div id="mail-status" role="status">'+t('正在检查投递服务…','Checking mail service…')+'</div>'+(action?review:form)+
    '<p id="mail-result" role="status"></p><details><summary>'+t('确认、变更与隐私','Confirmation, changes and privacy')+'</summary>'+
    '<p>'+t('只有点击确认信并在本站确认才会订阅。确认链接 24 小时有效。更改偏好时重新提交同一邮箱，确认后生效。每小时最多申请一次。','Open the emailed link and confirm on this site within 24 hours. To change preferences, resubmit the same address and confirm again. One request per hour.')+'</p>'+
-   '<p>'+t('本站在私有存储中保存邮箱、语言、频率、同意时间和投递状态，仅用于发信与防滥用。过期申请会在后续清理时移除。每封邮件底部都有退订删除入口，退订不影响邮件服务商依法保留的记录。','Private storage holds your address, language, frequency, consent times and delivery state for mailing and abuse prevention. Expired requests are cleared on subsequent cleanup. Every email includes a deletion link. Provider retention requirements still apply.')+'</p></details>'+
+   '<p>'+t('本站在私有存储中保存邮箱、语言、订阅分类、同意时间和投递状态，仅用于发信与防滥用。过期申请会在后续清理时移除。每封邮件底部都有退订删除入口，退订不影响邮件服务商依法保留的记录。','Private storage holds your address, language, categories, consent times and delivery state for mailing and abuse prevention. Expired requests are cleared on subsequent cleanup. Every email includes a deletion link. Provider retention requirements still apply.')+'</p></details>'+
    '<a class="mail-back" href="#editions">'+t('浏览全部早晚报','Browse all briefings')+'</a></section>'+
    '<section class="mail-preview box"><div class="head"><h2>'+t('最新一期预览','Latest issue preview')+'</h2><button id="mail-save" disabled>'+t('导出 HTML','Download HTML')+'</button></div><p id="mail-hint"></p><iframe id="mail-frame" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="'+t('邮件预览','Email preview')+'"></iframe></section></div>'
  }
@@ -102,8 +109,11 @@ const signalistInbox=(()=>{
    form.onsubmit=e=>{
     e.preventDefault()
     const fields=form.elements
-    if(!fields.consent.checked||el('form').querySelector('fieldset').disabled)return
-    submit(form.querySelector('button'),'subscribe',{email:fields.email.value,frequency:fields.frequency.value,lang:fields.lang.value,consent:true})
+    const topics=[...form.querySelectorAll('input[name=topic]:checked')].map(x=>x.value)
+    if(!topics.length){result.textContent=t('请至少选择一个订阅分类。','Pick at least one category.');return}
+    if(!fields.consent.checked||el('form').querySelector('fieldset[disabled]'))return
+    const frequency=topics.includes('am')&&topics.includes('pm')?'both':topics.includes('am')?'am':topics.includes('pm')?'pm':'none'
+    submit(form.querySelector('button'),'subscribe',{email:fields.email.value,frequency,topics,lang:fields.lang.value,consent:true})
    }
   }
   preview()
@@ -113,7 +123,7 @@ const signalistInbox=(()=>{
   const ok=service?.enabled===true
   status.classList.toggle('mail-ready',ok)
   status.textContent=ok?t('投递服务已启用。订阅需验证邮箱。','Mail enabled. Email confirmation required.'):service?t('邮件投递尚未开启，可预览并导出简报。','Delivery is off. You can preview and export briefings.'):t('暂时无法连接邮件服务，仅可查看本地快照。','Mail service unavailable. Local preview only.')
-  if(form)form.querySelector('fieldset').disabled=!ok
+  if(form)form.querySelectorAll('fieldset')[1].disabled=!ok
   if(review){
    review.disabled=!(ok||auth[1]==='delete'&&service)
    review.onclick=()=>submit(review,auth[1],{token:auth[2]})
@@ -126,28 +136,7 @@ function initMailing(){return signalistInbox.init()}
 
 function subscribeModule(context){
  const reset=context==='resets'
- return '<section class="sub-module box" data-sub-module><h2>'+(reset?t('额度重置了，邮件通知你','Get reset alerts by email'):t('订阅 AI 早晚报','Get the AI briefing by email'))+'</h2><p>'+(reset?t('Tibo 等厂商的重置预告和到账，汇总进早晚报发到你邮箱。免费，随时退订。','Reset previews and grants from Tibo and other providers, summarized in the morning and evening briefings. Free, unsubscribe anytime.'):t('每天早晚两期，双语，免费。确认后才开始投递，随时退订。','Morning and evening issues, bilingual and free. Delivery starts after you confirm. Unsubscribe anytime.'))+'</p>'+
- '<form class="sub-form"><label class="sub-email">'+t('邮箱地址','Email address')+'<input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>'+
- '<label class="sub-check"><input type="checkbox" name="consent" required><span>'+t('我同意 Aitown 保存订阅资料并发送确认信和简报。','I agree to Aitown storing my subscription and sending confirmation and briefings.')+'</span></label>'+
- '<button class="mail-primary" type="submit">'+t('发送确认信','Send confirmation')+'</button><p class="sub-result" role="status"></p></form></section>'
+ return '<section class="sub-module box"><div class="sub-copy"><h2>'+(reset?t('额度重置，第一时间知道','Know the moment quotas reset'):t('订阅 AI 早晚报','Get the AI briefing by email'))+'</h2><p>'+(reset?t('Tibo 等厂商的重置预告和到账，邮件通知你。免费，随时退订。','Reset previews and grants from Tibo and other providers, by email. Free, unsubscribe anytime.'):t('每天早晚两期，双语，免费。确认后才开始投递，随时退订。','Morning and evening issues, bilingual and free. Delivery starts after you confirm.'))+'</p></div>'+
+ '<a class="sub-cta" href="#subscribe/'+(reset?'resets':'briefing')+'">'+(reset?t('订阅重置提醒','Subscribe to reset alerts'):t('订阅早晚报','Subscribe to the briefing'))+' →</a></section>'
 }
-function initSubscribeModules(){
- document.querySelectorAll('[data-sub-module]').forEach(root=>{
-  if(root.dataset.ready)return;root.dataset.ready='1'
-  const form=root.querySelector('form'),result=root.querySelector('.sub-result'),button=form.querySelector('button')
-  form.onsubmit=async e=>{
-   e.preventDefault()
-   if(!form.elements.consent.checked)return
-   button.disabled=true;result.textContent=t('正在处理…','Working…')
-   try{
-    const res=await fetch('/api/mail/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:form.elements.email.value,frequency:'both',lang:t('zh','en'),consent:true})})
-    const value=await res.json().catch(()=>({}))
-    if(!res.ok)throw Error(res.status===429?'limited':value.error)
-    result.textContent=t('已受理，请查收确认信，确认后开始投递。','Request received. Check your inbox and confirm to start delivery.')
-    form.elements.email.value='';form.elements.consent.checked=false
-   }catch(err){
-    result.textContent=err.message==='limited'?t('申请过于频繁，请稍后重试。','Too many requests. Try again later.'):err.message==='invalid'?t('请检查邮箱格式。','Check your email address.'):t('未能确认请求成功，请稍后再试。','Unable to confirm success. Please try again later.')
-   }finally{button.disabled=false}
-  }
- })
-}
+function initSubscribeModules(){}
