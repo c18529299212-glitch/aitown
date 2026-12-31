@@ -86,15 +86,23 @@ const signalistMail=(()=>{
  }
  async function send(env,email,subject,html,key){
   if(!ready(env))return false
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),9000)
   try{
    const response=await fetch('https://api.resend.com/emails',{
-    method:'POST',redirect:'error',signal:AbortSignal.timeout(9000),
-    headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':key},
+    method:'POST',redirect:'error',signal:controller.signal,
+    headers:{'User-Agent':'Aitown/1.0 (+https://aitown.work)',Authorization:'Bearer '+env.RESEND_API_KEY.trim(),'Content-Type':'application/json','Idempotency-Key':key},
     body:JSON.stringify({from:'Aitown <'+env.MAIL_FROM+'>',to:[email],subject:subject.replace(/[\r\n]/g,' '),html})
    })
-   if(!response.ok)return false
+   if(!response.ok){
+    console.warn('Resend request failed',response.status)
+    return false
+   }
    return !!(await response.json()).id
-  }catch{return false}
+  }catch{
+   console.warn('Resend request failed',controller.signal.aborted?'timeout':'transport or response')
+   return false
+  }finally{clearTimeout(timer)}
  }
  const management=(origin,id,row)=>origin+'/#subscribe/delete/'+id+'.'+row.remove
  async function subscribe(env,request,form){
@@ -108,11 +116,16 @@ const signalistMail=(()=>{
   const response=()=>reply({state:'requested'},202)
   // Existing users keep their current preferences until they approve the new request.
   if(value?.erased)return fail('retry',409)
-  if(value&&now-value.requested<hour)return response()
+  // Legacy pending rows have no delivery marker. Allow recovery after a short cooldown.
+  if(value&&now-value.requested<hour){
+   if(!value.pending||value.pending.accepted)return response()
+   if(now-value.requested<60000)return fail('retry',409)
+  }
   const row=value||{email,remove:nonce()},token=nonce()
   row.requested=now
   row.pending={digest:await hash(token),lang:form.lang,frequency:form.frequency,expires:now+24*hour}
-  if(!await put(b,key,row,etag))return response()
+  const reservation=await put(b,key,row,etag)
+  if(!reservation)return fail('retry',409)
   const en=form.lang==='en'
   const title=en?'Confirm your Aitown subscription':'确认 Aitown 邮件订阅'
   const choice=({am:['仅早报','Morning only'],pm:['仅晚报','Evening only'],both:['早报和晚报','Morning and evening']})[form.frequency][+en]
@@ -121,6 +134,9 @@ const signalistMail=(()=>{
    anchor(env.MAIL_ORIGIN+'/#subscribe/confirm/'+id+'.'+token,en?'Review and confirm':'查看并确认')+'</p><p>'+
    anchor(management(env.MAIL_ORIGIN,id,row),en?'Unsubscribe and delete my data':'退订并删除我的订阅资料')+'</p>')
   if(!await send(env,email,title,body,'confirm-'+row.pending.digest))return fail('unavailable',503)
+  // Never overwrite concurrent confirmation, deletion or a newer request.
+  row.pending.accepted=true
+  await put(b,key,row,reservation.etag)
   return response()
  }
  async function change(env,action,token){
