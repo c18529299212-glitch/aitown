@@ -51,7 +51,7 @@ const newsAnalysis = {
 
 function analysisSections(snapshot,item,english){
  const row=snapshot.translations?.[item.url]
- const sections=row?.original===item.title&&row.sections?.length?row.sections:null
+ const sections=editedTranslation(row,item)&&row.sections?.length?row.sections:null
  if(sections)return sections.map(s=>english?[s.headingEn,s.bodyEn]:[s.heading,s.body])
  if(item.kind==='community')return []
  if(Object.hasOwn(newsAnalysis,item.url))return newsAnalysis[item.url].map(s=>english?s.slice(2):s.slice(0,2))
@@ -62,7 +62,7 @@ function analysisSections(snapshot,item,english){
 
 function sourceInfo(snapshot,item){
  const row=snapshot.translations?.[item?.url]
- return row?.original===item?.title?row?.sourceInfo:null
+ return editedTranslation(row,item)?row?.sourceInfo:null
 }
 function articleDay(snapshot,item){
  const info=sourceInfo(snapshot,item)
@@ -76,7 +76,7 @@ function sourceDateline(snapshot,item,en){
 }
 function creditText(snapshot,item,en){
  const row=snapshot.translations?.[item.url]
- if(item.standalone&&row?.original===item.title)return row.credit[+en]
+ if(item.standalone&&editedTranslation(row,item))return row.credit[+en]
  const info=sourceInfo(snapshot,item)
  if(!info)return ''
  const parts=[]
@@ -94,7 +94,7 @@ function creditText(snapshot,item,en){
 function submittedSource(snapshot,item,en,link,label){
  if(!item.original)return ''
  const row=snapshot.translations?.[item.url]
- if(row?.original===item.title){
+ if(editedTranslation(row,item)){
   if(row.post?.[0]===item.original)return link(row.post[1],row.post[en?3:2])
   if(row.reference?.[0]===item.original)return link(item.original,row.reference[en?2:1])
  }
@@ -109,7 +109,7 @@ function discussionNote(en,edited){
 }
 function editorialSources(snapshot,item,en,link){
  const row=snapshot.translations?.[item.url]
- if(row?.original!==item.title||!Array.isArray(row?.links))return ''
+ if(!editedTranslation(row,item)||!Array.isArray(row?.links))return ''
  return row.links.filter(x=>Array.isArray(x)&&/^https:\/\//.test(x[0])).map(([href,zh,eng])=>link(href,en?eng:zh)).join('')
 }
 function releaseLinks(item,en,link){
