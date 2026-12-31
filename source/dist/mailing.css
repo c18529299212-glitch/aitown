@@ -25,3 +25,10 @@
 #mail-hint{color:var(--note);margin:10px 0 16px;font-size:.875rem}
 #mail-frame{width:100%;height:min(76vh,900px);min-height:415px;border:1px solid var(--line);border-radius:12px;vertical-align:top;background:#091016}
 @media(max-width:800px){#mail-page{grid-template-columns:minmax(0,1fr);gap:18px}#mail-frame{height:70vh}}
+#mail-form .mail-cats{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;margin:0;min-width:0}
+#mail-form .mail-cats legend{font-size:.94rem;padding:0 6px}
+#mail-form .mail-cat{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border:1px solid transparent;border-radius:10px}
+#mail-form .mail-cat:has(input:checked){border-color:#236c69;background:#0d2b2e}
+#mail-form .mail-cat input{width:17px;height:17px;flex:none;margin:3px 0;accent-color:var(--accent)}
+#mail-form .mail-cat span{display:grid;gap:2px}
+#mail-form .mail-cat small{color:var(--note);font-size:.82rem;line-height:1.45}
