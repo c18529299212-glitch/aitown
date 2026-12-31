@@ -32,3 +32,9 @@
 #mail-form .mail-cat input{width:17px;height:17px;flex:none;margin:3px 0;accent-color:var(--accent)}
 #mail-form .mail-cat span{display:grid;gap:2px}
 #mail-form .mail-cat small{color:var(--note);font-size:.82rem;line-height:1.45}
+
+.mail-value{color:var(--note);line-height:1.6;margin:0 0 4px}
+.mail-micro{display:block;text-align:center;color:var(--note);font-size:.82rem;line-height:1.5}
+#mail-page .mail-primary{transition:background .2s,transform .2s}
+#mail-page .mail-primary:hover:not(:disabled){transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){#mail-page .mail-primary{transition:none}#mail-page .mail-primary:hover:not(:disabled){transform:none}}
