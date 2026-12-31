@@ -1315,11 +1315,27 @@ const histimgPlates=new Map([
  ["https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",["/art/news/histimg-1231-05.jpg",["暗色桌面上，玻璃罩内的芯片旁有小型机械臂，上方是检查镜头与琥珀警示灯","A robotic arm beside a chip under a glass dome, beneath an inspection lens and amber warning light"]]],
  ["https://openai.com/index/openai-safety-cases-update",["/art/news/histimg-1231-06.jpg",["暗色石板桌上，绳索捆扎的空白卷宗被黄铜挂锁锁住，台灯照亮一侧","Cord-tied blank dossiers secured by a brass padlock under a desk lamp on dark slate"]]],
  ["https://openai.com/index/chatgpt-financial-services-updates",["/art/news/histimg-1231-07.jpg",["暗色木桌上，金币堆、空白支付卡与芯片旁放着黄铜放大镜","Stacks of gold coins, blank payment cards and a chip beside a brass magnifier on a dark desk"]]],
- ["project:https://github.com/Thysrael/Horizon",["/art/news/histimg-1231-08.jpg",["暗色桌面上，黄铜纸卡分拣机将空白卡片送入两只金属托盘","A brass card sorter feeds blank cards into two metal trays on a dark desk"]]]
+ ["project:https://github.com/Thysrael/Horizon",["/art/news/histimg-1231-08.jpg",["暗色桌面上，黄铜纸卡分拣机将空白卡片送入两只金属托盘","A brass card sorter feeds blank cards into two metal trays on a dark desk"]]],
+ // Second batch (2026-12-31): the 2026-12-26-pm / 2026-12-27-am banners and the
+ // most diagram-like entries of the oldest four editions.
+ ["2026-12-26-pm",["/art/news/histimg-1231-09.jpg",["暗色桌面上，两只金属托盘间转移空白卡片，一张卡片留在原托盘中，旁有黄铜台灯与扣放的手机","Blank cards move between two metal trays on a dark desk, one card left behind beside a brass lamp and a face-down phone"]]],
+ ["2026-12-27-am",["/art/news/histimg-1231-10.jpg",["暗色木桌上，听诊器旁放着两张空白卡片与一枚琥珀色玻璃珠，后方是黑屏平板","A stethoscope beside two blank cards and an amber glass bead on a dark desk, a dark-screen tablet behind"]]],
+ ["project:https://github.com/google/GNM",["/art/news/histimg-1231-11.jpg",["白色人头模型置于支架上被黄铜量具环绕，暗色桌面上放着镜头与空白测量卡","A white mannequin head on a stand framed by a brass gauge, with a camera lens and blank measurement cards on a dark desk"]]],
+ ["https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",["/art/news/histimg-1231-12.jpg",["黄铜夹夹着一排空白卡片，一张卡片在放大镜下，玻璃棱镜折出紫色光线","Blank cards held by brass clips, one under a magnifier, a glass prism casting a violet streak on a dark desk"]]],
+ ["https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",["/art/news/histimg-1231-13.jpg",["夜色暗桌上，小型电脑旁是木质抽屉柜、空白笔记本与沙漏","A mini computer beside wooden drawers, blank notebooks and an hourglass on a dark desk at night"]]],
+ ["https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",["/art/news/histimg-1231-14.jpg",["三枚芯片置于阶梯石台上，绿色光纤沿台阶垂落，旁有黄铜镊子","Three chips on stepped stone plinths with green fiber cables cascading down, brass tweezers beside"]]],
+ ["https://huggingface.co/zai-org/GLM-5.4",["/art/news/histimg-1231-15.jpg",["打开的金属盒中露出层叠电路板与发光绿色芯片，旁有卡尺与空白卡片","Layered circuit boards with a glowing green chip inside an open metal case, calipers and blank cards beside"]]],
+ ["https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",["/art/news/histimg-1231-16.jpg",["暗色桌面上，紫色手机黑屏平放，旁有发光玻璃小方块与编织充电线","A violet phone with a blank dark screen on a dark desk beside glowing glass tiles and a braided cable"]]],
+ ["https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator",["/art/news/histimg-1231-17.jpg",["玻璃罩内的幼苗旁放着合上的笔记本电脑、黄铜罗盘与空白卡片","A seedling under a glass dome beside a closed laptop, brass compass and blank cards on a dark desk"]]],
+ ["https://news.ycombinator.com/item?id=51004292",["/art/news/histimg-1231-18.jpg",["建筑框架模型的一面墙是电路板，吊钩悬着空白金属板，下方是图纸","A building frame model with a circuit-board wall, a blank metal panel hanging from a crane hook above drawings"]]]
 ])
 for(const [key,[path,alt]] of histimgPlates){eveningCovers.set(key,[path,alt]);compactCovers.set(path,alt)}
 const histimgIssuePlates=new Map([
- ['2026-12-26-am|https://github.com/Thysrael/Horizon',histimgPlates.get('project:https://github.com/Thysrael/Horizon')]
+ ['2026-12-26-am|https://github.com/Thysrael/Horizon',histimgPlates.get('project:https://github.com/Thysrael/Horizon')],
+ ['2026-12-23-am|https://github.com/google/GNM',histimgPlates.get('project:https://github.com/google/GNM')],
+ ['2026-12-22-pm|https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B',histimgPlates.get('https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B')],
+ ['2026-12-23-pm|https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B',histimgPlates.get('https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B')],
+ ['2026-12-26-am|https://huggingface.co/zai-org/GLM-5.4',histimgPlates.get('https://huggingface.co/zai-org/GLM-5.4')]
 ])
 function issuePlate(issue,entry){
  const histimg=histimgIssuePlates.get(issue.key+'|'+entry.url)
