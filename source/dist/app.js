@@ -231,8 +231,8 @@ function info(x){
  const caution=base?t(base.caution,base.cautionEn):t('分类由公开元数据推断。核实许可证、资源要求和权限后再试用。','Category inferred from metadata. Check licensing, permissions and resource needs.')
  return {category:cat,label,intro,body,example,caution}
 }
-const primarySections=['home','editions','github','models','arena','resets','topics']
-const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),subscribe:t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
+const primarySections=['home','editions','github','models','arena','resets','token','tools']
+const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),tools:t('工具目录','Tools'),token:t('Token 计数','Token counter'),subscribe:t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
 const families={arena:'arena',latest:'home',discover:'home',subscribe:'subscribe',pulse:'home',editions:'editions',project:'github',models:'models',model:'models',voice:'home',topic:'topics',story:'home',voices:'home',companies:'home',api:'arena'}
 const active=()=>families[page().split('/')[0]]||page()
 const empty=()=>'<div class="empty">'+t('这里暂时没有内容','No matching entries')+'</div>'
@@ -716,7 +716,8 @@ function render(){
  const stale=d.reports.filter(r=>!r.ok).length
  $('method').innerHTML=icon('info',16)+t('数据来源','Sources')+(stale?' · '+stale+t(' 项未更新',' stale'):'')
  const labels=navLabels()
- document.querySelector('nav').innerHTML=primarySections.map(id=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="#'+id+'">'+labels[id]+'</a>').join('')
+ const realPaths={github:'github/',models:'models/',tools:'tools/',token:'token-counter/'}
+ document.querySelector('nav').innerHTML=primarySections.map(id=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="'+(realPaths[id]?'/'+(en?'en':'zh')+'/'+realPaths[id]:'#'+id)+'">'+labels[id]+'</a>').join('')
  renderExtras(p,q)
  if(removedPin)pinNotice()
  document.title=active()==='home'&&en?'Aitown | AI news, model rankings and GitHub projects':(navLabels()[active()]||t('AI 热点与开源榜','AI news & open source'))+' · Aitown'
