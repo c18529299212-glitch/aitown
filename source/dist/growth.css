@@ -206,3 +206,12 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 .sub-module p{margin:0;color:var(--note);font-size:.88rem;line-height:1.5}
 .sub-cta{flex:none;display:inline-block;padding:11px 20px;border-radius:10px;background:var(--accent,#5cf3db);color:#06241f;font-weight:650;text-decoration:none;white-space:nowrap}
 .sub-cta:hover{background:#9bfde9}
+
+/* Subscribe module: clearer hierarchy, tactile CTA (restrained polish) */
+.sub-module{box-shadow:inset 0 1px 0 #5cf3db14,0 10px 28px #00000038}
+.sub-module h2{font-size:1.06rem;letter-spacing:-.01em}
+.sub-cta{transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 6px 18px #3ff4de26}
+.sub-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px #3ff4de33}
+.sub-cta:focus-visible{outline:2px solid var(--accent,#5cf3db);outline-offset:3px}
+.partner-open a{transition:color .2s}
+@media(prefers-reduced-motion:reduce){.sub-cta{transition:none}.sub-cta:hover{transform:none}}
