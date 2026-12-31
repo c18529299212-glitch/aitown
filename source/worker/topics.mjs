@@ -18,12 +18,16 @@ const topicPages=[
   summary:['ChatGPT Plus 20 美元、Claude Pro 20 美元、Google AI Pro 19.99 美元、Grok Premium 30 美元——价格接近，额度与功能差别很大。本指南用本站核查的价格与额度规则，帮你按用量选套餐。','ChatGPT Plus is $20, Claude Pro is $20, Google AI Pro is $19.99 and Grok Premium is $30 — similar prices, very different limits. This guide uses Aitown-verified prices and limit rules to help you pick by usage.']},
  {key:'guides/codex-usage-resets/',short:['Codex 重置指南','Codex reset guide'],title:['Codex 额度重置说明：5 小时与每周上限、临时重置怎么查','Codex usage limits explained: 5-hour and weekly caps, and how temporary resets work'],
   summary:['Codex 用量和 ChatGPT 共用额度：Plus 有 5 小时与每周上限，Pro 以周额度为主；节日临时重置由 OpenAI 员工预告、启动、落地分阶段公布。本指南讲清规则与查法。','Codex usage shares your ChatGPT allowance: Plus has 5-hour and weekly caps, Pro is mainly weekly. Holiday bonus resets are announced, started and confirmed in stages. This guide explains the rules and how to check.']},
+ {key:'guides/chatgpt-plus-vs-claude-pro/',short:['Plus vs Pro','Plus vs Pro'],title:['ChatGPT Plus vs Claude Pro 2027：同为 20 美元，额度、编程与功能怎么选','ChatGPT Plus vs Claude Pro 2027: same $20, compared on limits, coding and features'],
+  summary:['ChatGPT Plus 与 Claude Pro 都是 20 美元/月，Claude Pro 年付 200 美元、Plus 无年付。两者都是 5 小时加每周双上限，差别在编程智能体、图片生成、上下文与生态。','ChatGPT Plus and Claude Pro are both $20/mo; Claude Pro is $200/yr annual, Plus has no annual plan. Both cap usage per 5 hours and per week — the difference is coding agents, image generation, context and ecosystem.']},
+ {key:'guides/gemini-vs-chatgpt/',short:['Gemini vs ChatGPT','Gemini vs ChatGPT'],title:['Gemini vs ChatGPT 2027：价格、额度、视频与存储全面对比','Gemini vs ChatGPT 2027: prices, limits, video and storage compared'],
+  summary:['Google AI Pro 19.99 美元含 5 TB 存储与视频生成，ChatGPT Plus 20 美元强在生态与 Codex。低价档 4.99 美元对 8 美元，高端档 99.99 美元对 100 美元起。','Google AI Pro is $19.99 with 5 TB storage and video generation; ChatGPT Plus is $20 with a broader ecosystem and Codex. Entry tiers are $4.99 vs $8, top tiers start at $99.99 vs $100.']},
  {key:'advertise/',short:['广告合作','Advertise'],title:['在 Aitown 投放广告与赞助','Advertise and sponsor on Aitown'],
   summary:['Aitown 的读者是正在比较模型、订阅价格和 API 成本的开发者与 AI 重度用户。赞助位包括日报冠名、榜单固定位和订阅对比页推荐位，全部明确标注。','Aitown readers are developers and AI power users comparing models, subscription prices and API costs. Sponsorships include the daily briefing, rankings placement and the subscription comparison page, always clearly labeled.']},
  {key:'about/',short:['关于','About'],title:['关于 Aitown','About Aitown'],
   summary:['Aitown 是双语 AI 情报站：早晚报、GitHub 与模型榜单、订阅价格对比、额度重置日历和 API 成本计算器，价格与重置时间均链接官方来源并标注核查日期。','Aitown is a bilingual AI intelligence site: daily briefings, GitHub and model rankings, subscription price comparison, usage-reset calendar and an API cost calculator. Prices and reset times link to official sources with verification dates.']},
  {key:'tools/',short:['工具目录','Tools'],title:['AI 工具目录：价格、用途与适合人群','AI tools directory: prices, uses and who each tool fits'],
-  summary:['精选 16 个与开发者和 AI 重度用户相关的工具：语音、视频、自动化、编程、研究与创作。价格核查于 2026-12-31，均为美元月付价（年付更低），下单前以官网为准。','Sixteen tools for developers and AI power users: voice, video, automation, coding, research and creation. Prices checked 2026-12-31, USD monthly billing (annual is lower); confirm on the official site before paying.']}
+  summary:['精选 32 个与开发者和 AI 重度用户相关的工具：语音、视频、自动化、编程、研究与创作。价格核查于 2027-01-01，均为美元月付价（年付更低），下单前以官网为准。','Thirty-two tools for developers and AI power users: voice, video, automation, coding, research and creation. Prices checked 2027-01-01, USD monthly billing (annual is lower); confirm on the official site before paying.']}
 ]
 function caseGuides(id){
  if(id==='deepseek-image-search'||id==='model-studio-december-cutoff')return ['api-cost/']
@@ -45,7 +49,7 @@ function topicPage(item,d,en){
  const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
- const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):subscriptionGuide(ctx)
+ const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):item.key==='guides/chatgpt-plus-vs-claude-pro/'?plusVsGuide(ctx):item.key==='guides/gemini-vs-chatgpt/'?geminiGuide(ctx):subscriptionGuide(ctx)
  const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
   resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
  const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
@@ -132,7 +136,7 @@ function aboutGuide({lang:t,prefix}){
  <section class="tg-faq"><h2>${t('联系','Contact')}</h2><p>${mail}</p><p><a href="${prefix}advertise/">${t('广告与赞助合作','Advertising and sponsorship')}</a></p></section>`
 }
 
-// AI tools directory. Prices checked 2026-12-31 against official pricing pages (USD, monthly billing unless noted).
+// AI tools directory (32 tools). Prices checked 2027-01-01 against official pricing pages (USD, monthly billing unless noted).
 // AFFILIATE TODO: links below are plain official URLs. When affiliate accounts are approved,
 // replace each href with the affiliate link and add rel="sponsored nofollow noopener noreferrer".
 // Disclosure copy on the page already states some links may become affiliate links.
@@ -140,31 +144,68 @@ const toolDirectory=[
  ['语音与音频','Voice & audio',[
   ['ElevenLabs','https://try.elevenlabs.io/829eqazsby4o','Starter $6/月，Creator $22/月','Starter $6/mo, Creator $22/mo','最自然的 AI 配音与声音克隆，支持中文，API 成熟。','Most natural AI voiceover and voice cloning, Chinese supported, mature API.','做视频配音、播客、有声内容和语音应用的人。','Video creators, podcasters and voice-app builders.',1],
   ['Murf AI','https://murf.ai/pricing','Creator $29/月（年付 $19/月）','Creator $29/mo ($19/mo annual)','模板化配音工作室，音色库大，上手快。','Template-based voiceover studio with a large voice library.','要快速给演示、课程配旁白的团队。','Teams narrating demos and training courses.'],
-  ['Suno','https://suno.com/pricing','Pro $10/月（年付 $8/月）','Pro $10/mo ($8/mo annual)','一句话生成带人声的完整歌曲，付费含商用权。','Full songs with vocals from one prompt; paid plans include commercial rights.','要背景音乐、短视频配乐的创作者。','Creators needing background music and short-video tracks.']]],
+  ['Suno','https://suno.com/pricing','Pro $10/月（年付 $8/月）','Pro $10/mo ($8/mo annual)','一句话生成带人声的完整歌曲，付费含商用权。','Full songs with vocals from one prompt; paid plans include commercial rights.','要背景音乐、短视频配乐的创作者。','Creators needing background music and short-video tracks.'],
+  ['Speechify','https://speechify.com/pricing','Premium $29/月，年付 $139/年','Premium $29/mo, $139/yr annual','把文章、PDF 和书籍转成自然语音朗读。','Turns articles, PDFs and books into natural-sounding speech.','学生、研究者、通勤阅读者。','Students, researchers and commuters.']]],
  ['视频','Video',[
   ['HeyGen','https://www.heygen.com/pricing','Creator $29/月（年付 $24/月）','Creator $29/mo ($24/mo annual)','数字人出镜视频，口型与多语言配音强，适合营销。','Avatar presenter video with strong lip-sync and multilingual dubbing, built for marketing.','做产品介绍、广告、社媒视频的人。','Product demos, ads and social video makers.'],
   ['Synthesia','https://www.synthesia.io/pricing','Starter $19/月（年付 $14/月）','Starter $19/mo ($14/mo annual)','企业级数字人视频，偏培训与内部沟通。','Enterprise avatar video, focused on training and internal comms.','做培训、入职、合规视频的公司。','Companies making training and onboarding video.'],
   ['Runway','https://runwayml.com/pricing','Standard $15/月（年付 $12/月）','Standard $15/mo ($12/mo annual)','文生视频与图生视频的标杆，额度按秒消耗。','Benchmark text/image-to-video; credits burn by the second.','做广告片、MV、概念短片的创作者。','Ad, music-video and concept-film creators.'],
-  ['Descript','https://www.descript.com/pricing','Hobbyist $24/月（年付 $16/月）','Hobbyist $24/mo ($16/mo annual)','改文字稿就是剪视频，播客与访谈剪辑神器。','Edit video by editing the transcript; great for podcasts and interviews.','每周发播客、访谈、教程的人。','Weekly podcast, interview and tutorial publishers.']]],
+  ['Descript','https://www.descript.com/pricing','Hobbyist $24/月（年付 $16/月）','Hobbyist $24/mo ($16/mo annual)','改文字稿就是剪视频，播客与访谈剪辑神器。','Edit video by editing the transcript; great for podcasts and interviews.','每周发播客、访谈、教程的人。','Weekly podcast, interview and tutorial publishers.'],
+  ['Kling AI','https://kling.ai/app/membership/membership-plan','Standard $8.80/月（年付约 $6.60/月）','Standard $8.80/mo (~$6.60/mo annual)','文生视频与图生视频，性价比高，首月优惠另计。','Text-to-video and image-to-video at a low price; intro offers excluded.','短视频创作者、广告团队。','Short-video creators and ad teams.'],
+  ['Luma','https://lumalabs.ai/pricing','Plus $30/月（年付 $25/月）','Plus $30/mo ($25/mo annual)','以 Ray 模型为核心的 AI 视频、图像与音频工作区。','AI video, image and audio workspace built around Ray models.','创意专业人士、视频团队。','Creative professionals and video teams.']]],
  ['自动化与效率','Automation & productivity',[
   ['n8n','https://n8n.io/pricing','Starter $20/月（年付）','Starter $20/mo billed annually','开源工作流自动化，可自托管，AI 节点齐全。','Open-source workflow automation, self-hostable, full AI nodes.','开发者和想把 AI 接进业务流程的团队。','Developers wiring AI into business workflows.'],
   ['Make','https://www.make.com/en/pricing','Core $16/月（年付 $11/月）','Core $16/mo ($11/mo annual)','可视化自动化，连接器多，非技术用户友好。','Visual automation with many connectors, friendly to non-developers.','运营、市场和中小团队。','Ops, marketing and small teams.'],
   ['Gamma','https://gamma.app/pricing','Plus $9/月（年付）','Plus $9/mo billed annually','AI 生成演示稿与文档，排版完成度高。','AI-generated decks and docs with polished layout.','常做汇报、路演、方案的人。','People who present and pitch often.'],
-  ['Notion AI','https://www.notion.com/pricing','Business $20/席位/月（年付，含 AI）','Business $20/seat/mo annual, AI included','笔记、数据库与 AI 在同一工作区，完整 AI 需 Business。','Notes, databases and AI in one workspace; full AI needs Business.','已用 Notion 管项目和知识库的团队。','Teams already running projects in Notion.']]],
+  ['Notion AI','https://www.notion.com/pricing','Business $20/席位/月（年付，含 AI）','Business $20/seat/mo annual, AI included','笔记、数据库与 AI 在同一工作区，完整 AI 需 Business。','Notes, databases and AI in one workspace; full AI needs Business.','已用 Notion 管项目和知识库的团队。','Teams already running projects in Notion.'],
+  ['Zapier','https://zapier.com/pricing','Professional $29.99/月（年付 $19.99/月）','Professional $29.99/mo ($19.99/mo annual)','连接数千款应用的自动化与 AI Agent，老牌稳定。','Connect thousands of apps and automate workflows and AI agents.','运营、营销、SaaS 重度用户。','Operations, marketing and SaaS power users.'],
+  ['Airtable','https://airtable.com/pricing','Team $24/席位/月（年付 $20）','Team $24/seat/mo ($20 annual)','关系型数据库加低代码业务应用、自动化与 AI。','Relational database and low-code platform for business apps, automation and AI.','运营团队、产品经理、开发者。','Operations teams, PMs and developers.'],
+  ['DeepL','https://www.deepl.com/pro','Individual $10.49/月（年付 $8.74/月）','Individual $10.49/mo ($8.74/mo annual)','高质量 AI 翻译，支持文档、术语表和 API。','High-quality AI translation with documents, glossaries and API.','跨境团队、译者、开发者。','Global teams, translators and developers.'],
+  ['Fireflies.ai','https://fireflies.ai/pricing','Pro $18/席位/月（年付 $10）','Pro $18/seat/mo ($10 annual)','自动记录、转写并总结线上会议。','Automatically records, transcribes and summarizes meetings.','远程团队、销售、产品经理。','Remote teams, sales and PMs.'],
+  ['Otter.ai','https://otter.ai/pricing','Pro $16.99/用户/月（年付 $8.33）','Pro $16.99/user/mo ($8.33 annual)','实时会议转写、说话人识别与 AI 问答。','Live meeting transcription, speaker ID and AI chat.','会议密集型团队、记者、学生。','Meeting-heavy teams, journalists and students.']]],
  ['编程与研究','Coding & research',[
   ['Cursor','https://cursor.com/pricing','Plus $8/月，Premium $30/月','Plus $8/mo, Premium $30/mo','AI 原生代码编辑器，智能体改代码体验领先。','AI-native code editor with leading agentic editing.','每天写代码的开发者。','Developers who code daily.'],
   ['Muse','https://github.com/features/copilot/plans','Pro $10/月，Pro+ $39/月','Pro $10/mo, Pro+ $39/mo','编辑器内补全、聊天与代码审查，性价比高。','In-editor completion, chat and code review at a low seat price.','在 VS Code/JetBrains 里干活的开发者。','Developers living in VS Code or JetBrains.'],
   ['Perplexity','https://www.perplexity.ai/pro','Pro $20/月（年付 $17/月）','Pro $20/mo ($17/mo annual)','带引用来源的 AI 搜索，查资料快且可核源。','AI search with cited sources; fast, verifiable research.','做调研、写报告、核事实的人。','Research, reports and fact-checking.'],
-  ['Writesonic','https://writesonic.com/pricing','Essentials $99/月（年付 $79/月）','Essentials $99/mo ($79/mo annual)','已转型 AI 搜索可见度（GEO）监测，看品牌在 AI 回答里的曝光。','Now an AI search-visibility (GEO) tracker for brand presence in AI answers.','关心品牌在 ChatGPT 等回答里排名的市场团队。','Marketing teams tracking brand rank in AI answers.']]],
+  ['Writesonic','https://writesonic.com/pricing','Essentials $99/月（年付 $79/月）','Essentials $99/mo ($79/mo annual)','已转型 AI 搜索可见度（GEO）监测，看品牌在 AI 回答里的曝光。','Now an AI search-visibility (GEO) tracker for brand presence in AI answers.','关心品牌在 ChatGPT 等回答里排名的市场团队。','Marketing teams tracking brand rank in AI answers.'],
+  ['Replit','https://replit.com/pricing','Core $20/月（年付 $18/月）','Core $20/mo ($18/mo annual)','浏览器内用 AI 构建、运行并部署全栈应用。','Build, run and deploy full-stack apps with AI in the browser.','独立开发者、创业者、学生。','Indie developers, founders and students.'],
+  ['Lovable','https://lovable.dev/pricing','Pro $25/月起（年付 $21/月）','Pro from $25/mo ($21/mo annual)','用自然语言生成并发布全栈 Web 应用。','Generate and publish full-stack web apps from prompts.','创业者、产品经理、无代码开发者。','Founders, PMs and no-code builders.'],
+  ['Bolt.new','https://bolt.new/pricing','Pro $25/月（年付 $18/月）','Pro $25/mo ($18/mo annual)','在浏览器中用提示词构建网站和 Web/移动应用。','Build websites and web/mobile apps from prompts in the browser.','前端开发者、独立开发者、原型团队。','Frontend devs, indie hackers and prototyping teams.'],
+  ['v0','https://v0.app/pricing','Plus $30/用户/月','Plus $30/user/mo','Vercel 的提示词生成 React/Next.js 界面与应用工具。','Vercel prompt-to-React/Next.js UI and app builder.','前端开发者、设计师、产品团队。','Frontend devs, designers and product teams.'],
+  ['Windsurf','https://devin.ai/pricing','Pro $20/月，Max $200/月','Pro $20/mo, Max $200/mo','AI-first IDE，现更名 Devin Desktop，支持多智能体开发。','AI-first IDE, now Devin Desktop, for multi-agent development.','专业开发者、AI 编程重度用户。','Professional developers and AI-coding power users.'],
+  ['Jasper','https://www.jasper.ai/pricing','Pro $69/席位/月（年付 $59）','Pro $69/seat/mo ($59 annual)','面向营销团队的 AI 文案与品牌内容平台。','AI copywriting and brand-content platform for marketing teams.','营销团队、代理商、内容运营。','Marketing teams, agencies and content operators.']]],
  ['图像','Images',[
-  ['Midjourney','https://www.midjourney.com/plans','Basic $10/月（年付 $8/月）','Basic $10/mo ($8/mo annual)','AI 图像质感标杆，风格化与封面图强，无免费版。','Benchmark image quality for stylised art and covers; no free plan.','做封面、海报、视觉概念的创作者。','Cover, poster and visual-concept creators.']]]
+  ['Midjourney','https://www.midjourney.com/plans','Basic $10/月（年付 $8/月）','Basic $10/mo ($8/mo annual)','AI 图像质感标杆，风格化与封面图强，无免费版。','Benchmark image quality for stylised art and covers; no free plan.','做封面、海报、视觉概念的创作者。','Cover, poster and visual-concept creators.'],
+  ['Leonardo.Ai','https://leonardo.ai/pricing','Essential $12/月（年付 $10/月）','Essential $12/mo ($10/mo annual)','多模型 AI 图像与视频生成平台，控制项丰富。','Multi-model AI image and video platform with fine controls.','设计师、游戏开发者、内容创作者。','Designers, game developers and creators.'],
+  ['Ideogram','https://ideogram.ai/pricing','Plus $20/月（年付 $16/月）','Plus $20/mo ($16/mo annual)','擅长海报、Logo 等含准确文字的 AI 图像生成。','AI image generation strong at legible text for posters and logos.','设计师、营销人员、电商卖家。','Designers, marketers and e-commerce sellers.']]]
 ]
+const toolCategories={
+ ElevenLabs:'voice','Murf AI':'voice',Suno:'voice',Speechify:'voice',
+ HeyGen:'video',Synthesia:'video',Runway:'video',Descript:'video','Kling AI':'video',Luma:'video',
+ Midjourney:'image','Leonardo.Ai':'image',Ideogram:'image',
+ Writesonic:'writing',Jasper:'writing',DeepL:'writing',Gamma:'writing',
+ Cursor:'coding','Muse':'coding',Replit:'coding',Lovable:'coding','Bolt.new':'coding',v0:'coding',Windsurf:'coding',
+ n8n:'automation',Make:'automation',Zapier:'automation',Airtable:'automation',
+ Perplexity:'research','Fireflies.ai':'research','Otter.ai':'research','Notion AI':'research'}
 function toolsGuide({lang:t,prefix}){
+ const cats=[['all','全部','All'],['voice','语音','Voice'],['video','视频','Video'],['image','图像','Images'],['writing','写作','Writing'],['coding','编程','Coding'],['automation','自动化','Automation'],['research','研究与效率','Research & productivity']]
+ const chips=cats.map(([key,zh,en],j)=>`<button type="button" class="tool-chip" data-cat="${key}" aria-pressed="${j===0}">${t(zh,en)}</button>`).join('')
+ const filter=`<section class="tg-panel tool-filter" id="tool-filter">
+ <div class="tg-line"><h2>${t('找工具','Find a tool')}</h2><span id="tool-count" aria-live="polite"></span></div>
+ <label class="tool-search">${t('搜索名称或用途','Search by name or use')}<input id="tool-search" type="search" placeholder="${t('如：配音、编程、会议、video','e.g. voiceover, coding, meetings, video')}"></label>
+ <div class="tool-chips" role="group" aria-label="${t('分类筛选','Category filter')}">${chips}</div>
+ <label class="tool-price">${t('价格区间（入门付费档，美元/月）','Price range (entry paid tier, USD/mo)')}<select id="tool-price">
+  <option value="all">${t('全部价格','All prices')}</option><option value="0-10">$0–10</option><option value="10-20">$10–20</option><option value="20-50">$20–50</option><option value="50-9999">$50+</option></select></label>
+ <p id="tool-empty" hidden>${t('没有符合条件的工具，换个关键词或清除筛选。','No tools match. Try another keyword or clear the filters.')}</p>
+ </section>`
  const groups=toolDirectory.map(([gz,ge,tools])=>{
-  const cards=tools.map(([name,url,pz,pe,dz,de,fz,fe,aff])=>
-   `<p><b>${name}</b> · ${t(pz,pe)}<br>${t(dz,de)}<br>${t('适合','Best for')}: ${t(fz,fe)} <a href="${url}" rel="${aff?'sponsored nofollow ':''}noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></p>`).join('')
-  return `<section class="tg-faq"><h2>${t(gz,ge)}</h2>${cards}</section>`}).join('')
- return groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2026-12-31，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接为返佣链接，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2026-12-31, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links are affiliate links: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
+  const cards=tools.map(([name,url,pz,pe,dz,de,fz,fe,aff])=>{
+   const cat=toolCategories[name]||'research'
+   const price=parseFloat((pe.match(/\$([\d.]+)/)||[])[1]||'0')
+   const search=(name+' '+dz+' '+de+' '+fz+' '+fe+' '+gz+' '+ge).toLowerCase()
+   return `<article class="tool-card" data-cat="${cat}" data-price="${price}" data-search="${markup(search)}"><div class="tool-card-head"><b>${name}</b><span class="tool-price-badge">${t(pz,pe)}</span></div><p class="tool-desc">${t(dz,de)}</p><p class="tool-fit"><span>${t('适合','Best for')}</span>${t(fz,fe)}</p><a class="tool-link" href="${url}" rel="${aff?'sponsored nofollow ':''}noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></article>`}).join('')
+  return `<section class="tool-group"><h2>${t(gz,ge)}</h2><div class="tool-grid">${cards}</div></section>`}).join('')
+ return filter+groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2027-01-01，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接为返佣链接，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2027-01-01, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links are affiliate links: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
 }
 function priceGuide({lang:t,prefix}){
  const rows=[
@@ -208,6 +249,51 @@ function codexGuide({lang:t,prefix}){
   [t('Codex 额度多久重置一次？','How often does Codex usage reset?'),t('常规是 5 小时窗口滚动刷新加每周上限刷新（Plus）；Pro 以周刷新为主。临时重置是额外加量，时间不固定，以官方预告为准。','Regularly: a rolling 5-hour window plus a weekly cap refresh on Plus; Pro is mainly weekly. Temporary resets are bonus refills on no fixed schedule — follow official previews.')],
   [t('重置后额度立刻回满吗？','Does a reset refill instantly?'),t('不一定。启动到全量传播常需数小时，覆盖套餐与窗口以公告为准，账户页的下次刷新时间最准。','Not always. Rollout can take hours and coverage varies by plan and window; your account’s next-reset time is authoritative.')],
   [t('Plus 不够用怎么办？','What if Plus is not enough?'),t('先看重置节奏安排任务；每周多次停工再考虑 Pro 100 美元档，或用 API 按量补充。','Schedule around resets first; if limits stop you several times a week, consider the $100 Pro tier or API overflow.')]])}`
+}
+function plusVsGuide({lang:t,prefix}){
+ const rows=[
+  [t('价格','Price'),t('$20/月，无年付（12 个月 $240）','$20/mo, no annual plan ($240/yr)'),t('$20/月，年付 $200/年','$20/mo, $200/yr annual')],
+  [t('主力模型','Main models'),t('GPT-6.3 Astra（2026-12-11 起推送）','GPT-6.3 Astra (rolling out since Dec 11, 2026)'),t('Opus 5.6 / Sonnet 5.6（2026-12-21 发布）','Opus 5.6 / Sonnet 5.6 (released Dec 21, 2026)')],
+  [t('额度','Limits'),t('5 小时 + 每周双上限，与 Codex 共用；Instant 文本聊天不限量不扣额度','5-hour + weekly caps, shared with Codex; Instant text chat is unlimited and does not count'),t('5 小时滚动窗口 + 每周上限，网页/桌面/移动/Claude Code 共用同一额度池','5-hour rolling window + weekly cap, one pool across web, desktop, mobile and Claude Code')],
+  [t('编程','Coding'),t('含 Codex','Codex included'),t('含 Claude Code','Claude Code included')],
+  [t('图片/视频','Images / video'),t('图片生成（含 GIF）；无视频生成','Image generation incl. GIFs; no video generation'),t('无原生图片/视频生成','No native image or video generation')],
+  [t('上下文','Context'),t('聊天口径 Instant 约 54K、推理约 256K（媒体引定价页）','Chat surface ~54K Instant, ~256K reasoning (media citing pricing page)'),t('最高 1M，因模型而异（官方定价页）','Up to 1M depending on model (official pricing page)')],
+  [t('升级档','Step-up'),t('Pro $100 / $200 / $500，仅周额度','Pro $100 / $200 / $500, weekly allowance only'),t('Max $100（5 倍）、Ultra $200（每周 10 倍），仅月付','Max $100 (5x), Ultra $200 (10x weekly), monthly only')]]
+ const table=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')
+ return `<section class="tg-copy"><h2>${t('同价 20 美元，差别在哪','Same $20 — where they differ')}</h2>
+ <p>${t('价格本站核查于 ','Prices verified by Aitown on ')}${planChecked}${t('，美元税前价，地区价以官网为准。完整四家对比见','; USD before tax, regional pricing per official sites. Full four-provider comparison: ')}<a href="${prefix}subscriptions/">${t('订阅价格对比','subscription prices')}</a>${t('。','.')}</p>
+ <table class="tg-rates"><thead><tr><th scope="col"></th><th scope="col">ChatGPT Plus</th><th scope="col">Claude Pro</th></tr></thead><tbody>${table}</tbody></table>
+ <p>${t('两家都不公布固定消息条数：额度按模型、对话长度和功能消耗计算，百分比不对应条数。谁先撞墙取决于你的用法，不要信任何「每天 X 条」的说法。','Neither publishes fixed message counts: allowance depends on model, conversation length and features, and percentages do not map to counts. Distrust any “X messages per day” claim.')}</p></section>
+ <section class="tg-copy"><h2>${t('写代码选哪个','For coding')}</h2>
+ <p>${t('Plus 含 Codex，Claude Pro 含 Claude Code，智能体都与聊天共用同一额度——白天聊天用多了，晚上编程就少。选你已经顺手的智能体；每周多次因额度停工，再看 100 美元档（ChatGPT Pro 去掉 5 小时上限，Claude Max 用量 5 倍）。临时重置节奏见','Plus includes Codex, Claude Pro includes Claude Code, and both agents share the chat allowance — heavy daytime chat leaves less for evening coding. Pick the agent you already like; if limits stop you several times a week, look at the $100 tiers (ChatGPT Pro drops the 5-hour cap, Claude Max is 5x usage). Temporary reset timing: ')}<a href="${prefix}usage-resets/">${t('额度重置页','usage resets')}</a>${t('。','.')}</p></section>
+ <section class="tg-copy"><h2>${t('日常与创作选哪个','For everyday use and creation')}</h2>
+ <p>${t('要图片生成、语音、深度研究一站式，选 Plus，Instant 文本聊天还不限量。要长文档、长代码库一次读完，Claude 的最高 1M 上下文占优，但没有原生图片生成。预算定死一年：Claude Pro 年付 200 美元比 Plus 按月付省 40 美元，前提是你确定主力是 Claude。更多工具见','For images, voice and deep research in one place, pick Plus — Instant text chat is also unlimited. For reading long documents or codebases in one go, Claude’s up-to-1M context wins, but there is no native image generation. On a fixed yearly budget, Claude Pro annual at $200 saves $40 over Plus monthly, if Claude is truly your main tool. More tools in the ')}<a href="${prefix}tools/">${t('AI 工具目录','AI tools directory')}</a>${t('；API 按量成本另算，见','; API pay-as-you-go is separate, see the ')}<a href="${prefix}api-cost/">${t('API 成本计算器','API cost calculator')}</a>${t('。','.')}</p></section>
+ ${guideQuestions(t,[
+  [t('ChatGPT Plus 有年付吗？','Does ChatGPT Plus have annual billing?'),t('没有。Plus 按月付费，不支持年付或预付多月；Claude Pro 年付 200 美元。','No. Plus is monthly only with no annual or prepaid option; Claude Pro is $200/yr annual.')],
+  [t('哪个额度更多？','Which has higher limits?'),t('官方都不公布固定条数，无法直接比。Plus 的 Instant 文本不扣额度，轻聊天更耐用；重编程两家都会撞周上限。','Neither publishes fixed counts, so there is no direct comparison. Plus Instant text does not count, which stretches light chat; heavy coding hits the weekly cap on both.')],
+  [t('能两个都订吗？','Should I pay for both?'),t('常见做法是一家 20 美元主力，另一家用低价档（ChatGPT Go 8 美元）或 API 按量补，避免双份 20 美元。','A common setup is one $20 main plan plus the other provider’s entry tier (ChatGPT Go $8) or API overflow, instead of two $20 plans.')]])}`
+}
+function geminiGuide({lang:t,prefix}){
+ const rows=[
+  [t('低价档','Entry tier'),t('AI Plus $4.99/月，含 400 GB 存储','AI Plus $4.99/mo with 400 GB storage'),t('Go $8/月，可能显示广告','Go $8/mo, ads may appear')],
+  [t('主力档','Main tier'),t('AI Pro $19.99/月，年付 $199.99/年，含 5 TB 存储','AI Pro $19.99/mo, $199.99/yr annual, 5 TB storage'),t('Plus $20/月，无年付','Plus $20/mo, no annual plan')],
+  [t('高端档','Top tier'),t('AI Ultra $99.99 / $199.99，用量为 Pro 的 5 倍 / 20 倍','AI Ultra $99.99 / $199.99, 5x / 20x Pro usage'),t('Pro $100 / $200 / $500，周额度递增','Pro $100 / $200 / $500, rising weekly allowance')],
+  [t('额度','Limits'),t('计算量额度，每 5 小时刷新直至周上限；普通聊天也计入','Compute allowance refreshing every 5 hours up to a weekly cap; ordinary chat counts too'),t('5 小时 + 每周双上限；Instant 文本不限量不扣额度','5-hour + weekly caps; Instant text is unlimited and does not count')],
+  [t('视频','Video'),t('付费档含视频生成（Omni Flash）','Video generation on paid tiers (Omni Flash)'),t('无视频生成，图片含 GIF','No video generation; images include GIFs')],
+  [t('上下文','Context'),t('AI Pro/Ultra 1M（官方）','1M on AI Pro/Ultra (official)'),t('聊天口径 Instant 约 54K、推理约 256K（媒体引定价页）','Chat surface ~54K Instant, ~256K reasoning (media citing pricing page)')],
+  [t('生态','Ecosystem'),t('深度集成 Gmail、Docs、Drive','Deep Gmail, Docs and Drive integration'),t('独立助手广度、Codex 与深度研究','Broad standalone assistant, Codex and deep research')]]
+ const table=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')
+ return `<section class="tg-copy"><h2>${t('价格阶梯对照','Price tiers side by side')}</h2>
+ <p>${t('价格本站核查于 ','Prices verified by Aitown on ')}${planChecked}${t('，美元税前价。Google AI Plus 与 Ultra 的年付价官方未公布，不要按月价推算。完整对比见','; USD before tax. Google has not published annual prices for AI Plus or Ultra — do not extrapolate. Full comparison: ')}<a href="${prefix}subscriptions/">${t('订阅价格对比','subscription prices')}</a>${t('。','.')}</p>
+ <table class="tg-rates"><thead><tr><th scope="col"></th><th scope="col">Gemini（Google AI）</th><th scope="col">ChatGPT</th></tr></thead><tbody>${table}</tbody></table></section>
+ <section class="tg-copy"><h2>${t('Gemini 赢在哪','Where Gemini wins')}</h2>
+ <p>${t('存储和视频。AI Pro 19.99 美元把 5 TB 云存储、Gmail/Docs 集成和视频生成打包，已经在用 Google 生态的人等于存储白送；AI Plus 4.99 美元是三家最低的付费门槛。1M 上下文读长文档也占优。代价是普通聊天也计入计算额度，没有 ChatGPT 那种不限量文本。','Storage and video. AI Pro at $19.99 bundles 5 TB of cloud storage, Gmail/Docs integration and video generation — effectively free storage if you already live in Google’s ecosystem; AI Plus at $4.99 is the cheapest paid entry of the three. The 1M context also wins for long documents. The trade-off: ordinary chat counts against the compute allowance, with no unlimited text tier.')}</p></section>
+ <section class="tg-copy"><h2>${t('ChatGPT 赢在哪','Where ChatGPT wins')}</h2>
+ <p>${t('助手广度和编程。Plus 含 Codex、深度研究、图片生成，Instant 文本聊天不限量，日常问答不用算额度。重编程看额度节奏：两家都是 5 小时加每周结构，临时重置与刷新时间见','Assistant breadth and coding. Plus includes Codex, deep research and image generation, and Instant text chat is unlimited so everyday questions need no budgeting. For heavy coding both use a 5-hour plus weekly structure; temporary resets and refresh times are on the ')}<a href="${prefix}usage-resets/">${t('额度重置页','usage resets page')}</a>${t('。只想低价试一家：Gemini 4.99 美元档给的模型与存储明显多于 ChatGPT Go 8 美元档。更多工具见',' page. For the cheapest trial, Gemini’s $4.99 tier gives notably more model and storage than ChatGPT Go at $8. More tools in the ')}<a href="${prefix}tools/">${t('AI 工具目录','AI tools directory')}</a>${t('，API 成本见','; API costs in the ')}<a href="${prefix}api-cost/">${t('API 成本计算器','API cost calculator')}</a>${t('。','.')}</p></section>
+ ${guideQuestions(t,[
+  [t('Gemini 和 ChatGPT 哪个便宜？','Which is cheaper, Gemini or ChatGPT?'),t('主力档接近：AI Pro 19.99 美元对 Plus 20 美元，AI Pro 年付 199.99 美元更省且含 5 TB 存储。低价档 Gemini 4.99 美元对 Go 8 美元，Gemini 更便宜。','Main tiers are close: AI Pro $19.99 vs Plus $20, with AI Pro annual at $199.99 plus 5 TB storage. At entry level Gemini $4.99 beats Go $8.')],
+  [t('哪个能生成视频？','Which can generate video?'),t('Gemini 付费档含视频生成；ChatGPT 无视频生成，只有图片与 GIF。','Gemini paid tiers include video generation; ChatGPT has no video generation, only images and GIFs.')],
+  [t('额度哪家更宽松？','Whose limits are looser?'),t('官方都不公布固定条数。ChatGPT Instant 文本不限量，轻聊天更宽松；Gemini 一切计入计算额度，但触限后可继续用 Flash-Lite 对话。','Neither publishes fixed counts. ChatGPT Instant text is unlimited, looser for light chat; Gemini counts everything, but Flash-Lite chat continues after you hit the cap.')]])}`
 }
 function guideQuestions(t,rows){
  return `<section class="tg-faq"><h2>${t('常见问题','Common questions')}</h2>${rows.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
