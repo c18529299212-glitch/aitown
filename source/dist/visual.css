@@ -29,7 +29,7 @@ nav a.on:after{bottom:0}
 .hero .eyebrow{font-size:.925rem;line-height:1.45}
 .hero p{color:#d2dae6;line-height:1.68;text-shadow:0 1px 7px #020814}
 .hero .headline h1{text-shadow:0 2px 17px #030b1670;line-height:1.26;margin:20px 0 14px;font-size:clamp(1.72rem,2.72vw,2.6rem);letter-spacing:-.025em}
-.hero{--hero-interval:3s;--hero-transition:.25s}
+.hero{--hero-interval:5s;--hero-transition:.25s}
 .hero .scene{animation:cover-in var(--hero-transition) ease-out both}
 .hero .headline{animation-duration:var(--hero-transition)}
 .scene .toronto{background-position:73% top}
