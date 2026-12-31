@@ -162,9 +162,16 @@ function discoveryPage(request,env,path,d){
   let xml=head+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
   if(env.INCLUDE_HOME)xml+='<url><loc>'+markup(origin)+'/</loc></url>'
   const slugs=new Set(['',...topics.map(x=>x.key),...records.keys(),...(d.archive||[]).filter(x=>x.source).map(readingPath)])
+  const dayOf=v=>{const t=Date.parse(v);return Number.isFinite(t)?new Date(t).toISOString().slice(0,10):''}
+  const lastmod=slug=>{
+   const rec=records.get(slug)
+   return dayOf(rec?.asof||rec?.date||rec?.checked)||dayOf(d.asof)
+  }
+  if(env.INCLUDE_HOME)xml=xml.replace('<loc>'+markup(origin)+'/</loc>','<loc>'+markup(origin)+'/</loc><lastmod>'+dayOf(d.asof)+'</lastmod>')
   for(const slug of slugs)for(const locale of ['zh','en']){
    const href=code=>markup(origin+'/'+code+'/'+slug)
-   xml+='<url><loc>'+href(locale)+'</loc>'+[['en','en'],['zh','zh'],['x-default','en']].map(([code,target])=>
+   const lm=lastmod(slug)
+   xml+='<url><loc>'+href(locale)+'</loc>'+(lm?'<lastmod>'+lm+'</lastmod>':'')+[['en','en'],['zh','zh'],['x-default','en']].map(([code,target])=>
     '<xhtml:link rel="alternate" hreflang="'+code+'" href="'+href(target)+'"/>').join('')+'</url>'
   }
   return send(xml+'</urlset>','application/xml')
@@ -252,9 +259,9 @@ function discoveryPage(request,env,path,d){
  }
  const projectMeta=record&&!record.source&&record.stars!=null?projectSearchMeta[record.url]?.[locale]:null
  const repeated=record?.source&&d.news.some(x=>x.url!==record.url&&x.title===record.title&&x.source!==record.source)
- const searchTitle=!slug?homeSearchTitle:(projectMeta?.title||(page.title+(repeated?' · '+record.source:'')))
+ const searchTitle=!slug?lang('AI 早晚报归档与阅读目录','AI Briefings Archive & Reading Index'):(projectMeta?.title||(page.title+(repeated?' · '+record.source:'')))
  const url=origin+(alias?prefix+readingPath(alias):path),desc=searchSummary(projectMeta?.summary||page.summary||page.title),image=origin+(topic&&['api-cost/','subscriptions/','usage-resets/'].includes(topic.key)?'/art/guide-'+slug.slice(0,-1)+'-'+locale+'.jpg':cover||'/art/sentinel.webp')
- const structured={'@context':'https://schema.org','@type':record?.source&&!record.person&&record.kind!=='community'?'NewsArticle':record?'Article':'CollectionPage',url,headline:!slug?homeSearchTitle:(projectMeta?.title||page.title),description:desc,inLanguage:locale,image,author:{'@type':'Organization',name:'Aitown'}}
+ const structured={'@context':'https://schema.org','@type':record?.source&&!record.person&&record.kind!=='community'?'NewsArticle':record?'Article':'CollectionPage',url,headline:!slug?lang('AI 早晚报归档与阅读目录','AI Briefings Archive & Reading Index'):(projectMeta?.title||page.title),description:desc,inLanguage:locale,image,author:{'@type':'Organization',name:'Aitown'}}
  if(record?.key&&!record.snapshotOnly)structured.datePublished=d.newsAsOf===record.asof?record.key.slice(0,10):page.stamp
  structured['@id']=url+'#main'
  structured.publisher={'@type':'Organization',name:'Aitown',url:origin+'/'}
