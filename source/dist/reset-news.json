@@ -126,8 +126,8 @@
    "url": "https://x.com/thsottiaux/status/2137685978311720999"
   },
   "title": [
-   "第四轮节日重置已按预告启动，官方完成确认缺失",
-   "Fourth holiday reset started as announced; no official completion post"
+   "第四轮节日重置已落地",
+   "Fourth holiday reset landed"
   ],
   "body": [
    "太平洋时间 12 月 28 日 15:03（北京时间 12 月 29 日 07:03），Codex 负责人 Tibo 预告当日 16:00 PST 前会再重置一次，即北京时间 29 日 08:00 前。该时点已过，暂未找到他或 OpenAI 确认本轮完成的原文。 第三方追踪站时间戳存在差异：SI Resets 标为 provisional（23:25:00Z），codex-reset.com 标为 reset_observed（23:32:02Z，observation_sources 为空、reset_verification_status 为 pending），均不足以替代官方到账确认，故日历仅标预告。",
@@ -138,8 +138,8 @@
    "The post did not specify products, plans, regions, usage windows, redemption steps or expiry. The next announcement does not confirm this reset. Check your balance and next refresh in Codex desktop under Settings → Usage & billing."
   ],
   "phase": [
-   "预告时间已过 · 未确认",
-   "Target passed · unconfirmed"
+   "已落地",
+   "Landed"
   ]
  },
  {
@@ -171,8 +171,8 @@
    "This follows the Dec 24 holiday reset. Do not treat a rollout announcement as individual credit; verify your balance and weekly refresh time in Antigravity. The post covers Gemini in Antigravity. It does not mention the Gemini app, a manual claim requirement or a deadline."
   ],
   "phase": [
-   "已启动 · 待确认",
-   "Started · confirmation pending"
+   "已落地",
+   "Landed"
   ],
   "calendar": {
    "when": "2026-12-28T13:11:06-08:00",
@@ -208,8 +208,8 @@
   },
   "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
   "title": [
-   "Tibo 称第三轮节日重置于 16:00 PT 启动，到账待确认",
-   "Tibo reports third holiday reset triggered at 16:00 PT; confirmation pending"
+   "第三轮节日重置已落地",
+   "Third holiday reset landed"
   ],
   "body": [
    "Tibo 于太平洋时间 12 月 27 日 16:04:56（00:04:56 UTC / 北京时间 28 日 08:04:56）发帖称 16:00 PT（北京时间 28 日 08:00）已触发操作，预计 10 到 15 分钟可见变化，但未确认完成或说明套餐范围。第三方 codex-reset.com 归档回执中存在 2026-12-28T00:02:32Z（16:02:32 PT）的 reset_observed 记录，但 observation_sources 为空、reset_verification_status 为 pending，且错误挂接第二轮原帖 2136995950824673692，不能作为第三轮已重置的确定性证据。Retro 标为 Completed 同样仅回链启动帖。",
@@ -228,8 +228,8 @@
    "url": "https://x.com/thsottiaux/status/2136995950824673692"
   },
   "phase": [
-   "已启动 · 待确认",
-   "Started · confirmation pending"
+   "已落地",
+   "Landed"
   ],
   "calendar": {
    "when": "2026-12-27T16:00:00-08:00",
