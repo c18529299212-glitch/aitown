@@ -13,7 +13,7 @@ const signalistInbox=(()=>{
  const dropdown=(name,entries)=>'<select name="'+name+'">'+entries.map(([value,label])=>'<option value="'+value+'"'+(value===language()?' selected':'')+'>'+label+'</option>').join('')+'</select>'
  function pageView(){
   const action=choice()?.[1]
-  const caption=action==='delete'?t('退订并删除资料','Unsubscribe and erase data'):action?t('确认邮件订阅','Confirm subscription'):t('订阅邮件提醒','Subscribe by email')
+  const caption=action==='delete'?t('退订并删除资料','Unsubscribe and erase data'):action?t('确认邮件订阅','Confirm subscription'):t('免费订阅，5 分钟看完 AI 大事','Subscribe free: the day in AI in five minutes')
   document.title=caption+' · Aitown'
   const picked=preset()
   const cat=(value,cn,eng,noteCn,noteEng)=>'<label class="mail-cat"><input type="checkbox" name="topic" value="'+value+'"'+(picked.includes(value)?' checked':'')+'><span><b>'+t(cn,eng)+'</b><small>'+t(noteCn,noteEng)+'</small></span></label>'
@@ -26,11 +26,11 @@ const signalistInbox=(()=>{
    '</fieldset>'+
    '<fieldset disabled><label>'+t('邮箱地址','Email address')+'<input type="email" autocomplete="email" name="email" maxlength="254" required></label>'+
    '<label class="mail-check"><input type="checkbox" required name="consent"><span>'+t('我同意 Aitown 保存订阅资料，并通过 Resend 向我发送确认信和所选简报。','I agree to Aitown storing my subscription and sending confirmation and selected issues via Resend.')+'</span></label>'+
-   '<button class="mail-primary" type="submit">'+t('发送确认信','Send confirmation')+'</button></fieldset></form>'
+   '<button class="mail-primary" type="submit">'+t('免费订阅，发送确认信','Subscribe free, send confirmation')+'</button><small class="mail-micro">'+t('免费 · 只发你选的分类 · 每封可退订 · 确认后才开始投递','Free · only what you pick · unsubscribe in every email · starts after you confirm')+'</small></fieldset></form>'
   const review='<p>'+ (action==='delete'?t('确认后会停止后续投递，并从本站删除邮箱和订阅偏好。已发送的邮件无法撤回。','This stops future delivery and removes your email and preferences from this site. Sent messages cannot be recalled.'):t('确认后将按申请时选择的语言和分类接收邮件。非本人申请请直接关闭本页。','Confirm the language and categories in your request. If you did not request this, close this page.'))+'</p><button class="mail-primary" id="mail-review" disabled>'+caption+'</button>'
 
   return '<div id="mail-page"><section class="mail-settings box"><div class="mail-logo" aria-hidden="true"><svg viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="2" width="32"><rect x="2" y="3" rx="4" width="34" height="24"/><path d="M3 6l16 12L35 6"/></svg></div><h1>'+caption+'</h1>'+
-   '<div id="mail-status" role="status">'+t('正在检查投递服务…','Checking mail service…')+'</div>'+(action?review:form)+
+   (action?'':'<p class="mail-value">'+t('早晚双语简报、额度重置提醒，选哪类收哪类。每条新闻带来源，价格与重置时间标注核查日期。','Morning/evening briefings and usage-reset alerts, only the categories you pick. Every story is sourced; prices and reset times carry verification dates.')+'</p>')+'<div id="mail-status" role="status">'+t('正在检查投递服务…','Checking mail service…')+'</div>'+(action?review:form)+
    '<p id="mail-result" role="status"></p><details><summary>'+t('确认、变更与隐私','Confirmation, changes and privacy')+'</summary>'+
    '<p>'+t('只有点击确认信并在本站确认才会订阅。确认链接 24 小时有效。更改偏好时重新提交同一邮箱，确认后生效。每小时最多申请一次。','Open the emailed link and confirm on this site within 24 hours. To change preferences, resubmit the same address and confirm again. One request per hour.')+'</p>'+
    '<p>'+t('本站在私有存储中保存邮箱、语言、订阅分类、同意时间和投递状态，仅用于发信与防滥用。过期申请会在后续清理时移除。每封邮件底部都有退订删除入口，退订不影响邮件服务商依法保留的记录。','Private storage holds your address, language, categories, consent times and delivery state for mailing and abuse prevention. Expired requests are cleared on subsequent cleanup. Every email includes a deletion link. Provider retention requirements still apply.')+'</p></details>'+
@@ -136,7 +136,7 @@ function initMailing(){return signalistInbox.init()}
 
 function subscribeModule(context){
  const reset=context==='resets'
- return '<section class="sub-module box"><div class="sub-copy"><h2>'+(reset?t('额度重置，第一时间知道','Know the moment quotas reset'):t('订阅 AI 早晚报','Get the AI briefing by email'))+'</h2><p>'+(reset?t('Tibo 等厂商的重置预告和到账，邮件通知你。免费，随时退订。','Reset previews and grants from Tibo and other providers, by email. Free, unsubscribe anytime.'):t('每天早晚两期，双语，免费。确认后才开始投递，随时退订。','Morning and evening issues, bilingual and free. Delivery starts after you confirm.'))+'</p></div>'+
- '<a class="sub-cta" href="#subscribe/'+(reset?'resets':'briefing')+'">'+(reset?t('订阅重置提醒','Subscribe to reset alerts'):t('订阅早晚报','Subscribe to the briefing'))+' →</a></section>'
+ return '<section class="sub-module box"><div class="sub-copy"><h2>'+(reset?t('额度重置，第一时间知道','Know the moment quotas reset'):t('5 分钟看完今天的 AI 大事','The day in AI, in five minutes'))+'</h2><p>'+(reset?t('Tibo 等厂商一发重置预告或到账确认，就邮件通知你，不用刷 X 等消息。免费，只发你选的分类，随时退订。','When Tibo or another provider previews or grants a reset, we email you. No need to watch X. Free, only what you pick, unsubscribe anytime.'):t('早晚两期双语简报：模型、价格、额度与开源项目，每条都带来源链接。免费，只发你选的分类，随时退订。','Morning and evening briefings in English and Chinese: models, prices, usage limits and open-source projects, every item sourced. Free, only what you pick, unsubscribe anytime.'))+'</p></div>'+
+ '<a class="sub-cta" href="#subscribe/'+(reset?'resets':'briefing')+'">'+(reset?t('免费订阅重置提醒','Get free reset alerts'):t('免费订阅早晚报','Subscribe free'))+' →</a></section>'
 }
 function initSubscribeModules(){}
