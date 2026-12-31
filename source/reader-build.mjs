@@ -49,7 +49,7 @@ if(process.argv.includes('--no-analytics')){
 }else if(process.argv.includes('--d1-readership')){
  files['/visits.js'][1]=files['/visits.js'][1].replace('const recommendationTracking=false','const recommendationTracking=true')
  entry=entry.replace("if(path==='/api/visit')return recordTraffic(r,env)","if(path==='/api/visit')return recordVisit(r,env)")
-  .replace("if(path==='/api/traffic')return trafficReport(r,env)","")
+  .replace("if(path==='/api/traffic')return trafficReport(r,env)","if(path==='/api/stats')return readershipReport(r,env)")
   .replace("ANALYTICS_ENABLED:'false'","ANALYTICS_ENABLED:'true'")
  if(!entry.includes('return recordVisit(r,env)')||/recordTraffic|trafficReport/.test(entry))throw Error('Review D1 reader routes')
  entry=(await readFile('worker/readership.mjs','utf8'))+'\n'+entry
