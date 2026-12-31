@@ -124,6 +124,12 @@
   3. 收款：注册 Creem（或 Dodo）接付费层（重置提醒、日报 Pro、小工具付费额度），先验证付费意愿再建；
   4. 榜单/订阅价格/额度数据持续刷新，SEO 监测排程补建。
 
+## 性能架构（2026-12-31）
+
+- `/data.js` 是首屏瘦身快照（`partial:true`，gzip 约 118KB）：只带标题、近 80 条摘要、期刊导语与榜单行。正文 sections、旧摘要、archive、完整 guides/editions 在 `/data-extra.json`，客户端首屏后 idle 拉取合并；直达文章/期刊/搜索时先显示加载态再渲染。拆分逻辑在 `source/worker/site.mjs` 的 `splitSnapshot`，合并在 `source/dist/app.js` 的 `loadExtra`；reader-test 断言 core+extra 精确重构全量快照且 core gzip <150KB。出刊验证看 `/data.js` 前几条与 asof 仍有效；查正文完整性要看 `/data-extra.json`。
+- 瘦身快照的译文行用 `edited:true`/`hasSections:true` 代替被去掉的 `original`/`sections`，判定统一走 `source/dist/paths.js` 的 `editedTranslation`；服务端 discovery 仍用全量数据。
+- 缓存：图片 `public, max-age=2592000, immutable`（静态图在仓根 `build.mjs` 的 ASSETS 分支与 `site.mjs`，print SVG 因内容可变只给 30 天+SWR 不加 immutable）；HTML、`data.js`、`data-extra.json` 与其它静态文本 `public, max-age=60, stale-while-revalidate=300` + ETag 协商（304）；reader 指纹 bundle 仍一年 immutable。改同名图片文件内容不会刷新浏览器缓存，换图要换文件名或改映射。
+
 ## 已知缺口
 
 - `collect.mjs` 全量重写 `dist/data.js` 与 digest 断言冲突：当前日报走批次合入绕开它；主页资讯流靠 standalone 标记同步。长期需重构采集与合入链，统一数据入口。
