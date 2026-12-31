@@ -104,8 +104,8 @@ const modelPlates=new Map([
  ['https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF','distill']
 ])
 const issuePlates=new Map([
- ['2026-12-23-am','/art/editions/2026-12-23-am.jpg'],
- ['2026-12-23-pm','/art/editions/2026-12-23-pm.jpg']
+ ['2026-12-23-am','/art/news/histimg-1231-02.jpg'],
+ ['2026-12-23-pm','/art/news/histimg-1231-03.jpg']
 ])
 const compactCovers=new Map([
  ['/art/news/dec26-deepseek.jpg',["白色搬运机器人底部，四角取景标记框住一枚橙色脚轮","Four corner marks frame an orange caster beneath a white warehouse robot."]],
@@ -113,8 +113,8 @@ const compactCovers=new Map([
  ['/art/news/dec26-plugins.jpg',["酒红色文件夹上，两只秒表的指针指向不同刻度","Two stopwatches show different readings on a burgundy folder."]],
  ['/art/news/dec26-bailian.jpg',["机柜左侧端口接着浅蓝色光纤，绿灯亮起，右侧端口覆有红色防尘盖","A green light glows above an aqua fiber cable beside a second port sealed with a red dust cap."]],
  ['/art/news/dec26-ads.jpg',["三支红尾飞镖落在靶心附近，后方是模糊的折线图","Three red darts land near the bullseye with a line chart in the background."]],
- [issuePlates.get('2026-12-23-am'),['晨光下放大镜中的玻璃柱状图','A magnified glass bar chart at sunrise']],
- [issuePlates.get('2026-12-23-pm'),['蓝色镜头注视着键盘上的光标按键','A blue camera lens watching a cursor key']],
+ [issuePlates.get('2026-12-23-am'),['暗色石板桌上，黄铜天平两端放着芯片与空白卡片，旁有放大镜','A brass balance weighs a processor chip against blank cards beside a magnifier on dark slate']],
+ [issuePlates.get('2026-12-23-pm'),['暗色桌面上，透明侧板的小型工作站旁放着检查镜头与黄铜挂锁','A compact workstation with a clear side panel beside an inspection lens and brass padlock on a dark desk']],
  ['/art/repos/01.jpg',["键盘上的白色光标越过方格终点线","A white cursor crossing a checkered finish line on a keyboard"]],
  ['/art/repos/02.jpg',["白色人头模型向后逐渐变成蓝色三角网格","A white head model transitioning into a blue triangular mesh"]],
  ['/art/repos/03.jpg',["多束光缆汇入堆叠的存储设备","Fiber cables converging on a stack of storage units"]],
@@ -129,8 +129,8 @@ const compactCovers=new Map([
 // Feature plates begin
 const featurePlates=new Map(),jpegDetails=new Set()
 for(const [url,path,zh,en,alt] of [
-["2026-12-26-am","/art/features/001.jpg","晨光中，指尖轻触机械夹爪间带有白色对勾的青绿色方块","A fingertip touches a teal checkmark tile held by a robotic gripper at sunrise",true],
-["2026-12-22-pm","/art/features/002.jpg","琥珀色镜头下，机械手指即将按下鼠标","A robotic finger poised over a mouse beneath an amber-lit camera lens",true],
+["2026-12-26-am","/art/news/histimg-1231-04.jpg","深色玻璃桌上，黄铜夹夹着一排空白卡片，一张卡片在放大镜下，旁有红铅笔","Blank cards held by brass clips on dark glass, one singled out under a magnifier beside a red pencil",true],
+["2026-12-22-pm","/art/news/histimg-1231-01.jpg","暗色木桌上，无标志键盘与鼠标旁立着黄铜检查镜头，一枚键帽泛着琥珀光","A brass inspection lens watches over an unbranded keyboard and mouse on a dark desk, one keycap glowing amber",true],
 ["https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing","/art/features/003.jpg","红挂绳门禁卡留在空椅前，门外是亮着蓝灯的机房","An access badge on a red lanyard beside an empty chair, with blue server lights beyond the door",true],
 ["https://news.ycombinator.com/item?id=51053188","/art/features/004.jpg","两个蓝色玻璃珠方阵并排放置，右边一颗珠子亮起了琥珀色的光","Two grids of pale blue glass beads with a single amber bead on the right",true],
 ["https://news.ycombinator.com/item?id=51052341","/art/features/005.jpg","雪夜的铜钟下连着一束蓝色发光光纤","A brass bell with a glowing blue fiber-optic rope above a snowy town",true],
@@ -1305,7 +1305,21 @@ const am1231Plates=new Map([["https://www.thehindu.com/sci-tech/technology/googl
 for(const [path,alt] of am1231Plates.values())compactCovers.set(path,alt)
 for(const [url,[path,alt]] of am1231Plates)eveningCovers.set(url,[path,alt])
 issuePlates.set('2026-12-31-am',am1231Plates.values().next().value[0])
+// Deep-history plate refresh (2026-12-31): dark-desk still-life replacements for
+// the oldest edition-page artwork. Old files stay in place; only mappings move.
+const histimgPlates=new Map([
+ ["https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents",["/art/news/histimg-1231-05.jpg",["暗色桌面上，玻璃罩内的芯片旁有小型机械臂，上方是检查镜头与琥珀警示灯","A robotic arm beside a chip under a glass dome, beneath an inspection lens and amber warning light"]]],
+ ["https://openai.com/index/openai-safety-cases-update",["/art/news/histimg-1231-06.jpg",["暗色石板桌上，绳索捆扎的空白卷宗被黄铜挂锁锁住，台灯照亮一侧","Cord-tied blank dossiers secured by a brass padlock under a desk lamp on dark slate"]]],
+ ["https://openai.com/index/chatgpt-financial-services-updates",["/art/news/histimg-1231-07.jpg",["暗色木桌上，金币堆、空白支付卡与芯片旁放着黄铜放大镜","Stacks of gold coins, blank payment cards and a chip beside a brass magnifier on a dark desk"]]],
+ ["project:https://github.com/Thysrael/Horizon",["/art/news/histimg-1231-08.jpg",["暗色桌面上，黄铜纸卡分拣机将空白卡片送入两只金属托盘","A brass card sorter feeds blank cards into two metal trays on a dark desk"]]]
+])
+for(const [key,[path,alt]] of histimgPlates){eveningCovers.set(key,[path,alt]);compactCovers.set(path,alt)}
+const histimgIssuePlates=new Map([
+ ['2026-12-26-am|https://github.com/Thysrael/Horizon',histimgPlates.get('project:https://github.com/Thysrael/Horizon')]
+])
 function issuePlate(issue,entry){
+ const histimg=histimgIssuePlates.get(issue.key+'|'+entry.url)
+ if(histimg)return histimg
  if(issue.key==='2026-12-31-am')return am1231Plates.get(entry.url)
  if(issue.key==='2026-12-29-pm')return pm1229Plates.get(entry.url)
  return issue.key==='2026-12-29-am'?morning1229Plates.get(entry.url):lateEditionPlates.get(entry.url)
