@@ -33,7 +33,7 @@ const peopleFeed=[...peopleNews,...extras].sort(newestFirst)
 const hotStories=[...new Map([...coverage,...peopleFeed].filter(x=>!previousExportBillCoverage(x)).sort((a,b)=>headlineTime(d,b)-headlineTime(d,a)).map(x=>[norm(x.url),x])).values()]
 const projects={...window.PROJECTS,...window.TRENDING}
 const guideFor=x=>mediaGuide(x)||(x.selected&&d.eveningGuides?.[x.url])||d.guides?.[x.url]||(x.stars===undefined?window.MODELS:projects)[x.title]
-const translation=x=>d.translations?.[x.url]?.original===x.title?d.translations[x.url]:null
+const translation=x=>editedTranslation(d.translations?.[x.url],x)?d.translations[x.url]:null
 const headings={agent:['智能体','Agents'],code:['代码生成','Coding'],reason:['推理','Reasoning'],edge:['端侧部署','On-device'],general:['通用对话','General'],dev:['开发工具','Development'],data:['数据检索','Data'],infra:['推理部署','Infrastructure'],media:['多媒体','Creative'],learn:['学习资源','Learning'],research:['研究','Research'],tool:['效率工具','Tools']}
 const artIds={agent:11,dev:13,data:14,infra:5,media:17,learn:16,research:15,tool:12,code:13,edge:12,general:18,reason:15}
 // A project may have a separate newsroom feature with the same upstream URL.
@@ -200,7 +200,7 @@ document.addEventListener('touchend',e=>{
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hidden',document.hidden))
 
 function summary(x){
- if(translation(x))return t(translation(x).summary,translation(x).summaryEn)
+ if(translation(x))return t(translation(x).summary,translation(x).summaryEn)||''
  if(x.person)return t(x.intro,x.en)
  const intro=!en&&Object.hasOwn(zh,x.id)&&zh[x.id][1]||english[x.id]
  return typeof intro==='string'?intro:feedExcerpt(x.summary)
@@ -323,7 +323,7 @@ function article(x){
  const personData=profiles.find(p=>p.id===x.person)
  const heading=pub?title(x):esc(x.title.split('/')[1])
  const report=pub?oversightStory(x,en):null
- const sections=!report&&pub&&(!x.person||translation(x)?.sections?.length)?analysisSections(d,x,en):[]
+ const sections=!report&&pub&&(!x.person||translation(x)?.sections?.length||translation(x)?.hasSections)?analysisSections(d,x,en):[]
  const meta=(pub?x.source+'  ·  '+readerDateline(d,x,en):x.title.split('/')[0]+'  ·  '+(x.task?taskName(x.task):a.label))+(d.guides?.[x.url]?t('  ·  AI 深度解读','  ·  AI analysis'):sections.length?t('  ·  Aitown 解读','  ·  Aitown analysis'):translation(x)?t('  ·  AI 译读','  ·  AI translation'):'')+(x.lastSeen?'  ·  '+t('归档快照 ','Archived ')+sourceDate(x.lastSeen):'')
  document.title=(report?.title||(pub?(translation(x)?t(translation(x).title,translation(x).titleEn):x.title):x.title.split('/')[1]))+' · Aitown'
  let content='',sources='',matches=[]
@@ -666,6 +666,38 @@ function home(){
  '<section class="feed home-news"><div class="head"><h2><span class="hot">'+icon('news')+'</span>'+(feed?t('最新动态','Latest'):t('更多资讯','More stories'))+'</h2>'+tabs('feed',labels,feed)+'</div>'+'<div class="cards">'+storyCards(stories.slice(0,8))+'</div></section></div><aside class="home-side">'+
  ranking(false,true)+pulseStrip()+planStrip()+promotionSlot('sponsor')+ranking(true,true)+resetStrip()+'<a class="link" href="/'+(en?'en':'zh')+'/usage-resets/">'+ t('查 ChatGPT、Codex 额度重置时间','Check ChatGPT and Codex reset times')+'</a>'+arenaUI.rateStrip()+'</aside>'+moreNews(stories)+'</div>'
 }
+// The first-paint snapshot (data.js) is partial: article bodies, older
+// summaries, the archive and full guides arrive in data-extra.json after
+// first paint, or immediately when a view needs them.
+let extraState=d.partial?'pending':'done',extraPromise=null
+function needsExtra(p,q){
+ return !!q||p==='editions'||p.startsWith('editions/')||(p==='saved'&&!!savedQuery)||
+  (p==='home'&&(limit>18||feed!==0))||
+  (p.includes('/')&&!Object.hasOwn(modelRoutes,p)&&!['discover/','pulse/','arena/','subscribe/'].some(prefix=>p.startsWith(prefix)))
+}
+function loadExtra(){
+ if(extraPromise||extraState==='done')return extraPromise
+ extraState='loading'
+ extraPromise=fetch('/data-extra.json').then(res=>{if(!res.ok)throw Error(res.status);return res.json()}).then(extra=>{
+  for(const [url,rest] of Object.entries(extra.translations||{})){
+   const row=d.translations[url]||(d.translations[url]={})
+   Object.assign(row,rest);delete row.edited;delete row.hasSections
+  }
+  const byUrl=new Map(d.news.map(x=>[x.url,x]))
+  for(const [url,rest] of Object.entries(extra.news||{}))if(byUrl.has(url))Object.assign(byUrl.get(url),rest)
+  if(extra.editions)d.editions=extra.editions
+  if(extra.guides)d.guides=extra.guides
+  if(extra.eveningGuides)d.eveningGuides=extra.eveningGuides
+  if(extra.history)d.history=extra.history
+  if(extra.archive){
+   d.archive=extra.archive
+   for(const x of extra.archive)if(!byEntry.has(entryKey(x))){all.push(x);byEntry.set(entryKey(x),x)}
+  }
+  delete d.partial;extraState='done'
+  if(needsExtra(page(),$('query').value.trim()))render()
+ }).catch(()=>{extraState='failed';extraPromise=null;if(needsExtra(page(),$('query').value.trim()))render()})
+ return extraPromise
+}
 function render(){
  document.documentElement.lang=en?'en':'zh-CN'
  const q=$('query').value.trim().toLowerCase(),p=page()
@@ -689,6 +721,12 @@ function render(){
  renderExtras(p,q)
  if(removedPin)pinNotice()
  document.title=active()==='home'&&en?'Aitown | AI news, model rankings and GitHub projects':(navLabels()[active()]||t('AI 热点与开源榜','AI news & open source'))+' · Aitown'
+ if((extraState==='pending'||extraState==='loading')&&/^https?:$/.test(location.protocol)&&needsExtra(p,q)&&p!=='home'){
+  loadExtra()
+  $('body').innerHTML='<section class="box"><p role="status">'+t('正在加载完整内容…','Loading the full story…')+'</p></section>'
+  syncReaderMeta(q?'':p)
+  return
+ }
  if(q){
   $('body').innerHTML=searchView(q)
  }else if(p==='latest'){
@@ -915,6 +953,10 @@ if(page()==='saved'&&initialView?.route==='saved'){
  savedQuery=initialView.savedQuery||''
 }
 render()
+if(extraState==='pending'&&/^https?:$/.test(location.protocol)){
+ if(window.requestIdleCallback)requestIdleCallback(()=>loadExtra(),{timeout:2500})
+ else setTimeout(loadExtra,1200)
+}
 if(page()==='saved'&&initialView?.route==='saved')window.scrollTo(0,initialView.y||0)
 if(/^https?:$/.test(location.protocol)){
  window.addEventListener('storage',e=>{if(e.key?.startsWith(resetPrefix))paintResetDots()
