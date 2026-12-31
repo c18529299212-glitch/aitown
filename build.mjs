@@ -31,7 +31,7 @@ for(const mode of ['off','d1']){
     if(!asset.ok)return new Response(null,{status:404})
     const headers=new Headers(asset.headers)
     headers.set('Content-Type',files[path][0])
-    headers.set('Cache-Control','public, max-age=3600')
+    headers.set('Cache-Control','public, max-age=2592000, immutable')
     return new Response(asset.body,{headers})
    }`)
  mkdirSync('build',{recursive:true})
