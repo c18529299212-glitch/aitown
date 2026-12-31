@@ -1,0 +1,134 @@
+# Aitown 接管手册 · Muse 版
+
+核对日期：2026-12-31（北京时间）。站点 https://aitown.work/，仓库 c18529299212-glitch/aitown。
+本文记录 2026-12-31 Muse 全面接管后的现状与流程，与旧 `HANDOFF.md`、`HANDOFF-FULL.md` 配合使用；排程与流程以本文为准，旧文档中「排程停用、原 Mac 流水线」等描述已过时。
+
+## 接管概况
+
+- 2026-12-31 凌晨起，内容、配图、代码、部署、变现优化全部由 Muse 负责；用户只做需要其账号的操作（注册、验证、收款）和点头确认。
+- 原 Mac 上的 Orca / Codex 桌面排程已全部停用，不再依赖原机材料。内容流水线已在 Muse 侧重建为定时任务（cron），见下节。
+- 部署走 GitHub Actions：推 `main` 自动构建并部署到 Cloudflare Worker。文档类提交带 `[skip ci]`，不触发部署。
+- 代码推送用 GitHub 细粒度令牌（仅本仓库 Contents 读写），存放在 Muse 安全存储 `custom.github-aitown`，helper 在 Muse 侧 `~/workspace/custom-connectors/custom.github-aitown/bin/github_put.py`（`put <仓库路径> <本地文件> <提交信息>`）。令牌归用户所有，随时可在 GitHub 撤销；撤销后 Muse 即失去写权限。
+
+## 定时排程清单（Muse cron，Asia/Shanghai）
+
+| 排程名 | 时间 | 作用 |
+|---|---|---|
+| `aitown-briefing-am` | 每日约 08:00 | 早报出刊：采集核源、双语写稿、配图、主页同步、构建推送部署、中文汇报 |
+| `aitown-briefing-mid` | 每日约 14:00 | 午班只备候选不发刊：采集候选存 `~/workspace/goals/aitown-work-100/hidden_files/candidates-YYYY-MM-DD.md`，供晚报取用 |
+| `aitown-briefing-pm` | 每日约 20:00 | 晚报出刊：先看午班候选再补采，排除早报同链接同事件，其余同早报流程 |
+| `aitown-quota-patrol` | 每 2 小时 | 额度重置巡检：查 Tibo / Antigravity / Claude / Grok 原帖与观测站，有变化才更新部署，无变化不打扰 |
+| `aitown-weekly-optimization` | 每周一约 10:00 | 变现优化周检：查收录、流量、内容新鲜度，推进变现清单下一项并汇报 |
+
+注：邮件发刊不是 Muse cron，而是 Cloudflare Worker 自身的 cron trigger（见邮件订阅节）。
+
+## 日报流水线（早晚报）
+
+### 批次格式
+
+范例：`source/am1231/`（2026-12-31 恢复刊）。每期新建批次目录，早报 `source/amMMDD/`、晚报 `source/pmMMDD/`，含三个文件：
+
+- `briefing.json`：`key=YYYY-MM-DD-am|pm`，`title/titleEn` 以 Aitown 开头，`lead/takeaway` 双语，`items` 双语字段，`snapshotOnly:true`。
+- `articles.json`：每条新闻 `row + translation`。
+- `edition.mjs`：幂等合入脚本。在 `source/digest.mjs` 中 import，并包在 `supplementPublished` 的 issue 链最外层。
+
+### 采编口径
+
+- 每期 5–8 条，官方博客 / RSS / GitHub / Hacker News / 主流媒体一手源；英文先写、中文自然改写；每条带真实来源链接与日期。
+- 区分官方披露 / 厂商自报 / 媒体统计；不确定就标注缺口，禁止编造；避免与最近两期重复。
+- **禁止跑 `collect.mjs`**（会全量重写 `dist/data.js`，与 digest 断言冲突，见已知缺口），不要手改 `dist/data.js`。
+
+### 配图规范
+
+- 每条新闻一张配图：科技高清写实风，深色台面静物、无文字水印，与站内既有封面风格一致（范例 `briefing-1231-am-01..06`）。
+- 规格：1280×720 jpg + webp，另 640×640 缩略图；放 `source/dist/art/news/`。
+- 在 `source/dist/paths.js` 的 plates 机制接线：双语 alt、期号封面、新闻卡片图。注意核对映射，避免错配到旧图（如曾出现的红色插画、示意图覆盖新图）。
+- 历史旧图（示意图 / 插画风）逐步替换为写实风；只改映射，旧文件保留不删。
+
+### 主页同步（重要，漏了会出现「日报新、主页旧」）
+
+出刊批次每条必须同步进主页资讯流：
+
+- `edition.mjs` 里每条 row 加 `standalone:true`、`illustration:true`（`kind=project` 转 `company`）；
+- translation 带 `credit` 双语字段；
+- 更新 `data.asof` 到出刊日（reader overlay 需带 `baseData.asof`，`source/reader-build.mjs` 已修复）；
+- 部署后验证线上 `https://aitown.work/data.js` 前几条是本期条目、asof 为当天、图片 URL 返回 200。
+
+### 构建与推送
+
+1. 仓根 `node build.mjs`，然后 `cd source && node reader-test.mjs`，必须全过。
+2. 推前用 GitHub API 查 Actions 无在途部署（同组 concurrency 会替换待处理任务）。
+3. 用 helper 依次推批次文件、`digest.mjs`、`paths.js` 和图片到 `main`，触发自动部署。
+4. 等 Actions 成功，验证 aitown.work 出现新一期且主页资讯流更新，再中文汇报。
+
+## 额度重置巡检
+
+- 排程 `aitown-quota-patrol`，每 2 小时一次。
+- 盯 OpenAI Tibo `@thsottiaux`、Google Antigravity `@_mohansolo`/`@antigravity`、Claude/Anthropic、Grok Bot 最近 48 小时公告；X 原帖优先，gpt-resets.com、si-resets、reset-tracker 等观测站作交叉核对。
+- **用户口径：Tibo 说的重要信息都要更新，有预告、有期待。** 重置预告、暗示（如「see you tomorrow」）、致歉/解释、额度政策变化、新模型/新功能预告，即使只是预告也要及时上站，不要等落地。额度页条目标 phase 为预告，写清原话与出处；重大预告同时进下一期日报候选。理由：读者靠预告做期待和安排，这正是关注点。
+- 数据口径：官方原帖与第三方观测严格分开；同事件保持 ID；未证实过期归档保留；套餐/地区/额度窗口未公布就写未公布；观测站时间推测不得写成官方承诺；找不到原帖标观测/未证实，禁止编造。
+- 数据文件 `source/dist/reset-news.json`；改后跑 `node reset-calendar-test.mjs`、`node reset-feed.mjs`（在 `source/`），构建 + reader-test，推送部署，验证 https://aitown.work/en/usage-resets/ 。
+- 背景实例：2026-12-25~29 Tibo 圣诞连重置 5 波，第 5 轮称「近期最后一轮」，12-31 中午发帖致歉并预告 1 月 1 日还有一轮——预告与反转都已上站。
+
+## 邮件订阅
+
+- 服务商 Resend，域名 aitown.work 已验证（Cloudflare 一键 DNS），发件地址 `briefing@aitown.work`。
+- 复用站内原有邮件组件（double opt-in、退订删除、限流、隐私说明），接管时补齐三处：订阅者存现有 D1 新表 `mail_kv`（无 R2 时自动用 D1）；reader 入口放行 `POST /api/mail/subscribe|confirm|delete`；前端 `#subscribe` 页显示中英文订阅表单（语言/频率/同意勾选）+ RSS，导航与页脚入口为「邮件订阅 / Subscribe」。
+- 自动发刊：Worker cron trigger `30 0,12 * * *`（UTC），即北京时间 08:30 / 20:30 把早晚报发给已确认订阅者。配置在 `reader.template.jsonc` 的 triggers 与 vars（`MAIL_FROM`、`MAIL_ORIGIN`）。
+- 密钥：`RESEND_API_KEY` 存在 GitHub 仓库 Secrets，由 deploy workflow 在部署时注入 Worker secret（不打印到日志）。状态检查：https://aitown.work/api/mail/status 返回 `{"enabled":true}` 为启用；无 key 时表单禁用、端点返回 disabled，优雅降级。
+- 隐私：只存邮箱、语言、频率、同意/确认时间、投递状态；未确认不发信；每封带退订删除链接；未确认申请 24 小时过期；同邮箱 1 小时内不重发确认信。
+
+## 变现页面与入口
+
+均走 `source/worker/topics.mjs` 的 topic 页机制（中英文双语、进 sitemap、canonical/hreflang/结构化数据齐全），页脚入口在 `source/dist/growth.js`：
+
+- `/en/advertise/`、`/zh/advertise/`：赞助页。日报冠名、榜单固定位、订阅对比页推荐位、工具收录；起价 $50/期，周包折扣，早期赞助商续订锁价；联系 ads@aitown.work；声明赞助/联盟链接标注、不影响排名。
+- `/en/about/`、`/zh/about/`：关于页，数据原则与联系方式。
+- `/en/tools/`、`/zh/tools/`：AI 工具目录页，收录与读者相关工具（双语介绍、价格、适合谁、官网链接）；返佣链接待用户申请账号后替换，代码留 affiliate 占位，页面标注部分链接未来可能含返佣。
+- `/en/token-counter/`、`/zh/token-counter/`：Token 计数 + 成本估算小工具，纯前端，中英文分别估算并注明为估算，按现有价格数据算多模型成本对比；SEO 长尾词 token counter / cost calculator。
+- 赞助/联盟槽位组件原有（`dist/growth.js` + `worker/growth.mjs`，`SPONSOR_*` / `AFFILIATE_*` 变量），启用前需核实 reader 构建下真正接线。
+
+## 邮箱与收录
+
+- `ads@aitown.work`：Cloudflare Email Routing 转发到用户 Gmail，已开通并测试成功。注意 Resend 的 DKIM/SPF 记录与 Email Routing 的 MX 并存，改 DNS 时不要动 MX。
+- Google Search Console：站点已验证（用户账号），2026-12-31 数据：已编入索引 763 页、未编入 206 页、搜索点击 4 次。sitemap https://aitown.work/sitemap.xml 已提交且包含新页面。Bing Webmaster Tools 此前亦已验证。IndexNow 指纹材料在原 Mac，未交接。
+
+## 部署与回滚
+
+- 工作流 `.github/workflows/deploy.yml`：推 `main` 或手动 `workflow_dispatch` 触发；Node 24 仓根 `node build.mjs` 生成 `build/d1.mjs` 等；以仓库 Secret 替换 `reader.template.jsonc` 的 D1 占位符生成 `reader.production.jsonc`；cloudflare/wrangler-action v3 + Wrangler 4.177.0 执行 `deploy --config reader.production.jsonc`；并注入 `RESEND_API_KEY` 为 Worker secret。
+- GitHub Secrets（只列名）：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`D1_DATABASE_ID`、`RESEND_API_KEY`。
+- 并发组 `deploy-aitown`，`cancel-in-progress: false`；新运行可能替换待处理任务。推送前确认无在途部署；文档提交带 `[skip ci]`；不要手动重跑部署，不要根据提交 SHA 推断公网已更新，要查 Actions 结论并验证线上页面。
+- 部署失败排查：先查 run 日志定位步骤；超时/失败可能发生在切流之后，先查部署状态再决定是否重跑；不要改 DNS 修内容问题。
+- 回滚：在有权限环境、配置正确、上一版本已核实后，`wrangler rollback "$PREVIOUS_VERSION" --config reader.production.jsonc`，再查 deployments status 并复检主要路由。注意回滚 Worker 不恢复 Git main、不恢复 D1 数据，下一次 GitHub 发布可能覆盖回滚；修 main 用正常提交，不强推。
+- D1：生产 Worker `aitown-reader` 绑定 `READERSHIP` → `aitown-readership`，图片走 `ASSETS`，workers.dev 与预览 URL 关闭。Actions 无建库/迁移/备份步骤；生产 SQL 另经批准；不同日 UV 不相加。
+
+## 账号清单（归用户所有）
+
+| 账号 | 用途 | Muse 权限 |
+|---|---|---|
+| Cloudflare | Worker / D1 / 域名 DNS / Email Routing | 仅经 GitHub Secrets 的部署 Token（用户创建，可撤销） |
+| GitHub `c18529299212-glitch` | 仓库与 Actions | 细粒度令牌，仅 aitown 仓库 Contents 读写，可撤销；无 Workflows 权限，改 workflow 需用户/Codex 提交 |
+| Resend | 邮件订阅发信 | API key 在 GitHub Secrets，由 workflow 注入 |
+| Google Search Console / Bing | 收录监测 | 无直接权限，用户账号查看 |
+| Gmail（用户） | ads@ 转发目的地、订阅测试 | 无 |
+
+原则：账号都在用户名下；Muse 不持有密码；所有令牌可撤销；花钱、注册付费服务、对外发邮件/消息需用户确认。
+
+## 变现现状与下一步
+
+- 变现清单与文案草稿在 Muse 侧：`~/workspace/your_files/aitown-monetization-checklist.md`、`aitown-monetization-drafts.md`；赞助外联名单（20 家，已查证联系方式，中英文模板，未发送）在 `~/workspace/goals/aitown-work-100/files/aitown-sponsor-outreach.md`。目标约 $100/周，不做自媒体，流量靠搜索、目录收录与邮件名单。
+- 已落地：Advertise/About 页、ads@ 邮箱、邮件订阅、工具目录、Token 小工具、日报与额度数据更新恢复。
+- 下一步（按优先级）：
+  1. 返佣账号申请（ElevenLabs 22%、n8n 30%、HeyGen、Writesonic 等），替换工具目录官网链接为返佣链接并标注；
+  2. 赞助外联：用户确认名单后先发前 5 家新品小厂商（$50/期档）；
+  3. 收款：注册 Creem（或 Dodo）接付费层（重置提醒、日报 Pro、小工具付费额度），先验证付费意愿再建；
+  4. 榜单/订阅价格/额度数据持续刷新，SEO 监测排程补建。
+
+## 已知缺口
+
+- `collect.mjs` 全量重写 `dist/data.js` 与 digest 断言冲突：当前日报走批次合入绕开它；主页资讯流靠 standalone 标记同步。长期需重构采集与合入链，统一数据入口。
+- 原 Mac 材料缺失：采编队列/审稿回执、Horizon 环境、SEO 登录态、IndexNow 指纹、图片原件、额度巡检独立源、生产回退配置。现以公开仓 + 搜索采集替代，配图为新生成。
+- Actions 部署无时效/独立审稿/IndexNow 门禁，推 main 即上线，改内容需更小心，构建与 reader-test 必须本地先过。
+- 赞助/联盟开关变量在代码中有提示，reader 下是否真正接线启用前需核实。
+- 额度数据官方完成确认帖常缺失，到账靠第三方观测；各轮适用套餐官方常未公布，站上保持标注。
+- GitHub 令牌无 Workflows 权限：`.github/workflows/` 改动需用户或 Codex 提交。
