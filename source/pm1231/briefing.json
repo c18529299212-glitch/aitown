@@ -1,0 +1,90 @@
+{
+ "key": "2026-12-31-pm",
+ "asof": "2026-12-31T12:08:00.000Z",
+ "title": "Aitown 晚报｜蒸馏争议、入侵未遂与 Qwen 双发",
+ "titleEn": "Aitown PM | Distillation dispute, foiled intrusions and Qwen’s double launch",
+ "lead": "本期汇总 12 月 29–30 日七条可核源线索：SpaceX 被曝用 Claude 输出训练 Grok、Anthropic 挫败类似入侵、阿里 Qwen-Image-3.5 与 Qwen-Audio-4 双发、小米机器人基座模型、MiniCPM-o 5.5 开源，以及 OpenAI 硬件负责人谈自建晶圆厂。",
+ "leadEn": "Seven source-checked items from December 29–30: reports that SpaceX trained Grok on Claude outputs, Anthropic foiling similar intrusions, Alibaba’s Qwen-Image-3.5 and Qwen-Audio-4 launches, Xiaomi’s robotics foundation model, MiniCPM-o 5.5 open weights, and OpenAI’s hardware chief on building a fab.",
+ "takeaway": "区分官方披露、厂商自报与媒体报道：蒸馏与入侵两条均未获公司正式确认，模型成绩多为厂商自报，榜单名次看第三方盲测口径。",
+ "takeawayEn": "Separate official disclosures, vendor claims and media reports: neither the distillation nor the intrusion story is formally confirmed, most model scores are vendor-reported, and leaderboard ranks reflect third-party blind tests.",
+ "items": [
+  {
+   "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/",
+   "kind": "media",
+   "source": "Reuters",
+   "title": "SpaceX 被曝用 Claude 输出训练 Grok，马斯克称切断源于“污染数据”争议",
+   "titleEn": "SpaceX reportedly used Claude outputs to train Grok; Musk cites a ‘tainted data’ dispute",
+   "body": "路透社 12 月 30 日转述《纽约时报》调查称，SpaceX 工程师一年多来秘密使用 Anthropic 的 Claude 输出训练 Grok，11 月在 Anthropic 提出交涉后相关访问被切断，Anthropic 还获得审计其模型使用情况的权限。马斯克同日在 X 上回应称，切断是他主动所为，源于“污染数据”争议，并称 Claude 样本相对 Grok 约 130 万亿 token 的训练量微不足道。双方未就细节正式置评。",
+   "bodyEn": "Reuters reported on December 30, citing a New York Times investigation, that SpaceX engineers covertly used Anthropic’s Claude outputs to train Grok for more than a year, that access was cut in November after Anthropic raised the issue, and that Anthropic gained audit rights over use of its models. Elon Musk responded on X the same day, saying he cut access himself over a ‘tainted data’ dispute and that Claude examples were negligible against Grok’s roughly 130 trillion training tokens. Neither company formally commented on the details.",
+   "why": "这是媒体调查而非官方披露：蒸馏规模、合同条款与审计安排均未获双方证实，马斯克的说法与报道在“谁切断访问”上互相矛盾。",
+   "whyEn": "This is a media investigation, not an official disclosure: the scale of distillation, contract terms and audit arrangement are unconfirmed, and Musk’s account conflicts with the reporting on who cut access."
+  },
+  {
+   "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+   "kind": "media",
+   "source": "Reuters",
+   "title": "Anthropic 在 Google Gemini 代码被复制同期挫败类似入侵尝试",
+   "titleEn": "Anthropic foiled hacking attempts around the time of Google’s Gemini breach, source says",
+   "body": "路透社 12 月 30 日引述知情人士称，Anthropic 检测并挫败了与 Google 披露事件类似的入侵尝试，未发现任何东西被盗，源码、客户与员工数据、模型及权重均未受影响。Google 此前披露攻击者在 12 月 24–25 日复制了 Gemini 4 Hydrogen 与 Carbon 的代码。路透社未能确认两起事件是否为同一攻击者所为。",
+   "bodyEn": "Reuters reported on December 30, citing a source familiar with the matter, that Anthropic detected and foiled break-in attempts similar to those Google disclosed, with no indication anything was stolen and no impact to source code, customer and employee data, models or weights. Google had disclosed that an attacker copied code from Gemini 4 Hydrogen and Carbon on December 24–25. Reuters could not establish whether the same actor was responsible.",
+   "why": "Anthropic 一侧仅有单一匿名信源，未公布攻击时间、手法与范围；“无失窃”是知情人士说法，尚无公司正式声明。",
+   "whyEn": "The Anthropic side rests on a single unnamed source, with no timing, method or scope disclosed; ‘nothing stolen’ is the source’s account, not a formal company statement."
+  },
+  {
+   "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+   "kind": "company",
+   "source": "Qwen",
+   "title": "阿里 Qwen-Image-3.5 发布：主打百轮编辑一致性与原生透明图",
+   "titleEn": "Alibaba launches Qwen-Image-3.5 with 100-edit consistency and native transparency",
+   "body": "阿里 Qwen 团队 12 月 30 日发布 Qwen-Image-3.5，将文生图、图生图与多轮编辑整合进一个模型。官方称其支持至多 10 张参考图、原生 RGBA 透明背景与多语言文字渲染，连续编辑 100 轮以上未编辑区域仍保持一致，并经 Model Studio API 提供。官方未公布开源权重。",
+   "bodyEn": "Alibaba’s Qwen team launched Qwen-Image-3.5 on December 30, combining text-to-image, image-to-image and multi-turn editing in one model. The team says it accepts up to 10 reference images, produces native RGBA transparency and multilingual text, and keeps unedited regions consistent through more than 100 edits, served via the Model Studio API. No open weights were announced.",
+   "why": "百轮一致性等效果为厂商自报，尚无独立复现；API 价格与地区可用性需以 Model Studio 实际报价为准。",
+   "whyEn": "The 100-edit consistency claim is vendor-reported with no independent replication yet; check Model Studio for actual API pricing and regional availability."
+  },
+  {
+   "url": "https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html",
+   "kind": "company",
+   "source": "Xiaomi Robotics",
+   "title": "小米发布 Xiaomi-Robotics-2 通用机器人基座模型，称零微调完成 200+ 开放任务",
+   "titleEn": "Xiaomi launches Xiaomi-Robotics-2, claiming 200+ open tasks with no fine-tuning",
+   "body": "小米 12 月 30 日发布通用机器人基座模型 Xiaomi-Robotics-2。官方项目页称，单套权重无需额外微调即可在训练中未见过的场景中按自然语言指令完成 200 余个开放任务，48 项定量评测 96 次测试平均任务进度 78.1%、成功率 54.2%，并驱动机器人在汽车工厂连续 20 小时折叠料箱。小米称计划开源权重并提供 API。",
+   "bodyEn": "Xiaomi launched its general-purpose robotics foundation model Xiaomi-Robotics-2 on December 30. Its project page says one set of weights, with no extra fine-tuning, completed more than 200 open tasks from natural-language instructions in unseen scenes; across 96 trials of 48 quantitative tasks it averaged 78.1% task progress and a 54.2% success rate, and drove a robot folding parts boxes for 20 straight hours in an auto factory. Xiaomi says it plans to open-source the weights and offer an API.",
+   "why": "任务数、成功率与工厂时长均为厂商自报，无第三方复现；开源时间、权重许可与 API 价格尚未公布。",
+   "whyEn": "Task counts, success rates and factory runtime are vendor-reported with no third-party replication; open-source timing, licence and API pricing are unpublished."
+  },
+  {
+   "url": "https://www.ithome.com/1/049/674.htm",
+   "kind": "media",
+   "source": "IT之家",
+   "title": "阿里 Qwen-Audio-4 语音三件套发布，TTS 登顶 Artificial Analysis 英语榜",
+   "titleEn": "Alibaba releases Qwen-Audio-4 voice trio; TTS tops Artificial Analysis English boards",
+   "body": "阿里 12 月 30 日发布 Qwen-Audio-4 系列，含全双工实时对话 Live、138 语言语音合成 TTS 与 153 语言语音识别 ASR，经 Qwen API 平台提供，Live 起价 0.18 元/分钟。第三方榜单 Artificial Analysis 显示其 TTS 在英语语音合成与声音复刻盲测中均列第一。阿里称部分后训练在其自研真武 810 芯片上完成。未公布开源权重。",
+   "bodyEn": "Alibaba released the Qwen-Audio-4 family on December 30: full-duplex Live conversation, TTS in 138 languages and ASR in 153 languages, served through the Qwen API platform with Live starting at 0.18 yuan per minute. Artificial Analysis’ blind-test boards rank its TTS first in English for both speech synthesis and voice cloning. Alibaba says part of the post-training ran on its in-house Zhenwu 810 chips. No open weights were announced.",
+   "why": "榜单名次为第三方盲测统计，其余指标为厂商自报；不同地区的 API 可用性与价格口径不一致，接入前需核对目标区域。",
+   "whyEn": "The leaderboard ranks are third-party blind-test statistics; other figures are vendor-reported, and API availability and pricing vary by region."
+  },
+  {
+   "url": "https://github.com/OpenBMB/MiniCPM-o",
+   "kind": "project",
+   "source": "GitHub · OpenBMB",
+   "title": "MiniCPM-o 5.5 权重开源：35B-A3B 全双工全模态模型 Apache 2.0 放出",
+   "titleEn": "MiniCPM-o 5.5 weights open-sourced: 35B-A3B full-duplex omni model under Apache 2.0",
+   "body": "OpenBMB 于 12 月 29 日开源 MiniCPM-o 5.5 的博客、模型权重与部署指南，代码与权重采用 Apache 2.0。该模型为 35B-A3B MoE 架构，官方称其为原生全双工全模态智能体模型，可同时听、看、说并思考与调用工具；此前 API 已于 12 月 23 日开放。官方公布的 Omni-StreamingEval 76.6 分等成绩为厂商自报。",
+   "bodyEn": "OpenBMB open-sourced the MiniCPM-o 5.5 blog, model weights and deployment guides on December 29, with code and weights under Apache 2.0. The 35B-A3B MoE model is described by its makers as a native full-duplex omni-modal agent that listens, watches and speaks while thinking and calling tools; its API had opened on December 23. Published scores such as 76.6 on Omni-StreamingEval are vendor-reported.",
+   "why": "基准分数无独立复现，端侧实时工具调用的实际表现需自测；权重体积较大，本地部署需预留显存与内存。",
+   "whyEn": "Benchmark scores lack independent replication and on-device tool calling needs hands-on testing; the weights are large, so plan memory headroom for local deployment."
+  },
+  {
+   "url": "https://stockanalysis.com/news/openai-hardware-chief-own-chip-fab/",
+   "kind": "media",
+   "source": "Semafor · StockAnalysis",
+   "title": "OpenAI 硬件负责人：不排除自建晶圆厂“全垂直整合”",
+   "titleEn": "OpenAI hardware chief does not rule out building its own chip fab",
+   "body": "OpenAI 硬件副总裁 Richard Ho 在 12 月 30 日刊出的 Semafor 采访中表示，不排除 OpenAI 自建晶圆厂、走向全垂直整合，但未给出选址、预算或时间表。同篇报道提及 Oracle 拟向 Broadcom 借至多 157 亿美元采购 OpenAI Jalapeño 推理芯片，该融资说法来自 The Information，未经相关公司确认。",
+   "bodyEn": "OpenAI hardware vice president Richard Ho said in a Semafor interview published December 30 that he would not rule out OpenAI building its own wafer fab in a fully vertical integration, without giving a site, budget or timeline. The same coverage noted a reported plan for Oracle to borrow up to $15.7 billion from Broadcom to buy OpenAI’s Jalapeño inference chips, a financing claim from The Information that the companies have not confirmed.",
+   "why": "“不排除”是意向表态而非建厂计划；157 亿美元融资为媒体报道、未经确认，不能当作已落地的产能安排。",
+   "whyEn": "‘Not ruling out’ is an expression of intent, not a fab plan; the $15.7 billion financing is unconfirmed media reporting, not committed capacity."
+  }
+ ],
+ "snapshotOnly": true
+}
