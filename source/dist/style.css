@@ -75,7 +75,7 @@ h1,h2,h3,p{margin:0}
 .slide.on{width:40px}
 .slide i{display:block;width:100%;height:4px;border-radius:6px;background:#ffffff58;overflow:hidden}
 .slide:hover i{background:#ffffff88}
-.slide.on i:before{display:block;content:'';height:100%;background:var(--accent);animation:countdown var(--hero-interval,3s) linear both;transform-origin:left}
+.slide.on i:before{display:block;content:'';height:100%;background:var(--accent);animation:countdown var(--hero-interval,5s) linear both;transform-origin:left}
 @keyframes countdown{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
 .paused .signal path,.paused .trails circle,.paused .slide.on i:before,.hidden .hero *,.hidden .slide.on i:before,.hero:has(.headline a:hover,.read:hover,a:focus-visible,.pin:focus-visible,.slide:focus-visible) .slide.on i:before{animation-play-state:paused}
 .paused .slide.on i{background:#45ceb7}
