@@ -162,14 +162,14 @@ export function githubChanges(data,samples){
  const byTime=new Map()
  for(const sample of samples){
   const at=Math.round(sample?.[0]*1000)
-  if(!(at<now&&now-at<3*DAY)||!priorStars(sample))continue
+  if(!(at<now&&now-at<7*DAY)||!priorStars(sample))continue
   byTime.set(at,sample)
  }
  const history=[...byTime.values()].sort((a,b)=>a[0]-b[0])
  const result={history,growth:[],growthStatus:'failed'}
  if(!current)return result
  const distance=([ts])=>Math.abs(now-Math.round(ts*1000)-DAY)
- const candidates=history.filter(s=>distance(s)<=1800000).sort((a,b)=>distance(a)-distance(b))
+ const candidates=history.filter(s=>{const age=now-Math.round(s[0]*1000);return age>=12*3600000&&age<=48*3600000}).sort((a,b)=>distance(a)-distance(b))
  history.push(current)
  result.growthStatus=candidates.length?'unmatched':'waiting'
  const items=uniqueRepos([...data.repos,...data.launch])
@@ -179,6 +179,7 @@ export function githubChanges(data,samples){
   if(!shared.length)continue
   result.hours=+((now-Math.round(prior[0]*1000))/3600000).toFixed(2)
   result.growthBase=new Date(Math.round(prior[0]*1000)).toISOString()
+  result.growthAsOf=new Date(now).toISOString()
   result.growthCompared=shared.length
   result.growth=shared.map(x=>({...x,gain:x.stars-lookup(x)})).filter(x=>x.gain>0)
    .sort((a,b)=>b.gain-a.gain||a.title.localeCompare(b.title,'en'))
