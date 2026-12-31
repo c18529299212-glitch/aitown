@@ -8,8 +8,33 @@ const signalistMail=(()=>{
  const hash=async value=>hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))))
  const address=s=>typeof s==='string'&&s.length<=254&&/^[a-z0-9_+%-]+(?:\.[a-z0-9_+%-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(s)&&s.indexOf('@')<=64
  const ready=env=>{
-  if(env.MAIL_ENABLED!=='true'||!env.BUCKET||!env.RESEND_API_KEY?.trim()||!address(env.MAIL_FROM))return false
+  if(env.MAIL_ENABLED!=='true'||!store(env)||!env.RESEND_API_KEY?.trim()||!address(env.MAIL_FROM))return false
   try{const u=new URL(env.MAIL_ORIGIN);return u.protocol==='https:'&&u.origin===env.MAIL_ORIGIN}catch{return false}
+ }
+
+ // Storage: R2 BUCKET if bound, else D1 READERSHIP key-value table (reader build).
+ function store(env){
+  if(env.BUCKET?.put)return env.BUCKET
+  const db=env.READERSHIP
+  if(!db?.prepare)return null
+  const ready=()=>db.prepare('CREATE TABLE IF NOT EXISTS mail_kv(k TEXT PRIMARY KEY,v TEXT,etag TEXT)').run()
+  return {
+   async get(key){await ready();const row=await db.prepare('SELECT v,etag FROM mail_kv WHERE k=?').bind(key).first()
+    return row?{json:async()=>JSON.parse(row.v),etag:row.etag}:null},
+   async put(key,value,opts={}){
+    await ready();const etag=nonce(),cond=opts.onlyIf||{}
+    let sql,binds
+    if(cond.etagMatches){sql='UPDATE mail_kv SET v=?,etag=? WHERE k=? AND etag=?';binds=[value,etag,key,cond.etagMatches]}
+    else if(cond.etagDoesNotMatch){sql='INSERT OR IGNORE INTO mail_kv(k,v,etag) VALUES(?,?,?)';binds=[key,value,etag]}
+    else{sql='INSERT INTO mail_kv(k,v,etag) VALUES(?,?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v,etag=excluded.etag';binds=[key,value,etag]}
+    const r=await db.prepare(sql).bind(...binds).run()
+    return r.meta?.changes?{etag}:null},
+   async delete(key){await ready();await db.prepare('DELETE FROM mail_kv WHERE k=?').bind(key).run()},
+   async list({prefix:pfx,limit=18,startAfter}={}){await ready()
+    const rows=await db.prepare('SELECT k FROM mail_kv WHERE k LIKE ? AND k>? ORDER BY k LIMIT ?').bind(pfx+'%',startAfter||'',limit+1).all()
+    const objects=(rows.results||[]).slice(0,limit).map(r=>({key:r.k}))
+    return {objects,truncated:(rows.results||[]).length>limit}}
+  }
  }
  const get=async (b,key)=>{
   const obj=await b.get(key)
@@ -75,7 +100,7 @@ const signalistMail=(()=>{
  async function subscribe(env,request,form){
   const email=typeof form.email==='string'?form.email.trim().toLowerCase():''
   if(!address(email)||!['am','pm','both'].includes(form.frequency)||!['zh','en'].includes(form.lang)||form.consent!==true)return fail('invalid')
-  const now=Date.now(),b=env.BUCKET,secret=await salt(b)
+  const now=Date.now(),b=store(env),secret=await salt(b)
   const ip=await hash(secret+'|sender|'+(request.headers.get('cf-connecting-ip')||'unknown'))
   if(!await allowance(b,ip,now))return fail('limited',429)
   const id=await hash(secret+'|member|'+email),key=people+id
@@ -100,7 +125,7 @@ const signalistMail=(()=>{
  }
  async function change(env,action,token){
   if(typeof token!=='string'||!/^([a-f0-9]{64})\.([a-f0-9]{64})$/.test(token))return fail('invalid_link',410)
-  const [id,code]=token.split('.'),b=env.BUCKET,key=people+id
+  const [id,code]=token.split('.'),b=store(env),key=people+id
   for(let n=0;n<3;n++){
    const {value:row,etag}=await get(b,key)
    if(action==='delete'){
@@ -132,7 +157,7 @@ const signalistMail=(()=>{
   }
   if(!['subscribe','confirm','delete'].includes(op))return fail('missing',404)
   if(request.method!=='POST')return fail('post_only',405)
-  if(!env.BUCKET||(!enabled&&op!=='delete'))return fail('disabled',503)
+  if(!store(env)||(!enabled&&op!=='delete'))return fail('disabled',503)
   if(request.headers.get('origin')!==url.origin||(op!=='delete'&&url.origin!==env.MAIL_ORIGIN))return fail('origin',403)
   if(request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')return fail('json_required',415)
   const raw=await request.text()
@@ -144,7 +169,7 @@ const signalistMail=(()=>{
  }
  async function dispatch(env,data){
   if(!ready(env))return {enabled:false}
-  const issue=latest(data),b=env.BUCKET,now=Date.now()
+  const issue=latest(data),b=store(env),now=Date.now()
   const recent=issue&&Date.parse(issue.asof)<=now&&Date.parse(issue.asof)>now-24*hour
   const report={enabled:true,issue:recent?issue.key:null,checked:0,accepted:0,failed:0,expired:0,more:false}
   const cursorKey=prefix+'cursor',cursor=await get(b,cursorKey)
