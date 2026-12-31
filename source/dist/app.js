@@ -261,8 +261,7 @@ function chips(name,entries,value){
 function projectReading(){
  const entries=[...(d.selectedProjects||[]),...d.news.filter(x=>x.repository)]
  if(!entries.length)return ''
- const open=window.matchMedia?.('(min-width: 921px)').matches?' open':''
- return '<details class="project-reading"'+open+'><summary><strong>'+t('GitHub 项目解读','GitHub project guides')+' · '+entries.length+'</strong></summary><div class="labels">'+
+ return '<details class="project-reading"><summary><strong>'+t('GitHub 项目解读','GitHub project guides')+' · '+entries.length+'</strong></summary><div class="labels">'+
   entries.map(x=>'<a class="out" href="/'+t('zh','en')+'/'+esc(readingPath(x))+'">'+esc(x.repository||x.title)+'</a>').join('')+'</div></details>'
 }
 function growthNotice(status,hasToday){
@@ -301,10 +300,10 @@ function ranking(models,mini){
  const max=Math.max(0,...rows.map(r=>r[field]||0))
  const tab=models?(mini?'':tabs('sortmodel',[t('趋势分','Trending'),t('下载量','Downloads'),t('喜欢数','Likes')],sortModel)):tabs('board',[t('今日热门','Today'),t('总星数','Stars'),t('新项目','New'),t('24h 涨星','24h')],board)
  const stale=fallback?rows.length&&d.reports.some(r=>r.key==='trending'&&!r.ok):disabled.length
- return controls+(!models&&!mini?projectReading():'')+'<section class="box ranking '+(models?'llms':'repos')+'">'+sectionTitle(title,mini?(models?'models':board===3?'github/24h':'github'):'',t('完整榜单','Full list'))+tab+
+ return controls+'<section class="box ranking '+(models?'llms':'repos')+'">'+sectionTitle(title,mini?(models?'models':board===3?'github/24h':'github'):'',t('完整榜单','Full list'))+tab+
  (fallback?growthNotice(disabled.length?'failed':d.growthStatus,rows.length):!mini?descLine(txt):'')+(stale&&!media?descLine(t('本轮信源未更新，详见数据说明。','Refresh incomplete. See sources.')):'')+
  (!mini&&!media&&rows.length?chips('facet',[['all',t('全部','All')],...types.map(k=>[k,t(...headings[k])])],facet):'')+
- (rows.length?arr.slice(0,mini?5:models&&!boardExpanded?10:arr.length).map((x,i)=>item(x,rows.indexOf(x),mini,max,field)).join(''):fallback?'':empty())+(models&&!mini?boardMore(arr.length):'')+'</section>'
+ (rows.length?arr.slice(0,mini?5:!boardExpanded?10:arr.length).map((x,i)=>item(x,rows.indexOf(x),mini,max,field)).join(''):fallback?'':empty())+(!mini?boardMore(arr.length):'')+'</section>'+(!models&&!mini?projectReading():'')
 }
 function moreNews(items){
  const extra=items.slice(8,limit)
@@ -664,7 +663,7 @@ function home(){
  const stories=feed===0?frontStories.filter(x=>x.standalone||!latest.some(y=>y.x.url===x.url)):hotStories.filter(x=>feed===5?x.kind==='media':feed?x.source.includes(labels[feed]):x.url!==news[0]?.url)
  return '<h1 class="rc-sr">'+ t('AI 热点、模型榜与开源项目','AI news, model rankings and open source')+'</h1>'+newsViews()+'<div class="grid"><div class="home-main">'+feature()+timeline(latest)+editionStrip()+subscribeModule('home')+
  '<section class="feed home-news"><div class="head"><h2><span class="hot">'+icon('news')+'</span>'+(feed?t('最新动态','Latest'):t('更多资讯','More stories'))+'</h2>'+tabs('feed',labels,feed)+'</div>'+'<div class="cards">'+storyCards(stories.slice(0,8))+'</div></section></div><aside class="home-side">'+
- ranking(false,true)+pulseStrip()+planStrip()+promotionSlot('sponsor')+ranking(true,true)+resetStrip()+'<a class="link" href="/'+(en?'en':'zh')+'/usage-resets/">'+ t('查 ChatGPT、Codex 额度重置时间','Check ChatGPT and Codex reset times')+'</a>'+arenaUI.rateStrip()+'</aside>'+moreNews(stories)+'</div>'
+ resetStrip()+ranking(false,true)+ranking(true,true)+planStrip()+pulseStrip()+promotionSlot('sponsor')+arenaUI.rateStrip()+'</aside>'+moreNews(stories)+'</div>'
 }
 // The first-paint snapshot (data.js) is partial: article bodies, older
 // summaries, the archive and full guides arrive in data-extra.json after
@@ -929,7 +928,7 @@ document.addEventListener('click',e=>{
   document.querySelector(k.clearSaved?'#findSaved':'[data-saved-kind="'+savedKind+'"]')?.focus?.({preventScroll:true})
   return
  }
- if(k.board!==undefined){board=+k.board;facets.github='all'
+ if(k.board!==undefined){board=+k.board;facets.github='all';boardExpanded=false
   if(page()==='github'&&window.history){
    const hash=board===3?'#github/24h':'#github'
    if(location.hash!==hash)history.replaceState(history.state,'',hash)
