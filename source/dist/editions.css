@@ -151,3 +151,16 @@ html{scroll-padding-top:96px}
 .ed-entry{scroll-margin-top:96px}
 .ed-rail{top:96px;max-height:calc(100dvh - 112px)}
 @media(max-width:980px){.ed-rail{top:auto;max-height:none}}
+
+/* Edition banner (2027-01-02): homepage focus style - full-bleed image background, title overlaid, no blank right column */
+.ed-banner:has(.ed-photo){display:block;min-height:340px}
+.ed-banner .ed-photo{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;border-radius:0}
+.ed-banner .ed-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.ed-banner:has(.ed-photo):before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,12,18,.92) 0%,rgba(5,12,18,.78) 52%,rgba(5,12,18,.25) 100%)}
+.ed-banner:has(.ed-photo) :is(h1,p){max-width:62%}
+@media(max-width:760px){
+ .ed-banner:has(.ed-photo){display:block;min-height:300px;padding-bottom:22px}
+ .ed-banner .ed-photo{position:absolute;inset:0;width:auto;margin:0;order:0}
+ .ed-banner:has(.ed-photo) :is(h1,p){max-width:100%}
+ .ed-banner:has(.ed-photo):before{background:linear-gradient(180deg,rgba(5,12,18,.88),rgba(5,12,18,.72))}
+}
