@@ -298,8 +298,8 @@ nav a{font-size:.96rem}
 /* Dedicated covers keep the focal object visible in a square list thumbnail. */
 .art.unique-art{display:block;width:100%;height:100%;object-fit:cover;object-position:63% 50%;max-width:none}
 .scene .art.unique-art{object-position:60% center}
-.reader .photo:has(.unique-art){border-radius:14px;aspect-ratio:16/8;margin:22px 0}
-.edition-plate{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:20px auto;display:block}
+.reader .photo:has(.unique-art){border-radius:14px;aspect-ratio:16/9;margin:18px auto;max-width:640px}
+.edition-plate{width:min(100%,640px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:18px auto;display:block}
 @media(max-width:640px){.scene .art.unique-art{object-position:73% center}.reader .photo:has(.unique-art){aspect-ratio:16/9}}
 .launch-news{padding:clamp(18px,4vw,42px);line-height:1.55}
 .launch-news ul{list-style:none;padding:0}
