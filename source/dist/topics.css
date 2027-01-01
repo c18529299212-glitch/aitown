@@ -232,3 +232,4 @@
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0}
 .cta-mail{font-weight:650}
 .comm-row{margin:8px 0;line-height:1.5}
+@media(max-width:1180px){.topic-page .site-head{height:auto;min-height:77px;padding:0!important}.topic-page .site-head .brand,.topic-page .site-actions{height:44px;align-items:center}}
