@@ -281,14 +281,8 @@
 - 2027-01-01 晚报截至 20:15 北京时间未上线（/zh/edition/2027-01-01-pm 404），晚报 cron 约 20:08 应在运行中，出刊后自动覆盖。
 - 提交 fb22fdf/babc74c/3779f0d（skip ci）+ b58eebc 触发部署；build + reader-test 全过（1289 URLs）。
 
-## hreflang 全站统一（2027-01-01 晚）
-- 首页簇统一：en=https://aitown.work/en/、zh=https://aitown.work/zh/、x-default=https://aitown.work/（根页）。根页（reader-assets.mjs）、/en/、/zh/（worker/discover.mjs slug 为空时）、sitemap 首页三条目（/、/zh/、/en/）四处一致，顺序 en/zh/x-default，全部绝对 URL。
-- 非首页页保留 en/zh 对应页 + x-default 英文对应页（如 /en/tools/），避免 x-default 指向无关首页。
-- 删除语言切换 <a> 上的相对路径 hreflang 属性重复声明，只保留 head 内绝对 link alternate。
-- 提交 1565022，Actions run 53138438551 成功；线上 curl 验证 /、/en/、/zh/、sitemap 头部一致，无相对 hreflang。
-
-## 焦点卡未来时间戳修复（2027-01-01 晚）
-- 现象：首页焦点卡 Reuters 条显示「原文 2027-01-01 17:00 UTC」，当时仅 12:28 UTC，为未来时间。
-- 根因：晚报批次 `source/pm0101/articles.json` 手工写入 `time:2027-01-01T17:00:00+00:00`，而本期 asof 为 12:08 UTC；`edition.mjs`/`reader-build.mjs` 无「原文时间不得晚于 asof」校验，错误时间直达线上。Reuters 原文确切发布时间无法核实（页面 11:29 UTC 已被抓取，17:00 必错），按「无确切时间只写日期」口径改 `time:2027-01-01`，卡片只显示日期。
-- 防再发：`source/reader-build.mjs` 新增构建断言，merged news/archive 任一条带时刻的 time 晚于 merged.asof 直接构建失败（旧值 17:00 已模拟验证会被拦截）。
-- 验证：仓根 `node build.mjs` + `source/reader-test.mjs` 全过（1305 URLs）；部署后线上复查无未来时间（见提交记录）。
+## 文章分段排版（2027-01-01 晚，董事长投诉一大堆没分段）
+- 根因：正文 body 是单个字符串，期号页 `<p class="ed-body">`、静态页 note()、单篇 caption()、邮件模板都整段输出，无分段。
+- 修复：`source/dist/analysis.js` 新增共享 `paragraphs()/paragraphHtml()`（按句切分、每段 2-3 句、保留已有空行、小数不误切、末尾单句并入上段），worker 打包含 analysis.js 故静态/邮件共用；接线 editions.js（body/why/takeaway）、app.js caption、worker/discover.mjs note+blockquote、worker/mailing.mjs 邮件正文。
+- 样式：editions.css `.ed-body p` 段距 14px/行高 1.9/1.05rem（手机 12px/1.85/1.02rem）；style.css `.prose p` 与 `.read-page article p` 同口径。
+- 写作标准已加分段要求（Muse 侧 writing-standard-2027-01-01.md）：每段 2-3 句按句意分段，渲染自动分段兜底。
