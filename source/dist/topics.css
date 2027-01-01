@@ -210,3 +210,4 @@
 /* 导航统一: 覆盖.head内边距，与SPA同高 */
 .topic-page .site-head{height:77px;min-height:77px;padding:0;box-sizing:border-box}
 @media(max-width:920px){.topic-page .site-head{height:auto;min-height:76px;padding:10px 0}}
+.topic-page .site-head .brand{margin-right:clamp(6px,1vw,18px)}
