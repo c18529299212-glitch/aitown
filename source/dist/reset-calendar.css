@@ -99,3 +99,17 @@ reset-archive #archive summary::after { position:absolute; right:.25rem; top:50%
  .rc-view{max-width:98vw;padding:.35rem}
  .rc-view button,.rc-view a{font-size:.8rem}
 }
+
+/* Reset entries: one time, one sentence per line; image on the right. */
+.reset-entry{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:1.1rem;align-items:start;margin:.6rem 0}
+.reset-lines{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.reset-lines li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:.8rem;line-height:1.55}
+.reset-lines time{font-weight:700;font-variant-numeric:tabular-nums;color:#72e7d5;white-space:nowrap}
+.reset-art{margin:0}
+.reset-art img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+@media(max-width:720px){
+ .reset-entry{grid-template-columns:minmax(0,1fr)}
+ .reset-art{order:-1}
+ .reset-art img{aspect-ratio:16/7}
+ .reset-lines li{grid-template-columns:8.5em minmax(0,1fr);gap:.55rem}
+}
