@@ -431,3 +431,14 @@ html,body{overflow-x:clip}
 /* 董事长2027-01-02: 首页焦点图缩小不占屏 */
 .hero{min-height:clamp(300px,24vw,340px)}
 @media(max-width:650px){.hero{min-height:320px}}
+
+/* 董事长2027-01-02复现: 与growth.css静态页导航同规则,防visual覆盖 */
+.bar{height:77px;min-height:77px;box-sizing:border-box}
+.bar nav{gap:clamp(10px,1.1vw,18px)!important;align-items:stretch}
+.bar nav>a,#moreNav{font-size:.95rem!important;font-weight:550!important;line-height:1.2;padding:0!important}
+@media(max-width:1180px){.bar{height:auto;min-height:77px;flex-wrap:wrap}.bar nav{order:3;flex-basis:100%;width:100%;height:50px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar nav::-webkit-scrollbar{display:none}}
+@media(max-width:650px){.bar nav>a,#moreNav{font-size:.925rem!important;height:44px}.bar nav{height:44px}}
+html[lang=en] .bar nav>a.nav-secondary{display:none!important}
+.nav-secondary-menu{display:none!important}
+html[lang=en] .nav-secondary-menu{display:flex!important}
+.bar nav{flex-wrap:nowrap}
