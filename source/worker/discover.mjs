@@ -252,8 +252,8 @@ function discoveryPage(request,env,path,d){
   for(const slug of slugs)for(const locale of ['zh','en']){
    const href=code=>markup(origin+'/'+code+'/'+slug)
    const lm=lastmod(slug)
-   xml+='<url><loc>'+href(locale)+'</loc>'+(lm?'<lastmod>'+lm+'</lastmod>':'')+[['en','en'],['zh','zh'],['x-default','en']].map(([code,target])=>
-    '<xhtml:link rel="alternate" hreflang="'+code+'" href="'+href(target)+'"/>').join('')+'</url>'
+   xml+='<url><loc>'+href(locale)+'</loc>'+(lm?'<lastmod>'+lm+'</lastmod>':'')+[['en',href('en')],['zh',href('zh')],['x-default',slug?href('en'):markup(origin)+'/']].map(([code,target])=>
+    '<xhtml:link rel="alternate" hreflang="'+code+'" href="'+target+'"/>').join('')+'</url>'
   }
   return send(xml+'</urlset>','application/xml')
  }
@@ -404,15 +404,15 @@ function discoveryPage(request,env,path,d){
  const tools=record?readerActions(record,en,markup,jump):''
  return send('<!doctype html><html data-reader="true" data-article="'+markup(alias?readingPath(alias):slug)+'" lang="'+lang('zh-CN','en')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+markup(searchTitle)+' · Aitown</title>'+
   '<meta name="description" content="'+markup(desc)+'"><link rel="canonical" href="'+markup(url)+'">'+
-  '<link rel="alternate" hreflang="x-default" href="'+markup(origin+'/en/'+(alias?readingPath(alias):slug))+'"><meta name="twitter:card" content="summary_large_image">'+
-  ['zh','en'].map(code=>'<link rel="alternate" hreflang="'+code+'" href="'+markup(origin+'/'+code+'/'+(alias?readingPath(alias):slug))+'">').join('')+
+  ['en','zh'].map(code=>'<link rel="alternate" hreflang="'+code+'" href="'+markup(origin+'/'+code+'/'+(alias?readingPath(alias):slug))+'">').join('')+
+  '<link rel="alternate" hreflang="x-default" href="'+markup(slug?origin+'/en/'+(alias?readingPath(alias):slug):origin+'/')+'"><meta name="twitter:card" content="summary_large_image">'+
   '<link rel="alternate" type="application/rss+xml" href="/feed-'+locale+'.xml" title="Aitown · '+channel+'">'+
   ['title','description','image','url','type'].map((field,i)=>'<meta property="og:'+field+'" content="'+markup([searchTitle,desc,image,url,record?'article':'website'][i])+'">').join('')+
   (published?'<meta property="article:published_time" content="'+published+'">':'')+
   (imageAlt?'<meta property="og:image:alt" content="'+markup(imageAlt)+'"><meta name="twitter:image" content="'+markup(image)+'"><meta name="twitter:image:alt" content="'+markup(imageAlt)+'">':'')+
   (topic?'<meta property="og:site_name" content="Aitown"><meta property="og:locale" content="'+lang('zh_CN','en_US')+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':'')+
   [structured,crumbs,...(faqSchema?[faqSchema]:[])].map(x=>'<script type="application/ld+json">'+JSON.stringify(x).replaceAll('<','\\u003c')+'</script>').join('')+'<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/growth.css">'+(topic?'<link rel="stylesheet" href="/topics.css">':'')+(topic?.key==='subscriptions/'?'<link rel="stylesheet" href="/subscriptions.css">':'')+(topic?.key==='usage-resets/'?'<link rel="stylesheet" href="/reset-calendar.css">':'')+'</head><body>'+
-  '<main class="'+(topic?'topic-page':'read-page')+'"><div class="head"><a class="brand" href="/?lang='+locale+'#home">Aitown</a><a class="link" href="'+prefix+'">'+lang('阅读目录','Index')+'</a><a class="link" hreflang="'+lang('en','zh')+'" href="'+alternate+markup(alias?readingPath(alias):slug)+'">'+lang('English','中文')+'</a></div>'+
+  '<main class="'+(topic?'topic-page':'read-page')+'"><div class="head"><a class="brand" href="/?lang='+locale+'#home">Aitown</a><a class="link" href="'+prefix+'">'+lang('阅读目录','Index')+'</a><a class="link" href="'+alternate+markup(alias?readingPath(alias):slug)+'">'+lang('English','中文')+'</a></div>'+
   (page.original?'<article class="report">':'<article>')+tools+heading+((record?.key||topic?.key==='usage-resets/')?subscribeSnippet(en,topic?.key==='usage-resets/'):'')+publishedLine+(cover?coverPicture(cover,'<img class="edition-plate" src="'+markup(cover)+'" alt="'+markup(imageAlt)+'" width="960" height="540">'):'')+(illustration?'<small class="art-caption">'+markup(illustration)+'</small>':'')+page.body+
   (page.refs?'<div class="read-refs"><h2 id="references" tabindex="-1">'+lang('原始链接','Sources')+'</h2>'+page.refs+'</div>':'')+((record?.source||(topic&&!['advertise/','about/','usage-resets/'].includes(topic.key)))?subscribeSnippet(en,false,false):'')+onward+'</article><footer><button id="reader-privacy" type="button"></button></footer></main>'+(topic?.key==='api-cost/'?'<script src="/costs.js"></script><script src="/topic-calculator.js"></script>':'')+(topic?.key==='token-counter/'?'<script src="/costs.js"></script><script src="/token-counter.js"></script>':'')+(topic?.key==='tools/'?'<script src="/tools-directory.js"></script>':'')+(topic?.key==='subscriptions/'?'<script src="/plans.js"></script><script src="/plan-ui.js"></script>':'')+(topic?.key==='usage-resets/'?'<script src="/reset-context.js"></script><script src="/reset-calendar.js"></script>':'')+(record?'<script src="/share.js"></script>':'')+'<script src="/visits.js"></script></body></html>')
 }
