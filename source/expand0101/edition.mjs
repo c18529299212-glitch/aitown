@@ -3,6 +3,8 @@ const expansions=JSON.parse(readFileSync(new URL('expansions.json',import.meta.u
 const batch2=JSON.parse(readFileSync(new URL('batch2.json',import.meta.url),'utf8'))
 const batch3=JSON.parse(readFileSync(new URL('batch3.json',import.meta.url),'utf8'))
 const batch4=JSON.parse(readFileSync(new URL('batch4.json',import.meta.url),'utf8'))
+const batch5=JSON.parse(readFileSync(new URL('batch5.json',import.meta.url),'utf8'))
+// Batch 5 (2027-01-01): next 50 non-edition short articles, new writing standard.
 const rewrite0101=JSON.parse(readFileSync(new URL('rewrite0101.json',import.meta.url),'utf8'))
 // Homepage rewrite (2027-01-01, Tencent News benchmark): 7 items of
 // 2027-01-01-am rewritten data-first; applied LAST, unconditional replace.
@@ -47,7 +49,7 @@ export function applyExpansions(data){
   // first body repeats the summary verbatim.
   if(t){t.sections=detailedSections(e);detailed.add(clean)}
  }
- for(const [url,e] of Object.entries({...batch2,...batch3,...batch4})){
+ for(const [url,e] of Object.entries({...batch2,...batch3,...batch4,...batch5})){
   const t=data.translations?.[url]
   if(t){t.sections=detailedSections(e);detailed.add(url)}
  }
