@@ -3,6 +3,9 @@ const expansions=JSON.parse(readFileSync(new URL('expansions.json',import.meta.u
 const batch2=JSON.parse(readFileSync(new URL('batch2.json',import.meta.url),'utf8'))
 const batch3=JSON.parse(readFileSync(new URL('batch3.json',import.meta.url),'utf8'))
 const batch4=JSON.parse(readFileSync(new URL('batch4.json',import.meta.url),'utf8'))
+const rewrite0101=JSON.parse(readFileSync(new URL('rewrite0101.json',import.meta.url),'utf8'))
+// Homepage rewrite (2027-01-01, Tencent News benchmark): 7 items of
+// 2027-01-01-am rewritten data-first; applied LAST, unconditional replace.
 // Batch 4 (2027-01-01): next 50 non-edition articles (2026-12-17 to 12-22), new writing standard.
 // Batch 3 (2027-01-01): next 50 non-edition articles (2026-12-22 to 12-24).
 // Batch 2 (2027-01-01): 50 most recent non-edition news/archive articles;
@@ -45,6 +48,17 @@ export function applyExpansions(data){
   if(t){t.sections=detailedSections(e);detailed.add(clean)}
  }
  for(const [url,e] of Object.entries({...batch2,...batch3,...batch4})){
+  const t=data.translations?.[url]
+  if(t){t.sections=detailedSections(e);detailed.add(url)}
+ }
+ // Rewrite last, unconditional: overrides earlier expansion of same URLs.
+ for(const edition of data.editions||[]){
+  for(const item of edition.items||[]){
+   const e=rewrite0101[item.url]
+   if(e)Object.assign(item,e)
+  }
+ }
+ for(const [url,e] of Object.entries(rewrite0101)){
   const t=data.translations?.[url]
   if(t){t.sections=detailedSections(e);detailed.add(url)}
  }
