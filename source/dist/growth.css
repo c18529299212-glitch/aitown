@@ -231,3 +231,9 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 .site-menu a{padding:9px 12px;border-radius:8px}
 .site-menu a:hover{background:#14242b}
 @media(max-width:650px){.site-head{gap:6px 14px;padding:10px 0}.site-nav{gap:2px 14px;order:3;flex-basis:100%}.site-nav a{font-size:.95rem;padding:7px 1px}.site-more summary{padding:7px 1px;font-size:.95rem}}
+
+/* Unified page width: static/article pages match SPA home wrap */
+.topic-page,.read-page{width:min(1320px,92%);margin:auto}
+.read-page article{max-width:900px}
+@media(max-width:1150px){.topic-page,.read-page{width:94%}}
+@media(max-width:650px){.topic-page,.read-page{width:93%}}
