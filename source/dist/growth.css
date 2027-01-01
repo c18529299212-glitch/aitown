@@ -266,3 +266,4 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 .site-nav>a,.site-more>summary{display:flex;align-items:center;padding:0 2px}
 .site-actions{align-items:center}
 @media(max-width:920px){.site-head{height:auto;min-height:76px}}
+html[lang=en] .site-head .brand{margin-right:calc(clamp(6px,1vw,18px) - 4.6px)}
