@@ -291,3 +291,11 @@
 - 根因：模型/GitHub/工具跳静态页后只有专题标签、无 AI 热点入口；首页 AI 热点下还有第二行精选/七日热榜/全球等重复导航；静态页版心 1010/780px 与首页 1320px 不一致切换跳动；时间统一 UTC；合作按钮文字被链接色覆盖看不清；免费订阅顶部与 hero 重复。
 - 修复：静态页统一顶部主导航（AI 热点/模型榜/GitHub/订阅对比/工具目录/更多，当前页高亮，discover.mjs siteNav + growth.css .site-head），删专题 tg-tabs；首页删第二行 newsViews，七日热榜/全球热点/中国 AI 观察并入顶部更多，精选与全球精选合并；全站版心 min(1320px,92%)（1150px 以下 94%、650px 以下 93%），文章正文限 900px；时间中文北京时间、英文 ET（analysis.js fmtStamp，Asia/Shanghai / America/New_York，含卡片原文时间 storyStamp）；合作/订阅 CTA 强制深色字高对比；hero 免费订阅改额度重置提醒，顶部保留唯一免费订阅；首页删重复 pulse/rate 条、来源筛选、重复故事列表，只留核心板块。
 - 验证：build + reader-test 全过（1305 URLs）；线上 curl 与桌面/手机截图（Muse 侧 workspace/browsers/nav-*.png）。
+
+## 1号审核清单5项修复（2027-01-01晚）
+- 删静态首页(/zh/ /en/)底部7板块裸链接（GitHub选读/往期/GitHub/高星/近期/大模型/多媒体任务），榜单走导航。
+- 首页右侧恢复HF下载榜Top10（#/模型/下载量，完整榜单链/zh/models/，快照日期，与模型页同序同数：下载量降序+标题tie-break），app.js hfTop10()。
+- 右侧栏Top10用满空档，版心1320对齐。
+- 模型页模型名左对齐，HF表补点赞列（兑现summary承诺）。
+- 版心统一删topics.css 1010覆盖，growth.css内页.site-head min-height:76px与首页对齐。
+- build+reader-test全过1305 URLs。
