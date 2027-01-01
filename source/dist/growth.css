@@ -234,7 +234,7 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 
 /* Unified page width: static/article pages match SPA home wrap */
 .topic-page,.read-page{width:min(1320px,92%);margin:auto}
-.read-page article{max-width:900px}
+.read-page article{max-width:none}
 @media(max-width:1150px){.topic-page,.read-page{width:94%}}
 @media(max-width:650px){.topic-page,.read-page{width:93%}}
 @media(max-width:650px){.site-nav{gap:2px 11px}.site-nav a,.site-more summary{font-size:.88rem}}
@@ -244,3 +244,10 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 .topic-page,.read-page{width:min(1320px,92%)}
 @media(max-width:1150px){.topic-page,.read-page{width:94%}}
 @media(max-width:650px){.topic-page,.read-page{width:93%}.site-head{min-height:0}}
+
+/* 2号补充: 900档统一1320、顶部高度统一76、右侧控件统一 */
+.read-page article{max-width:none;width:100%}
+.site-head{height:76px;min-height:76px;padding-top:0;padding-bottom:0;flex-wrap:nowrap}
+.site-actions{margin-left:auto;display:flex;align-items:center;gap:14px;flex:none}
+.site-sub{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:7px 14px;font-weight:650;white-space:nowrap}
+@media(max-width:920px){.site-head{height:auto;min-height:76px;flex-wrap:wrap;padding:10px 0}}
