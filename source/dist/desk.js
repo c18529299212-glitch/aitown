@@ -47,7 +47,7 @@ function planPage(){
  const locale=en?'en':'zh'
  return '<div class="desk pricing" id="arena"><div class="desk-top"><h1>'+t('订阅对比','Subscriptions')+'</h1><div class="sp-nav">'+
    '<a class="link" href="#api">'+t('API 成本','API costs')+'</a><a class="link" href="#resets">'+t('额度重置','Usage resets')+'</a></div></div>'+
-   '<div class="sp-intro"><span>'+t('官网核对','Prices checked')+' · '+planChecked+'</span><a href="/'+locale+'/subscriptions/">'+t('选购指南','Buying guide')+' →</a></div>'+
+   '<div class="sp-intro"><span>'+t('官网核对','Prices checked')+' · '+planChecked+'</span></div>'+
    subscriptionsUI.html(en)+arenaUI.quickPage()+'</div>'
 }
 const resetPrefix='aitown.reset.read.'
