@@ -15,6 +15,8 @@ files['/app.js'][1]=files['/app.js'][1].replace("$('body').innerHTML=studioPage(
 const raw=await readFile('dist/data.js','utf8')
 const snapshot=JSON.parse(raw.slice(16))
 const merged=JSON.parse(files['/data.js'][1].slice(16))
+// Guard: a source timestamp must never be later than the edition asof (future-time bug, 2027-01-01 Reuters 17:00 UTC).
+for(const x of [...merged.news,...merged.archive])if(x.time?.length>10&&Date.parse(x.time)>Date.parse(merged.asof))throw Error('Future source time: '+x.id+' '+x.time+' > asof '+merged.asof)
 const overrides=merged.news.filter(x=>!snapshot.news.some(y=>JSON.stringify(x)===JSON.stringify(y)))
 const translations=Object.fromEntries(Object.entries(merged.translations).filter(([url,row])=>JSON.stringify(snapshot.translations[url])!==JSON.stringify(row)))
 files['/data.js'][1]=raw
