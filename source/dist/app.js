@@ -669,6 +669,17 @@ function homeHero(){
   +'<a class="cta-ghost" href="'+today+'">'+t('看今天这期','Read today\'s edition')+'</a></div>'
   +'<small>'+t('免费 · 随时退订 · 只发你选的分类','Free · Unsubscribe anytime · Only the topics you pick')+'</small></section>'
 }
+function hfTop10(){
+ // 1号审核: 首页右侧恢复 HF 下载榜 Top10，与模型页同序同数（下载量降序、标题 tie-break）
+ const rows=[...(d.models||[])].sort((a,b)=>(b.downloads??-1)-(a.downloads??-1)||String(a.title).localeCompare(String(b.title),'en')).slice(0,10)
+ if(!rows.length)return ranking(true,true)
+ const snap=String(d.asof||'').slice(0,10)
+ return '<section class="box ranking llms hf-top10"><div class="head"><h2>'+icon('models')+t('开源模型下载榜','Open models by downloads')+'</h2><a class="link" href="/'+t('zh','en')+'/models/">'+t('完整榜单','Full list')+'</a></div>'
+ +'<p class="smallnote">'+t('Hugging Face 下载量 Top 10 · 快照 ','Hugging Face downloads Top 10 · Snapshot ')+esc(snap)+'</p>'
+ +'<table class="hf-table"><thead><tr><th>#</th><th>'+t('模型','Model')+'</th><th>'+t('下载量','Downloads')+'</th></tr></thead><tbody>'
+ +rows.map((x,i)=>'<tr><td class="hf-rank">'+(i+1)+'</td><td class="hf-name"><a '+link(x)+'>'+esc(x.title)+'</a></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+'</td></tr>').join('')
+ +'</tbody></table></section>'
+}
 function home(){
  const wire=latestItems(),latest=wire.slice(0,1)
  const second=wire.slice(1).find(r=>r.x.source!==latest[0]?.x.source)||wire[1]
@@ -680,7 +691,7 @@ function home(){
  // pulse/rate strips, source filter tabs and repeated story lists removed.
  return homeHero()+'<div class="grid"><div class="home-main">'+feature()+timeline(latest)+editionStrip()+
  '<section class="feed home-news"><div class="head"><h2><span class="hot">'+icon('news')+'</span>'+t('更多资讯','More stories')+'</h2></div>'+'<div class="cards">'+storyCards(stories.slice(0,8))+'</div></section></div><aside class="home-side">'+
- resetStrip()+ranking(true,true)+ranking(false,true)+planStrip()+promotionSlot('sponsor')+'</aside></div>'
+ resetStrip()+hfTop10()+ranking(false,true)+planStrip()+promotionSlot('sponsor')+'</aside></div>'
 }
 // The first-paint snapshot (data.js) is partial: article bodies, older
 // summaries, the archive and full guides arrive in data-extra.json after
