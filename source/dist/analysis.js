@@ -143,3 +143,49 @@ function articleCopy(d,x,en,escape,anchor){
  }
  return '<p>'+p+escape(v.slice(last))+'</p>'}).join('')
 }
+
+// Paragraph splitting for readability (2027-01-01 user feedback: article body
+// was one wall of text). Groups sentences 2-3 per paragraph; respects
+// existing blank-line breaks. Shared by SPA editions, single-article pages,
+// static reader pages (worker bundle includes this file) and briefing email.
+function splitSentences(text){
+ const s=String(text??'').trim();if(!s)return[]
+ const out=[];let buf=''
+ for(let i=0;i<s.length;i++){
+  const c=s[i];buf+=c
+  if('。！？!?'.includes(c)){
+   // absorb closing quotes/brackets
+   while(i+1<s.length&&'」』）)】"\'”’'.includes(s[i+1]))buf+=s[++i]
+   out.push(buf.trim());buf=''
+  }else if(c==='.'&&i+1<s.length&&/\s/.test(s[i+1])&&/[A-Z"“(]/.test(s[i+2]||'')){
+   // English sentence end; decimals like 5.32 and $2.40 have no space after
+   const prev=s.slice(Math.max(0,i-4),i)
+   if(!/\b(Mr|Mrs|Ms|Dr|St|vs|etc|U\.S|e\.g|i\.e)$/.test(prev)){out.push(buf.trim());buf='';i++}
+  }
+ }
+ if(buf.trim())out.push(buf.trim())
+ return out.filter(Boolean)
+}
+function paragraphs(text){
+ const blocks=String(text??'').split(/\n{2,}/).map(x=>x.trim()).filter(Boolean)
+ const result=[]
+ for(const block of blocks){
+  const sentences=splitSentences(block.replace(/\n/g,' '))
+  if(sentences.length<=2){result.push(block.replace(/\n/g,' '));continue}
+  let cur=[]
+  for(const sentence of sentences){
+   cur.push(sentence)
+   const len=cur.join('').length
+   if(cur.length>=3||(cur.length>=2&&len>=170)){result.push(cur.join(/[\u4e00-\u9fff]/.test(sentence)?'':' '));cur=[]}
+  }
+  if(cur.length){
+   // avoid a lone trailing sentence: merge into previous paragraph
+   if(cur.length===1&&result.length)result[result.length-1]+=(/[\u4e00-\u9fff]/.test(cur[0])?'':' ')+cur[0]
+   else result.push(cur.join(/[\u4e00-\u9fff]/.test(cur[0])?'':' '))
+  }
+ }
+ return result
+}
+function paragraphHtml(text,escape,cls){
+ return paragraphs(text).map(p=>'<p'+(cls?' class="'+cls+'"':'')+'>'+escape(p)+'</p>').join('')
+}
