@@ -232,9 +232,9 @@ function info(x){
  return {category:cat,label,intro,body,example,caution}
 }
 const primarySections=['home','models','github','arena','tools']
-const moreSections=['editions','resets','token','topics','api']
+const moreSections=['pulse','editions','resets','token','topics','api']
 const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),tools:t('工具目录','Tools'),token:t('Token 计数','Token counter'),subscribe:t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
-const families={arena:'arena',latest:'home',discover:'home',subscribe:'subscribe',pulse:'home',editions:'editions',project:'github',models:'models',model:'models',voice:'home',topic:'topics',story:'home',voices:'home',companies:'home',api:'arena'}
+const families={arena:'arena',latest:'home',discover:'home',subscribe:'subscribe',pulse:'pulse',editions:'editions',project:'github',models:'models',model:'models',voice:'home',topic:'topics',story:'home',voices:'home',companies:'home',api:'arena'}
 const active=()=>families[page().split('/')[0]]||page()
 const empty=()=>'<div class="empty">'+t('这里暂时没有内容','No matching entries')+'</div>'
 const descLine=s=>'<p class="smallnote">'+esc(s)+'</p>'
@@ -295,7 +295,7 @@ function ranking(models,mini){
  t('GitHub 的 llm 主题前 30，按累计星数排序。','Top 30 for GitHub topic:llm by lifetime stars.'),
  t('llm 主题中创建日期晚于 ','Repositories tagged llm created after ')+d.since+t('，按累计星数排序。',', by total stars.'),
  t('仅列出两次都进入 LLM 总榜或新项目榜、且星数净增的仓库。','Only repositories present in both LLM samples with a net gain in stars.')+
- (d.growthBase?' '+[d.growthBase,d.growthAsOf||d.asof].map(at=>esc(at.slice(5,16).replace('T',' '))).join(' → ')+' UTC':'')]
+ (d.growthBase?' '+[d.growthBase,d.growthAsOf||d.asof].map(at=>esc(fmtStamp(at,en).slice(5))).join(' → '):'')]
  const txt=media?mediaDescription(task,rows):models?t('Hugging Face 文本生成趋势榜前 30 款模型，可按近 30 天下载量或喜欢数重排。趋势分反映关注度，并不衡量能力。','Hugging Face’s top 30 trending text generators. Sort within this sample by 30-day downloads or likes. Trend scores measure interest.'):explanations[board]
  const facet=media?'all':facets[models?'models':'github']
  const arr=mini||facet==='all'?rows:rows.filter(x=>info(x).category===facet)
@@ -402,9 +402,9 @@ function topicsPage(mini=false){
 }
 function sourcesPage(){
  return '<section class="box sourcebook">'+sectionTitle(t('数据来源与更新','Sources & updates'))+
- bits([[t('每日采集 · 北京时间','Daily · China time'),'08:00 / 14:00 / 20:00'],[t('本次读取成功','Sources updated'),d.reports.filter(r=>r.ok).length+' / '+d.reports.length],[t('上次快照 · UTC','Snapshot · UTC'),d.asof.slice(0,16).replace('T',' ')]])+
+ bits([[t('每日采集 · 北京时间','Daily · China time'),'08:00 / 14:00 / 20:00'],[t('本次读取成功','Sources updated'),d.reports.filter(r=>r.ok).length+' / '+d.reports.length],[t('上次快照','Snapshot'),fmtStamp(d.asof,en)]])+
  descLine(t('北京时间 08:00 和 20:00 启动中英文早晚报。14:00 更新新项目解读和资讯译文。文章使用原始公开资料，未经实测的案例仅作示例。','Bilingual briefing runs begin at 08:00 and 20:00 China time, with another pass at 14:00 for analysis and translation. Use cases are illustrative.'))+
- descLine(t('每轮先校验和去重，再更新站点。个别来源不可用时沿用上次快照。榜单和新闻归档最多保留 30 天，容量分别为 1,000 和 900 条。','Every run validates and deduplicates records before updating the site. Offline sources retain their previous entries. Archives keep up to 1,000 listings and 900 stories for at most 30 days.'))+descLine(t('快照与快讯时间采用 UTC，公告和原文日期按各处标注的时区。仅汇总公开数据，AI 生成的配图为主题示意，应用示例用于说明可行场景。','Snapshot and wire times use UTC. Notices and original sources may specify another time zone. AI artwork illustrates themes. Use cases are examples.'))+
+ descLine(t('每轮先校验和去重，再更新站点。个别来源不可用时沿用上次快照。榜单和新闻归档最多保留 30 天，容量分别为 1,000 和 900 条。','Every run validates and deduplicates records before updating the site. Offline sources retain their previous entries. Archives keep up to 1,000 listings and 900 stories for at most 30 days.'))+descLine(t('快照与快讯时间中文页用北京时间、英文页用美国东部时间，公告和原文日期按各处标注的时区。仅汇总公开数据，AI 生成的配图为主题示意，应用示例用于说明可行场景。','Snapshot and wire times use Beijing time on Chinese pages and US Eastern on English pages. Notices and original sources may specify another time zone. AI artwork illustrates themes. Use cases are examples.'))+
  '<div class="infoRows">'+d.reports.map(r=>'<a href="'+safeUrl(r.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(r.name)+'</b><span>'+r.count+t(' 条',' items')+'</span><span class="'+(r.ok?'green':'')+'">'+(r.ok?t('已采集','Updated'):r.at?t('保留上次','Cached'):t('暂无数据','Unavailable'))+'</span><time>'+esc(r.at.slice(0,16).replace('T',' '))+'</time></a>').join('')+'</div>'+
  caption(t('订阅与额度','Plans and usage'),t('订阅对比按厂商官网列出个人付费档、年价、团队席位与企业报价，「额度重置」列出官方或具名管理层原帖。各条目可查看原始依据。','Compare personal subscriptions, annual prices, team seats and enterprise quotes. Reset notices link to provider announcements or named leaders’ posts.'))+
  caption(t('榜单口径','Chart methodology'),t('今日热门按当日新增星数从高到低排序。LLM 总榜和新项目榜各取 30 个仓库，按累计星数排序；涨星榜只比较前后都出现的仓库，按 24 小时净增排序。API 价格榜按综合价（75% 输入 + 25% 输出）从低到高排序；开源模型下载榜在 Hugging Face 趋势样本内按下载量排序。大模型对话分来自 Arena。多媒体采用 Artificial Analysis 的任务评测，视频综合分由 Aitown 对两项 Elo 取均值。评测为手动快照。Hugging Face 的下载趋势仅反映热度。','Trending today is sorted by stars gained today, high to low. The LLM lists sample 30 repositories each, sorted by total stars; daily growth compares overlapping entries by net gain. The API price ranking is sorted by blended price (75% input + 25% output), low to high; open models are sorted by downloads within the Hugging Face trending sample. Chat ratings come from Arena. Media benchmarks come from Artificial Analysis. Aitown averages the two video Elo scores. Ratings are manual snapshots. Hugging Face tracks popularity.'))+
@@ -433,10 +433,10 @@ const lanes=[
  ['china','spark','中国 AI 观察','China AI Watch']
 ]
 function newsViews(chart=false,lane=''){
- const link=(id,label,selected)=>'<a href="#'+id+'"'+(selected?' aria-current="page"':'')+'>'+label+'</a>'
- return '<div class="news-toolbar"><div class="news-views" role="navigation" aria-label="'+t('热点视图','News views')+'">'+
-  link('home',t('精选资讯','Top picks'),!chart)+link('pulse',icon('news',17)+navLabels().pulse,chart)+'</div>'+
-  (chart?'':discoverBar(lane))+'</div>'
+ // Second-row section nav removed (user complaint 2027-01-01): it duplicated
+ // the primary header nav. Unique entries (Pulse, discovery lanes) live in
+ // the header More menu instead — one nav set site-wide.
+ return ''
 }
 function discoverBar(current=''){
  return '<div class="discovery" role="navigation" aria-label="'+t('选题','Explore')+'">'+lanes.map(([key,glyph,cn,eng])=>
@@ -520,7 +520,7 @@ function timeline(rows,full=false){
  if(!rows.length)return ''
  const stamp=m=>m.date.length===10?m.date.slice(5):new Date(m.at).toISOString().slice(5,16).replace('T',' ')
  const heading=full?'h1':'h2'
- return '<section class="wire'+(full?' wire-all':'')+'"><div class="wire-head"><'+heading+'>'+t('最新快讯','Latest')+'</'+heading+'><small>UTC</small><a href="#'+(full?'home':'latest')+'">'+(full?t('返回精选','Top picks'):t('更多快讯','View all'))+' →</a></div>'+
+ return '<section class="wire'+(full?' wire-all':'')+'"><div class="wire-head"><'+heading+'>'+t('最新快讯','Latest')+'</'+heading+'><small>'+t('北京时间','ET')+'</small><a href="#'+(full?'home':'latest')+'">'+(full?t('返回精选','Top picks'):t('更多快讯','View all'))+' →</a></div>'+
   rows.map(({x,m})=>'<a class="wire-event" '+link(x)+'><span><time datetime="'+esc(m.date)+'">'+stamp(m)+'</time><small>'+esc(x.source)+(m.type==='thread'?t(' · 讨论',' · Thread'):m.type==='update'?t(' · 更新',' · Update'):m.type==='feed'?t(' · 稿源',' · Feed'):'')+'</small></span><b>'+title(x)+'</b></a>').join('')+'</section>'
 }
 function trailFor(x,companion){
@@ -673,9 +673,12 @@ function home(){
  if(second)latest.push(second)
  const labels=[t('全部','All'),'OpenAI','DeepMind','Hugging Face','Anthropic',t('媒体','Media')]
  const stories=feed===0?frontStories.filter(x=>x.standalone||!latest.some(y=>y.x.url===x.url)):hotStories.filter(x=>feed===5?x.kind==='media':feed?x.source.includes(labels[feed]):x.url!==news[0]?.url)
- return homeHero()+newsViews()+'<div class="grid"><div class="home-main">'+feature()+timeline(latest)+editionStrip()+
- '<section class="feed home-news"><div class="head"><h2><span class="hot">'+icon('news')+'</span>'+(feed?t('最新动态','Latest'):t('更多资讯','More stories'))+'</h2>'+tabs('feed',labels,feed)+'</div>'+'<div class="cards">'+storyCards(stories.slice(0,8))+'</div></section></div><aside class="home-side">'+
- resetStrip()+ranking(false,true)+ranking(true,true)+planStrip()+pulseStrip()+promotionSlot('sponsor')+arenaUI.rateStrip()+'</aside>'+moreNews(stories)+'</div>'
+ // Simplified home (2027-01-01 user): core sections only — briefings/news,
+ // model rankings, GitHub rankings, subscriptions, usage resets. Duplicate
+ // pulse/rate strips, source filter tabs and repeated story lists removed.
+ return homeHero()+'<div class="grid"><div class="home-main">'+feature()+timeline(latest)+editionStrip()+
+ '<section class="feed home-news"><div class="head"><h2><span class="hot">'+icon('news')+'</span>'+t('更多资讯','More stories')+'</h2></div>'+'<div class="cards">'+storyCards(stories.slice(0,8))+'</div></section></div><aside class="home-side">'+
+ resetStrip()+ranking(true,true)+ranking(false,true)+planStrip()+promotionSlot('sponsor')+'</aside></div>'
 }
 // The first-paint snapshot (data.js) is partial: article bodies, older
 // summaries, the archive and full guides arrive in data-extra.json after
@@ -721,7 +724,7 @@ function render(){
  setMenu(false)
  savedHeader()
  $('language').innerHTML=icon('globe',16)+t('EN','中文')
- const snapshotTime=at=>esc(at.slice(0,16).replace('T',' '))+' UTC'
+ const snapshotTime=at=>esc(fmtStamp(at,en))
  const latestEdition=(d.editions||[])[0]?.asof||''
  const newsStamp=[d.newsAsOf,latestEdition].filter(Boolean).sort().at(-1)
  $('stamp').innerHTML=icon('clock',16)+(newsStamp
@@ -732,12 +735,14 @@ function render(){
  const labels=navLabels()
  const realPaths={github:'github/',models:'models/',tools:'tools/',token:'token-counter/'}
  const navLink=(id,label)=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="'+(realPaths[id]?'/'+(en?'en':'zh')+'/'+realPaths[id]:'#'+id)+'">'+(label||labels[id])+'</a>'
- const moreItems=[['editions',labels.editions],['resets',labels.resets],['token',labels.token],['topics',t('社区热议','Community')],['api',t('API 调用成本','API costs')]]
+ const moreItems=[['pulse',labels.pulse],['editions',labels.editions],['resets',labels.resets],['token',labels.token],['topics',t('社区热议','Community')],['api',t('API 调用成本','API costs')]]
  const moreOpen=moreSections.includes(active())&&!q
  document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')
   +'<div class="nav-more"><button type="button" id="moreNav" aria-haspopup="true" aria-expanded="false"'+(moreOpen?' class="on"':'')+'>'+t('更多','More')+'<span aria-hidden="true">▾</span></button>'
   +'<div class="nav-menu" id="moreMenu" hidden role="menu" aria-label="'+t('更多栏目','More sections')+'">'
   +moreItems.map(([id,label])=>navLink(id,label)).join('')
+  +'<a href="#discover/trending">'+t('全球热点','Global trending')+'</a>'
+  +'<a href="#discover/china">'+t('中国 AI 观察','China AI Watch')+'</a>'
   +'<a href="/'+(en?'en':'zh')+'/weekly-tools/">'+t('本周新工具','New this week')+'</a>'
   +'<a href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a>'
   +'<a href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
