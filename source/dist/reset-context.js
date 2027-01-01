@@ -323,6 +323,26 @@ const announcementGroups=[
   "product": "Codex",
   "cards": [
    {
+    "key": "openai-tibo-newyear-2027-round-6",
+    "author": "Tibo",
+    "user": "thsottiaux",
+    "url": "https://x.com/thsottiaux/status/2138805081932001443",
+    "posted": "2027-01-01T01:10:43+00:00",
+    "quote": "Enjoy a full usage reset to start the year in style.",
+    "status": [
+     "第六轮 · 已落地",
+     "Round 6 · Landed"
+    ],
+    "when": [
+     "12/31 17:00 PT · 北京 1/1 09:00",
+     "Dec 31 17:00 PT · Jan 1 09:00 Beijing"
+    ],
+    "copy": [
+     "新年全量重置已落地，Tibo 17:10 PT 发帖确认。原帖未列套餐与地区，到账以账户用量页为准。",
+     "New Year full reset landed; Tibo confirmed at 17:10 PT. Plans and regions were not listed; check your usage page."
+    ]
+   },
+   {
     "key": "openai-tibo-christmas-2026-round-5",
     "author": "Tibo",
     "user": "thsottiaux",
@@ -338,8 +358,8 @@ const announcementGroups=[
      "Dec 29 PT · Dec 29 16:00 to Dec 30 16:00 Beijing"
     ],
     "copy": [
-     "12 月 29 日 17:37 PT Tibo 称已启动，18:00 PT 前传播；12 月 31 日又预告 1 月 1 日还有一轮。",
-     "Started Dec 29, propagated by 18:00 PT; another round signaled for Jan 1."
+     "12 月 29 日 17:37 PT Tibo 称已启动，18:00 PT 前传播；后续第六轮已于 1 月 1 日落地。",
+     "Started Dec 29, propagated by 18:00 PT; round 6 followed on Jan 1."
     ]
    },
    {
