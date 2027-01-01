@@ -1313,6 +1313,10 @@ const am0101Plates=new Map([["https://testedintelligence.com/grok-5-beta-select-
 for(const [path,alt] of am0101Plates.values())compactCovers.set(path,alt)
 for(const [url,[path,alt]] of am0101Plates)eveningCovers.set(url,[path,alt])
 issuePlates.set('2027-01-01-am',am0101Plates.values().next().value[0])
+const pm0101Plates=new Map([["https://aitoolsthisweek.com/claude-sift-chat-titles", ["/art/news/briefing-0101-pm-01.jpg", ["深色台面上三张空白玻璃聊天卡片滑向敞开的黄铜信箱，旁有小型服务器与琥珀警示灯。", "Three blank glass chat cards slide toward an open brass mailbox beside a small server and amber warning light on a dark desk."]]],["https://tsnmedia.org/openai-codex-analytics-bug/", ["/art/news/briefing-0101-pm-02.jpg", ["深色台面上打开的笔记本电脑旁，一叠半透明代码差异玻璃片被红色丝带缠住，旁有黄铜挂锁。", "A stack of translucent code-diff glass plates tied with a red ribbon beside an open laptop and brass padlock on a dark desk."]]],["https://9to5mac.com/2026/12/31/grok-5-beta-access/", ["/art/news/briefing-0101-pm-03.jpg", ["深色台面上小型火箭模型旁是发光玻璃芯片，天平两端金币数量悬殊，背景五根高低不同的玻璃柱。", "A model rocket beside a glowing glass chip on a dark desk, a balance with unequal gold coins and five glass columns behind."]]],["http://maccus.fr/en/river-1-base-license/", ["/art/news/briefing-0101-pm-04.jpg", ["深色台面上层叠存储托盘塔旁放着三份空白卷宗与黄铜印章，微缩河流光带绕过。", "A tower of stacked storage trays beside three blank dossiers and a brass seal, a miniature river of light flowing past on a dark desk."]]],["https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/", ["/art/news/briefing-0101-pm-05.jpg", ["深色台面上黄铜天平一端是芯片模块另一端是空白卷宗，旁边沙漏与小型长桌模型。", "A brass balance holding a chip module against a blank dossier, with an hourglass and miniature long table on a dark desk."]]],["https://www.sumtok.com/en/news/microsoft-copilot-credit-capacity-pack-price-rise-250-prepaid-discounts-end", ["/art/news/briefing-0101-pm-06.jpg", ["深色台面上整齐金币旁一枚空白黄铜价签，背景玻璃办公楼模型。", "Neat gold coins beside a blank brass price tag on a dark desk, a glass office building model behind."]]],["https://americatechdaily.com/2026/12/aws-raises-reserved-nvidia-b200-price-january-7", ["/art/news/briefing-0101-pm-07.jpg", ["深色台面上八枚加速芯片排成一列被黄铜夹固定，旁边上升的玻璃阶梯与空白预订卡。", "Eight accelerator chips in a row held by a brass clamp beside rising glass steps and a blank reservation card on a dark desk."]]]])
+for(const [path,alt] of pm0101Plates.values())compactCovers.set(path,alt)
+for(const [url,[path,alt]] of pm0101Plates)eveningCovers.set(url,[path,alt])
+issuePlates.set('2027-01-01-pm',pm0101Plates.values().next().value[0])
 // Deep-history plate refresh (2026-12-31): dark-desk still-life replacements for
 // the oldest edition-page artwork. Old files stay in place; only mappings move.
 const histimgPlates=new Map([
@@ -1370,6 +1374,7 @@ for(const [issue,url] of [['2026-12-22-pm','https://github.com/NVIDIA/NOCA'],['2
 function issuePlate(issue,entry){
  const histimg=histimgIssuePlates.get(issue.key+'|'+entry.url)
  if(histimg)return histimg
+ if(issue.key==='2027-01-01-pm')return pm0101Plates.get(entry.url)
  if(issue.key==='2027-01-01-am')return am0101Plates.get(entry.url)
  if(issue.key==='2026-12-31-pm')return pm1231Plates.get(entry.url)
  if(issue.key==='2026-12-31-am')return am1231Plates.get(entry.url)
