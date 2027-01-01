@@ -14,7 +14,8 @@ export default {
    if(!['GET','HEAD'].includes(r.method))return new Response(null,{status:405})
    if(path==='/api/status')return json({revision:baseData.editorVersion||baseData.asof})
    if(!['/','/data-extra.json','/api/settings','/api/mail/status','/api/mail/preview','/api/mail/reset-status'].includes(path)
-      &&!path.startsWith('/art/print/')&&!Object.hasOwn(files,path)&&!isDiscoveryPath(path))return new Response(null,{status:404})
+      &&!path.startsWith('/art/print/')&&!Object.hasOwn(files,path)&&!isDiscoveryPath(path))
+    return shortRedirect(r,path)||branded404(r,path)
    return serve(r,path.startsWith('/api/mail/')?mailEnv(env):path==='/api/settings'?promoEnv(env):readerOnly)
   },new URL(request.url).origin===readerOnly.SITE_ORIGIN)
  },
