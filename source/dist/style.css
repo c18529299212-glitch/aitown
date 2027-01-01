@@ -307,3 +307,12 @@ nav a{font-size:.96rem}
 .launch-news a:hover{text-decoration:underline}
 
 .cover-formats{display:contents}
+
+/* Readability paragraphs (2027-01-01) */
+.prose p{line-height:1.9;font-size:1.03rem;margin-top:14px}
+.prose p:first-of-type{margin-top:9px}
+@media(max-width:650px){.prose p{font-size:1rem;line-height:1.85}}
+.read-page article p{line-height:1.9;font-size:1.05rem;margin:0 0 14px;color:#d3deea}
+.read-page article blockquote p{margin-bottom:10px}
+.read-page article blockquote p:last-child{margin-bottom:0}
+@media(max-width:650px){.read-page article p{font-size:1.02rem;line-height:1.85;margin-bottom:12px}}
