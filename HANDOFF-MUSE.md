@@ -237,7 +237,8 @@
 ## 文章扩写与写作标准（2027-01-01，用户反馈文章太简短）
 - 写作标准已写入早/晚报 cron：每条背景/发生了什么/关键数据/影响/明确观点结论；中文 body 420-650 字、why 120-180 字以「我们的判断：」结论；英文 bodyEn 1000-1400、whyEn 300-420 以 Our view: 结论；出刊前校验长度。
 - 扩写第 1 批上线：2027-01-01 早报 7 条、2026-12-31 早晚报 13 条、旧 10 期（12-22 至 12-29）全部条目，共 65 个 URL 扩写（中文正文约 400-650 字）。机制：`source/expand0101/expansions.json` + `edition.mjs` 的 applyExpansions 在 digest 最外层覆盖期号 items，并给文章页 translations 加 sections（详细解读+观点与结论）；资讯流卡片摘要保持短版以守核心快照 150KB gzip 上限。
-- 待扩写后续批次：资讯流/archive 中非期号文章（translations 约 160 条短摘要、其中 29 条已有 sections 长文；news+archive 共 423 条）按最近优先分批扩写，沿用 expansions.json 机制；只用原文事实分析，不编造。
+- 扩写第 2 批上线（2027-01-01）：非期号新闻/archive 最近优先 50 条（2026-12-24 至 12-27，跳过 1 条未选重复稿），中文 body 420-534 字、why 122-144 字「我们的判断：」、英文 bodyEn 1030-1399、whyEn 314-419。机制：`source/expand0101/batch2.json`，applyExpansions 用详细解读+观点与结论 sections 替换这 50 条的短 sections；只用已有事实、标注厂商/媒体来源。
+- 待扩写后续批次：非期号短文章仍剩约 286 条（translations 共 429、非期号 382，其中正文<420 字 336 条，减第 2 批 50）按最近优先继续分批；只用原文事实分析，不编造。
 
 ## 重置页时间线排版（2027-01-01，用户反馈大段文字太乱）
 - 条目排版：一行一个时间一句话，右边配图（`resetTimeline` 在 `source/dist/reset-context.js`，样式 `.reset-entry/.reset-lines/.reset-art` 在 `reset-calendar.css`）。数据在 `reset-news.json` 的 `timeline` 字段（双语 [[时间,句子],...]），无 timeline 时自动按 body 句子拆行。
@@ -248,5 +249,3 @@
 - 应用 frontend-design + theme-factory（Tech Innovation 适配）：保留信号青绿身份色，在 `source/dist/subscriptions.css` 末尾加 UI polish 层（最后加载确保层叠）。
 - 改动：粘性毛玻璃顶栏、标题层级与 text-wrap、分区/卡片间距、卡片克制悬停上浮、订阅入口胶囊按钮、筛选/CTA 44px 触控、移动端节奏、reduced-motion。未改内容数据与功能，未跑 collect.mjs，未改 dist/data.js。
 - 验证：`node build.mjs` + `source/reader-test.mjs` 全过（1287 reader URLs）；提交 6600d62 部署后线上 subscriptions.css 含新层，桌面首页与移动端工具页截图核对正常（workspace/browsers/ui-polish-home.png、ui-polish-mobile-tools.png）。
-
-- 2027-01-01 14:47 第一批扩写修复：edition合集页原本已扩写，但首页单篇新闻页因已有短sections被跳过；applyExpansions改为短解读被扩写覆盖（ee5671f），线上抽查首页7篇中文均含详细解读+我们的判断，英文含Our view。
