@@ -379,7 +379,7 @@ function article(x){
  const take=guide?.take?'<aside class="project-take">'+caption(...guide.take)+'</aside>':''
  const actions=gh?'<div class="labels repo-actions">'+external(x.url,t('打开 GitHub 仓库','Open GitHub'))+external(x.url+'#readme',t('阅读 README','Read README'))+(guide?.links||[]).map(y=>external(...y)).join('')+'</div>':''
  const byline=pub&&creditText(d,x,en),illustration=model&&mediaCaption(x,en)
- const masthead=report?.heading||'<div class="kicker">'+esc(meta)+'</div><h1>'+heading+'</h1>'+(byline?'<small class="source-line">'+esc(byline)+'</small>':'')+'<p class="lead">'+esc(pub?summary(x):guide?.intro||a.intro)+'</p>'+take+actions+(!gh?'<div class="photo">'+artwork(x)+'</div>':'')+(illustration?'<small class="art-caption">'+esc(illustration)+'</small>':'')
+ const masthead=report?.heading||'<h1>'+heading+'</h1>'+(byline?'<small class="source-line">'+esc(byline)+'</small>':'')+'<p class="lead">'+esc(pub?summary(x):guide?.intro||a.intro)+'</p>'+take+actions+(!gh?'<div class="photo">'+artwork(x)+'</div>':'')+(illustration?'<small class="art-caption">'+esc(illustration)+'</small>':'')
  const companion=companionReading(d,x)
  if(companion){
   const {row,labels}=companion
@@ -389,9 +389,43 @@ function article(x){
  const jump=pub?'<button class="source-jump" data-jump-refs="1">'+t('原始链接','Sources')+' ↓</button>':''
  const published=all.includes(x)
  const back=window.history?.state?.fromBookmarks===page()?'<button class="link" data-back-saved="1">← '+t('我的收藏','Bookmarks')+'</button>':(model||gh)?'<a class="back-board" href="#'+(model?'models':'github')+'">← '+(model?t('返回模型榜','Back to model charts'):t('返回 GitHub 榜','Back to GitHub charts'))+'</a>':'<a class="link" href="#'+base+'">'+navLabels()[base]+'</a>'
- const actionsTop=onServer()?readerActions(x,en,esc,jump,published):jump
+ const actionsBottom='<div class="article-foot"><div class="kicker">'+esc(meta)+'</div>'+(onServer()?readerActions(x,en,esc,jump,published):jump)+'</div>'
  const refs='<div class="sources"><h2 id="refs" tabindex="-1">'+t('原始链接','Source links')+'</h2><div class="labels">'+sources+'</div></div>'
- return '<article class="reader box'+(report?' report':'')+((model||gh)?' model-detail':'')+'"><div class="head">'+back+'<div class="detail-actions">'+(published?articleLink(x):'')+pin(x)+'</div></div>'+actionsTop+masthead+((gh||report)?'<div class="photo">'+artwork(x)+'</div>':'')+content+promotionSlot('affiliate')+(pub?refs+trailFor(x,companion):refs+related(matches))+((model||gh)?'<p class="back-board-row"><a class="back-board" href="#'+(model?'models':'github')+'">← '+(model?t('返回模型榜','Back to model charts'):t('返回 GitHub 榜','Back to GitHub charts'))+'</a></p>':'')+'</article>'
+ return '<article class="reader box'+(report?' report':'')+((model||gh)?' model-detail':'')+'"><div class="head">'+back+'<div class="detail-actions">'+(published?articleLink(x):'')+pin(x)+'</div></div>'+masthead+((gh||report)?'<div class="photo">'+artwork(x)+'</div>':'')+content+promotionSlot('affiliate')+actionsBottom+(pub?refs+trailFor(x,companion):refs+related(matches))+((model||gh)?'<p class="back-board-row"><a class="back-board" href="#'+(model?'models':'github')+'">← '+(model?t('返回模型榜','Back to model charts'):t('返回 GitHub 榜','Back to GitHub charts'))+'</a></p>':'')+'</article>'
+}
+function toolsPage(){
+ return '<section class="box"><div class="head"><h2>'+t('工具目录','Tools directory')+'</h2></div>'+descLine(t('精选工具：语音、视频、自动化、编程、研究与创作。价格为美元月付价，下单前以官网为准。','Curated tools for voice, video, automation, coding, research and creation. USD monthly prices; confirm on the official site.'))+'<div id="toolsSlot"><p role="status">'+t('正在加载工具目录…','Loading tools…')+'</p></div></section>'
+}
+async function loadTools(){
+ const slot=document.getElementById('toolsSlot');if(!slot)return
+ try{
+  const res=await fetch('/'+(en?'en':'zh')+'/tools/',{cache:'no-store'})
+  if(!res.ok)throw new Error(res.status)
+  const doc=new DOMParser().parseFromString(await res.text(),'text/html')
+  const parts=[doc.getElementById('tool-filter'),...doc.querySelectorAll('.tool-group')]
+  if(!parts[0]||parts.length<2)throw new Error('empty')
+  slot.innerHTML=parts.map(x=>x.outerHTML).join('')
+  initToolFilter(slot)
+ }catch{slot.innerHTML='<p>'+t('加载失败，','Failed to load. ')+'<a href="/'+(en?'en':'zh')+'/tools/">'+t('打开工具目录','Open tools directory')+'</a></p>'}
+}
+function initToolFilter(root){
+ const search=root.querySelector('#tool-search'),price=root.querySelector('#tool-price'),count=root.querySelector('#tool-count'),empty=root.querySelector('#tool-empty'),clear=root.querySelector('#tool-clear')
+ const chips=[...root.querySelectorAll('.tool-chip')],cards=[...root.querySelectorAll('.tool-card')],groups=[...root.querySelectorAll('.tool-group')]
+ let cat='all'
+ const update=()=>{
+  const q=(search?.value||'').trim().toLowerCase(),all=price?.value==='all',[lo,hi]=all?[0,Infinity]:(price?.value||'0-9999').split('-').map(Number)
+  let shown=0
+  for(const card of cards){const pr=parseFloat(card.dataset.price||'0');const ok=(cat==='all'||card.dataset.cat===cat)&&(all||(pr>=lo&&pr<hi))&&(!q||(card.dataset.search||'').includes(q));card.hidden=!ok;if(ok)shown++}
+  for(const g of groups)g.hidden=![...g.querySelectorAll('.tool-card')].some(c=>!c.hidden)
+  if(count)count.textContent=t('显示 '+shown+' / '+cards.length+' 个工具',shown+' of '+cards.length+' tools')
+  if(empty)empty.hidden=shown>0
+  chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.cat===cat)))
+ }
+ chips.forEach(c=>c.onclick=()=>{cat=c.dataset.cat;update()})
+ if(search)search.oninput=update
+ if(price)price.onchange=update
+ if(clear)clear.onclick=()=>{cat='all';if(search)search.value='';if(price)price.value='all';update()}
+ update()
 }
 function topicsPage(mini=false){
  const patterns={Claude:/claude|anthropic|opus|sonnet/i,OpenAI:/openai|gpt|codex/i,Google:/google|gemini/i,Agents:/agents?|agentic|openclaw|skills?/i,DeepSeek:/deepseek/i}
@@ -747,7 +781,7 @@ function render(){
  const stale=d.reports.filter(r=>!r.ok).length
  $('method').innerHTML=icon('info',16)+t('数据来源','Sources')+(stale?' · '+stale+t(' 项未更新',' stale'):'')
  const labels=navLabels()
- const realPaths={tools:'tools/',token:'token-counter/'} // models/github stay in SPA shell like arena (subscriptions) so header never jumps
+ const realPaths={token:'token-counter/'} // models/github/tools stay in SPA shell like arena so header never jumps
  const navLink=(id,label)=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="'+(realPaths[id]?'/'+(en?'en':'zh')+'/'+realPaths[id]:'#'+id)+'">'+(label||labels[id])+'</a>'
  const moreItems=[['pulse',labels.pulse],['editions',labels.editions],['resets',labels.resets],['token',labels.token],['topics',t('社区热议','Community')],['api',t('API 调用成本','API costs')]]
  const moreOpen=moreSections.includes(active())&&!q
@@ -809,7 +843,8 @@ function render(){
   const x=oldDuplicate?d.news.find(x=>x.id===excludedNewsDuplicate.selected):all.find(x=>route(x)===p)||pins.find(x=>route(x)===p)
   if(oldDuplicate&&x)history.replaceState(history.state,'','#'+route(x))
   $('body').innerHTML=x?article(x):'<div class="empty">'+t('此条目已不在最新快照中。','Item no longer in current snapshot.')+' <a href="#home">'+navLabels().home+'</a></div>'
- }else $('body').innerHTML=p==='topics'?topicsPage():p==='sources'?sourcesPage():p==='github'?ranking(false,false):home()
+ }else if(p==='tools'){$('body').innerHTML=toolsPage();loadTools()}
+ else $('body').innerHTML=p==='topics'?topicsPage():p==='sources'?sourcesPage():p==='github'?ranking(false,false):home()
  syncReaderMeta(q?'':p)
  initSubscribeModules()
  watchResetNews()
