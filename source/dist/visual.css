@@ -363,3 +363,59 @@ nav a.on:after{bottom:0}
  .home-news .head{margin-bottom:9px}
  .home-main .ed-strip{padding:0 7px}
 }
+
+/* P0-04 home positioning hero: visible H1 + dual CTA above the headline. */
+.home-hero{padding:20px 4px 16px;max-width:860px}
+.home-hero h1{font-size:clamp(1.55rem,3.2vw,2.35rem);line-height:1.18;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+.home-hero p{margin:0;color:#c4d0df;font-size:1.02rem;line-height:1.6;max-width:720px}
+.home-cta{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 9px}
+.home-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.home-cta .cta-primary{background:#59f2d6;color:#04231d}
+.home-cta .cta-primary:hover{background:#7ff7e2}
+.home-cta .cta-ghost{border:1px solid #2c4a4d;color:#59f2d6;background:transparent}
+.home-cta .cta-ghost:hover{border-color:#59f2d6}
+.home-hero small{color:var(--note);font-size:.88rem}
+@media(max-width:650px){
+ .home-hero{padding:14px 2px 12px}
+ .home-hero h1{font-size:1.42rem}
+ .home-hero p{font-size:.95rem}
+ .home-cta{gap:10px;margin:13px 0 8px}
+ .home-cta a{flex:1;padding-inline:12px;white-space:nowrap}
+}
+
+/* P0-05 converged nav: 5 items + More dropdown, never horizontal scroll. */
+.bar nav{overflow:visible;min-width:0}
+.nav-more{position:relative;display:flex;align-items:center}
+#moreNav{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 2px;background:none;border:0;color:inherit;font:inherit;font-size:.955rem;cursor:pointer;white-space:nowrap}
+#moreNav span{font-size:.72rem;color:var(--note)}
+#moreNav:hover,#moreNav.on{color:var(--accent)}
+.nav-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:224px;padding:8px;background:#0f161f;border:1px solid #2b3a49;border-radius:14px;box-shadow:0 24px 60px #000a}
+.nav-menu[hidden]{display:none}
+.nav-menu a{display:flex;align-items:center;min-height:44px;padding:9px 13px;border-radius:9px;white-space:nowrap}
+.nav-menu a:hover{background:#16222e}
+.nav-menu a.on{color:var(--accent)}
+@media(min-width:1051px){
+ /* Search collapses to an icon and expands on focus (keyboard reachable). */
+ .bar .actions #searchBox{width:40px;padding-inline:10px;transition:width .18s ease}
+ .bar .actions #searchBox input{opacity:0;width:0;min-width:0}
+ .bar .actions #searchBox kbd{display:none}
+ .bar .actions #searchBox:focus-within,.bar .actions #searchBox.busy{width:230px}
+ .bar .actions #searchBox:focus-within input,.bar .actions #searchBox.busy input{opacity:1;width:100%}
+ .bar .actions #searchBox:focus-within kbd{display:inline-block}
+}
+@media(max-width:1050px) and (min-width:651px){
+ .bar nav{justify-content:flex-start;gap:clamp(16px,3.4vw,34px)}
+}
+@media(max-width:650px){
+ .bar nav{grid-template-columns:repeat(4,auto)}
+ .bar nav>*:nth-child(n+5){display:none}
+ .bar nav.expanded>*:nth-child(n+5){display:flex}
+ .bar nav a,#moreNav{height:44px;font-size:.925rem}
+ .nav-menu{right:-39px;top:calc(100% + 2px)}
+}
+
+/* P0-06 numbers never break digit-by-digit. */
+.metric b,.metric small,.rank,.points,.points small,.stats b,.px-rank,.px-topline b,.px-kpis b,.px-legend b,.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.listing .metric{min-width:max-content}
+.px-strip .px-topline{grid-template-columns:2.4ch minmax(0,1fr) 3.4ch}
+html,body{overflow-x:clip}
