@@ -101,15 +101,15 @@ reset-archive #archive summary::after { position:absolute; right:.25rem; top:50%
 }
 
 /* Reset entries: one time, one sentence per line; image on the right. */
-.reset-entry{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:1.1rem;align-items:start;margin:.6rem 0}
+.reset-entry{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.1rem;align-items:start;margin:.6rem 0}
 .reset-lines{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
 .reset-lines li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:.8rem;line-height:1.55}
 .reset-lines time{font-weight:700;font-variant-numeric:tabular-nums;color:#72e7d5;white-space:nowrap}
-.reset-art{margin:0}
-.reset-art img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.reset-art{margin:0;width:300px}
+.reset-art figcaption{margin-top:.35rem;font-size:.78rem;opacity:.65;text-align:center}
+.reset-art img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
 @media(max-width:720px){
  .reset-entry{grid-template-columns:minmax(0,1fr)}
- .reset-art{order:-1}
- .reset-art img{aspect-ratio:16/7}
+ .reset-art{width:min(340px,100%);margin:0 auto}
  .reset-lines li{grid-template-columns:8.5em minmax(0,1fr);gap:.55rem}
 }
