@@ -318,3 +318,31 @@ html[lang=en] .site-head .brand{margin-right:calc(clamp(6px,1vw,18px) - 4.6px)}
 @media(max-width:1180px){.site-head{height:auto;min-height:77px;flex-wrap:wrap;padding:8px 0}.site-nav{order:3;flex-basis:100%;flex-wrap:wrap}}
 nav{gap:clamp(10px,1.1vw,18px)!important;flex-wrap:wrap}
 nav a{font-size:.95rem}
+
+/* 董事长2027-01-02: 导航字号粗细统一/更多对齐/详情图居中/工具页紧凑 */
+.site-nav>a,.site-more>summary,.site-nav a{font-size:.95rem;font-weight:550;line-height:1.2}
+.site-nav a.on,.site-more summary.on{font-weight:550}
+.site-more{display:flex;align-items:stretch}
+.site-more>summary{height:100%;box-sizing:border-box}
+.reader .photo,.reader.model-detail .photo{max-width:640px;margin:18px auto}
+.edition-plate{max-width:640px;margin-inline:auto}
+.weekly-strip{padding:12px 16px!important;margin:0 0 14px}
+.weekly-strip h2{font-size:1.02rem;margin:0 0 4px}
+.weekly-strip p{margin:2px 0;font-size:.92rem;line-height:1.45}
+.weekly-strip .head{margin:0}
+.tool-filter{padding:14px 16px;margin-bottom:14px}
+.tool-filter .tg-line{margin-bottom:8px}
+.tool-filter .tg-line h2{font-size:1.02rem;margin:0}
+.tool-search,.tool-price{flex-direction:row;align-items:center;gap:10px;margin:6px 0;font-size:.9rem}
+.tool-search input{flex:1;min-width:180px;padding:8px 11px}
+.tool-price select{padding:8px 11px}
+.tool-chips{margin:8px 0;gap:6px}
+.tool-chip{padding:5px 12px;font-size:.88rem}
+.tool-group{margin:18px 0}
+@media(min-width:761px){
+ .tool-filter{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
+ .tool-filter .tg-line{grid-column:1/-1}
+ .tool-search{grid-column:1}
+ .tool-price{grid-column:2}
+ .tool-chips{grid-column:1/-1}
+}
