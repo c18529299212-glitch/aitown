@@ -167,7 +167,7 @@ async function serve(request,env){
    :cachedText(request,JSON.stringify(extra),'application/json; charset=utf-8')
  }
  const file=path==='/'?'/index.html':path
- if(!Object.hasOwn(files,file))return new Response('Not found',{status:404})
+ if(!Object.hasOwn(files,file))return shortRedirect(request,path)||branded404(request,path)
  const [mime,bytes]=files[file]
  if(mime.startsWith('image/')){
   const body=Uint8Array.from(atob(bytes),c=>c.charCodeAt(0))
