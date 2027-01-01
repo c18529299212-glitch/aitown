@@ -537,7 +537,8 @@ function announcementStream(lang,esc,now=Date.now()){
    const past=c.key.endsWith('round-5')&&resetState({id:c.key},now)==='past'
    const status=c.status[i]
    const images=resetProof(c,lang,esc).match(/<button[\s\S]*?<\/button>/g)||[]
-   const gallery=images.length?images[0]+'<details><summary>'+t('查看同一回复的上下文','Show the reply in context')+'</summary>'+images[1]+'</details>':''
+   const shot=resetShots[c.key]?'<a class="reset-shot" href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="640" height="640" src="/art/reset-shots/'+esc(c.key)+'.jpg" alt="'+t('原帖截图','Original post screenshot')+'"><span>'+t('原帖截图 · 点击看原帖','Original post · tap to view')+'</span></a>':''
+   const gallery=images.length?images[0]+(images[1]?'<details><summary>'+t('查看同一回复的上下文','Show the reply in context')+'</summary>'+images[1]+'</details>':''):shot
    const official=c.key==='claude-holiday-boost-2026'?'<a class="post-rule" target="_blank" rel="noopener noreferrer" href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">'+t('活动规则 ↗','Offer terms ↗')+'</a>':''
    return '<article class="post-pair" data-event="'+esc(c.key)+'"><div class="post-event"><strong>'+esc(status)+'</strong><time>'+esc(c.when[i])+'</time><p>'+esc(c.copy[i])+'</p>'+official+'</div>'+
     '<div class="source-post"><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.author)+' · @'+esc(c.user)+' ↗</a>'+
