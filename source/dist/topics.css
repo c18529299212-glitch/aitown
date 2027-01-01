@@ -231,3 +231,4 @@
 .link-card:hover{border-color:var(--accent)}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0}
 .cta-mail{font-weight:650}
+.comm-row{margin:8px 0;line-height:1.5}
