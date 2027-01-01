@@ -314,7 +314,7 @@ function moreNews(items){
  return extra.length||button?'<div class="more-news">'+(extra.length?'<div class="cards">'+storyCards(extra)+'</div>':'')+button+'</div>':''
 }
 const bits=(values)=>'<div class="stats">'+values.filter(([k,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'
-const caption=(h,body)=>body?'<section class="prose"><h2>'+esc(h)+'</h2><p>'+esc(body)+'</p></section>':''
+const caption=(h,body)=>body?'<section class="prose"><h2>'+esc(h)+'</h2>'+paragraphHtml(body,esc)+'</section>':''
 function related(xs){
  return xs.length?'<section class="related"><h2>'+t('延伸阅读','Related reading')+'</h2>'+xs.slice(0,3).map(x=>'<a '+link(x)+'><span class="coverlet">'+artwork(x,false,true)+'</span><span>'+title(x)+'</span></a>').join('')+'</section>':''
 }
