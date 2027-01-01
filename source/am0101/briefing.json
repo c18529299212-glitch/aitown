@@ -1,0 +1,90 @@
+{
+ "key": "2027-01-01-am",
+ "asof": "2027-01-01T00:12:00.000Z",
+ "title": "Aitown 早报｜Grok 5 开测、国产算力开源与新年新规",
+ "titleEn": "Aitown AM | Grok 5 beta, Ascend-trained open weights and New Year rules",
+ "lead": "本期汇总 12 月 30 日至 1 月 1 日七条可核源线索：Grok 5 向少数用户开放 beta、中国电信开源 285B 模型、Anthropic 把安全列为 2027 年首要任务、腾讯全员信称 Token 调用量每天超 100T、Gemini Flash API 价格翻倍、美国多州 AI 新规生效，以及字节 DreamLite2 手机端生图权重放出。",
+ "leadEn": "Seven source-checked items from December 30 to January 1: Grok 5 beta opens to select users, China Telecom open-sources a 285B model, Anthropic makes security its 2027 top priority, Tencent's letter cites over 100 trillion token calls a day, Gemini Flash API prices double, new US state AI rules take effect, and ByteDance releases DreamLite2 on-device image weights.",
+ "takeaway": "区分官方披露、厂商自报与媒体报道：Grok 5 性能与腾讯调用量均为自报，价格与法规有官方文本可核，开源模型的许可与部署门槛决定了能不能真正用上。",
+ "takeawayEn": "Separate official disclosures, vendor claims and media reports: Grok 5 performance and Tencent's token volume are self-reported, prices and laws have official texts to check, and licences plus hardware needs decide whether open weights are actually usable.",
+ "items": [
+  {
+   "url": "https://testedintelligence.com/grok-5-beta-select-users/",
+   "kind": "media",
+   "source": "Tested Intelligence",
+   "title": "马斯克宣布 Grok 5 向少数用户开放 beta，称在特斯拉与 SpaceX 工程测试中领先",
+   "titleEn": "Musk opens Grok 5 beta to select users, claiming lead on Tesla and SpaceX engineering tests",
+   "body": "马斯克 12 月 31 日在 X 上表示，新一代 Grok 模型在部分基于特斯拉与 SpaceX 真实工程场景的基准测试中已超过所有公开发布的前沿模型，因此命名为 Grok 5，并已向少数用户开放 beta 以收集反馈。此前数日该模型还被称作 Grok 4.8。xAI 未发布模型卡、基准分数、定价或公开上线日期，普通用户目前能用的仍是 9 月发布的 Grok 4.7。",
+   "bodyEn": "Elon Musk said on X on December 31 that the new Grok model now exceeds all publicly released frontier models on some real-world Tesla and SpaceX engineering benchmarks, that it therefore makes sense to call it Grok 5, and that beta usage has opened to a select number of users for feedback. Days earlier the model was still discussed as Grok 4.8. xAI has published no model card, benchmark scores, pricing or general release date, and Grok 4.7 from September remains the newest version most people can use.",
+   "why": "性能说法是厂商自报且测试在自家工程场景上进行，没有分数与对照模型可核；目前可确认的只有名称与小范围 beta，是否由 4.8 改名而来也未获 xAI 说明。",
+   "whyEn": "The performance claim is vendor-reported on home-turf engineering tests, with no scores or rival models to check. What is confirmed is only the name and a small beta; whether Grok 5 is the 4.8 candidate renamed is unconfirmed by xAI."
+  },
+  {
+   "url": "https://www.ithome.com/1/050/221.htm",
+   "kind": "media",
+   "source": "IT之家",
+   "title": "中国电信开源 Xing4.1-Flash：285B 参数、8192 张昇腾 910C 训练、Apache 2.0",
+   "titleEn": "China Telecom open-sources Xing4.1-Flash: 285B parameters trained on 8,192 Ascend 910C chips, Apache 2.0",
+   "body": "IT之家 12 月 31 日报道，中国电信星辰 AGI 实验室 12 月 30 日开源星辰语义大模型 Xing4.1-Flash，主打智能体与编程场景。官方介绍称该模型采用稀疏 MoE 架构，用 8,192 张昇腾 910C 芯片与 MindSpore 框架训练，总参数 2,850 亿、单次激活 170 亿，原生支持 100 万 token 上下文，权重采用 Apache-2.0 许可并提供 PyTorch 格式。IT之家查询 Artificial Analysis 智能指数为 33 分。",
+   "bodyEn": "IT Home reported on December 31 that China Telecom's XingChen AGI Lab open-sourced the Xing4.1-Flash semantic model on December 30, aimed at agent and coding use. The lab says the sparse MoE model was trained on 8,192 Ascend 910C chips with the MindSpore framework, has 285 billion total parameters with 17 billion active per token, natively supports a 1-million-token context, and ships Apache-2.0 weights including a PyTorch conversion. IT Home found an Artificial Analysis Intelligence Index score of 33.",
+   "why": "训练规模与架构是厂商自报，智能指数为第三方榜单口径；BF16 权重约需 8 张 80GB 显存卡，自行部署门槛不低。",
+   "whyEn": "Training scale and architecture are vendor-reported, while the intelligence score is a third-party leaderboard figure. BF16 weights need roughly eight 80GB accelerators, so self-hosting is not lightweight."
+  },
+  {
+   "url": "https://siliconangle.com/2026/12/31/anthropic-pledges-to-make-cybersecurity-top-priority-in-2027-following-ai-lab-breaches/",
+   "kind": "media",
+   "source": "SiliconANGLE",
+   "title": "Anthropic 将安全列为 2027 年首要任务，称即使放慢模型开发也要加码",
+   "titleEn": "Anthropic makes security its top priority for 2027, even if model development slows",
+   "body": "SiliconANGLE 12 月 31 日报道，Anthropic 首席执行官 Dario Amodei 在 X 上表示，公司把安全列为新一年的首要任务：过去几个月已把部分最强的能力研发人员转到安全工作，1 月还会进一步提高优先级，并支持把 AI 研发算力与明确安全标准挂钩的立法。他称 Anthropic 避开了本周的攻击，但安全仍需大幅加强。此前 Google 披露攻击者复制了两款 Gemini 模型的代码。",
+   "bodyEn": "SiliconANGLE reported on December 31 that Anthropic CEO Dario Amodei wrote on X that the company is making security its top priority in the new year: it has spent recent months reallocating some of its best capabilities staff to security, will increase that prioritization further in January, and broadly supports legislation tying AI R&D compute to clear security standards. He said Anthropic avoided being compromised by this week's attacks but that its security still needs to get much stronger, after Google disclosed that an attacker copied code from two Gemini models.",
+   "why": "这是公司负责人的公开表态而非技术披露：攻击细节、人员规模与对模型节奏的实际影响均未公布，节奏放慢的程度无法从表态推断。",
+   "whyEn": "This is a public statement by the company's chief, not a technical disclosure: attack details, staffing numbers and the actual effect on model cadence are unpublished, so any slowdown cannot be inferred from the statement alone."
+  },
+  {
+   "url": "https://www.jiemian.com/article/15509798.html",
+   "kind": "media",
+   "source": "界面新闻",
+   "title": "腾讯新年全员信：混元进入国内第一梯队，Token 调用量每天超 100T",
+   "titleEn": "Tencent New Year letter: Hunyuan in China's top tier, token calls above 100 trillion a day",
+   "body": "界面新闻 12 月 31 日报道，腾讯总办发布由马化腾、刘炽平及全体总办署名的全员信，提出让所有核心业务站在 AI 革命最前线、开启新一轮创业。信中称混元 Hy 模型能力实现里程碑突破、进入国内第一梯队，并凭借高性价比驱动 Token 调用量跃升至每天 100T（100 万亿）以上；WorkBuddy 成为 AI ToB 办公行业第一，元宝体验与留存持续提升。",
+   "bodyEn": "Jiemian reported on December 31 that Tencent's executive office sent a New Year letter signed by Pony Ma, Martin Lau and the full executive team, calling for all core businesses to stand at the front line of the AI revolution in a new round of entrepreneurship. The letter says the Hunyuan Hy model reached a milestone into China's top tier and, on cost-effectiveness, drove token calls above 100 trillion a day; it also calls WorkBuddy the leader in AI office tools for business and cites improving Yuanbao experience and retention.",
+   "why": "100T 与“第一梯队”“行业第一”均为腾讯内部信的自报表述，未附统计口径与第三方对照；调用量包含哪些业务与模型也未拆分。",
+   "whyEn": "The 100-trillion figure and the 'top tier' and 'industry first' labels are Tencent's own statements in an internal letter, with no counting method or third-party comparison, and no breakdown of which businesses or models the calls cover."
+  },
+  {
+   "url": "https://chipdispatch.com/articles/google-doubles-gemini-3-8-flash-api-prices",
+   "kind": "media",
+   "source": "Chip Dispatch",
+   "title": "Gemini 3.8 与 3.6 Flash API 优惠价到期，1 月 1 日起价格翻倍",
+   "titleEn": "Gemini 3.8 and 3.6 Flash API prices double on January 1 as introductory rates end",
+   "body": "据 Google Gemini API 定价页，Gemini 3.8 Flash 与 3.6 Flash 的入门价到 2026 年 12 月 31 日为止：标准档输入每百万 token 0.75 美元、输出（含思考 token）3.75 美元；2027 年 1 月 1 日起标准价翻倍至输入 1.50 美元、输出 7.50 美元，Batch、Flex、Priority 与上下文缓存同步翻倍。免费档与 Gemini 应用订阅不受影响。1 月 12 日起 Gemini 4 模型缓存写入还将按基础输入价 1.25 倍收费。",
+   "bodyEn": "Google's Gemini API pricing page lists introductory rates for Gemini 3.8 Flash and 3.6 Flash through December 31, 2026: $0.75 per million input tokens and $3.75 per million output tokens including thinking on the Standard tier. From January 1, 2027 the standard rates double to $1.50 input and $7.50 output, with Batch, Flex, Priority and context caching doubling on the same day. The free tier and Gemini app subscriptions are unaffected, and from January 12 cache writes on Gemini 4 models will cost 1.25x the base input rate.",
+   "why": "价格与日期来自官方定价页，属于可核的厂商公布；实际账单还取决于档位、缓存命中与思考 token 用量，切换时区 Google 未注明。",
+   "whyEn": "Prices and dates come from the official pricing page and are checkable vendor disclosures. Actual bills still depend on tier, cache hits and thinking-token use, and Google does not state a time zone for the switch."
+  },
+  {
+   "url": "https://distributionstrategy.com/2026/12/new-ai-regulations-raise-compliance-stakes-for-distributors-in-2027/",
+   "kind": "media",
+   "source": "Distribution Strategy Group",
+   "title": "美国多州 AI 新规 1 月 1 日生效：加州客服机器人须披露身份，科罗拉多管自动化决策",
+   "titleEn": "New US state AI rules take effect January 1: California chatbot disclosure, Colorado automated-decision duties",
+   "body": "2027 年 1 月 1 日起，美国多州 AI 规则生效。加州 AB 1609 适用于年营收超过 5 亿美元的企业：客服聊天机器人可能被误认为真人时必须披露其 AI 身份，客户要求时须提供真人客服。科罗拉多 SB 26-189 同日生效，取代其 2024 年更宽泛的 AI 法，要求对就业、借贷、住房等重大自动化决策事先告知，并提供更正数据与人工复核的机制。",
+   "bodyEn": "A batch of US state AI rules takes effect on January 1, 2027. California's AB 1609 covers businesses with more than $500 million in annual gross revenue: customer-service chatbots must be disclosed when customers could reasonably mistake them for humans, with access to a human representative on request. Colorado's SB 26-189 starts the same day, replacing its broader 2024 AI law with narrower duties to give advance notice of consequential automated decisions in areas such as jobs, lending and housing, plus data-correction and human-review mechanisms.",
+   "why": "这是州级规则而非联邦法律，适用门槛与执法节奏各州不同；科罗拉多方面已表示初期执法会留缓冲，企业合规动作不等于消费者立刻能感受到变化。",
+   "whyEn": "These are state rules, not federal law, with different thresholds and enforcement pacing by state. Colorado has signaled an initial enforcement buffer, so business compliance steps do not mean consumers feel changes immediately."
+  },
+  {
+   "url": "https://huggingface.co/ByteDance/DreamLite2",
+   "kind": "company",
+   "source": "Hugging Face",
+   "title": "字节跳动 DreamLite2 权重放出：0.39B 手机端生图编辑模型，权重限非商业",
+   "titleEn": "ByteDance releases DreamLite2 weights: 0.39B on-device image model, weights non-commercial only",
+   "body": "字节跳动在 Hugging Face 放出 DreamLite2 的 Base 与 Mobile 权重及推理代码。模型卡介绍称，这是一个 0.39B 参数的紧凑 Diffusion Transformer，在移动设备上统一文生图与指令式单图、多图编辑；Mobile 版为四步蒸馏模型，作者自测在 iPhone 17 Pro 上 1024×1024 生图约 1.93 秒、单图编辑约 2.78 秒。代码采用 Apache 2.0，但权重采用 CC BY-NC 4.0，不允许商业使用。",
+   "bodyEn": "ByteDance has released DreamLite2 Base and Mobile weights plus inference code on Hugging Face. The model card describes a compact 0.39B-parameter Diffusion Transformer that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices; the Mobile variant is a four-step distilled model that the authors measured at about 1.93 seconds for 1024x1024 generation and 2.78 seconds for a single-image edit on an iPhone 17 Pro. The code is Apache 2.0, but the weights are CC BY-NC 4.0 and do not permit commercial use.",
+   "why": "速度为作者自测且不含加载与写文件时间，不同手机差距明显；权重非商业许可意味着能研究复现、不能直接拿去做付费产品。",
+   "whyEn": "Speeds are the authors' own measurements excluding loading and file writing, and vary sharply by phone. The non-commercial weight licence allows research and reproduction, not direct use in paid products."
+  }
+ ],
+ "snapshotOnly": true
+}
