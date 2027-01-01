@@ -131,3 +131,16 @@
  .ed-banner:has(.ed-photo){display:flex;flex-direction:column;padding-bottom:20px}
  .ed-banner .ed-photo{order:1;width:100%;margin-top:18px}
 }
+
+/* Readability paragraphs (2027-01-01): body split 2-3 sentences per paragraph */
+.ed-body{margin:17px 0}
+.ed-body p{line-height:1.9;color:#d3deea;font-size:1.05rem;margin:0 0 14px}
+.ed-body p:last-child{margin-bottom:0}
+.ed-why p{margin:0 0 10px}
+.ed-why p:last-child{margin-bottom:0}
+.ed-note p{margin:0 0 12px}
+.ed-note p:last-child{margin-bottom:0}
+@media(max-width:650px){
+ .ed-body{margin:13px 0 0}
+ .ed-body p{font-size:1.02rem;line-height:1.85;margin-bottom:12px}
+}
