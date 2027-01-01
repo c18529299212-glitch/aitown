@@ -1309,6 +1309,10 @@ const pm1231Plates=new Map([["https://www.reuters.com/business/media-telecom/spa
 for(const [path,alt] of pm1231Plates.values())compactCovers.set(path,alt)
 for(const [url,[path,alt]] of pm1231Plates)eveningCovers.set(url,[path,alt])
 issuePlates.set('2026-12-31-pm',pm1231Plates.values().next().value[0])
+const am0101Plates=new Map([["https://testedintelligence.com/grok-5-beta-select-users/", ["/art/news/briefing-0101-am-01.jpg", ["深色台面上小型火箭模型旁是发光玻璃芯片模块，前方黄铜闸门半开，摆着几张空白通行卡。", "A model rocket beside a glowing glass chip module on a dark desk, a half-open brass gate and blank access cards in front."]]], ["https://www.ithome.com/1/050/221.htm", ["/art/news/briefing-0101-am-02.jpg", ["深色托盘上排满小型深色加速芯片，中央一枚芯片发光，编织线缆相连。", "A tray of small dark accelerator chips on a dark desk, one glowing chip in the center linked by braided cables."]]], ["https://siliconangle.com/2026/12/31/anthropic-pledges-to-make-cybersecurity-top-priority-in-2027-following-ai-lab-breaches/", ["/art/news/briefing-0101-am-03.jpg", ["玻璃罩内的小型服务器旁有黄铜盾牌与挂锁，琥珀警示灯亮起。", "A small server under a glass dome beside a brass shield plate and padlock, an amber warning light glowing."]]], ["https://www.jiemian.com/article/15509798.html", ["/art/news/briefing-0101-am-04.jpg", ["发光玻璃 token 如河流般流过深色台面，汇入微缩玻璃方块城市。", "Glowing glass tokens flow like a river across a dark desk into a miniature city of glass blocks."]]], ["https://chipdispatch.com/articles/google-doubles-gemini-3-8-flash-api-prices", ["/art/news/briefing-0101-am-05.jpg", ["天平两端各挂空白黄铜价签，一端金币明显更多，旁有发光芯片。", "Blank brass price tags hang from a balance scale, one side holding twice as many gold coins, a glowing chip beside it."]]], ["https://distributionstrategy.com/2026/12/new-ai-regulations-raise-compliance-stakes-for-distributors-in-2027/", ["/art/news/briefing-0101-am-06.jpg", ["黑屏智能手机旁立着半透明玻璃对话气泡，旁边空椅子上放着耳机。", "A dark-screen smartphone beside a translucent glass speech bubble and an empty chair with a headset."]]], ["https://huggingface.co/ByteDance/DreamLite2", ["/art/news/briefing-0101-am-07.jpg", ["智能手机上方悬浮层叠的透明玻璃相框，呈现微缩风景，旁放触控笔。", "Layered transparent glass photo frames showing a miniature landscape float above a smartphone, a stylus beside it."]]]])
+for(const [path,alt] of am0101Plates.values())compactCovers.set(path,alt)
+for(const [url,[path,alt]] of am0101Plates)eveningCovers.set(url,[path,alt])
+issuePlates.set('2027-01-01-am',am0101Plates.values().next().value[0])
 // Deep-history plate refresh (2026-12-31): dark-desk still-life replacements for
 // the oldest edition-page artwork. Old files stay in place; only mappings move.
 const histimgPlates=new Map([
@@ -1366,6 +1370,7 @@ for(const [issue,url] of [['2026-12-22-pm','https://github.com/NVIDIA/NOCA'],['2
 function issuePlate(issue,entry){
  const histimg=histimgIssuePlates.get(issue.key+'|'+entry.url)
  if(histimg)return histimg
+ if(issue.key==='2027-01-01-am')return am0101Plates.get(entry.url)
  if(issue.key==='2026-12-31-pm')return pm1231Plates.get(entry.url)
  if(issue.key==='2026-12-31-am')return am1231Plates.get(entry.url)
  if(issue.key==='2026-12-29-pm')return pm1229Plates.get(entry.url)
