@@ -176,6 +176,7 @@ nav a.reset-unread::before{right:-9px;top:calc(50% - 11px);width:7px;height:7px;
 .hf-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .hf-table th,.hf-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
 .hf-table th:nth-child(2),.hf-table .hf-name{text-align:left;overflow-wrap:anywhere}
+.hf-intro{display:block;font-weight:400;opacity:.75;font-size:.82em;line-height:1.45;margin-top:2px}
 .hf-table .hf-rank{color:var(--accent);font-weight:700;width:2em}
 .hf-table .hf-num{white-space:nowrap;font-weight:600}
 .home-side{width:100%}
