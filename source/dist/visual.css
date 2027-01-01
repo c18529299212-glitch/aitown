@@ -419,3 +419,11 @@ nav a.on:after{bottom:0}
 .listing .metric{min-width:max-content}
 .px-strip .px-topline{grid-template-columns:2.4ch minmax(0,1fr) 3.4ch}
 html,body{overflow-x:clip}
+
+/* 董事长2027-01-02: SPA导航字号粗细统一,更多与同排对齐不移位 */
+.bar nav{align-items:stretch}
+.bar nav>a,#moreNav{font-size:.95rem;font-weight:550;line-height:1.2}
+.bar nav a.on,#moreNav.on{font-weight:550}
+.nav-more{align-items:stretch}
+#moreNav{height:100%;min-height:0}
+@media(max-width:650px){.bar nav>a,#moreNav{font-size:.925rem}}
