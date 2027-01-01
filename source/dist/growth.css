@@ -215,3 +215,19 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 .sub-cta:focus-visible{outline:2px solid var(--accent,#5cf3db);outline-offset:3px}
 .partner-open a{transition:color .2s}
 @media(prefers-reduced-motion:reduce){.sub-cta{transition:none}.sub-cta:hover{transform:none}}
+
+/* Unified primary nav on static pages (mirrors SPA header) */
+.site-head{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;padding:14px 0;background:color-mix(in srgb,var(--bg,#080b10) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line,#22303d)}
+.site-head .brand{margin-right:4px}
+.site-nav{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;flex:1}
+.site-nav a{color:var(--hint,#afbdce);text-decoration:none;padding:8px 2px;font-size:1rem;white-space:nowrap}
+.site-nav a:hover{color:var(--accent,#5cf3db)}
+.site-nav a.on{color:var(--accent,#5cf3db);box-shadow:0 2px var(--accent,#5cf3db);font-weight:600}
+.site-more{position:relative}
+.site-more summary{cursor:pointer;color:var(--hint,#afbdce);padding:8px 2px;list-style:none;white-space:nowrap}
+.site-more summary::-webkit-details-marker{display:none}
+.site-more summary.on{color:var(--accent,#5cf3db);font-weight:600}
+.site-menu{position:absolute;right:0;top:calc(100% + 6px);display:flex;flex-direction:column;min-width:180px;padding:8px;background:#0d141d;border:1px solid var(--line,#22303d);border-radius:12px;box-shadow:0 16px 40px #000a;z-index:60}
+.site-menu a{padding:9px 12px;border-radius:8px}
+.site-menu a:hover{background:#14242b}
+@media(max-width:650px){.site-head{gap:6px 14px;padding:10px 0}.site-nav{gap:2px 14px;order:3;flex-basis:100%}.site-nav a{font-size:.95rem;padding:7px 1px}.site-more summary{padding:7px 1px;font-size:.95rem}}
