@@ -12,7 +12,7 @@ const arenaUI=(()=>{
  const linkTo=m=>'https://openrouter.ai/'+m.id
  function chosen(){
   const models=catalogue().models
-  if(!state.ids.length)state.ids=models.slice(0,3).map(m=>m.id)
+  if(!state.ids.length)state.ids=examples().slice(0,3).map(m=>m.id)
   return state.ids.map(id=>models.find(m=>m.id===id)).filter(Boolean)
  }
  function examples(){return providerExamples(catalogue()?.models||[])}
