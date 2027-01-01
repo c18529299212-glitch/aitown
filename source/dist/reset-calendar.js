@@ -209,9 +209,9 @@
     }
     if(roundFacts[row.id]){
      const lang=this.english?'en':'zh'
-     return '<article>'+this.status(event.status)+'<h3>'+esc(row.title[index])+'</h3><p>'+esc(shortEvent(row.id,lang))+'</p><div class="rc-links">'+[...links].map(([url,label])=>sourceLink(url,label)).join('')+'</div></article>'
+     return '<article>'+this.status(event.status)+'<h3>'+esc(row.title[index])+'</h3><p>'+esc(shortEvent(row.id,lang))+'</p>'+resetTimeline(row,lang,esc)+'<div class="rc-links">'+[...links].map(([url,label])=>sourceLink(url,label)).join('')+'</div></article>'
     }
-    return '<article>'+this.status(event.status)+'<h3>'+esc(row.title[index])+'</h3><p><strong>'+esc(this.selected+' PT · '+caption+' / '+beijing)+'</strong>'+(quotaContext[row.id]?'':' · '+esc(scope))+'</p>'+quotaDetails(row,this.english?'en':'zh',esc,true)+'<p>'+esc(row.body[index])+'</p><p>'+esc(row.tip[index])+'</p><div class="rc-links">'+[...links].map(([url,label])=>sourceLink(url,label)).join('')+'</div></article>'
+    return '<article>'+this.status(event.status)+'<h3>'+esc(row.title[index])+'</h3><p><strong>'+esc(this.selected+' PT · '+caption+' / '+beijing)+'</strong>'+(quotaContext[row.id]?'':' · '+esc(scope))+'</p>'+quotaDetails(row,this.english?'en':'zh',esc,true)+resetTimeline(row,this.english?'en':'zh',esc)+'<p>'+esc(row.tip[index])+'</p><div class="rc-links">'+[...links].map(([url,label])=>sourceLink(url,label)).join('')+'</div></article>'
    }).join('')
    const empty=this.feedVersion?this.label('此日暂无已注明日期的事件。','No dated events for this day.'):this.failed?this.label('暂时无法加载日历。','The calendar is temporarily unavailable.'):this.label('正在加载事件…','Loading events…')
    const monthGroups=[...this.groups].filter(([day])=>day.startsWith(this.month+'-')).sort(([a],[b])=>a.localeCompare(b))
