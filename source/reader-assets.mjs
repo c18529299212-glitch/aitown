@@ -23,8 +23,8 @@ export function prepareReader(files,data){
  const link=x=>'<li><a href="/en/'+escape(paths.readingPath(x))+'">'+escape(data.translations[x.url]?.titleEn||x.titleEn||x.title)+'</a></li>'
  const links=[...data.editions.slice(0,2),...data.news.filter(x=>x.night||x.afternoon||x.morning||x.evening||x.noon),...(data.selectedProjects||[]),...paths.homepageNews(data).filter(x=>!x.night&&!x.afternoon&&!x.morning&&!x.evening&&!x.noon&&x.kind!=='community').slice(0,6)]
  const meta=`<link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${url}">
-<link rel="alternate" hreflang="zh" href="${url}?lang=zh">
+<link rel="alternate" hreflang="en" href="${url}en/">
+<link rel="alternate" hreflang="zh" href="${url}zh/">
 <link rel="alternate" hreflang="x-default" href="${url}">
 <link rel="preload" as="image" href="${escape(preload)}"${preload.endsWith('.webp')?' type="image/webp"':''} fetchpriority="high">
 <link rel="stylesheet" href="${css}">
