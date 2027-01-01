@@ -180,3 +180,5 @@ nav a.reset-unread::before{right:-9px;top:calc(50% - 11px);width:7px;height:7px;
 .hf-table .hf-rank{color:var(--accent);font-weight:700;width:2em}
 .hf-table .hf-num{white-space:nowrap;font-weight:600}
 .home-side{width:100%}
+/* 下载趋势与总榜板块同距，点击不移位 */
+.model-switch~.ranking{margin-top:16px}
