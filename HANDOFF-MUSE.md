@@ -286,3 +286,8 @@
 - 修复：`source/dist/analysis.js` 新增共享 `paragraphs()/paragraphHtml()`（按句切分、每段 2-3 句、保留已有空行、小数不误切、末尾单句并入上段），worker 打包含 analysis.js 故静态/邮件共用；接线 editions.js（body/why/takeaway）、app.js caption、worker/discover.mjs note+blockquote、worker/mailing.mjs 邮件正文。
 - 样式：editions.css `.ed-body p` 段距 14px/行高 1.9/1.05rem（手机 12px/1.85/1.02rem）；style.css `.prose p` 与 `.read-page article p` 同口径。
 - 写作标准已加分段要求（Muse 侧 writing-standard-2027-01-01.md）：每段 2-3 句按句意分段，渲染自动分段兜底。
+
+## 导航一套 + 时间时区 + 首页简化（2027-01-01 晚，董事长连续投诉）
+- 根因：模型/GitHub/工具跳静态页后只有专题标签、无 AI 热点入口；首页 AI 热点下还有第二行精选/七日热榜/全球等重复导航；静态页版心 1010/780px 与首页 1320px 不一致切换跳动；时间统一 UTC；合作按钮文字被链接色覆盖看不清；免费订阅顶部与 hero 重复。
+- 修复：静态页统一顶部主导航（AI 热点/模型榜/GitHub/订阅对比/工具目录/更多，当前页高亮，discover.mjs siteNav + growth.css .site-head），删专题 tg-tabs；首页删第二行 newsViews，七日热榜/全球热点/中国 AI 观察并入顶部更多，精选与全球精选合并；全站版心 min(1320px,92%)（1150px 以下 94%、650px 以下 93%），文章正文限 900px；时间中文北京时间、英文 ET（analysis.js fmtStamp，Asia/Shanghai / America/New_York，含卡片原文时间 storyStamp）；合作/订阅 CTA 强制深色字高对比；hero 免费订阅改额度重置提醒，顶部保留唯一免费订阅；首页删重复 pulse/rate 条、来源筛选、重复故事列表，只留核心板块。
+- 验证：build + reader-test 全过（1305 URLs）；线上 curl 与桌面/手机截图（Muse 侧 workspace/browsers/nav-*.png）。
