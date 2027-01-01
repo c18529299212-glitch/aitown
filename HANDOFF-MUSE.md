@@ -242,3 +242,4 @@
 ## 重置页时间线排版（2027-01-01，用户反馈大段文字太乱）
 - 条目排版：一行一个时间一句话，右边配图（`resetTimeline` 在 `source/dist/reset-context.js`，样式 `.reset-entry/.reset-lines/.reset-art` 在 `reset-calendar.css`）。数据在 `reset-news.json` 的 `timeline` 字段（双语 [[时间,句子],...]），无 timeline 时自动按 body 句子拆行。
 - 三处渲染都必须走 resetTimeline：静态归档 `source/worker/topics.mjs`、SPA 卡片 `source/dist/desk.js`、日历组件 `source/dist/reset-calendar.js`（2027-01-01 补上，此前漏改导致页面顶部日历区仍是大段文字，用户截图指出）。以后改排版三处一起查，验证要看日历区截图不能只看归档区。
+- 配图改原帖截图（2027-01-01，用户反馈示意图与内容无关）：有 X 原帖的 17 条用官方嵌入页（platform.twitter.com/embed/Tweet.html?id=…&theme=dark）截图，统一裁 640×640 方图存 `source/dist/art/reset-shots/<entry-id>.jpg`，`reset-context.js` 的 `resetShots` 映射 entry→帖子ID，点击跳原帖，图注「原帖截图 · 点击看原帖」；右侧固定 300px、1:1，移动端单列居中 max 340px。无原帖的条目用额度指南图并标注「示意图 · 无原帖截图」。新条目巡检时同法补截图加映射。x.com 直达在本环境 403，嵌入页可达。
