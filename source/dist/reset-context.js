@@ -60,6 +60,31 @@ function quotaDetails(row,lang,escape,calendar=false){
  ].filter(Boolean)
  return '<dl class="quota-facts">'+items.map(([label,value])=>'<div><dt>'+escape(label)+'</dt><dd>'+escape(value)+'</dd></div>').join('')+'</dl>'
 }
+
+// Timeline layout: one time, one sentence per line; image on the right.
+// Entries may carry timeline:[[ [timeZh,textZh],... ],[ [timeEn,textEn],... ]];
+// without it, body sentences become lines so patrol updates stay readable.
+const resetArt={
+ 'OpenAI':['/art/guide-usage-resets-zh.jpg','/art/guide-usage-resets-en.jpg'],
+ 'Google Antigravity':['/art/flash-optics.jpg','/art/flash-optics.jpg'],
+ 'Google AI Ultra':['/art/flash-optics.jpg','/art/flash-optics.jpg'],
+ 'Claude':['/art/editorial.webp','/art/editorial.webp'],
+ 'Grok Bot':['/art/dispatch.webp','/art/dispatch.webp']
+}
+function resetTimeline(r,lang,escape){
+ const i=Number(lang==='en')
+ let lines=r.timeline?.[i]
+ if(!lines?.length){
+  const body=String(r.body?.[i]||'')
+  lines=body.split(/(?<=[。！？])\s*|(?<=\.)\s+(?=[A-Z])/).map(x=>x.trim()).filter(Boolean).map(x=>['·',x])
+ }
+ const items=lines.map(([when,text])=>'<li><time>'+escape(when)+'</time><span>'+escape(text)+'</span></li>').join('')
+ const art=(resetArt[r.brand]||['/art/sentinel.webp','/art/sentinel.webp'])[i]
+ const alt=lang==='zh'?'额度重置示意图':'Usage reset illustration'
+ return '<div class="reset-entry"><ol class="reset-lines">'+items+'</ol>'+
+  '<figure class="reset-art"><img loading="lazy" src="'+escape(art)+'" alt="'+escape(alt)+'"></figure></div>'
+}
+
 // Verified facts by event ID. A source URL alone cannot identify a round.
 const quotaRounds={
  'openai-tibo-christmas-2026-daily':{when:'2026-12-27T16:00:00-08:00',status:'started'},
