@@ -154,3 +154,38 @@
 .topic-page .tg-faq summary{cursor:pointer;font-weight:600}
 .topic-page .sub-module{margin-top:34px}
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}.tool-card:hover{transform:none}}
+
+/* P0-01 sort-key note under each ranking title. */
+.tg-sort-note{color:var(--hint);font-size:.93rem;margin:-6px 0 4px}
+/* P0-05 topic tabs wrap instead of overflowing/truncating. */
+.topic-page .tg-tabs{flex-wrap:wrap;overflow:visible;gap:6px clamp(16px,3vw,34px)}
+.topic-page .tg-tabs a{white-space:nowrap}
+/* P0-06 numbers never break; language/license wraps as words, not letters. */
+.tg-rates .num,.tg-rates td[data-label]{font-variant-numeric:tabular-nums}
+.tg-rates .num{white-space:nowrap}
+.tg-rates .tg-lang{white-space:normal;overflow-wrap:normal;word-break:normal}
+#tool-clear{margin-left:8px;padding:8px 16px;min-height:40px;border:1px solid var(--accent);border-radius:999px;background:transparent;color:var(--accent);cursor:pointer;font:inherit}
+@media(max-width:768px){
+ /* Card-ify ranking tables: title first, then labelled metric rows. */
+ .tg-rates{display:block;width:100%}
+ .tg-rates thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .tg-rates tbody{display:grid;gap:12px}
+ .tg-rates tbody tr{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)}
+ .tg-rates tbody tr:hover{background:var(--surface)}
+ .tg-rates :is(th,td){border-bottom:0;padding:5px 0;text-align:left}
+ .tg-rates th[scope=row]{display:block;font-size:1.02rem;line-height:1.4;overflow-wrap:anywhere;padding-bottom:8px}
+ .tg-rates td{display:flex;align-items:baseline;justify-content:space-between;gap:18px;min-height:30px}
+ .tg-rates td::before{content:attr(data-label);color:var(--hint);font-size:.86rem;font-weight:400;text-align:left;flex:none}
+ .tg-rates td:not([data-label])::before{content:none}
+ .tg-rates td:first-child{color:var(--accent);font-weight:700}
+ .tg-rates td:last-child{font-weight:600}
+ .tg-rates .tg-price{white-space:nowrap}
+ .topic-page{overflow-x:clip}
+}
+.tool-card-head b{overflow-wrap:normal;word-break:normal}
+@media(max-width:768px){
+ .tg-rates tbody tr{position:relative}
+ .tg-rates td:first-child{position:absolute;top:12px;right:16px;min-height:0;padding:0;font-size:1.05rem}
+ .tg-rates td:first-child::before{content:none}
+ .tg-rates th[scope=row]{padding-right:44px}
+}
