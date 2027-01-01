@@ -323,3 +323,9 @@
 - 首页右侧 GitHub 项目榜在上、开源模型下载榜在下（中英），app.js home() 顺序 resetStrip+ranking+hfTop10。
 - 下载趋势板块上移根因：.ratings margin-top:16px 而 .ranking 无，desk.css 加 .model-switch~.ranking{margin-top:16px}，实测点击前后板块 top 255.3125 不变（文本/视频/语音/图像四类）。
 - 导航逐个验证：SPA与静态页顶部同高77px、版心同宽、navLeft对齐（静态品牌改同SPA svg/字号，topics.css覆盖.head内边距）。
+
+## 2027-01-01 23:47 文章详情/榜单行/工具目录统一
+- 文章详情页去掉顶部留空（reader padding-top 18px、静态 read-page article 14px），原始链接/复制/分享/来源时间（kicker+本站首发）移到正文下方 .article-foot，SPA app.js 与静态 discover.mjs 一致。
+- GitHub 项目榜四栏目（今日热门/总星数/新项目/24h涨星）行统一：固定列宽 34/108/1fr/96px、行高 min-height 118px、名称/元信息单行省略、简介两行截断定高，点击不跳。
+- 首页开源模型下载榜下方空白去掉：home-side ranking/listing 不再 flex 拉伸。
+- 工具目录进 SPA 外壳 #tools（fetch 静态 /zh|en/tools/ 提取筛选+卡片，站内筛选），导航不再跳静态页换壳；静态页导航模型/GitHub/订阅/工具改指 SPA 新版 #models/#github/#arena/#tools，不回旧样子。工具 chip 高亮深色字、价格移到标题下方（topics.css+growth.css）。
