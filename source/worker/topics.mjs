@@ -436,7 +436,7 @@ function resetGuide({lang:t,i,locale,d}){
   return `<details class="tg-event ${status}" id="${markup(r.id)}"><summary>
   <span class="tg-event-meta"><b>${markup(r.phase?.[i]||stateText(r,status))}</b>${markup(r.brand)} · <time datetime="${markup(r.date)}">${markup(stamp)}</time></span>
   <strong>${markup(r.title[i])}</strong>${bounds.length?'<small>'+markup(bounds.join(' · '))+'</small>':''}</summary>
-  ${quotaDetails(r,locale,markup)}<p>${markup(r.body[i])}</p><p>${markup(r.tip[i])}</p>
+  ${quotaDetails(r,locale,markup)}${resetTimeline(r,locale,markup)}<p>${markup(r.tip[i])}</p>
   <div class="tg-sources">${r.source==='leader'?markup(r.author)+' · '+markup(r.role[i]):t('官方公告','Official announcement')}${refs.join('')}</div></details>`
  }
  const sorted=events.sort(quotaOrder)
