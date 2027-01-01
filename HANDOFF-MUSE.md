@@ -248,3 +248,5 @@
 - 应用 frontend-design + theme-factory（Tech Innovation 适配）：保留信号青绿身份色，在 `source/dist/subscriptions.css` 末尾加 UI polish 层（最后加载确保层叠）。
 - 改动：粘性毛玻璃顶栏、标题层级与 text-wrap、分区/卡片间距、卡片克制悬停上浮、订阅入口胶囊按钮、筛选/CTA 44px 触控、移动端节奏、reduced-motion。未改内容数据与功能，未跑 collect.mjs，未改 dist/data.js。
 - 验证：`node build.mjs` + `source/reader-test.mjs` 全过（1287 reader URLs）；提交 6600d62 部署后线上 subscriptions.css 含新层，桌面首页与移动端工具页截图核对正常（workspace/browsers/ui-polish-home.png、ui-polish-mobile-tools.png）。
+
+- 2027-01-01 14:47 第一批扩写修复：edition合集页原本已扩写，但首页单篇新闻页因已有短sections被跳过；applyExpansions改为短解读被扩写覆盖（ee5671f），线上抽查首页7篇中文均含详细解读+我们的判断，英文含Our view。
