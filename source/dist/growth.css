@@ -311,3 +311,10 @@ html[lang=en] .site-head .brand{margin-right:calc(clamp(6px,1vw,18px) - 4.6px)}
 .tool-fit span{display:inline-block;margin-right:8px;font-size:.78rem;font-weight:700}
 .tool-link{margin-top:auto;align-self:flex-start;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
 @media(min-width:921px){.grid .home-side .ranking,.grid .home-side .ranking .listing{flex:0 0 auto}}
+
+/* 主导航核心全展示: 11项同序, 窄屏换行不藏 */
+.site-nav{gap:2px clamp(8px,1vw,16px)}
+.site-nav a{font-size:.95rem}
+@media(max-width:1180px){.site-head{height:auto;min-height:77px;flex-wrap:wrap;padding:8px 0}.site-nav{order:3;flex-basis:100%;flex-wrap:wrap}}
+nav{gap:clamp(10px,1.1vw,18px)!important;flex-wrap:wrap}
+nav a{font-size:.95rem}
