@@ -1,6 +1,35 @@
 [
  {
   "row": {
+   "url": "https://x.com/thsottiaux/status/2138805081932001443",
+   "time": "2027-01-01T01:10:43+00:00",
+   "channel": "x",
+   "source": "Tibo · X",
+   "id": "codex-reset-round-6",
+   "kind": "media",
+   "checked": "2027-01-01",
+   "title": "Codex round 6 usage reset lands: New Year full reset effective 17:00 Pacific Dec 31",
+   "summary": "Tibo confirmed the New Year full usage reset landed at 17:00 Pacific on Dec 31; scope and checking steps are in the full text."
+  },
+  "translation": {
+   "original": "Codex round 6 usage reset lands: New Year full reset effective 17:00 Pacific Dec 31",
+   "title": "Codex 第六轮额度重置落地：新年全量重置北京时间 1 月 1 日 09:00 生效",
+   "titleEn": "Codex round 6 usage reset lands: New Year full reset effective 17:00 Pacific Dec 31",
+   "summary": "Tibo 确认新年全量重置已于太平洋 12 月 31 日 17:00 落地；适用范围与核对方法见正文。",
+   "summaryEn": "Tibo confirmed the New Year full usage reset landed at 17:00 Pacific on Dec 31; scope and checking steps are in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "Codex 第六轮额度重置已落地：太平洋时间 12 月 31 日 17:00（北京时间 1 月 1 日 09:00）新年全量重置生效，Tibo 于 17:10 PT 发帖确认。此前 12 月 30 日他先致歉称说「最后一轮」时其实已排了下一轮，随后回复「Tomorrow = Reset」，12 月 31 日又只发「5pm PST」给出落地时刻。原帖未列适用套餐、地区和额度窗口，观测站标 scope all，个人到账以 Codex「设置 → 用量与计费」为准，自动重置无需领券。",
+     "bodyEn": "Round 6 of the Codex usage reset has landed: the New Year full reset took effect at 17:00 Pacific on December 31 (09:00 Beijing on January 1), and Tibo confirmed it in a post at 17:10 PT. On December 30 he had apologised that another reset was already scheduled when he called the previous one final, then replied 'Tomorrow = Reset', and on December 31 posted only '5pm PST' to name the landing time. The post lists no plans, regions or limit windows; trackers label the scope 'all', and individual delivery should be checked under Codex Settings, Usage and billing. The automatic reset needs no claim."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
    "url": "https://aitoolsthisweek.com/claude-sift-chat-titles",
    "time": "2027-01-01T02:04:00+00:00",
    "channel": "aitoolsthisweek",
