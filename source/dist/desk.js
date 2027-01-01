@@ -9,10 +9,10 @@ function modelSwitcher(task){
  const inAudio=audio.some(key=>modelRoutes[key]===task)
  const choice=(key,label,selected)=>`<a href="#${key}"${selected?' aria-current="page"':''}>${label}</a>`
  const main=[
-  choice('models',taskName('llm'),task==='llm'),
-  choice('models/video',t('视频模型','Video'),task==='video'),
-  choice('models/audio',t('语音与音频','Speech & audio'),inAudio),
-  choice('models/image',t('图像模型','Image'),task==='text-to-image')
+  choice('models',t('文本推理大模型','Text & reasoning'),task==='llm'),
+  choice('models/video',t('视频模型','Video models'),task==='video'),
+  choice('models/audio',t('语音模型','Speech models'),inAudio),
+  choice('models/image',t('图像模型','Image models'),task==='text-to-image')
  ]
  const sub=audio.map(key=>{
   const id=modelRoutes[key]
