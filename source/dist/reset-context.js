@@ -64,12 +64,31 @@ function quotaDetails(row,lang,escape,calendar=false){
 // Timeline layout: one time, one sentence per line; image on the right.
 // Entries may carry timeline:[[ [timeZh,textZh],... ],[ [timeEn,textEn],... ]];
 // without it, body sentences become lines so patrol updates stay readable.
+const resetShots={
+ 'openai-tibo-newyear-2027-round-6':'2138805081932001443',
+ 'openai-tibo-christmas-2026-round-5':'2138086935554113935',
+ 'openai-tibo-christmas-2026-round-4':'2137685978311720999',
+ 'google-antigravity-gemini-dec28-2026':'2137657618319728735',
+ 'openai-tibo-christmas-2026-daily':'2137338978378641753',
+ 'openai-tibo-christmas-2026-round-2':'2136995950824673692',
+ 'openai-tibo-christmas-2026':'2136595292728484104',
+ 'google-antigravity-gemini-holiday-2026':'2136233307503525904',
+ 'chatgpt-business-fast-standard-2026':'2125299248782778588',
+ 'grok-bot-weekly-double-dec22':'2135511441415491678',
+ 'grok-bot-us-referral-dec19':'2134352582831165901',
+ 'codex-tibo-dec19':'2134413765903069224',
+ 'chatgpt-skydive-holiday-2026':'2134029835479499198',
+ 'claude-holiday-reset-2026':'2135101202266481127',
+ 'claude-holiday-boost-2026':'2135099285721289000',
+ 'google-ai-ultra-coding-pilot-2026':'2130825738446078054',
+ 'claude-fable-52-resets-2026':'2119868704544711108',
+}
 const resetArt={
  'OpenAI':['/art/guide-usage-resets-zh.jpg','/art/guide-usage-resets-en.jpg'],
- 'Google Antigravity':['/art/flash-optics.jpg','/art/flash-optics.jpg'],
- 'Google AI Ultra':['/art/flash-optics.jpg','/art/flash-optics.jpg'],
- 'Claude':['/art/editorial.webp','/art/editorial.webp'],
- 'Grok Bot':['/art/dispatch.webp','/art/dispatch.webp']
+ 'Google Antigravity':['/art/guide-usage-resets-zh.jpg','/art/guide-usage-resets-en.jpg'],
+ 'Google AI Ultra':['/art/guide-usage-resets-zh.jpg','/art/guide-usage-resets-en.jpg'],
+ 'Claude':['/art/guide-usage-resets-zh.jpg','/art/guide-usage-resets-en.jpg'],
+ 'Grok Bot':['/art/guide-usage-resets-zh.jpg','/art/guide-usage-resets-en.jpg']
 }
 function resetTimeline(r,lang,escape){
  const i=Number(lang==='en')
@@ -79,10 +98,14 @@ function resetTimeline(r,lang,escape){
   lines=body.split(/(?<=[。！？])\s*|(?<=\.)\s+(?=[A-Z])/).map(x=>x.trim()).filter(Boolean).map(x=>['·',x])
  }
  const items=lines.map(([when,text])=>'<li><time>'+escape(when)+'</time><span>'+escape(text)+'</span></li>').join('')
- const art=(resetArt[r.brand]||['/art/sentinel.webp','/art/sentinel.webp'])[i]
- const alt=lang==='zh'?'额度重置示意图':'Usage reset illustration'
+ const shot=resetShots[r.id]
+ const art=shot?'/art/reset-shots/'+r.id+'.jpg':(resetArt[r.brand]||['/art/guide-usage-resets-zh.jpg','/art/guide-usage-resets-en.jpg'])[i]
+ const alt=shot?(lang==='zh'?'原帖截图':'Original post screenshot'):(lang==='zh'?'额度重置示意图':'Usage reset illustration')
+ const caption=shot?(lang==='zh'?'原帖截图 · 点击看原帖':'Original post · tap to view'):(lang==='zh'?'示意图 · 无原帖截图':'Illustration · no original post screenshot')
+ const img='<img loading="lazy" width="640" height="800" src="'+escape(art)+'" alt="'+escape(alt)+'">'
+ const media=shot?'<a href="https://x.com/i/status/'+shot+'" target="_blank" rel="noopener noreferrer">'+img+'</a>':img
  return '<div class="reset-entry"><ol class="reset-lines">'+items+'</ol>'+
-  '<figure class="reset-art"><img loading="lazy" src="'+escape(art)+'" alt="'+escape(alt)+'"></figure></div>'
+  '<figure class="reset-art">'+media+'<figcaption>'+escape(caption)+'</figcaption></figure></div>'
 }
 
 // Verified facts by event ID. A source URL alone cannot identify a round.
