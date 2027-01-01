@@ -3,11 +3,22 @@
  "asof": "2027-01-01T12:08:00.000Z",
  "title": "Aitown 晚报｜隐私披露、Grok 5 评测与新年涨价",
  "titleEn": "Aitown PM | Privacy disclosures, Grok 5 scores and New Year price rises",
- "lead": "本期七条：Anthropic 披露标题误发 Sift、OpenAI 承认 Codex 上传 Git diff、Grok 5 独立评测 60 分与 API 定价、River-1-Base 权重与许可证三版、纽约 RAISE Act 生效、微软 Copilot 容量包涨 25%、AWS B200 预留价 1 月 7 日再涨 10%。",
- "leadEn": "Seven items: Anthropic's Sift title disclosure, OpenAI's Codex Git-diff admission, Grok 5's 60-point independent score and API pricing, River-1-Base weights and its three licence versions, New York's RAISE Act taking effect, Microsoft's 25% Copilot pack rise, and AWS B200 reservations up another 10% on January 7.",
+ "lead": "本期八条：Codex 第六轮额度重置落地、Anthropic 披露标题误发 Sift、OpenAI 承认 Codex 上传 Git diff、Grok 5 独立评测 60 分与 API 定价、River-1-Base 权重与许可证三版、纽约 RAISE Act 生效、微软 Copilot 容量包涨 25%、AWS B200 预留价 1 月 7 日再涨 10%。",
+ "leadEn": "Eight items: the Codex round 6 usage reset landing, Anthropic's Sift title disclosure, OpenAI's Codex Git-diff admission, Grok 5's 60-point independent score and API pricing, River-1-Base weights and its three licence versions, New York's RAISE Act taking effect, Microsoft's 25% Copilot pack rise, and AWS B200 reservations up another 10% on January 7.",
  "takeaway": "官方披露、厂商自报与第三方实测分开看：两起隐私事件有官方确认，Grok 5 分数为第三方测、成本含厂商口径，价格与法规均有官方文本可核。",
  "takeawayEn": "Keep official disclosures, vendor claims and third-party tests separate: both privacy cases carry official confirmation, Grok 5 scores are third-party with vendor cost figures mixed in, and prices and law have official texts to check.",
  "items": [
+  {
+   "url": "https://x.com/thsottiaux/status/2138805081932001443",
+   "kind": "media",
+   "source": "Tibo · X",
+   "title": "Codex 第六轮额度重置落地：新年全量重置北京时间 1 月 1 日 09:00 生效",
+   "titleEn": "Codex round 6 usage reset lands: New Year full reset effective 17:00 Pacific Dec 31",
+   "body": "Codex 第六轮额度重置已落地：太平洋时间 12 月 31 日 17:00（北京时间 1 月 1 日 09:00）新年全量重置生效，Tibo 于 17:10 PT 发帖确认。此前 12 月 30 日他先致歉称说「最后一轮」时其实已排了下一轮，随后回复「Tomorrow = Reset」，12 月 31 日又只发「5pm PST」给出落地时刻。原帖未列适用套餐、地区和额度窗口，观测站标 scope all，个人到账以 Codex「设置 → 用量与计费」为准，自动重置无需领券。",
+   "bodyEn": "Round 6 of the Codex usage reset has landed: the New Year full reset took effect at 17:00 Pacific on December 31 (09:00 Beijing on January 1), and Tibo confirmed it in a post at 17:10 PT. On December 30 he had apologised that another reset was already scheduled when he called the previous one final, then replied 'Tomorrow = Reset', and on December 31 posted only '5pm PST' to name the landing time. The post lists no plans, regions or limit windows; trackers label the scope 'all', and individual delivery should be checked under Codex Settings, Usage and billing. The automatic reset needs no claim.",
+   "why": "我们的判断：这是圣诞五连重置后的第六轮，预告到落地只用了两天，说明节日期间额度是 OpenAI 留存重度用户的运营杠杆。未公布适用套餐与下一次重置时间，没到账的用户先查用量页，不要等下一轮预告。",
+   "whyEn": "Our view: this sixth round after five Christmas resets went from signal to landing in two days, showing holiday quota is OpenAI's retention lever for heavy users. Eligible plans and any next reset remain unpublished; anyone who has not received it should check the usage page rather than wait for another forecast."
+  },
   {
    "url": "https://aitoolsthisweek.com/claude-sift-chat-titles",
    "kind": "media",
