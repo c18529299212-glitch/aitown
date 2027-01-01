@@ -338,3 +338,5 @@
 - 2027-01-02 凌晨版面修复：早晚报订阅横幅在 ed-layout 网格里占宽列导致正文挤进 28% 窄栏，已 grid-column:1/-1 全宽，正文回宽列；锚点 scroll-padding-top:96px 防导航遮按钮，ed-rail top:96px。文章配图全站限宽 640px（.edition-plate / .reader .photo），不再全宽大图。
 
 - 2027-01-02 00:22 CST 董事长要求 API 成本计算页用量试算置顶、常见问题放下面：topics.mjs pricing 页改为 apiGuide（用量试算）先、tokenGuide（粘贴文本）后，两处 FAQ 合并延后到正文最下方一节（guideQuestions deferFaq/pendingFaq），结构化数据 capturedFaq 同步合并。token-counter 旧页保持粘贴文本在前、FAQ 同样合并置底。
+
+- 2027-01-02 00:25-00:30 CST 董事长连报：更多菜单删重复 API 调用成本（discover.mjs navMore 只剩七日热榜/全球热点/社区热议）；更多按钮与导航同高同线、字号粗细统一（growth.css/visual.css，.on 不加粗不放大）；GitHub/模型详情“是干什么的”介绍只剩句号根因 app.js purpose 三元优先级，已加括号修复，详情图 640px 居中；AI 工具页本周新工具改横条（weekly-strip）、找工具筛选紧凑两行（搜索+价格一行、分类一行）。晚报头图 /art/reset-shots/openai-tibo-newyear-2027-round-6.jpg 线上 200，版面已全宽正文+640 居中图。
