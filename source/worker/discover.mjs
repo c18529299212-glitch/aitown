@@ -82,7 +82,7 @@ function subscribeSnippet(en,reset,sponsor=true){
 }
 function localizedPage(d,x,en,seed){
  const lang=(cn,eng)=>en?eng:cn, word=(r,key)=>lang(r[key],r[key+'En'])
- const note=(label,value)=>value?'<h2>'+markup(label)+'</h2><p>'+markup(value)+'</p>':''
+ const note=(label,value)=>value?'<h2>'+markup(label)+'</h2>'+paragraphHtml(value,markup):''
  const link=(url,text)=>address(url)?'<a rel="noopener noreferrer" href="'+markup(url)+'">'+markup(text)+'</a>':''
  let body='',refs='',title,summary,stamp
  if(x.key){
@@ -90,7 +90,7 @@ function localizedPage(d,x,en,seed){
   const items=[...d.news,...(d.selectedProjects||[]),...d.trending,...d.repos,...d.launch,...d.models,...seed.media,...seed.voices,...(d.archive||[])]
   for(const entry of x.items){
    if(entry.errataCompanion)body+='<small>'+lang('早报 r4 勘误附注','Errata companion to morning brief r4')+'</small>'
-   body+=note(word(entry,'title'),word(entry,'body'))+'<blockquote>'+markup(word(entry,'why'))+'</blockquote>'
+   body+=note(word(entry,'title'),word(entry,'body'))+'<blockquote>'+paragraphHtml(word(entry,'why'),markup)+'</blockquote>'
    const plate=issuePlate(x,entry)
    if(plate){
     const image='<img class="edition-plate pm-entry-plate" loading="lazy" src="'+markup(plate[0])+'" alt="'+markup(plate[1][+en])+'">'
