@@ -256,3 +256,9 @@
 - 应用 frontend-design + theme-factory（Tech Innovation 适配）：保留信号青绿身份色，在 `source/dist/subscriptions.css` 末尾加 UI polish 层（最后加载确保层叠）。
 - 改动：粘性毛玻璃顶栏、标题层级与 text-wrap、分区/卡片间距、卡片克制悬停上浮、订阅入口胶囊按钮、筛选/CTA 44px 触控、移动端节奏、reduced-motion。未改内容数据与功能，未跑 collect.mjs，未改 dist/data.js。
 - 验证：`node build.mjs` + `source/reader-test.mjs` 全过（1287 reader URLs）；提交 6600d62 部署后线上 subscriptions.css 含新层，桌面首页与移动端工具页截图核对正常（workspace/browsers/ui-polish-home.png、ui-polish-mobile-tools.png）。
+
+## DevHunt 模仿实施（2027-01-01）
+- Advertise 页新增公开数据框架：32 工具、索引约 763 页、搜索点击累计 4、订阅个位数、@CJ2c8 刚起步；每月 1 日更新曝光中位数与名单数；合作后 7 天点击报告。
+- submit-tool 三档：免费排队 $0 / 创始包 $29（原价 $49 前 10 家）/ 发布周包 $49；只填网址+邮箱自动出中文草稿；排队数本页更新（当前 0）；精选徽章说明（收录审核非排名）。
+- 新增本周新工具栏目 /zh/weekly-tools/ 与 /en/weekly-tools/：每周二一批、可选周，第一批征集中。
+- 改动文件 source/worker/topics.mjs；构建+reader-test 通过（1289 URLs）。
