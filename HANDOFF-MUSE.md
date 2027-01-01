@@ -280,3 +280,9 @@
 - www 仍不通（curl 000），需用户在 Cloudflare 加 www DNS 并绑定 Worker 路由，代码侧重定向已就绪。
 - 2027-01-01 晚报截至 20:15 北京时间未上线（/zh/edition/2027-01-01-pm 404），晚报 cron 约 20:08 应在运行中，出刊后自动覆盖。
 - 提交 fb22fdf/babc74c/3779f0d（skip ci）+ b58eebc 触发部署；build + reader-test 全过（1289 URLs）。
+
+## hreflang 全站统一（2027-01-01 晚）
+- 首页簇统一：en=https://aitown.work/en/、zh=https://aitown.work/zh/、x-default=https://aitown.work/（根页）。根页（reader-assets.mjs）、/en/、/zh/（worker/discover.mjs slug 为空时）、sitemap 首页三条目（/、/zh/、/en/）四处一致，顺序 en/zh/x-default，全部绝对 URL。
+- 非首页页保留 en/zh 对应页 + x-default 英文对应页（如 /en/tools/），避免 x-default 指向无关首页。
+- 删除语言切换 <a> 上的相对路径 hreflang 属性重复声明，只保留 head 内绝对 link alternate。
+- 提交 1565022，Actions run 53138438551 成功；线上 curl 验证 /、/en/、/zh/、sitemap 头部一致，无相对 hreflang。
