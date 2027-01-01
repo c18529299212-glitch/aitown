@@ -300,3 +300,10 @@
 - 版心统一删topics.css 1010覆盖，growth.css内页.site-head min-height:76px与首页对齐。
 - build+reader-test全过1305 URLs。
 - 2号补充：900档(.read-page article/.reader)统一1320，.site-head height:76px，内页右侧加免费订阅pill与语言链接统一控件。
+
+## 2027-01-01 22:55 模型跳动/分类/工具/AI热点闪烁修复
+- 根因: 订阅对比走SPA #arena不换壳, 模型榜/GitHub走静态页换壳跳动. 改 nav models/github 回SPA #models/#github, 首页完整榜单 #models, 静态SEO页保留直达.
+- 分类榜恢复: 文本推理大模型/视频模型/语音模型/图像模型切换, 标题带分类, 每类排名指标.
+- 全球精选统一全球热点/Global trending.
+- 工具: chip高亮深色字, 价格badge移到标题下方不溢出.
+- AI热点闪烁: 英文SEO fallback在JS开启时隐藏, 无中间页.
