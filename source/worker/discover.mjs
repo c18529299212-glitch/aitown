@@ -227,7 +227,8 @@ function discoveryPage(request,env,path,d){
  if(path.startsWith('/feed-'))return send(head+'<rss version="2.0"><channel><title>Aitown · '+channel+'</title><link>'+markup(origin+prefix)+'</link><language>'+locale+'</language><description>'+titleForHome+'</description>'+
   issues.slice(0,30).map(x=>{
    const url=markup(origin+prefix+readingPath(x))
-   return '<item><guid>'+url+'</guid><title>'+markup(lang(x.title,x.titleEn))+'</title><description>'+markup(lang(x.lead,x.leadEn))+'</description><link>'+url+'</link>'+(x.snapshotOnly?'':'<pubDate>'+new Date(x.asof).toUTCString()+'</pubDate>')+'</item>'
+   const pub=x.asof&&!x.snapshotOnly?x.asof:(x.key?x.key.slice(0,10)+(x.key.endsWith('-pm')?'T12:08:00Z':'T00:12:00Z'):x.asof)
+   return '<item><guid>'+url+'</guid><title>'+markup(lang(x.title,x.titleEn))+'</title><description>'+markup(lang(x.lead,x.leadEn))+'</description><link>'+url+'</link>'+(pub?'<pubDate>'+new Date(pub).toUTCString()+'</pubDate>':'')+'</item>'
   }).join('')+'</channel></rss>','application/rss+xml')
  const shared=readingData()
  const seed={...shared,voices:shared.voices.map(row=>profileStory(d,row))}
@@ -247,7 +248,7 @@ function discoveryPage(request,env,path,d){
    const rec=records.get(slug)
    return dayOf(rec?.asof||rec?.date||rec?.checked)||dayOf(d.asof)
   }
-  if(env.INCLUDE_HOME)xml=xml.replace('<loc>'+markup(origin)+'/</loc>','<loc>'+markup(origin)+'/</loc><lastmod>'+dayOf(d.asof)+'</lastmod>'+[['en','/'],['zh','/?lang=zh'],['x-default','/']].map(([code,target])=>'<xhtml:link rel="alternate" hreflang="'+code+'" href="'+markup(origin+target)+'"/>').join(''))
+  if(env.INCLUDE_HOME)xml=xml.replace('<loc>'+markup(origin)+'/</loc>','<loc>'+markup(origin)+'/</loc><lastmod>'+dayOf(d.asof)+'</lastmod>'+[['en','/en/'],['zh','/zh/'],['x-default','/']].map(([code,target])=>'<xhtml:link rel="alternate" hreflang="'+code+'" href="'+markup(origin+target)+'"/>').join(''))
   for(const slug of slugs)for(const locale of ['zh','en']){
    const href=code=>markup(origin+'/'+code+'/'+slug)
    const lm=lastmod(slug)
