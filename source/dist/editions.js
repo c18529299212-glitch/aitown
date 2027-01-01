@@ -43,7 +43,7 @@ const dailyEditions = (() => {
   }
   function stamp(issue,compact=false) {
     const stampDate = new Date(issue.asof)
-    const clock = Number.isFinite(+stampDate) ? stampDate.toISOString().slice(11,16)+' UTC' : ''
+    const clock = Number.isFinite(+stampDate) ? fmtStamp(issue.asof,en).slice(11) : ''
     return '<time datetime="'+day(issue)+'">'+(compact?day(issue).slice(5):day(issue))+'</time>'+
       (compact||!clock?'':'<span>'+(issue.snapshotOnly?t('本期采集 ','Issue snapshot '):'')+clock+'</span>')
   }
