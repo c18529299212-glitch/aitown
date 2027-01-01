@@ -286,3 +286,9 @@
 - 非首页页保留 en/zh 对应页 + x-default 英文对应页（如 /en/tools/），避免 x-default 指向无关首页。
 - 删除语言切换 <a> 上的相对路径 hreflang 属性重复声明，只保留 head 内绝对 link alternate。
 - 提交 1565022，Actions run 53138438551 成功；线上 curl 验证 /、/en/、/zh/、sitemap 头部一致，无相对 hreflang。
+
+## 焦点卡未来时间戳修复（2027-01-01 晚）
+- 现象：首页焦点卡 Reuters 条显示「原文 2027-01-01 17:00 UTC」，当时仅 12:28 UTC，为未来时间。
+- 根因：晚报批次 `source/pm0101/articles.json` 手工写入 `time:2027-01-01T17:00:00+00:00`，而本期 asof 为 12:08 UTC；`edition.mjs`/`reader-build.mjs` 无「原文时间不得晚于 asof」校验，错误时间直达线上。Reuters 原文确切发布时间无法核实（页面 11:29 UTC 已被抓取，17:00 必错），按「无确切时间只写日期」口径改 `time:2027-01-01`，卡片只显示日期。
+- 防再发：`source/reader-build.mjs` 新增构建断言，merged news/archive 任一条带时刻的 time 晚于 merged.asof 直接构建失败（旧值 17:00 已模拟验证会被拦截）。
+- 验证：仓根 `node build.mjs` + `source/reader-test.mjs` 全过（1305 URLs）；部署后线上复查无未来时间（见提交记录）。
