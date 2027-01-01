@@ -251,3 +251,9 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 .site-actions{margin-left:auto;display:flex;align-items:center;gap:14px;flex:none}
 .site-sub{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:7px 14px;font-weight:650;white-space:nowrap}
 @media(max-width:920px){.site-head{height:auto;min-height:76px;flex-wrap:wrap;padding:10px 0}}
+
+/* 董事长反馈: 模型详情图片适中、返回按钮醒目 */
+.reader.model-detail .photo{max-width:640px;aspect-ratio:16/9;margin:18px 0}
+.back-board{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid var(--accent,#5cf3db);border-radius:999px;color:var(--accent,#5cf3db);font-weight:650;text-decoration:none}
+.back-board:hover{background:#133633}
+.back-board-row{margin:28px 0 4px}
