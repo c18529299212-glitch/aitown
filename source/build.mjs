@@ -17,6 +17,29 @@ for (const f of await readdir('dist',{recursive:true,withFileTypes:true})){
 }
 const prefix="window.SNAPSHOT="
 const snapshot=JSON.parse(files['/data.js'][1].slice(prefix.length))
+// P0-01 ranking guard: a titled board must be stored in the order its title
+// promises. Rendering also sorts defensively, but a scrambled snapshot must
+// fail the build instead of silently shipping. Missing metrics go last.
+{
+ const assertBoard=(name,rows,key,dir)=>{
+  let prev=null,missing=0
+  for(const row of rows||[]){
+   const value=key(row)
+   if(value==null||!Number.isFinite(value)){missing++;continue}
+   if(missing)throw Error(name+': ranked row after missing metric')
+   if(prev!==null&&(dir==='asc'?value<prev:value>prev))
+    throw Error(name+': not monotonic ('+dir+') at '+value+' after '+prev)
+   prev=value
+  }
+  if(missing)console.warn(name+':',missing,'rows without metric, placed last')
+ }
+ assertBoard('arena price ranking',snapshot.arena?.models,m=>m.input*.75+m.output*.25,'asc')
+ assertBoard('open models by downloads',snapshot.models,x=>x.downloads,'desc')
+ assertBoard('github trending today',snapshot.trending,x=>x.today,'desc')
+ assertBoard('github most-starred',snapshot.repos,x=>x.stars,'desc')
+ assertBoard('github new projects',snapshot.launch,x=>x.stars,'desc')
+ assertBoard('github 24h growth',snapshot.growth,x=>x.gain,'desc')
+}
 // A reader build must reproduce the reviewed snapshot without consulting the live queue.
 // Growth may be sampled after the editorial asof (surgical chart refresh);
 // validate against the growth sample time, not the edition timestamp.
