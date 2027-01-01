@@ -118,7 +118,7 @@ function resetPage(){
    <h2 data-reset-id="${esc(r.id)}">${esc(r.title[i])}</h2>
    <div class="notice-tags">${r.phase?'':'<strong>'+labels[r.kind]+'</strong>'}${r.phase?'<strong>'+esc(r.phase[i])+'</strong>':state==='soon'?t('预告 · 待确认','Preview · unconfirmed'):''}
    ${r.start?t('开始 ','Starts ')+china(r.start):''} ${r.end&&!r.approx?t('结束 ','Ends ')+china(r.end):''}</div>
-   ${quotaDetails(r,en?'en':'zh',esc)}<p>${esc(r.body[i])}</p><p class="notice-tip"><b>${t('怎么看','Our take')}</b> ${esc(r.tip[i])}</p>
+   ${quotaDetails(r,en?'en':'zh',esc)}${resetTimeline(r,en?'en':'zh',esc)}<p class="notice-tip"><b>${t('怎么看','Our take')}</b> ${esc(r.tip[i])}</p>
    ${guide?'<a class="out" href="'+esc(guide)+'">'+(r.phase?t('回顾第二轮 Plus 重置','Earlier Plus reset in round two'):t('查看资格与算例','Eligibility and examples'))+'</a>':''}
    ${external(r.url,t('查看原文','Original source'))} ${r.estimate?external(r.estimate.url,t('预告时间依据','Original target')):''} ${r.identity?external(r.identity,t('身份依据','Role source')):''}</article>`
  }
