@@ -244,7 +244,8 @@
 - 扩写第 5 批上线（2027-01-01，用户明确同意继续处理仓库）：非期号短文章再扩 50 条，新写作标准（中文 body 460-592、why 110-135「我们的判断：」、英文 bodyEn 1151-1392、whyEn 282-419）。机制：`source/expand0101/batch5.json`，applyExpansions 合并 batch2-5，shortLead 去重与首页 rewrite0101 最后覆盖均保留。提交 24a6e3b+24f7636；线上验证 /zh/news/ai-creativity-artists-lessons-2026-cqngxw-13u1kjd 含详细解读与我们的判断。
 - 扩写第 6 批上线（2027-01-01）：再扩 50 条（中文 body 464-567、why 111-156、英文 bodyEn 1198-1398、whyEn 293-418），`batch6.json` 合并 batch2-6，去重保留。提交 967a798+05d3ab2；线上验证 /zh/news/daniel-kokotajlo-34d1f0-1o45t6z。
 - 扩写第 7 批上线（2027-01-01）：再扩 50 条（中文 body 463-574、why 110-140、英文 bodyEn 1295-1397、whyEn 305-413），`batch7.json` 合并 batch2-7，去重保留。提交 c6d10d8+9e4c097；线上验证 /zh/news/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-jokmby-sig4mj。
-- 待扩写后续批次：非期号短文章仍剩 35 条（另 1 条未选重复稿跳过），第八批清零。
+- 扩写第 8 批上线（2027-01-01，最后一批）：再扩 35 条（中文 body 460-539、why 111-136、英文 bodyEn 1145-1399、whyEn 284-395），`batch8.json` 合并 batch2-8，去重保留。提交 68b92e1+e071f27；线上验证 /zh/news/hn-50921838-ikbrc9-1b39imu。
+- 文章扩写清零：非期号短文章（正文<420字）剩余 0 条，仅 1 条「未选重复稿」按惯例跳过；其余未扩的 46 条正文均已 ≥420 字。后续新文章按新写作标准直接详细写作。
 
 ## 重置页时间线排版（2027-01-01，用户反馈大段文字太乱）
 - 条目排版：一行一个时间一句话，右边配图（`resetTimeline` 在 `source/dist/reset-context.js`，样式 `.reset-entry/.reset-lines/.reset-art` 在 `reset-calendar.css`）。数据在 `reset-news.json` 的 `timeline` 字段（双语 [[时间,句子],...]），无 timeline 时自动按 body 句子拆行。
