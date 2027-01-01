@@ -189,3 +189,8 @@
  .tg-rates td:first-child::before{content:none}
  .tg-rates th[scope=row]{padding-right:44px}
 }
+
+/* CTA buttons on topic pages: keep dark text on accent background.
+   Generic link color otherwise makes the label invisible (2027-01-01). */
+.topic-page a.sub-cta,.read-page a.sub-cta{color:#04231e;background:#5cf3db;font-weight:700}
+.topic-page a.sub-cta:hover,.read-page a.sub-cta:hover{color:#04231e;background:#9bfde9}
