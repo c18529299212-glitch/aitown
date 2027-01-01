@@ -171,3 +171,11 @@ nav a.reset-unread::before{right:-9px;top:calc(50% - 11px);width:7px;height:7px;
  .rated-head{font-size:.72rem}
 }
 .price-chip{color:var(--accent);white-space:nowrap}
+
+/* 1号审核: 首页右侧HF Top10表格，右侧栏用满空档 */
+.hf-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hf-table th,.hf-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+.hf-table th:nth-child(2),.hf-table .hf-name{text-align:left;overflow-wrap:anywhere}
+.hf-table .hf-rank{color:var(--accent);font-weight:700;width:2em}
+.hf-table .hf-num{white-space:nowrap;font-weight:600}
+.home-side{width:100%}
