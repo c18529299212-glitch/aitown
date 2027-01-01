@@ -231,9 +231,9 @@ function info(x){
  const caution=base?t(base.caution,base.cautionEn):t('分类由公开元数据推断。核实许可证、资源要求和权限后再试用。','Category inferred from metadata. Check licensing, permissions and resource needs.')
  return {category:cat,label,intro,body,example,caution}
 }
-const primarySections=['home','models','github','arena','tools']
-const moreSections=['pulse','editions','resets','token','topics','api']
-const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),tools:t('工具目录','Tools'),token:t('Token 计数','Token counter'),subscribe:t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
+const primarySections=['home','models','github','arena','tools','editions','resets','token']
+const moreSections=['pulse','topics','api']
+const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),tools:t('AI 工具','AI Tools'),token:t('Token 计数','Token counter'),subscribe:t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
 const families={arena:'arena',latest:'home',discover:'home',subscribe:'subscribe',pulse:'pulse',editions:'editions',project:'github',models:'models',model:'models',voice:'home',topic:'topics',story:'home',voices:'home',companies:'home',api:'arena'}
 const active=()=>families[page().split('/')[0]]||page()
 const empty=()=>'<div class="empty">'+t('这里暂时没有内容','No matching entries')+'</div>'
@@ -394,7 +394,7 @@ function article(x){
  return '<article class="reader box'+(report?' report':'')+((model||gh)?' model-detail':'')+'"><div class="head">'+back+'<div class="detail-actions">'+(published?articleLink(x):'')+pin(x)+'</div></div>'+masthead+((gh||report)?'<div class="photo">'+artwork(x)+'</div>':'')+content+promotionSlot('affiliate')+actionsBottom+(pub?refs+trailFor(x,companion):refs+related(matches))+((model||gh)?'<p class="back-board-row"><a class="back-board" href="#'+(model?'models':'github')+'">← '+(model?t('返回模型榜','Back to model charts'):t('返回 GitHub 榜','Back to GitHub charts'))+'</a></p>':'')+'</article>'
 }
 function toolsPage(){
- return '<section class="box"><div class="head"><h2>'+t('工具目录','Tools directory')+'</h2></div>'+descLine(t('精选工具：语音、视频、自动化、编程、研究与创作。价格为美元月付价，下单前以官网为准。','Curated tools for voice, video, automation, coding, research and creation. USD monthly prices; confirm on the official site.'))+'<div id="toolsSlot"><p role="status">'+t('正在加载工具目录…','Loading tools…')+'</p></div></section>'
+ return '<section class="box"><div class="head"><h2>'+t('AI 工具','AI Tools')+'</h2></div>'+descLine(t('精选工具：语音、视频、自动化、编程、研究与创作。价格为美元月付价，下单前以官网为准。','Curated tools for voice, video, automation, coding, research and creation. USD monthly prices; confirm on the official site.'))+'<section class="box"><div class="head"><h2>'+t('本周新工具','New this week')+'</h2></div>'+descLine(t('每周二固定上架一批新 AI 工具：双语介绍、核查价格、适合人群，同步进早晚报与邮件。本栏目刚启动，第一批正在征集；发布周包 $49 可自选周，创始包 $29 含分类置顶 30 天。','A new batch of AI tools every Tuesday: bilingual intros, checked prices and audiences, featured in briefings and email. The first batch is being collected; launch-week pack $49, founding pack $29 with 30-day category pin.'))+'<p><a href="/'+(en?'en':'zh')+'/submit-tool/">'+t('提交工具（只填网址）→','Submit a tool (URL only) →')+'</a></p></section>'+'<div id="toolsSlot"><p role="status">'+t('正在加载 AI 工具…','Loading AI tools…')+'</p></div></section>'
 }
 async function loadTools(){
  const slot=document.getElementById('toolsSlot');if(!slot)return
@@ -406,7 +406,7 @@ async function loadTools(){
   if(!parts[0]||parts.length<2)throw new Error('empty')
   slot.innerHTML=parts.map(x=>x.outerHTML).join('')
   initToolFilter(slot)
- }catch{slot.innerHTML='<p>'+t('加载失败，','Failed to load. ')+'<a href="/'+(en?'en':'zh')+'/tools/">'+t('打开工具目录','Open tools directory')+'</a></p>'}
+ }catch{slot.innerHTML='<p>'+t('加载失败，','Failed to load. ')+'<a href="/'+(en?'en':'zh')+'/tools/">'+t('打开 AI 工具','Open AI Tools')+'</a></p>'}
 }
 function initToolFilter(root){
  const search=root.querySelector('#tool-search'),price=root.querySelector('#tool-price'),count=root.querySelector('#tool-count'),empty=root.querySelector('#tool-empty'),clear=root.querySelector('#tool-clear')
@@ -464,8 +464,7 @@ const lanes=[
  ['trending','news','全球热点','Global trending'],
  ['github','github','项目上升榜','GitHub Rising'],
  ['community','globe','社区热议','Community Buzz'],
- ['deals','clock','优惠与额度','AI Deals & Resets'],
- ['china','spark','中国 AI 观察','China AI Watch']
+ ['deals','clock','优惠与额度','AI Deals & Resets']
 ]
 function newsViews(chart=false,lane=''){
  // Second-row section nav removed (user complaint 2027-01-01): it duplicated
@@ -475,7 +474,7 @@ function newsViews(chart=false,lane=''){
 }
 function discoverBar(current=''){
  return '<div class="discovery" role="navigation" aria-label="'+t('选题','Explore')+'">'+lanes.map(([key,glyph,cn,eng])=>
-  '<a aria-label="'+t(cn,eng)+'" href="#discover/'+key+'"'+(key===current?' aria-current="page"':'')+'>'+icon(glyph,16)+'<span>'+t(cn,eng)+'</span><span class="lane-short">'+({trending:t('全球','Global'),github:'GitHub',community:t('社区','Buzz'),deals:t('优惠','Deals'),china:t('中国','China')})[key]+'</span></a>').join('')+'</div>'
+  '<a aria-label="'+t(cn,eng)+'" href="#discover/'+key+'"'+(key===current?' aria-current="page"':'')+'>'+icon(glyph,16)+'<span>'+t(cn,eng)+'</span><span class="lane-short">'+({trending:t('全球','Global'),github:'GitHub',community:t('社区','Buzz'),deals:t('优惠','Deals')})[key]+'</span></a>').join('')+'</div>'
 }
 // Each entry is an existing reviewed article or project. Never render a discovery headline directly.
 function priority(x){
@@ -783,17 +782,13 @@ function render(){
  const labels=navLabels()
  const realPaths={token:'token-counter/'} // models/github/tools stay in SPA shell like arena so header never jumps
  const navLink=(id,label)=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="'+(realPaths[id]?'/'+(en?'en':'zh')+'/'+realPaths[id]:'#'+id)+'">'+(label||labels[id])+'</a>'
- const moreItems=[['pulse',labels.pulse],['editions',labels.editions],['resets',labels.resets],['token',labels.token],['topics',t('社区热议','Community')],['api',t('API 调用成本','API costs')]]
+ const moreItems=[['pulse',labels.pulse],['topics',t('社区热议','Community')],['api',t('API 调用成本','API costs')]]
  const moreOpen=moreSections.includes(active())&&!q
- document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')
+ document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')<a href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a><a href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
   +'<div class="nav-more"><button type="button" id="moreNav" aria-haspopup="true" aria-expanded="false"'+(moreOpen?' class="on"':'')+'>'+t('更多','More')+'<span aria-hidden="true">▾</span></button>'
   +'<div class="nav-menu" id="moreMenu" hidden role="menu" aria-label="'+t('更多栏目','More sections')+'">'
   +moreItems.map(([id,label])=>navLink(id,label)).join('')
   +'<a href="#discover/trending">'+t('全球热点','Global trending')+'</a>'
-  +'<a href="#discover/china">'+t('中国 AI 观察','China AI Watch')+'</a>'
-  +'<a href="/'+(en?'en':'zh')+'/weekly-tools/">'+t('本周新工具','New this week')+'</a>'
-  +'<a href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a>'
-  +'<a href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
   +'</div></div>'
  renderExtras(p,q)
  if(removedPin)pinNotice()
