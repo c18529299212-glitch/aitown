@@ -27,7 +27,6 @@ export function prepareReader(files,data){
 <link rel="alternate" hreflang="zh" href="${url}zh/">
 <link rel="alternate" hreflang="x-default" href="${url}">
 <link rel="preload" as="image" href="${escape(preload)}"${preload.endsWith('.webp')?' type="image/webp"':''} fetchpriority="high">
-<script>document.documentElement.classList.add("js")</script><style>.js .launch-news{display:none}</style>
 <link rel="stylesheet" href="${css}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aitown">
@@ -46,5 +45,5 @@ export function prepareReader(files,data){
  html=html.replace(/<link rel="stylesheet" href="[^"]+">/g,'').replace(/<script src="[^"]+"><\/script>/g,'').replace('<!-- reader metadata -->',()=>meta)
  const pricing=data.arena?.models?.length?'<a href="/en/api-cost/">API costs</a> · ':''
  const fallback=`<section class="box launch-news"><h1>Daily AI news and analysis</h1><p>Aitown tracks AI news, model rankings, GitHub projects, subscription prices and usage-limit resets in English and Chinese, with sources and verification dates.</p><ul>${links.map(link).join('')}</ul><nav><a href="/en/">English index</a> · <a href="/zh/" lang="zh-CN">中文目录</a> · ${pricing}<a href="/en/usage-resets/">Usage resets</a> · <a href="/en/subscriptions/">Compare subscriptions</a> · <a href="/en/models/">Model rankings</a> · <a href="/en/github/">GitHub rankings</a> · <a href="/en/tools/">AI tools directory</a> · <a href="/en/token-counter/">Token counter</a> · <a href="/en/guides/ai-subscription-prices/">Subscription price guide</a> · <a href="/en/about/">About</a> · <a href="/en/advertise/">Advertise</a></nav></section>`
- files['/index.html'][1]=html.replace('<div id="body"></div>',()=>'<div id="body">'+fallback+'</div>')
+ files['/index.html'][1]=html.replace('<div id="body"></div>',()=>'<div id="body"><noscript>'+fallback+'</noscript></div>')
 }
