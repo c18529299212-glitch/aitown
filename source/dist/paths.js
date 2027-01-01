@@ -466,6 +466,7 @@ function rankingGuideTiming(data,item,en){
 }
 // Feature plates end
 function optimizedCover(path){
+ if(path.includes('/reset-shots/'))return '' // screenshots have no WebP variant; a 404 source breaks the picture
  if(jpegDetails.has(path))return ''
  if(compactCovers.has(path))return path.slice(0,-4)+'.webp'
  return /^\/art\/news\/(?:home24-(?:[1-9]|1[0-9])|history-5[16]|dec26-(?:skydive|business)|dec25-(?:horizon|demolab|orca|qwen|policy|shrimp|sound)|chip-trade|kling-draft|tokeneconomizer|morning-(?:ada|resume|reset))\.jpg$/.test(path)?path.slice(0,-4)+'.webp':''
