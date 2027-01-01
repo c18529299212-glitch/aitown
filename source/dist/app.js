@@ -692,7 +692,7 @@ function home(){
  // pulse/rate strips, source filter tabs and repeated story lists removed.
  return homeHero()+'<div class="grid"><div class="home-main">'+feature()+timeline(latest)+editionStrip()+
  '<section class="feed home-news"><div class="head"><h2><span class="hot">'+icon('news')+'</span>'+t('更多资讯','More stories')+'</h2></div>'+'<div class="cards">'+storyCards(stories.slice(0,8))+'</div></section></div><aside class="home-side">'+
- resetStrip()+hfTop10()+ranking(false,true)+planStrip()+promotionSlot('sponsor')+'</aside></div>'
+ resetStrip()+ranking(false,true)+hfTop10()+planStrip()+promotionSlot('sponsor')+'</aside></div>'
 }
 // The first-paint snapshot (data.js) is partial: article bodies, older
 // summaries, the archive and full guides arrive in data-extra.json after
