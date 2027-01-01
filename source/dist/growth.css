@@ -48,8 +48,8 @@ aside>.ar-strip,.ar-strip+.box,.partner+.box,.partner{margin-top:20px}
 .read-page .read-more summary{padding:16px 0;color:var(--accent);cursor:pointer}
 .read-page .read-more[open]{padding-left:14px;border-left:2px solid var(--line)}
 .read-page .read-refs a{color:var(--accent)}
-@media(min-width:1051px) and (max-width:1380px){#join span{display:none}.bar nav{gap:clamp(10px,1.05vw,16px)}.bar .actions{gap:9px}.bar #searchBox{width:148px}}
-@media(min-width:1051px){.bar nav{overflow-x:auto;scrollbar-width:thin;min-width:0}.bar .actions,.bar .brand{flex:none}.bar nav a{font-size:.9rem}}
+@media(min-width:1051px) and (max-width:1380px){.bar nav{gap:clamp(10px,1.05vw,16px)}.bar .actions{gap:9px}}
+@media(min-width:1051px){.bar nav{overflow:visible;min-width:0}.bar .actions,.bar .brand{flex:none}.bar nav a{font-size:.95rem}}
 @media(max-width:870px){.st-panels{grid-template-columns:100%}.st-inputs{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){#join span{display:none}#join{width:24px;height:36px}.bar .actions{gap:6px}#footLinks{gap:12px 17px}.st-header{margin:18px 0}.st-panels{gap:16px}.st-chart time{font-size:.75rem}.st-inputs{gap:9px}.st-inputs label{font-size:.82rem}.st-goal{margin-top:16px}.st-chart{margin-top:10px}.studio .stats b{font-size:1.18rem}}
 .feed .head{flex-wrap:wrap}
