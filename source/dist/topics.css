@@ -212,3 +212,22 @@
 @media(max-width:920px){.topic-page .site-head{height:auto;min-height:76px;padding:10px 0}}
 .topic-page .site-head .brand{margin-right:clamp(6px,1vw,18px)}
 .topic-page .site-head .brand{font:800 1.74rem Arial;letter-spacing:-1.35px}
+
+/* 董事长2027-01-02: API表紧凑列宽; 广告/关于卡片式 */
+.tg-rates{width:min(100%,980px);margin:14px auto}
+.tg-rates :is(th,td){padding:8px 6px}
+.tg-rates th:first-child{width:42%}
+.tg-cards{margin:22px 0}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:14px 0}
+.info-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface,#0d141d)}
+.info-card h3{margin:0 0 8px;font-size:1.02rem}
+.info-card p{margin:0;line-height:1.55}
+.info-card>b{display:block;font-size:1.7rem;color:var(--accent)}
+.info-card>span{color:var(--hint);font-size:.9rem}
+.price-card .price{margin:6px 0}
+.price-card .price b{font-size:1.8rem;color:var(--accent)}
+.price-card .price small{margin-left:6px;color:var(--hint)}
+.link-card{text-decoration:none;color:inherit;display:block}
+.link-card:hover{border-color:var(--accent)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0}
+.cta-mail{font-weight:650}
