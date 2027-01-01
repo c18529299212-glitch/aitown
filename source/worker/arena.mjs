@@ -67,6 +67,8 @@ export async function collectArena(previous,read,now=Date.now()){
    }
   }
   await Promise.all([sample(),sample(),sample()])
+  // P0-01: price ranking order is blended price (75% input + 25% output), low first.
+  models.sort((a,b)=>(a.input*.75+a.output*.25)-(b.input*.75+b.output*.25)||a.input-b.input||a.name.localeCompare(b.name,'en'))
   return {asof,models,history,ok:true}
  }catch{
   return previous?.models?.length?{...previous,ok:false}:{ok:false,models:[],history:[],asof:''}
