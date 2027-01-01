@@ -427,3 +427,7 @@ html,body{overflow-x:clip}
 .nav-more{align-items:stretch}
 #moreNav{height:100%;min-height:0}
 @media(max-width:650px){.bar nav>a,#moreNav{font-size:.925rem}}
+
+/* 董事长2027-01-02: 首页焦点图缩小不占屏 */
+.hero{min-height:clamp(300px,24vw,340px)}
+@media(max-width:650px){.hero{min-height:320px}}
