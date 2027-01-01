@@ -239,7 +239,8 @@
 - 扩写第 1 批上线：2027-01-01 早报 7 条、2026-12-31 早晚报 13 条、旧 10 期（12-22 至 12-29）全部条目，共 65 个 URL 扩写（中文正文约 400-650 字）。机制：`source/expand0101/expansions.json` + `edition.mjs` 的 applyExpansions 在 digest 最外层覆盖期号 items，并给文章页 translations 加 sections（详细解读+观点与结论）；资讯流卡片摘要保持短版以守核心快照 150KB gzip 上限。
 - 扩写第 2 批上线（2027-01-01）：非期号新闻/archive 最近优先 50 条（2026-12-24 至 12-27，跳过 1 条未选重复稿），中文 body 420-534 字、why 122-144 字「我们的判断：」、英文 bodyEn 1030-1399、whyEn 314-419。机制：`source/expand0101/batch2.json`，applyExpansions 用详细解读+观点与结论 sections 替换这 50 条的短 sections；只用已有事实、标注厂商/媒体来源。
 - 文章页去重（2027-01-01，用户指出摘要与正文重复）：`edition.mjs` 的 applyExpansions 对有详细解读 sections 的文章把顶部摘要压到 1-2 句（中文 1 句、过短才加第二句；英文最多 2 句），section 正文与摘要逐字相同的也同样压短；无详细版的保持原样。另修复第 1 批扩写被第 2 批推送覆盖的问题：expansions 现在无条件替换短 sections（此前 `if(!t.sections?.length)` 跳过了已有短 sections 的首页文章）。后续扩写批次推送 edition.mjs 时必须保留 shortLead 去重与无条件替换，勿用旧版覆盖。提交 ead17d6，线上抽查 Grok 5 中英文 + 芯片法案篇：顶部 1 句摘要 + 详细解读，不再整段重复。
-- 待扩写后续批次：非期号短文章仍剩约 286 条（translations 共 429、非期号 382，其中正文<420 字 336 条，减第 2 批 50）按最近优先继续分批；只用原文事实分析，不编造。
+- 扩写第 3 批上线（2027-01-01）：非期号新闻/archive 最近优先再扩 50 条（2026-12-22 至 12-24，续跳过 1 条未选重复稿），中文 body 420-516 字、why 121-152 字「我们的判断：」、英文 bodyEn 1025-1400、whyEn 303-414。机制：`source/expand0101/batch3.json`，applyExpansions 合并 batch2+batch3 用详细解读+观点与结论 sections 替换短 sections；只用已有事实、标注厂商/媒体来源。线上验证：/zh/news/hn-51039208-t007zd-16k3xse 含详细解读与我们的判断。
+- 待扩写后续批次：非期号短文章仍剩约 236 条（286 减第 3 批 50）按最近优先继续分批；只用原文事实分析，不编造。
 
 ## 重置页时间线排版（2027-01-01，用户反馈大段文字太乱）
 - 条目排版：一行一个时间一句话，右边配图（`resetTimeline` 在 `source/dist/reset-context.js`，样式 `.reset-entry/.reset-lines/.reset-art` 在 `reset-calendar.css`）。数据在 `reset-news.json` 的 `timeline` 字段（双语 [[时间,句子],...]），无 timeline 时自动按 body 句子拆行。
