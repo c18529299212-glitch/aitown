@@ -51,7 +51,61 @@
    "date": "2026-12-31T05:36:44Z",
    "url": "https://x.com/thsottiaux/status/2138509638547222619"
   },
-  "observer": "https://gpt-resets.com/resets/2027-01-01"
+  "observer": "https://gpt-resets.com/resets/2027-01-01",
+  "timeline": [
+   [
+    [
+     "12月30日 20:13 PT",
+     "Tibo 发帖致歉：说“最后一轮”时其实已排了下一轮，结尾“See you tomorrow”。"
+    ],
+    [
+     "12月30日 21:36 PT",
+     "Tibo 回复：“Tomorrow = Reset”。"
+    ],
+    [
+     "12月31日 14:10 PT",
+     "Tibo 只发“5pm PST”（第三方追踪站转引，未直读原帖）。"
+    ],
+    [
+     "12月31日 17:00 PT",
+     "新年全量重置落地（北京时间1月1日 09:00）。"
+    ],
+    [
+     "12月31日 17:10 PT",
+     "Tibo 发帖确认：“Enjoy a full usage reset to start the year in style.”"
+    ],
+    [
+     "范围",
+     "原帖未列套餐、地区和额度窗口；观测站标 scope all，到账以账户用量页为准。"
+    ]
+   ],
+   [
+    [
+     "Dec 30, 20:13 PST",
+     "Tibo apologized: another reset was already scheduled when he called the last one final — “See you tomorrow.”"
+    ],
+    [
+     "Dec 30, 21:36 PST",
+     "Tibo replied: “Tomorrow = Reset.”"
+    ],
+    [
+     "Dec 31, 14:10 PST",
+     "Tibo posted only “5pm PST” (quoted by trackers; original not read directly)."
+    ],
+    [
+     "Dec 31, 17:00 PST",
+     "New Year full reset landed (Jan 1, 09:00 Beijing)."
+    ],
+    [
+     "Dec 31, 17:10 PST",
+     "Tibo confirmed: “Enjoy a full usage reset to start the year in style.”"
+    ],
+    [
+     "Scope",
+     "No plans, regions or windows named; tracker labels scope “all”. Check your usage page."
+    ]
+   ]
+  ]
  },
  {
   "id": "openai-tibo-christmas-2026-round-5",
@@ -100,7 +154,45 @@
   "context": {
    "date": "2026-12-28T23:03:48.171Z",
    "url": "https://x.com/thsottiaux/status/2137685978311720999"
-  }
+  },
+  "timeline": [
+   [
+    [
+     "12月29日 00:58 PT",
+     "Tibo 回复“明天会再重置”，预告第五轮。"
+    ],
+    [
+     "12月29日 17:37 PT",
+     "Tibo 发帖称第五轮正在推送。"
+    ],
+    [
+     "12月29日 18:00 PT 前",
+     "传播完成（北京时间12月30日 10:00）。"
+    ],
+    [
+     "后续",
+     "他称这是“近期最后一轮”，但12月31日又预告新年一轮。"
+    ]
+   ],
+   [
+    [
+     "Dec 29, 00:58 PST",
+     "Tibo replied “We will reset again tomorrow”, previewing round 5."
+    ],
+    [
+     "Dec 29, 17:37 PST",
+     "Tibo posted that round 5 was rolling out."
+    ],
+    [
+     "By Dec 29, 18:00 PST",
+     "Propagation complete (Dec 30, 10:00 Beijing)."
+    ],
+    [
+     "Next",
+     "Called “last one for a bit”, yet a New Year round was signaled on Dec 31."
+    ]
+   ]
+  ]
  },
  {
   "id": "openai-tibo-christmas-2026-round-4",
@@ -145,6 +237,36 @@
   "phase": [
    "已落地",
    "Landed"
+  ],
+  "timeline": [
+   [
+    [
+     "12月28日 15:03 PT",
+     "Tibo 预告当日 16:00 PT 前再重置一次。"
+    ],
+    [
+     "12月28日 16:00 PT 前",
+     "第四轮启动（北京时间12月29日 08:00 前）。"
+    ],
+    [
+     "后续",
+     "第五轮已接续，本轮已落地。"
+    ]
+   ],
+   [
+    [
+     "Dec 28, 15:03 PST",
+     "Tibo previewed another reset by 16:00 PST that day."
+    ],
+    [
+     "By Dec 28, 16:00 PST",
+     "Round 4 started (by Dec 29, 08:00 Beijing)."
+    ],
+    [
+     "Next",
+     "Round 5 followed; this round has landed."
+    ]
+   ]
   ]
  },
  {
@@ -192,7 +314,37 @@
     "Antigravity · Gemini"
    ]
   },
-  "identity": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
+  "identity": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+  "timeline": [
+   [
+    [
+     "12月28日 13:11 PT",
+     "Varun Mohan 发帖：正在为全部 Antigravity 用户重置 Gemini 额度。"
+    ],
+    [
+     "周期",
+     "原每周刷新时间不变。"
+    ],
+    [
+     "范围",
+     "分套餐、地区细则未说明；实际起止时间未知。"
+    ]
+   ],
+   [
+    [
+     "Dec 28, 13:11 PST",
+     "Varun Mohan posted: Gemini quota resetting for all Antigravity users."
+    ],
+    [
+     "Schedule",
+     "Weekly refresh time unchanged."
+    ],
+    [
+     "Scope",
+     "Plan/region details unspecified; actual start and finish unknown."
+    ]
+   ]
+  ]
  },
  {
   "id": "openai-tibo-christmas-2026-daily",
@@ -252,7 +404,37 @@
   },
   "progress": {
    "url": "https://codex-reset.com/"
-  }
+  },
+  "timeline": [
+   [
+    [
+     "12月27日 16:00 PT",
+     "第三轮触发（北京时间12月28日 08:00）。"
+    ],
+    [
+     "12月27日 16:04 PT",
+     "Tibo 发帖称已按下按钮，预计 10–15 分钟可见。"
+    ],
+    [
+     "后续",
+     "第四、五轮已接续，本轮已落地。"
+    ]
+   ],
+   [
+    [
+     "Dec 27, 16:00 PST",
+     "Round 3 triggered (Dec 28, 08:00 Beijing)."
+    ],
+    [
+     "Dec 27, 16:04 PST",
+     "Tibo posted the button was pressed; visible in 10–15 minutes."
+    ],
+    [
+     "Next",
+     "Rounds 4 and 5 followed; this round has landed."
+    ]
+   ]
+  ]
  },
  {
   "id": "openai-tibo-christmas-2026-round-2",
@@ -291,7 +473,37 @@
   "followUp": {
    "date": "2026-12-26T22:21:00Z",
    "url": "https://x.com/thsottiaux/status/2136950577896870018"
-  }
+  },
+  "timeline": [
+   [
+    [
+     "12月25日 14:49 PT",
+     "Tibo 预告第二轮次日 16:00 PT 前落地。"
+    ],
+    [
+     "12月26日 17:21 PT",
+     "Tibo 确认 Plus 重置一度受阻、现已完成。"
+    ],
+    [
+     "范围",
+     "仅确认 Plus，其他套餐未获确认。"
+    ]
+   ],
+   [
+    [
+     "Dec 25, 14:49 PST",
+     "Tibo previewed round 2 landing by 16:00 PST next day."
+    ],
+    [
+     "Dec 26, 17:21 PST",
+     "Tibo confirmed the Plus reset, briefly stuck, was done."
+    ],
+    [
+     "Scope",
+     "Plus confirmed only; other plans unconfirmed."
+    ]
+   ]
+  ]
  },
  {
   "id": "openai-monthly-plus-pro-promo-credits-2026",
@@ -355,6 +567,36 @@
   "phase": [
    "已确认重置 · 大部分已生效",
    "Reset confirmed · mostly rolled out"
+  ],
+  "timeline": [
+   [
+    [
+     "12月25日 11:39 PT",
+     "Tibo 预告首轮重置。"
+    ],
+    [
+     "12月25日 14:49 PT",
+     "Tibo 称重置已大部分生效。"
+    ],
+    [
+     "后续",
+     "全部完成时间未公布，第二轮已接续。"
+    ]
+   ],
+   [
+    [
+     "Dec 25, 11:39 PST",
+     "Tibo previewed the first reset."
+    ],
+    [
+     "Dec 25, 14:49 PST",
+     "Tibo said it had mostly propagated."
+    ],
+    [
+     "Next",
+     "No full-completion time given; round 2 followed."
+    ]
+   ]
   ]
  },
  {
