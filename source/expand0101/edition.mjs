@@ -6,6 +6,25 @@ const batch2=JSON.parse(readFileSync(new URL('batch2.json',import.meta.url),'utf
 // 2027-01-01 article expansion batch 1: detailed body + explicit viewpoint for
 // 2027-01-01-am, 2026-12-31 am/pm and all 10 older editions in the snapshot.
 // Keyed by source URL; duplicate URLs across editions may carry a #<edition-key> suffix.
+//
+// De-duplication (2027-01-01, user feedback: lead summary repeated in body):
+// articles with detailed sections keep only a 1-2 sentence lead summary, so
+// the masthead lead no longer repeats the detailed body below it. The same
+// shortening applies when a section body is verbatim the summary. Articles
+// without detailed/duplicated sections keep their original summary.
+function shortLead(text,en){
+ if(!text)return text
+ const clean=String(text).trim()
+ const parts=clean.match(/[^。！？.!?]+[。！？.!?]+["”’)]?|[^。！？.!?]+$/g)?.map(s=>s.trim()).filter(Boolean)||[clean]
+ if(parts.length<=1)return clean
+ let lead=parts[0]
+ // Chinese: one sentence, plus a second only when the first is very short.
+ // English: up to two sentences while the lead stays compact.
+ if(en){if(lead.length<180&&parts[1])lead+=' '+parts[1]}
+ else if(lead.length<40&&parts[1])lead+=parts[1]
+ return lead.length<clean.length?lead:clean
+}
+const detailedSections=e=>[{heading:'详细解读',headingEn:'In detail',body:e.body,bodyEn:e.bodyEn},{heading:'观点与结论',headingEn:'Our view',body:e.why,bodyEn:e.whyEn}]
 export function applyExpansions(data){
  for(const edition of data.editions||[]){
   for(const item of edition.items||[]){
@@ -13,14 +32,24 @@ export function applyExpansions(data){
    if(e)Object.assign(item,e)
   }
  }
+ const detailed=new Set()
  for(const [url,e] of Object.entries(expansions)){
   const clean=url.split('#2026-')[0]
   const t=data.translations?.[clean]
-  if(t&&!t.sections?.length)t.sections=[{heading:'详细解读',headingEn:'In detail',body:e.body,bodyEn:e.bodyEn},{heading:'观点与结论',headingEn:'Our view',body:e.why,bodyEn:e.whyEn}]
+  // Always replace: batch 1 articles already carry short sections whose
+  // first body repeats the summary verbatim.
+  if(t){t.sections=detailedSections(e);detailed.add(clean)}
  }
  for(const [url,e] of Object.entries(batch2)){
   const t=data.translations?.[url]
-  if(t)t.sections=[{heading:'详细解读',headingEn:'In detail',body:e.body,bodyEn:e.bodyEn},{heading:'观点与结论',headingEn:'Our view',body:e.why,bodyEn:e.whyEn}]
+  if(t){t.sections=detailedSections(e);detailed.add(url)}
+ }
+ for(const [url,t] of Object.entries(data.translations||{})){
+  if(!t.sections?.length)continue
+  const dupZh=t.summary&&t.sections.some(s=>(s.body||'').trim()===t.summary.trim())
+  const dupEn=t.summaryEn&&t.sections.some(s=>(s.bodyEn||'').trim()===t.summaryEn.trim())
+  if(detailed.has(url)||dupZh)t.summary=shortLead(t.summary,false)
+  if(detailed.has(url)||dupEn)t.summaryEn=shortLead(t.summaryEn,true)
  }
  return data
 }
