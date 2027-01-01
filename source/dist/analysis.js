@@ -70,8 +70,8 @@ function articleDay(snapshot,item){
 }
 function sourceDateline(snapshot,item,en){
  const info=sourceInfo(snapshot,item)
- if(info?.publishedUtc)return (en?'Published ':'原文发布 ')+info.published+' '+info.publishedUtc+' UTC'
- const label=info?.published?(en?'Published ':'原文日 '):info?.issueDate?(en?'Issue ':'期号日 '):info&&item.time?.endsWith('Z')?(en?'Feed date (UTC) ':'稿源日（UTC） '):''
+ if(info?.publishedUtc)return (en?'Published ':'原文发布 ')+fmtStamp(info.published+'T'+info.publishedUtc+':00Z',en)
+ const label=info?.published?(en?'Published ':'原文日 '):info?.issueDate?(en?'Issue ':'期号日 '):info&&item.time?.endsWith('Z')?(en?'Feed date ':'稿源日 '):''
  return label+articleDay(snapshot,item)
 }
 function creditText(snapshot,item,en){
@@ -132,7 +132,7 @@ function readerDateline(snapshot,item,en){
  if(info?.published||info?.issueDate)return sourceDateline(snapshot,item,en)
  const day=articleDay(snapshot,item)
  if(item.person&&item.date)return (en?'Source date ':'原文日期 ')+item.date.slice(0,10)
- return day?(en?'Feed date ':'稿源日期 ')+day+(item.time?.endsWith('Z')?' UTC':''):''
+ return day?(en?'Feed date ':'稿源日期 ')+day:''
 }
 
 function articleCopy(d,x,en,escape,anchor){
