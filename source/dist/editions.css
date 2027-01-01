@@ -144,3 +144,10 @@
  .ed-body{margin:13px 0 0}
  .ed-body p{font-size:1.02rem;line-height:1.85;margin-bottom:12px}
 }
+
+/* Briefing layout fix (2027-01-02): subscribe banner spans full grid width so the report stays in the wide column, not squeezed into the rail. */
+.ed-layout>.sub-module{grid-column:1/-1;margin:0}
+html{scroll-padding-top:96px}
+.ed-entry{scroll-margin-top:96px}
+.ed-rail{top:96px;max-height:calc(100dvh - 112px)}
+@media(max-width:980px){.ed-rail{top:auto;max-height:none}}
