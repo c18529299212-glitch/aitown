@@ -49,6 +49,7 @@ function priceCell(name){
 const priceNote=()=>'<p class="desk-meta price-note">'+t('API 参考价为输入/输出美元单价（$/百万 Token），来自 OpenRouter 快照（'+priceDate()+'）。未收录的模型可到 ','API reference prices are input/output USD per 1M tokens from the OpenRouter snapshot ('+priceDate()+'). For models without a price, see the ')+'<a href="/'+t('zh','en')+'/api-cost/">'+t('API 成本页','API cost page')+'</a>'+t(' 查全部单价与用量试算。',' for all rates and a cost calculator.')+'</p>'
 const boardRows=rows=>boardExpanded?rows:rows.slice(0,10)
 const labBadge=lab=>{const ini=String(lab||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase()||'?';let h=0;for(const c of String(lab))h=(h*31+c.charCodeAt(0))%360;return `<span class="lab-badge" style="--hue:${h}" aria-hidden="true">${esc(ini)}</span>`}
+const modelIntro=(name,lab,open,kind)=>t(lab+' 的'+kind+'模型'+(open?'，开放权重可下载自部署，点原站看权重、许可与用法':'，通过官方产品或 API 使用')+'。',lab+' '+kind+' model'+(open?'; open weights for self-hosting — see the original site for weights, licence and usage':', available via the official product or API')+'.')
 const boardMore=total=>total>10?`<button class="more board-more" data-expand-board="1" aria-expanded="${boardExpanded}">${boardExpanded?t('收起，只看前 10','Show top 10 only'):t('展开全部 '+total+' 款','Show all '+total)}</button>`:''
 function ratingTabs(){
  return deskTabs('rating',[['all',t('总榜','Overall')],['closed',t('闭源榜','Closed')],['open',t('开源榜','Open')],['hf',t('下载趋势','HF trends')]],ratingView)
@@ -61,7 +62,7 @@ function textBoard(){
  return `<section class="box ratings text-ratings"><div class="desk-top"><h2>${t('大模型 · 文本对话','Language models · Chat')}</h2>${external('https://arena.ai/leaderboard/chat/text','Arena ↗')}</div>
  <p class="desk-meta">${t('2026-12-28 · 选录 23 款模型，按匿名对战偏好分排序。保留原榜名次，开源按 MIT 或 Apache 2.0 许可筛选。分差较小时可展开查看排名区间。','Dec 28, 2026 · 23 selected models by blind chat preference. Original ranks shown. Open includes MIT and Apache 2.0. Expand to compare rank ranges.')}</p>
  <div class="rated-head" aria-hidden="true"><span>${t('名次','Rank')}</span><span>${t('模型','Model')}</span><span>${t('API 参考价','API reference price')}</span><span>${t('评分','Score')}</span><span></span></div>
- ${boardRows(list).map(([rank,name,lab,license,score,range,url])=>`<details><summary><b>#${rank}</b><span class="rated-name">${labBadge(lab)}<span>${esc(name)}<small>${esc(lab)} · ${license==='Proprietary'?t('闭源','Closed'):esc(license)}</small></span></span>${priceCell(name)}<strong>${score.replace('±',' ±')}</strong></summary><div>${t('原榜排名区间','Rank range')} ${range} · ${(()=>{const m=priceFor(name);return m?t('API 参考价 输入 ','API reference price: input ')+costAmount(m.input)+t(' / 输出 ',' / output ')+costAmount(m.output)+t('（$/百万 Token，OpenRouter 快照 ',' (USD per 1M tokens, OpenRouter snapshot ')+t('）· ',') · ')+external('https://openrouter.ai/'+m.id,'OpenRouter'):t('暂无 API 参考价，','No API reference price yet. ')+'<a href="/'+t('zh','en')+'/api-cost/">'+t('到 API 成本页查全部单价','See all rates on the API cost page')+'</a>'})()} · ${external(url,t('模型评分详情','Score details'))}</div></details>`).join('')}${boardMore(list.length)}${priceNote()}</section>`
+ ${boardRows(list).map(([rank,name,lab,license,score,range,url])=>`<details><summary><b>#${rank}</b><span class="rated-name">${labBadge(lab)}<span>${esc(name)}<small>${esc(lab)} · ${license==='Proprietary'?t('闭源','Closed'):esc(license)}</small></span></span>${priceCell(name)}<strong>${score.replace('±',' ±')}</strong></summary><div>${modelIntro(name,lab,license!=='Proprietary',t('文本对话','chat'))} ${t('原榜排名区间','Rank range')} ${range} · ${(()=>{const m=priceFor(name);return m?t('API 参考价 输入 ','API reference price: input ')+costAmount(m.input)+t(' / 输出 ',' / output ')+costAmount(m.output)+t('（$/百万 Token，OpenRouter 快照 ',' (USD per 1M tokens, OpenRouter snapshot ')+t('）· ',') · ')+external('https://openrouter.ai/'+m.id,'OpenRouter'):t('暂无 API 参考价，','No API reference price yet. ')+'<a href="/'+t('zh','en')+'/api-cost/">'+t('到 API 成本页查全部单价','See all rates on the API cost page')+'</a>'})()} · ${external(url,license==='Proprietary'?t('模型评分详情','Score details'):t('去原站看模型','Open original model page'))}</div></details>`).join('')}${boardMore(list.length)}${priceNote()}</section>`
 }
 const mediaSources={
  video:['video/leaderboard/text-to-video','video/leaderboard/image-to-video'],
@@ -98,18 +99,18 @@ function videoRows(){
  <b>${r.rank?'#'+r.rank:'—'}</b>${mediaName(r.name,r.lab,r.open)}
  ${cell(textLabel,r.text)}${cell(imageLabel,r.image)}
  <strong><small>${t('综合','Average')}</small>${r.score===null?t('单项','N/A'):num(r.score)}</strong>
- </summary><div>${breakdown(t('文生视频','Text to video'),r.text)}${breakdown(t('图生视频','Image to video'),r.image)}</div></details>`)
+ </summary><div>${modelIntro(r.name,r.lab,r.open,t('视频生成','video generation'))} ${breakdown(t('文生视频','Text to video'),r.text)}${breakdown(t('图生视频','Image to video'),r.image)}</div></details>`)
 }
 function speechRecognitionRows(cat=''){
  const rows=mediaRatings['automatic-speech-recognition'].map(([name,lab,open,score,speed])=>({name,lab,open,score,speed}))
  return sampleRanks(rows,true).filter(r=>inRatingView(r.open)).map(r=>`<details>
  <summary><b>#${r.rank}</b>${mediaName(r.name,r.lab,r.open)}${cat?'<small>'+cat+'</small>':''}<strong>${r.score.toFixed(2)}%</strong></summary>
- <div>${t('每秒可转写的音频时长（中位数）','Audio transcribed per second (median)')} · ${r.speed} ${t('秒','seconds')}</div></details>`)
+ <div>${modelIntro(r.name,r.lab,r.open,t('语音转文字','speech-to-text'))} ${t('每秒可转写的音频时长（中位数）','Audio transcribed per second (median)')} · ${r.speed} ${t('秒','seconds')}</div></details>`)
 }
 function preferenceRows(task,cat=''){
  return mediaRatings[task].filter(r=>inRatingView(r[3])).map(([rank,name,lab,open,elo,margin,range,samples])=>`<details>
  <summary><b>#${rank}</b>${mediaName(name,lab,open)}${cat?'<small>'+cat+'</small>':''}<strong>${num(elo)}${margin?' ± '+margin:''}</strong></summary>
- <div>${t('原榜排名区间','Rank range')} ${range} · ${t('样本数','Samples')} ${num(samples)}${margin?'':t(' · 基准模型',' · Anchor model')}</div></details>`)
+ <div>${modelIntro(name,lab,open,task==='text-to-image'?t('图像生成','image generation'):task==='text-to-speech'?t('语音合成','speech synthesis'):t('音乐生成','music generation'))} ${t('原榜排名区间','Rank range')} ${range} · ${t('样本数','Samples')} ${num(samples)}${margin?'':t(' · 基准模型',' · Anchor model')}</div></details>`)
 }
 function ratingBoard(task){
  if(task==='llm')return textBoard()
