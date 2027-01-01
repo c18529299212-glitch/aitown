@@ -2,6 +2,7 @@ import {addPm1229} from './pm1229/edition.mjs'
 import {addAm1231} from './am1231/edition.mjs'
 import {addPm1231} from './pm1231/edition.mjs'
 import {addAm0101} from './am0101/edition.mjs'
+import {applyExpansions} from './expand0101/edition.mjs'
 import {addStandalone1229} from './standalone-1229/edition.mjs'
 import {readFileSync as readPmFixture} from "node:fs"
 import {overseas} from './overseas/edition.mjs'
@@ -207,7 +208,7 @@ function supplementPublished(d){
   t.sections=[2,3].map(j=>({heading:'',headingEn:'',body:parse(zh[j]),bodyEn:parse(en[j])}))
   t.inline=[zh.slice(2),en.slice(2)]
  }
- return issue
+ return applyExpansions(issue)
 }
 
 // Apply published editorial evidence with its original chart context.
