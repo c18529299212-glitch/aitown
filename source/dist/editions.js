@@ -97,8 +97,8 @@ const dailyEditions = (() => {
     return '<article class="ed-entry" id="brief-entry-'+i+'" tabindex="-1">'+
       '<div class="ed-entry-top"><div class="ed-entry-heading"><div class="ed-meta"><b>'+esc(kind(x))+'</b>'+
       (x.source?'<span>'+esc(x.source)+'</span>':'')+(x.errataCompanion?'<span>'+t('早报 r4 勘误附注','Errata companion to morning brief r4')+'</span>':'')+'</div><h2>'+(record?'<a '+link(record)+'>'+heading+'</a>':heading)+'</h2></div>'+image+'</div>'+
-      (body?'<p class="ed-body">'+body+'</p>':'')+
-      (why?'<div class="ed-why"><h3>'+icon('spark',16)+t('为什么值得关注','Why it matters')+'</h3><p>'+why+'</p></div>':'')+
+      (body?'<div class="ed-body">'+paragraphHtml(body,x=>x)+'</div>':'')+
+      (why?'<div class="ed-why"><h3>'+icon('spark',16)+t('为什么值得关注','Why it matters')+'</h3>'+paragraphHtml(why,x=>x)+'</div>':'')+
       (related||outbound?'<div class="ed-links">'+related+outbound+'</div>':'')+'</article>'
   }
   function pageFor(key) {
@@ -123,7 +123,7 @@ const dailyEditions = (() => {
     document.title=t(selected.title,selected.titleEn||selected.title)+' · '+mast(selected)+' · Aitown'
     return '<div class="ed-layout ed-'+period(selected)+'">'+masthead+subscribeModule('edition')+
       '<div class="ed-report">'+(body||'<div class="ed-zero">'+t('本期暂无条目','No stories in this issue')+'</div>')+
-      (take?'<section class="ed-note"><h2>'+icon('news',21)+t('本期观察','The takeaway')+'</h2><p>'+take+'</p></section>':'')+promotionSlot('sponsor')+'</div>'+
+      (take?'<section class="ed-note"><h2>'+icon('news',21)+t('本期观察','The takeaway')+'</h2>'+paragraphHtml(take,x=>x)+'</section>':'')+promotionSlot('sponsor')+'</div>'+
       '<div class="ed-rail"><a class="ed-follow" href="#subscribe">'+t('用 RSS 订阅早晚报','Follow briefings by RSS')+' →</a>'+archive(list,selected)+bullets+'</div></div>'
   }
   document.addEventListener('click',event=>{
