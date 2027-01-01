@@ -2,6 +2,8 @@ import {readFileSync} from 'node:fs'
 const expansions=JSON.parse(readFileSync(new URL('expansions.json',import.meta.url),'utf8'))
 const batch2=JSON.parse(readFileSync(new URL('batch2.json',import.meta.url),'utf8'))
 const batch3=JSON.parse(readFileSync(new URL('batch3.json',import.meta.url),'utf8'))
+const batch4=JSON.parse(readFileSync(new URL('batch4.json',import.meta.url),'utf8'))
+// Batch 4 (2027-01-01): next 50 non-edition articles (2026-12-17 to 12-22), new writing standard.
 // Batch 3 (2027-01-01): next 50 non-edition articles (2026-12-22 to 12-24).
 // Batch 2 (2027-01-01): 50 most recent non-edition news/archive articles;
 // replaces their short translation sections with detailed body + viewpoint.
@@ -42,7 +44,7 @@ export function applyExpansions(data){
   // first body repeats the summary verbatim.
   if(t){t.sections=detailedSections(e);detailed.add(clean)}
  }
- for(const [url,e] of Object.entries({...batch2,...batch3})){
+ for(const [url,e] of Object.entries({...batch2,...batch3,...batch4})){
   const t=data.translations?.[url]
   if(t){t.sections=detailedSections(e);detailed.add(url)}
  }
