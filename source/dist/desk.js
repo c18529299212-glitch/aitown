@@ -1,8 +1,8 @@
 'use strict'
 const taskName=id=>modelTasks.find(r=>r[0]===id)?.[en?2:1]||id
 const modelRoutes={
- models:'llm','models/video':'video','models/audio':'text-to-speech',
- 'models/transcription':'automatic-speech-recognition','models/music':'text-to-audio','models/image':'text-to-image'
+ models:'llm','models/video':'video','models/audio':'audio',
+ 'models/transcription':'audio','models/music':'audio','models/image':'text-to-image'
 }
 function modelSwitcher(task){
  const audio=['models/audio','models/transcription','models/music']
@@ -14,19 +14,13 @@ function modelSwitcher(task){
   choice('models/audio',t('语音模型','Speech models'),inAudio),
   choice('models/image',t('图像模型','Image models'),task==='text-to-image')
  ]
- const sub=audio.map(key=>{
-  const id=modelRoutes[key]
-  const label=id==='text-to-audio'&&ratingView!=='hf'?t('音乐生成','Music'):taskName(id)
-  return choice(key,label,task===id)
- })
- return '<div class="model-switch"><div class="desk-tabs">'+main.join('')+'</div>'+
-  (inAudio?'<div class="sound-tasks">'+sub.join('')+'</div>':'')+'</div>'
+ return '<div class="model-switch"><div class="desk-tabs">'+main.join('')+'</div></div>'
 }
 function mediaTrendRows(task){
- return window.MEDIA_MODELS.rows.filter(x=>task==='video'?['text-to-video','image-to-video'].includes(x.task):x.task===task)
+ return window.MEDIA_MODELS.rows.filter(x=>task==='video'?['text-to-video','image-to-video'].includes(x.task):task==='audio'?['text-to-speech','automatic-speech-recognition','text-to-audio'].includes(x.task):x.task===task)
 }
 function mediaDescription(task,rows){
- return (task==='video'?t('视频生成','Video generation'):taskName(task))+' · Hugging Face · '+window.MEDIA_MODELS.asof.slice(0,10)+' UTC · '+rows.length+t(' 个公开条目。按任务标签抽样，筛除受限和部分非目标条目。排序只反映样本热度，点击模型查看试用建议。',' public listings. Filtered by task and availability. Rankings measure interest within this sample. Open a model for a suggested test.')
+ return (task==='video'?t('视频生成','Video generation'):task==='audio'?t('语音模型（含语音合成、语音转文字、音乐生成，每条简介标注所属类别）','Speech models (synthesis, transcription and music; each listing states its category)'):taskName(task))+' · Hugging Face · '+window.MEDIA_MODELS.asof.slice(0,10)+' UTC · '+rows.length+t(' 个公开条目。按任务标签抽样，筛除受限和部分非目标条目。排序只反映样本热度，点击模型查看试用建议。',' public listings. Filtered by task and availability. Rankings measure interest within this sample. Open a model for a suggested test.')
 }
 
 let newsFilter='all',newsCompany='OpenAI',newsItems=null,newsError=false
