@@ -197,6 +197,7 @@ document.addEventListener('touchend',e=>{
  swipe=null
  if(Math.abs(dx)>52&&Math.abs(dx)>1.6*Math.abs(dy))changeSlide((slide+(dx>0?-1:1)+covers.length)%covers.length)
 },{passive:true})
+document.addEventListener('error',e=>{const img=e.target;if(img?.tagName==='IMG'){img.removeAttribute('srcset');img.style.display='none'}},true)
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hidden',document.hidden))
 
 function summary(x){
@@ -514,12 +515,12 @@ function mixStories(){
  return unique([...out,...hotStories.filter(x=>!regional.has(x.id)&&!seen.has(norm(x.original||x.url))),...hotStories.filter(x=>regional.has(x.id))])
 }
 const frontStories=mixStories()
-function featureCard(x){
- if(x.source)return post(x,signalPulse.badge(x))
+function featureCard(x,i){
+ if(x.source)return post(x,i===undefined?signalPulse.badge(x):'<span class="story-pulse"><b>#'+(i+1)+'</b></span>')
  const [owner,name]=x.title.split('/')
  return '<article class="post"><a '+link(x)+'><div class="photo">'+artwork(x)+'</div><div class="storytext"><div class="meta"><span class="pub open">GitHub · '+esc(owner)+'</span><span>+'+num(x.today)+' ★ '+t('今日','today')+'</span></div><h3>'+esc(name)+'</h3><p>'+esc(projectGuide(x,en)?.pitch||info(x).intro)+'</p></div></a>'+pin(x)+'</article>'
 }
-const storyCards=xs=>xs.length?xs.map(featureCard).join(''):empty()
+const storyCards=(xs,ranked)=>xs.length?xs.map((x,i)=>featureCard(x,ranked?i:undefined)).join(''):empty()
 function explore(key){
  const lane=lanes.find(x=>x[0]===key)
  if(!lane)return home()
@@ -533,7 +534,7 @@ function explore(key){
  }
  const [note,url,label]=notes[key]
  document.title=t(cn,eng)+' · Aitown'
- return newsViews(false,key)+'<section class="feed explore-feed">'+sectionTitle(esc(t(cn,eng)),url,label)+descLine(note)+'<div class="cards">'+storyCards(discoveries[key].slice(0,20))+'</div></section>'
+ return newsViews(false,key)+'<section class="feed explore-feed">'+sectionTitle(esc(t(cn,eng)),url,label)+descLine(note)+'<div class="cards">'+storyCards(discoveries[key].slice(0,20),true)+'</div></section>'
 }
 
 // Only public snapshot records participate. Keep dated releases separate from
@@ -553,7 +554,7 @@ function latestItems(){
 }
 function timeline(rows,full=false){
  if(!rows.length)return ''
- const stamp=m=>m.date.length===10?m.date.slice(5):new Date(m.at).toISOString().slice(5,16).replace('T',' ')
+ const stamp=m=>m.date.length===10||/T00:00(:00)?(\.000)?(Z|[+-]00:00)?$/.test(m.date)?m.date.slice(5,10):fmtStamp(m.date,en).slice(5,16)
  const heading=full?'h1':'h2'
  return '<section class="wire'+(full?' wire-all':'')+'"><div class="wire-head"><'+heading+'>'+t('最新快讯','Latest')+'</'+heading+'><small>'+t('北京时间','ET')+'</small><a href="#'+(full?'home':'latest')+'">'+(full?t('返回精选','Top picks'):t('更多快讯','View all'))+' →</a></div>'+
   rows.map(({x,m})=>'<a class="wire-event" '+link(x)+'><span><time datetime="'+esc(m.date)+'">'+stamp(m)+'</time><small>'+esc(x.source)+(m.type==='thread'?t(' · 讨论',' · Thread'):m.type==='update'?t(' · 更新',' · Update'):m.type==='feed'?t(' · 稿源',' · Feed'):'')+'</small></span><b>'+title(x)+'</b></a>').join('')+'</section>'
@@ -700,8 +701,7 @@ function homeHero(){
   +'<p>'+t('模型、价格、订阅额度、开源项目，5 分钟看完，每条带来源和我们的判断。','Models, pricing, subscription limits and open source — in 5 minutes, with sources and our take on every story.')+'</p>'
   // Header already has the free-subscribe button; hero CTA is the distinct
   // usage-reset alert entry instead of a duplicate (2027-01-01 user).
-  +'<div class="home-cta"><a class="cta-primary" href="#subscribe/resets">'+t('额度重置提醒','Get reset alerts')+'</a>'
-  +'<a class="cta-ghost" href="'+today+'">'+t('看今天这期','Read today\'s edition')+'</a></div>'
+  +'<div class="home-cta"><a class="cta-primary" href="'+today+'">'+t('看今天这期','Read today\'s edition')+'</a></div>'
   +'<small>'+t('免费 · 随时退订 · 只发你选的分类','Free · Unsubscribe anytime · Only the topics you pick')+'</small></section>'
 }
 function hfTop10(){
