@@ -49,7 +49,7 @@ function topicPage(item,d,en){
  const lang=(zh,english)=>en?english:zh,i=+en,locale=lang('zh','en'),prefix='/'+locale+'/'
  const topics=topicList(d)
  const nav=topics.filter(x=>!x.key.startsWith('guides/')&&x.key!=='submit-tool/'&&x.key!=='data/').map(x=>`<a href="${prefix+x.key}"${x===item?' aria-current="page"':''}>${x.short[i]}</a>`).join('')
- const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
+ const extra=[...new Map(topics.filter(x=>x!==item&&x.key!=='token-counter/'&&x.key!=='weekly-tools/').map(x=>[x.short[i],x])).values()].map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
  capturedFaq=[];pendingFaq=[];deferFaq=pricing||item.key==='token-counter/'
@@ -127,7 +127,7 @@ function tokenGuide({lang:t,en,d,prefix}){
  const models=(d.arena?.models||[]).slice(0,40)
  const data=models.map(({name,input,output,context,max,tiers})=>({name,input,output,context,max,tiers}))
  const sample=t('把你的提示词、文章或代码粘贴到这里，立刻估算 Token 数和各模型成本。','Paste your prompt, article or code here to estimate tokens and model costs instantly.')
- const rows=models.slice(0,12).map(m=>`<tr><th scope="row">${markup(m.name)}</th><td>${markup(costAmount(m.input))}</td><td>${markup(costAmount(m.output))}</td><td data-cost>—</td></tr>`).join('')
+ const rows=[...models].sort((a,b)=>(a.input*.75+a.output*.25)-(b.input*.75+b.output*.25)).slice(0,12).map(m=>`<tr><th scope="row">${markup(m.name)}</th><td>${markup(costAmount(m.input))}</td><td>${markup(costAmount(m.output))}</td><td data-cost>—</td></tr>`).join('')
  return `<section id="token-tool" class="tg-panel" data-models="${markup(JSON.stringify(data))}">
  <div class="tg-line"><h2>${t('粘贴文本，算 Token 和钱','Paste text, count tokens and cost')}</h2><span>${t('纯浏览器计算 · 不上传','In-browser · nothing uploaded')}</span></div>
  <label>${t('文本','Text')}<textarea id="token-text" rows="8" style="width:100%" placeholder="${markup(sample)}"></textarea></label>
@@ -145,24 +145,43 @@ function tokenGuide({lang:t,en,d,prefix}){
  ])}`
 }
 function advertiseGuide({lang:t,prefix}){
- const mail='<a href="mailto:ads@aitown.work?subject='+encodeURIComponent(t('Aitown 赞助咨询','Aitown sponsorship inquiry'))+'">ads@aitown.work</a>'
- const cta='<p><a class="sub-cta" href="mailto:ads@aitown.work?subject='+encodeURIComponent(t('Aitown 赞助咨询：产品与期望日期','Aitown sponsorship: product and preferred dates'))+'">'+t('邮件咨询档期','Email us about dates')+' →</a></p>'
- return `<section class="tg-faq"><h2>${t('为什么在 Aitown 投放','Why sponsor Aitown')}</h2><p>${t('读者来这里做购买决定：比较 ChatGPT、Claude、Gemini、Grok 的订阅价格，试算 API 成本，查额度重置时间。双语内容同时触达英文与中文 AI 用户，适合海外工具触达中文市场，也适合中国 AI 产品出海。','Readers come here to decide what to buy: comparing ChatGPT, Claude, Gemini and Grok subscription prices, estimating API costs and checking usage-reset times. Bilingual coverage reaches English and Chinese AI users, for overseas tools entering the Chinese market and Chinese AI products going global.')}</p><p>${t('先说清规模：Aitown 还在早期，流量不大。我们不卖曝光量，卖的是意图——读者正拿着信用卡比较套餐和工具时看到你。早期价格低，续订锁价；流量起来后新客涨价，老客不变。','Up front about scale: Aitown is early and traffic is still small. We do not sell impressions; we sell intent, reaching readers while they compare plans and tools with a card in hand. Founding rates are low and locked for renewals; new sponsors pay more as traffic grows.')}</p></section>
- <section class="tg-faq"><h2>${t('公开数据（真实小数字，不夸大）','Public numbers (small and honest)')}</h2><p>${t('截至 2027-01-01：工具目录收录 32 个工具；搜索引擎已索引约 763 个页面，累计搜索点击 4 次；邮件订阅为个位数；X 账号 @CJ2c8 刚起步。工具页曝光中位数与名单数每月 1 日在此更新，口径不变。','As of 2027-01-01: 32 tools in the directory; about 763 pages indexed by search engines with 4 cumulative search clicks; email subscribers in single digits; our X account @CJ2c8 just started. Median tool-page impressions and subscriber count update here on the 1st of each month, same definitions every time.')}</p><p>${t('合作交付后 7 天，我们发一页曝光与点击报告，数字如实。','Seven days after a placement runs, we send a one-page impressions and clicks report with the real numbers.')}</p></section>
- <section class="tg-faq"><h2>${t('赞助形式','Sponsorship options')}</h2><p>${t('日报冠名：早晚报顶部位置，标识加简短介绍加链接，50 美元/期起。','Daily briefing sponsor: top placement in the morning/evening briefing with logo, short intro and link, from $50 per issue.')}</p><p>${t('榜单固定位：GitHub 与模型榜单页固定展示一周。','Rankings placement: fixed slot on the GitHub and model ranking pages for one week.')}</p><p>${t('订阅对比页推荐位：在价格对比页的推荐位置展示，明确标注赞助。','Comparison page placement: featured slot on the subscription price comparison page, clearly labeled as sponsored.')}</p><p>${t('工具收录：AI 工具目录收录与置顶，适合新品发布。','Tool listing: AI tool directory listing and highlighting, suited to product launches.')}</p><p>${t('周包有折扣；具体位置与档期邮件确认，不在页面上虚标库存。','Weekly packages are discounted. Exact placement and dates are confirmed by email; we do not fake inventory on this page.')}</p></section>
- <section class="tg-faq"><h2>${t('适合谁，不适合谁','Who it fits, and who it does not')}</h2><p>${t('适合：AI 工具、API 服务、开发者产品的新品发布与获客，尤其是需要中文与英文双语用户的产品。不适合：需要大曝光量品牌广告、或要求改排名与价格核查结论的投放——后者我们直接拒绝。','Fits: launches and acquisition for AI tools, API services and developer products, especially those wanting both Chinese and English users. Does not fit: mass-reach brand campaigns, or any placement that asks us to change rankings or price verification. We decline the latter outright.')}</p></section>
- <section class="tg-faq"><h2>${t('怎么合作','How it works')}</h2><p>${t('1. 发邮件写明产品、目标用户和期望日期，两个工作日内回复。2. 确认位置、文案与链接，我们发 PayPal 发票。3. 付款后按期上线，全部标注「赞助」，到期可续订并锁定早期价。','1. Email us your product, target audience and preferred dates; we reply within two business days. 2. We confirm placement, copy and link, then send a PayPal invoice. 3. After payment your slot runs on schedule, always labeled as sponsored, with founding-rate renewals.')}</p>${cta}</section>
- <section class="tg-faq"><h2>${t('价格与联系','Rates and contact')}</h2><p>${t('起步价：日报主赞助位 50 美元/期起。流量增长后价格上调，早期赞助商续订锁定当前价。','Introductory rates: main briefing slot from $50 per issue. Rates rise as traffic grows; early sponsors lock in current pricing for renewals.')}</p><p>${t('联系邮箱','Contact')}: ${mail}。</p><p>${t('所有赞助与联盟链接都会明确标注，不影响榜单与价格核查的独立性。','All sponsored and affiliate links are clearly labeled and never affect rankings or price verification.')}</p></section>
+ const mail='mailto:ads@aitown.work?subject='+encodeURIComponent(t('Aitown 赞助咨询：产品与期望日期','Aitown sponsorship: product and preferred dates'))
+ const data=[[t('工具目录收录','Tools listed'),'32'],[t('搜索引擎已索引页面','Pages indexed'),'≈763'],[t('累计搜索点击','Search clicks'),'4'],[t('邮件订阅','Email subscribers'),t('个位数','Single digits')]]
+ const plans=[
+  [t('日报冠名','Briefing sponsor'),'$50',t('/期起','/issue from'),t('早晚报顶部位置，标识、简短介绍与链接。先投一期看点击与注册。','Top placement in the morning/evening briefing with logo, intro and link. Test one issue first.')],
+  [t('工具创始包','Tool founding pack'),'$29',t('前 10 家','first 10'),t('双语工具页、分类置顶 30 天、X 串帖与早晚报提及，48 小时上线。','Bilingual tool page, 30 days pinned in category, X thread and briefing mention, live in 48 hours.')],
+  [t('发布周包','Launch-week pack'),'$49',t('自选周','pick your week'),t('进入本周新工具栏目，含首页周榜位、邮件位与点击报告。','New Tools column with homepage weekly placement, email slot and clicks report.')],
+  [t('榜单 / 对比页固定位','Rankings / comparison slot'),t('询价','Ask'),t('周包折扣','weekly discount'),t('GitHub、模型榜或订阅对比页固定展示一周，明确标注赞助。','Fixed one-week slot on GitHub, model rankings or subscription comparison, labeled sponsored.')]]
+ return `<section class="tg-cards"><h2>${t('为什么在 Aitown 投放','Why sponsor Aitown')}</h2><p>${t('读者来这里做购买决定：比较订阅价格、试算 API 成本、查额度重置。双语触达中文与英文 AI 用户。规模还小，我们不卖曝光量，卖购买意图；早期价低，续订锁价。','Readers come to decide what to buy: comparing subscription prices, estimating API costs, checking reset times. Bilingual reach for Chinese and English AI users. We are small and sell purchase intent, not impressions; founding rates lock for renewals.')}</p>
+ <div class="card-grid">${data.map(([k,v])=>`<div class="info-card"><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+ <p class="tg-note">${t('公开数据截至 2027-01-01，真实小数字不夸大；每月 1 日更新。交付后 7 天发曝光与点击报告。','Public numbers as of 2027-01-01, small and honest, updated monthly. Impressions and clicks report 7 days after delivery.')}</p></section>
+ <section class="tg-cards"><h2>${t('赞助形式与价格','Options and rates')}</h2><div class="card-grid price-grid">${plans.map(([name,price,unit,desc])=>`<article class="info-card price-card"><h3>${name}</h3><p class="price"><b>${price}</b><small>${unit}</small></p><p>${desc}</p></article>`).join('')}</div></section>
+ <section class="tg-cards"><h2>${t('适合谁 · 怎么合作','Who it fits · How it works')}</h2><div class="card-grid">
+ <article class="info-card"><h3>${t('适合','Fits')}</h3><p>${t('AI 工具、API 服务、开发者产品新品发布与获客，尤其需要双语用户。','Launches and acquisition for AI tools, API services and developer products wanting bilingual users.')}</p></article>
+ <article class="info-card"><h3>${t('不适合','Does not fit')}</h3><p>${t('大曝光量品牌广告，或要求改排名与价格核查结论——直接拒绝。','Mass-reach brand campaigns, or anything asking us to change rankings or price checks. We decline.')}</p></article>
+ <article class="info-card"><h3>${t('三步合作','Three steps')}</h3><p>${t('1 邮件写产品、目标用户、期望日期，两个工作日内回复。2 确认位置文案链接，发 PayPal 发票。3 付款后按期上线，标注「赞助」，续订锁早期价。','1 Email product, audience and dates; reply in two business days. 2 Confirm placement, copy and link; PayPal invoice. 3 Runs on schedule, labeled sponsored, founding-rate renewals.')}</p></article></div>
+ <p class="cta-row"><a class="sub-cta" href="${mail}">${t('邮件咨询档期','Email us about dates')} →</a><a class="cta-mail" href="mailto:ads@aitown.work">ads@aitown.work</a></p>
+ <p class="tg-note">${t('所有赞助与联盟链接明确标注，不影响榜单与价格核查独立性。','All sponsored and affiliate links are labeled and never affect rankings or price verification.')}</p></section>
  ${guideQuestions(t,[
-  [t('流量有多大？','How much traffic do you get?'),t('还在早期增长阶段，我们不夸大数字。邮件里可以如实说明当前量级与读者构成，你再判断是否值得用早期价占位。','We are early and growing, and we will not inflate numbers. Ask by email and we will share current scale and reader mix honestly, so you can judge whether a founding slot is worth it.')],
-  [t('可以只投一期试试吗？','Can we try a single issue?'),t('可以。日报赞助 50 美元/期起，先投一期看点击与注册，再决定是否续订锁价。','Yes. Briefing sponsorship starts at $50 for one issue. Test clicks and signups first, then decide on a locked-rate renewal.')],
-  [t('赞助会影响排名吗？','Does sponsorship affect rankings?'),t('不会。赞助与联盟链接全部标注，榜单排序和价格核查独立进行。','No. Sponsored and affiliate links are labeled, and rankings and price checks stay independent.')]])}`
+  [t('流量有多大？','How much traffic do you get?'),t('还在早期，公开数据见上，不夸大。邮件里如实说明量级与读者构成，你再判断是否值得早期价占位。','Early stage; public numbers above, no inflation. Ask by email for current scale and reader mix.')],
+  [t('可以只投一期试试吗？','Can we try a single issue?'),t('可以，日报赞助 50 美元/期起，先看点击与注册再决定续订锁价。','Yes, from $50 for one briefing issue; test clicks and signups first.')],
+  [t('赞助会影响排名吗？','Does sponsorship affect rankings?'),t('不会。赞助全部标注，排序和价格核查独立进行。','No. Sponsorship is labeled; rankings and price checks stay independent.')]])}`
 }
 function aboutGuide({lang:t,prefix}){
- const mail='<a href="mailto:ads@aitown.work">ads@aitown.work</a>'
- return `<section class="tg-faq"><h2>${t('Aitown 是什么','What Aitown is')}</h2><p>${t('Aitown 跟踪 AI 新闻、模型排名、开源项目和订阅价格，中英文双语，每日更新。早晚两期日报、GitHub 与语言模型榜单、订阅套餐对比、额度重置日历、API 成本计算器，都在这里。','Aitown tracks AI news, model rankings, open-source projects and subscription pricing in English and Chinese, updated daily: morning and evening briefings, GitHub and language-model rankings, subscription plan comparison, a usage-reset calendar and an API cost calculator.')}</p></section>
- <section class="tg-faq"><h2>${t('数据原则','How we handle data')}</h2><p>${t('每个价格和重置时间都链接官方来源并标注核查日期；第三方观测与官方公告分开呈现；赞助与联盟链接明确标注，不影响排名。','Every price and reset time links to its official source with a verification date. Third-party observations are shown separately from official announcements. Sponsored and affiliate links are labeled and never affect rankings.')}</p></section>
- <section class="tg-faq"><h2>${t('联系','Contact')}</h2><p>${mail}</p><p><a href="${prefix}advertise/">${t('广告与赞助合作','Advertising and sponsorship')}</a></p></section>`
+ const cards=[
+  [t('AI 早晚报','Daily briefings'),t('早晚两期双语简报，每条带来源链接与本站判断。','Morning and evening bilingual briefings, each item sourced with our view.'),'/?lang='+t('zh','en')+'#editions'],
+  [t('模型榜与 GitHub 榜','Model & GitHub rankings'),t('大模型价格、开源下载、GitHub 热门与涨星，每日更新。','Model prices, open-model downloads, GitHub trending and star growth, daily.'),prefix+'models/'],
+  [t('订阅对比与 API 成本','Subscriptions & API costs'),t('四家订阅价格对比，输入文字算 Token 与各模型费用。','Four-provider subscription comparison; paste text to price tokens per model.'),prefix+'api-cost/'],
+  [t('额度重置','Usage resets'),t('Codex 等工具重置预告、启动、落地分开标注，附原帖截图。','Reset previews, starts and landings labeled separately, with original post screenshots.'),prefix+'usage-resets/'],
+  [t('AI 工具','AI Tools'),t('32 个精选工具，分类搜索与价格筛选，本周新工具同页。','32 curated tools with category, search and price filters, new tools on the same page.'),prefix+'tools/'],
+  [t('广告合作','Advertise'),t('日报冠名、工具收录与榜单固定位，公开数据与价格。','Briefing sponsorship, tool listings and ranking slots, with public numbers and rates.'),prefix+'advertise/']]
+ return `<section class="tg-cards"><h2>${t('Aitown 是什么','What Aitown is')}</h2><p>${t('双语 AI 情报站，跟踪 AI 新闻、模型排名、开源项目和订阅价格，每日更新。','A bilingual AI intelligence site tracking AI news, model rankings, open-source projects and subscription pricing, updated daily.')}</p>
+ <div class="card-grid">${cards.map(([name,desc,href])=>`<a class="info-card link-card" href="${href}"><h3>${name} →</h3><p>${desc}</p></a>`).join('')}</div></section>
+ <section class="tg-cards"><h2>${t('数据原则','How we handle data')}</h2><div class="card-grid">
+ <article class="info-card"><h3>${t('来源可查','Sourced')}</h3><p>${t('每个价格和重置时间链接官方来源，标注核查日期。','Every price and reset time links to its official source with a verification date.')}</p></article>
+ <article class="info-card"><h3>${t('分清证据','Evidence separated')}</h3><p>${t('官方公告、第三方观测与本站判断分开呈现，不混写。','Official announcements, third-party observations and our analysis are kept apart.')}</p></article>
+ <article class="info-card"><h3>${t('赞助标注','Labeled sponsorship')}</h3><p>${t('赞助与联盟链接明确标注，不影响排名与核查结论。','Sponsored and affiliate links are labeled and never affect rankings.')}</p></article></div>
+ <p class="cta-row"><a class="sub-cta" href="mailto:ads@aitown.work">${t('联系我们','Contact us')} →</a><a class="cta-mail" href="mailto:ads@aitown.work">ads@aitown.work</a></p></section>`
 }
 
 function submitGuide({lang:t,prefix}){
@@ -367,11 +386,10 @@ function apiGuide({lang:t,en,d,locale}){
  const bars=examples.map(m=>textQuote(m,standard,en))
  const max=Math.max(...bars.map(q=>q.total||0),1e-10)
  const chart=examples.map((m,j)=>`<div class="tg-bar" data-index="${models.indexOf(m)}"><span>${markup(m.name)}</span><div aria-hidden="true"><i style="width:${100*(bars[j].total||0)/max}%"></i></div><b>${markup(bars[j].error||costAmount(bars[j].total))}</b></div>`).join('')
- const rows=models.map(m=>{
-  const {rate,total,error}=textQuote(m,standard,en)
+ const rows=models.map((m,index)=>({m,index,...textQuote(m,standard,en)})).sort((a,b)=>(a.error?Infinity:a.total)-(b.error?Infinity:b.total)).map(({m,index,rate,total,error})=>{
   const tier=m.tiers.length?t('按输入量分档','Input tiers'):''
   const note=[tier,m.timed?t('分时价','Time pricing'):'',m.unsupported?t('另有计费项','Other fees'):''].filter(Boolean).join(' · ')
-  return `<tr><th scope="row">${topicSource('https://openrouter.ai/'+m.id,m.name)}${note?'<small>'+note+'</small>':''}</th><td>${markup(costAmount(rate.input))}</td><td>${markup(costAmount(rate.output))}</td><td>${markup(error||costAmount(total))}</td></tr>`
+  return `<tr data-index="${index}"><th scope="row">${topicSource('https://openrouter.ai/'+m.id,m.name)}${note?'<small>'+note+'</small>':''}</th><td>${markup(costAmount(rate.input))}</td><td>${markup(costAmount(rate.output))}</td><td>${markup(error||costAmount(total))}</td></tr>`
  }).join('')
  const data=models.map(({input,output,context,max,tiers})=>({input,output,context,max,tiers}))
  const longModel=models.find(m=>m.tiers.length&&m.tiers.at(-1).min+100<=m.context)
@@ -401,10 +419,7 @@ function apiGuide({lang:t,en,d,locale}){
 function subscriptionGuide({lang:t,locale,prefix,d,en}){
  const models=providerExamples(d.arena?.models||[])
  const work={input:10000,output:1000,count:1000}
- const costs=models.map(m=>{
-  const {a,b,total,error}=textQuote(m,work,en)
-  return `<tr><th scope="row">${markup(m.name)}</th><td>${error?'—':markup(costAmount(a))}</td><td>${error?'—':markup(costAmount(b))}</td><td>${markup(error||costAmount(total))}</td></tr>`
- }).join('')
+ const costs=models.map(m=>({m,...textQuote(m,work,en)})).sort((x,y)=>(x.error?Infinity:x.total)-(y.error?Infinity:y.total)).map(({m,a,b,total,error})=>`<tr><th scope="row">${markup(m.name)}</th><td>${error?'—':markup(costAmount(a))}</td><td>${error?'—':markup(costAmount(b))}</td><td>${markup(error||costAmount(total))}</td></tr>`).join('')
  return `${renderPlans(en)}
  ${models.length?`<section class="tg-panel"><div class="tg-line"><h2>${t('API 调用成本','API costs for the same workload')}</h2><a href="${prefix}api-cost/">${t('修改用量试算','Calculate your costs')}</a></div>
  <p>${t('假设每次输入 10,000、输出 1,000 个 Token，调用 1,000 次。下表是这批请求的费用明细，单位为美元。','For 1,000 calls with 10,000 input and 1,000 output tokens each, these are the total charges in USD for the entire workload.')}</p>
