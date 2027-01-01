@@ -4,8 +4,8 @@ const topicPages=[
   summary:['GitHub 上最热门的 AI 开源项目：高星仓库、今日趋势与新项目，含星数、语言和许可证，每日更新。','The hottest AI open-source projects on GitHub: most-starred repos, daily trending and new launches, with stars, language and license, updated daily.']},
  {key:'models/',short:['模型榜','Models'],title:['AI 模型榜：大模型排名、API 价格与开源模型下载','AI model rankings: LLM leaderboard, API prices and open models'],
   summary:['主流大模型与开源模型榜单：API 输入输出单价、上下文长度、Hugging Face 下载与点赞，帮你选模型和算成本。','Rankings of major and open models: API input/output prices, context length, Hugging Face downloads and likes, to help you pick a model and estimate cost.']},
- {key:'community/',short:['社区热议','Community'],title:['AI 社区热议：Hacker News 近七天热门讨论','AI community: top Hacker News discussions this week'],
-  summary:['Hacker News 近七天 AI 热门讨论，按积分排列，标题代表发帖人立场，附原文与讨论链接。','Top AI discussions on Hacker News from the last seven days, ranked by points, with original and discussion links.']},
+ {key:'community/',short:['社区热议','Community'],title:['AI 社区热议：Hacker News 热门讨论（数据快照）','AI community: top Hacker News discussions (snapshot)'],
+  summary:['Hacker News AI 热门讨论快照，页内标注真实数据日期范围，按积分排列，标题代表发帖人立场，附原文与讨论链接。','Snapshot of top AI discussions on Hacker News with the actual data date range labeled on the page, ranked by points, with original and discussion links.']},
  {key:'api-cost/',short:['API 成本计算','API cost calculator'],title:['API 成本计算：输入文字算 Token 数与各模型费用','API cost calculator: paste text for token count and model costs'],
   summary:['输入每次请求的输入量、输出量和调用次数，比较 GPT、Claude、Gemini、Grok 等模型的费用。下表按美元计价，包含已知的长输入阶梯。','Compare GPT, Claude, Gemini and Grok costs for the same workload. Enter input and output tokens per request and the number of calls. Estimates include known long-input tiers.']},
  {key:'usage-resets/',short:['额度重置','Usage resets'],title:['ChatGPT、Codex 等 AI 工具额度重置时间与进度','ChatGPT, Codex & AI Usage Limit Resets'],
@@ -119,8 +119,10 @@ function modelsGuide({lang:t,d,prefix}){
 }
 function communityGuide({lang:t,en,d,prefix}){
  const rows=(d.news||[]).filter(x=>x.kind==='community').sort((a,b)=>(b.points||0)-(a.points||0)).slice(0,40)
- const items=rows.map(x=>`<p><b>${x.points||0}</b> ${t('积分','points')} · ${x.comments||0} ${t('条评论','comments')}<br><a href="${markup(x.url)}" rel="noopener noreferrer" target="_blank">${markup(x.title)}</a>${x.original?' · <a href="'+markup(x.original)+'" rel="noopener noreferrer" target="_blank">'+t('原文','Original')+'</a>':''}</p>`).join('')
- return `<section class="tg-faq"><h2>${t('近七天热门讨论','Top discussions this week')}</h2><p>${t('来源 Hacker News，按积分排列。标题代表发帖人立场，不代表本站观点。','From Hacker News, ranked by points. Titles reflect submitters, not Aitown.')}</p>${items}</section><p class="tg-note"><a href="${prefix}">${t('最新 AI 新闻','Latest AI news')}</a> · <a href="${prefix}tools/">${t('AI 工具目录','AI tools directory')}</a></p>`
+ const dates=rows.map(x=>String(x.time||'').slice(0,10)).filter(Boolean).sort()
+ const range=dates.length?dates[0]+' – '+dates.at(-1):''
+ const items=rows.map(x=>`<p class="comm-row"><b>${x.points||0}</b> ${t('积分','points')} · ${x.comments||0} ${t('条评论','comments')}<br><a href="${markup(x.url)}" rel="noopener noreferrer" target="_blank">${markup(x.title)}</a>${x.original?' · <a href="'+markup(x.original)+'" rel="noopener noreferrer" target="_blank">'+t('原文','Original')+'</a>':''}</p>`).join('')
+ return `<section class="tg-faq"><h2>${t('热门讨论','Top discussions')}</h2><p>${t('来源 Hacker News，数据范围 ','From Hacker News, data range ')}${range}${t('（快照，非实时），按积分排列。标题代表发帖人立场，不代表本站观点。',' (snapshot, not live), ranked by points. Titles reflect submitters, not Aitown.')}</p>${items}</section><p class="tg-note"><a href="${prefix}">${t('最新 AI 新闻','Latest AI news')}</a> · <a href="${prefix}tools/">${t('AI 工具目录','AI tools directory')}</a></p>`
 }
 
 function tokenGuide({lang:t,en,d,prefix}){
