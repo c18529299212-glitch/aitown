@@ -27,6 +27,7 @@ export function prepareReader(files,data){
 <link rel="alternate" hreflang="zh" href="${url}zh/">
 <link rel="alternate" hreflang="x-default" href="${url}">
 <link rel="preload" as="image" href="${escape(preload)}"${preload.endsWith('.webp')?' type="image/webp"':''} fetchpriority="high">
+<script>document.documentElement.classList.add("js")</script><style>.js .launch-news{display:none}</style>
 <link rel="stylesheet" href="${css}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aitown">
