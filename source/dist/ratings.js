@@ -100,19 +100,30 @@ function videoRows(){
  <strong><small>${t('综合','Average')}</small>${r.score===null?t('单项','N/A'):num(r.score)}</strong>
  </summary><div>${breakdown(t('文生视频','Text to video'),r.text)}${breakdown(t('图生视频','Image to video'),r.image)}</div></details>`)
 }
-function speechRecognitionRows(){
+function speechRecognitionRows(cat=''){
  const rows=mediaRatings['automatic-speech-recognition'].map(([name,lab,open,score,speed])=>({name,lab,open,score,speed}))
  return sampleRanks(rows,true).filter(r=>inRatingView(r.open)).map(r=>`<details>
- <summary><b>#${r.rank}</b>${mediaName(r.name,r.lab,r.open)}<strong>${r.score.toFixed(2)}%</strong></summary>
+ <summary><b>#${r.rank}</b>${mediaName(r.name,r.lab,r.open)}${cat?'<small>'+cat+'</small>':''}<strong>${r.score.toFixed(2)}%</strong></summary>
  <div>${t('每秒可转写的音频时长（中位数）','Audio transcribed per second (median)')} · ${r.speed} ${t('秒','seconds')}</div></details>`)
 }
-function preferenceRows(task){
+function preferenceRows(task,cat=''){
  return mediaRatings[task].filter(r=>inRatingView(r[3])).map(([rank,name,lab,open,elo,margin,range,samples])=>`<details>
- <summary><b>#${rank}</b>${mediaName(name,lab,open)}<strong>${num(elo)}${margin?' ± '+margin:''}</strong></summary>
+ <summary><b>#${rank}</b>${mediaName(name,lab,open)}${cat?'<small>'+cat+'</small>':''}<strong>${num(elo)}${margin?' ± '+margin:''}</strong></summary>
  <div>${t('原榜排名区间','Rank range')} ${range} · ${t('样本数','Samples')} ${num(samples)}${margin?'':t(' · 基准模型',' · Anchor model')}</div></details>`)
 }
 function ratingBoard(task){
  if(task==='llm')return textBoard()
+ if(task==='audio'){
+  const groups=[
+   preferenceRows('text-to-speech',t('语音合成','Speech synthesis')),
+   speechRecognitionRows(t('语音转文字','Speech to text')),
+   preferenceRows('text-to-audio',t('音乐生成','Music generation'))]
+  const rows=boardExpanded?groups.flat():groups.flatMap(g=>g.slice(0,4))
+  const total=groups.reduce((n,g)=>n+g.length,0)
+  return `<section class="box ratings"><div class="desk-top"><h2>${t('语音模型','Speech models')}</h2><div class="rating-sources">${external('https://artificialanalysis.ai/','Artificial Analysis')}</div></div>
+ <p class="desk-meta">2026-12-31 · ${t('选录 ','Sample of ')}${total}${t(' 款，含语音合成、语音转文字与音乐生成，每条标注所属类别；不同类别指标不同，不跨类比较名次。开源榜按开放权重收录，商用须核对许可。',' models across synthesis, transcription and music; each listing states its category and ranks are not compared across categories. Open means weights are available. Check commercial terms.')}</p>
+ ${rows.join('')}${boardMore(total)}</section>`
+ }
  const video=task==='video',asr=task==='automatic-speech-recognition'
  const labels={
   video:t('视频生成 · 综合榜','Video generation · Combined'),
