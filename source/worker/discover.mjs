@@ -1,6 +1,61 @@
 function isDiscoveryPath(path){
  return /^\/(?:robots\.txt$|llms\.txt$|sitemap\.xml$|feed-(?:zh|en)\.xml$|(?:zh|en)(?:$|\/))/.test(path)
 }
+// P0-03 short addresses: /github, /tools/, /resets and friends 301 to the
+// localized topic page. Language follows Accept-Language (zh -> /zh/),
+// defaulting to English like the home page. Query string is preserved.
+const shortAliases={resets:'usage-resets/',reset:'usage-resets/',plans:'subscriptions/',pricing:'subscriptions/',api:'api-cost/',tokens:'token-counter/'}
+function shortRedirectTarget(path){
+ const slug=path.replace(/^\//,'').replace(/\/$/,'')
+ if(!slug||slug.startsWith('api/'))return null
+ if(shortAliases[slug])return shortAliases[slug]
+ if(typeof topicPages!=='undefined'&&topicPages.some(x=>x.key===slug+'/'))return slug+'/'
+ return null
+}
+function preferredLocale(request,path=''){
+ if(path.startsWith('/zh/')||path==='/zh')return 'zh'
+ if(path.startsWith('/en/')||path==='/en')return 'en'
+ const accept=request?.headers?.get?.('accept-language')||''
+ return /^\s*zh\b/i.test(accept)||/,\s*zh\b/i.test(accept)&&!/^\s*en\b/i.test(accept)?'zh':'en'
+}
+function shortRedirect(request,path){
+ const target=shortRedirectTarget(path)
+ if(!target)return null
+ const url=new URL(request.url)
+ return new Response(null,{status:301,headers:{
+  Location:'/'+preferredLocale(request,path)+'/'+target+url.search,
+  'Cache-Control':'private, no-store',Vary:'Accept-Language'}})
+}
+// Branded 404 for genuinely unknown paths (never a soft redirect home).
+function branded404(request,path){
+ if(path.startsWith('/api/')||/\.(?:txt|xml|json|js|css|png|jpg|jpeg|webp|svg|ico)$/i.test(path))
+  return new Response(request.method==='HEAD'?null:'Not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'private, no-store'}})
+ const locale=preferredLocale(request,path),en=locale==='en'
+ const t=(cn,eng)=>en?eng:cn,prefix='/'+locale+'/'
+ const links=[['models/',t('模型榜','Models')],['github/','GitHub'],['subscriptions/',t('订阅对比','Subscriptions')],['tools/',t('工具目录','Tools')],['usage-resets/',t('额度重置','Usage resets')]]
+ const body='<!doctype html><html lang="'+(en?'en':'zh-CN')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+  +'<title>404 · Aitown</title><meta name="robots" content="noindex"><style>'
+  +'body{margin:0;background:#080c12;color:#e8eef5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}'
+  +'main{width:min(92%,720px);margin:0 auto;padding:56px 0 72px}.brand{font-size:1.5rem;font-weight:700;letter-spacing:-.04em;color:#e8eef5;text-decoration:none}'
+  +'.brand i{display:inline-block;width:10px;height:20px;background:#59f2d6;transform:skew(-27deg);margin-right:10px}'
+  +'h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;margin:36px 0 12px}p{color:#afbdce;line-height:1.65}'
+  +'form{display:flex;gap:10px;margin:26px 0}input{flex:1;min-width:0;padding:13px 15px;font-size:1rem;border:1px solid #2b3a49;border-radius:12px;background:#0f161f;color:#e8eef5}'
+  +'button,.cta{padding:13px 20px;font-size:1rem;font-weight:650;border:0;border-radius:12px;background:#59f2d6;color:#04231d;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}'
+  +'.ghost{background:transparent;color:#59f2d6;border:1px solid #2c4a4d}.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}'
+  +'.links a{color:#cfe3de;border:1px solid #2b3a49;border-radius:999px;padding:9px 15px;text-decoration:none}.links a:hover{border-color:#59f2d6;color:#59f2d6}'
+  +'.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}</style></head><body><main>'
+  +'<a class="brand" href="/?lang='+locale+'#home"><i></i>Aitown</a>'
+  +'<h1>'+t('这个页面走丢了。','This page wandered off.')+'</h1>'
+  +'<p>'+t('试试搜索，或从今天的简报开始。','Try search, or start from today\'s briefing.')+'</p>'
+  +'<form action="/" method="get" role="search"><input type="hidden" name="lang" value="'+locale+'">'
+  +'<input type="search" name="q" placeholder="'+t('搜索模型、项目、新闻','Search models, projects, news')+'" aria-label="'+t('搜索 Aitown','Search Aitown')+'">'
+  +'<button type="submit">'+t('搜索','Search')+'</button></form>'
+  +'<nav class="links" aria-label="'+t('热门专题','Popular topics')+'">'+links.map(([key,label])=>'<a href="'+prefix+key+'">'+label+'</a>').join('')+'</nav>'
+  +'<div class="row"><a class="cta" href="/?lang='+locale+'#home">'+t('回首页','Back to home')+'</a>'
+  +'<a class="cta ghost" href="/?lang='+locale+'#subscribe/briefing">'+t('免费订阅早晚报','Subscribe free')+'</a></div>'
+  +'</main></body></html>'
+ return new Response(request.method==='HEAD'?null:body,{status:404,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store',Vary:'Accept-Language'}})
+}
 const fromFile=name=>JSON.parse(files['/'+name+'.js'][1].replace(/^[^=]+=/,'').replace(/;?\s*$/,''))
 let readingSeeds
 function readingData(){
@@ -206,14 +261,15 @@ function discoveryPage(request,env,path,d){
  if(retired)return new Response(null,{status:301,headers:{Location:prefix+readingPath(retired),'Cache-Control':'private, no-store'}})
  if(env.PUBLIC_READ_ONLY==='true'&&slug===readingPath(excludedNewsDuplicate)){
   const selected=d.news.find(x=>x.id===excludedNewsDuplicate.selected)
-  return selected?new Response(null,{status:301,headers:{Location:prefix+readingPath(selected),'Cache-Control':'private, no-store'}}):send('Not found','text/plain',404)
+  return selected?new Response(null,{status:301,headers:{Location:prefix+readingPath(selected),'Cache-Control':'private, no-store'}}):branded404(request,path)
  }
  if(topics.some(x=>x.key===slug+'/'))return new Response(null,{status:301,headers:{Location:path+'/'}})
  // Keep links to the original local editions with trailing-slash source URLs.
  const alias=d.news.find(x=>['openai-safety-cases-update','chatgpt-financial-services-updates'].includes(x.id)&&readingPath({...x,url:x.url+'/'})===slug)
  const record=alias||records.get(slug)||(slug&&(d.archive||[]).find(x=>readingPath(x)===slug))
  const topic=topics.find(x=>x.key===slug)
- if(slug&&!record&&!topic)return send('Not found','text/plain',404)
+ if(slug==='resets'||slug==='resets/')return new Response(null,{status:301,headers:{Location:prefix+'usage-resets/'+new URL(request.url).search,'Cache-Control':'private, no-store'}})
+ if(slug&&!record&&!topic)return branded404(request,path)
  let page
  if(topic)page=topicPage(topic,d,en)
  else if(record)page=localizedPage(d,record,en,seed)
