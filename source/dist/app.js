@@ -218,7 +218,7 @@ function info(x){
   /code|coding/.test(words)?'code':/gguf|edge|mobile/.test(words)?'edge':/reason/.test(words)?'reason':/agent|tool-use/.test(words)?'agent':'general'
  :/agent|skill|assistant/.test(words)?'agent':/image|video|audio|media/.test(words)?'media':/database|search|data/.test(words)?'data':/learn|tutorial/.test(words)?'learn':/code|program|developer/.test(words)?'dev':'tool')
  const label=x.task?taskName(x.task):t(...headings[cat])
- const intro=base?t(base.intro,base.en):(x.desc||[label,(x.tags||[]).slice(0,3).join(' · '),x.library].filter(Boolean).join(' · '))
+ const intro=base?t(base.intro,base.en):(x.desc||(model?t('开源'+label+'模型，可下载权重到原站查看许可与用法，用于'+({code:'写代码、补测试和解释报错',reason:'逻辑推理、数学和多步骤分析',agent:'多步骤任务规划和工具调用',edge:'在手机或边缘设备上本地运行',general:'对话问答、写作、总结和翻译'}[cat]||'对话问答、写作、总结和翻译')+'。','Open '+label.toLowerCase()+' model. Download weights and check licence and usage on the original site.'):[label,(x.tags||[]).slice(0,3).join(' · '),x.library].filter(Boolean).join(' · ')))
  const fallback={
   general:['用一段公开说明文测试问答，检查回答能否回到原文。','Ask questions about a public document and check the answers against it.'],
   edge:['用同一组短文本在目标设备测首字延迟、内存峰值和输出质量。','Compare latency, peak memory and quality on your target device.'],
@@ -250,7 +250,7 @@ function item(x,i,mini=false,max=0,field=''){
  const rank=i===null?'':'<span class="rank '+(i<3?'hot':'')+'">'+String(i+1).padStart(2,'0')+'</span>'
  const apiPrice=!isGH&&!mini&&!x.task&&typeof priceFor==='function'?priceFor(x.title):null
  const priceTag=apiPrice?' <span class="chip price-chip" title="'+t('API 参考价 输入/输出 · 美元/百万 Token · OpenRouter 快照 ','API reference price input/output · USD per 1M tokens · OpenRouter snapshot ')+priceDate()+'">API '+pricePair(apiPrice)+' $/1M</span>':''
- return '<div class="listing '+(mini?'little':'')+'"><a '+link(x)+'>'+rank+
+ return '<div class="listing '+(mini?'little':'')+'"><a '+(!isGH&&x.url?'href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" title="'+t('去原站（GitHub/Hugging Face）','Open original site')+'"':link(x))+'>'+rank+
  '<div class="coverlet">'+artwork(x,false,true)+'</div><div class="spec"><div class="name" title="'+esc(x.title)+'">'+esc(name)+'</div><div class="meta">'+esc([owner,x.lang].filter(Boolean).join(' · '))+
  (!mini?' <span class="chip">'+esc(a.label)+'</span>':'')+priceTag+'</div></div><div class="metric"><b>'+(isGH?icon('star',14):'')+digit+'</b><small>'+label+'</small>'+bar+'</div><div class="pitch">'+(x.lastSeen?'<span class="chip">'+t('归档 ','Archived ')+sourceDate(x.lastSeen)+'</span> ':'')+esc((isGH&&projectGuide(x,en)?.pitch)||a.intro)+'</div></a>'+(mini?'':pin(x))+'</div>'
 }
@@ -678,7 +678,7 @@ function hfTop10(){
  return '<section class="box ranking llms hf-top10"><div class="head"><h2>'+icon('models')+t('开源模型下载榜','Open models by downloads')+'</h2><a class="link" href="#models">'+t('完整榜单','Full list')+'</a></div>'
  +'<p class="smallnote">'+t('Hugging Face 下载量 Top 10 · 快照 ','Hugging Face downloads Top 10 · Snapshot ')+esc(snap)+'</p>'
  +'<table class="hf-table"><thead><tr><th>#</th><th>'+t('模型','Model')+'</th><th>'+t('下载量','Downloads')+'</th></tr></thead><tbody>'
- +rows.map((x,i)=>'<tr><td class="hf-rank">'+(i+1)+'</td><td class="hf-name"><a '+link(x)+'>'+esc(x.title)+'</a></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+'</td></tr>').join('')
+ +rows.map((x,i)=>'<tr><td class="hf-rank">'+(i+1)+'</td><td class="hf-name"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" title="'+t('去原站','Open original site')+'">'+esc(x.title)+'</a><small class="hf-intro">'+esc(info(x).intro)+'</small></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+'</td></tr>').join('')
  +'</tbody></table></section>'
 }
 function home(){
