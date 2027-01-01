@@ -54,11 +54,10 @@ function topicPage(item,d,en){
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
  capturedFaq=[]
  const content=pricing?apiGuide(ctx):resets?resetGuide(ctx):item.key==='token-counter/'?tokenGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='submit-tool/'?submitGuide(ctx):item.key==='weekly-tools/'?weeklyGuide(ctx):item.key==='data/'?dataGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):item.key==='guides/chatgpt-plus-vs-claude-pro/'?plusVsGuide(ctx):item.key==='guides/gemini-vs-chatgpt/'?geminiGuide(ctx):subscriptionGuide(ctx)
- const meta=pricing?'OpenRouter · '+markup(d.arena.asof.slice(0,16).replace('T',' '))+' UTC':
+ const meta=pricing?'OpenRouter · '+markup(fmtStamp(d.arena.asof,en)):
   resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
  const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
- const heading=`<nav class="tg-tabs" aria-label="${lang('专题','Guides')}">${nav}</nav>
-  <div class="tg-hero"><div class="tg-stamp">${meta}</div><h1>${headline}</h1><p>${resets?lang('先查账户的下次刷新时间，再看临时重置进度。公告适用范围和你的剩余额度可能不同。','Check your account’s next reset first. A temporary reset may cover only certain plans or limits.'):item.summary[i]}</p></div>`
+ const heading=`<div class="tg-hero"><div class="tg-stamp">${meta}</div><h1>${headline}</h1><p>${resets?lang('先查账户的下次刷新时间，再看临时重置进度。公告适用范围和你的剩余额度可能不同。','Check your account’s next reset first. A temporary reset may cover only certain plans or limits.'):item.summary[i]}</p></div>`
  const cases=d.news.filter(x=>caseGuides(x.id)?.includes(item.key)).map(x=>
   '<a href="'+prefix+readingPath(x)+'">'+markup(newsTitle(d,x,en,readingData()))+'</a>').join('')
  const caseTitle=lang('实际案例','Case studies')
@@ -406,7 +405,7 @@ function subscriptionGuide({lang:t,locale,prefix,d,en}){
  ${models.length?`<section class="tg-panel"><div class="tg-line"><h2>${t('API 调用成本','API costs for the same workload')}</h2><a href="${prefix}api-cost/">${t('修改用量试算','Calculate your costs')}</a></div>
  <p>${t('假设每次输入 10,000、输出 1,000 个 Token，调用 1,000 次。下表是这批请求的费用明细，单位为美元。','For 1,000 calls with 10,000 input and 1,000 output tokens each, these are the total charges in USD for the entire workload.')}</p>
  <table class="tg-rates"><thead><tr><th scope="col">${t('模型','Model')}</th><th scope="col">${t('输入费','Input')}</th><th scope="col">${t('输出费','Output')}</th><th scope="col">${t('合计','Total')}</th></tr></thead><tbody>${costs}</tbody></table>
- <p class="tg-note">${topicSource('https://openrouter.ai/models','OpenRouter')} · ${markup(d.arena.asof.slice(0,16).replace('T',' '))} UTC · ${t('仅文本。未含缓存、工具和额外推理费用。','Text only. Excludes caching, tools and extra reasoning.')}</p></section>`:''}
+ <p class="tg-note">${topicSource('https://openrouter.ai/models','OpenRouter')} · ${markup(fmtStamp(d.arena.asof,en))} · ${t('仅文本。未含缓存、工具和额外推理费用。','Text only. Excludes caching, tools and extra reasoning.')}</p></section>`:''}
  <section class="tg-copy"><details id="subscription-or-api"><summary>${t('选聊天订阅，还是按调用付费？','When does a subscription make sense?')}</summary>
  <p>${t('每天在网页里读文件、写稿或编程，先核对常用功能和额度窗口。若要把模型接到自己的程序里，例如每天自动翻译 500 条商品描述，先抽取一批请求，记录平均输入和输出量，再按每月 15,000 次估算。','If you work in a chat app, check the features you need and how often its limits renew. For a program that translates 500 product descriptions per day, sample the token counts first. Then price 15,000 calls for a 30-day month.')}</p>
  <p>${t('例如，ChatGPT Plus 的月费不包含 OpenAI API 费用。若两种服务都用，预算应分别列出订阅费和接口费。','For example, ChatGPT Plus and the OpenAI API are billed separately. If you use both, budget for the plan and the API workload separately.')}</p></details></section>
