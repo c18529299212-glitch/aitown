@@ -52,8 +52,8 @@ function topicPage(item,d,en){
  const extra=topics.filter(x=>x!==item).map(x=>`<a href="${prefix+x.key}">${x.short[i]}</a>`).join('')
  const ctx={lang,i,en,locale,prefix,d}
  const pricing=item.key==='api-cost/',resets=item.key==='usage-resets/'
- capturedFaq=[]
- const content=(pricing||item.key==='token-counter/')?(tokenGuide(ctx)+apiGuide(ctx)):resets?resetGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='submit-tool/'?submitGuide(ctx):item.key==='weekly-tools/'?weeklyGuide(ctx):item.key==='data/'?dataGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):item.key==='guides/chatgpt-plus-vs-claude-pro/'?plusVsGuide(ctx):item.key==='guides/gemini-vs-chatgpt/'?geminiGuide(ctx):subscriptionGuide(ctx)
+ capturedFaq=[];pendingFaq=[];deferFaq=pricing||item.key==='token-counter/'
+ const content=pricing?(apiGuide(ctx)+tokenGuide(ctx)):item.key==='token-counter/'?(tokenGuide(ctx)+apiGuide(ctx)):resets?resetGuide(ctx):item.key==='advertise/'?advertiseGuide(ctx):item.key==='about/'?aboutGuide(ctx):item.key==='tools/'?toolsGuide(ctx):item.key==='submit-tool/'?submitGuide(ctx):item.key==='weekly-tools/'?weeklyGuide(ctx):item.key==='data/'?dataGuide(ctx):item.key==='github/'?githubGuide(ctx):item.key==='models/'?modelsGuide(ctx):item.key==='community/'?communityGuide(ctx):item.key==='guides/ai-subscription-prices/'?priceGuide(ctx):item.key==='guides/codex-usage-resets/'?codexGuide(ctx):item.key==='guides/chatgpt-plus-vs-claude-pro/'?plusVsGuide(ctx):item.key==='guides/gemini-vs-chatgpt/'?geminiGuide(ctx):subscriptionGuide(ctx)
  const meta=pricing?'OpenRouter · '+markup(fmtStamp(d.arena.asof,en)):
   resets?lang('常规周期核查于 ','Regular rules checked ') + rulesChecked:item.key==='subscriptions/'?lang('官网价格核对 · ','Prices checked · ')+planChecked:lang('Aitown · 双语 AI 情报','Aitown · Bilingual AI intelligence')
  const headline=resets?lang('AI 工具额度何时重置？','When do AI usage limits reset?'):pricing&&!en?'<span>AI API 调用成本计算器</span>与模型 Token 单价':item.title[i]
@@ -62,7 +62,9 @@ function topicPage(item,d,en){
   '<a href="'+prefix+readingPath(x)+'">'+markup(newsTitle(d,x,en,readingData()))+'</a>').join('')
  const caseTitle=lang('实际案例','Case studies')
  const caseList=item.key==='subscriptions/'?'<details id="cases"><summary>'+caseTitle+'</summary>'+cases+'</details>':'<h2>'+caseTitle+'</h2>'+cases
- const body=content+(cases?'<section class="tg-cases">'+caseList+'</section>':'')+`<div class="tg-next"><b>${lang('相关专题','Related guides')}</b>${extra}<a href="${prefix}">${lang('阅读目录','All stories')}</a></div>`
+ deferFaq=false
+ const faqSection=pendingFaq.length?guideQuestions(lang,pendingFaq):''
+ const body=content+faqSection+(cases?'<section class="tg-cases">'+caseList+'</section>':'')+`<div class="tg-next"><b>${lang('相关专题','Related guides')}</b>${extra}<a href="${prefix}">${lang('阅读目录','All stories')}</a></div>`
  return {title:item.title[i],summary:item.summary[i],heading,body,faq:capturedFaq,itemList:item.key==='tools/'?toolDirectory.flatMap(([, ,tools])=>tools.map(([name,url])=>[name,url])):undefined}
 }
 
@@ -344,8 +346,9 @@ function geminiGuide({lang:t,prefix}){
   [t('哪个能生成视频？','Which can generate video?'),t('Gemini 付费档含视频生成；ChatGPT 无视频生成，只有图片与 GIF。','Gemini paid tiers include video generation; ChatGPT has no video generation, only images and GIFs.')],
   [t('额度哪家更宽松？','Whose limits are looser?'),t('官方都不公布固定条数。ChatGPT Instant 文本不限量，轻聊天更宽松；Gemini 一切计入计算额度，但触限后可继续用 Flash-Lite 对话。','Neither publishes fixed counts. ChatGPT Instant text is unlimited, looser for light chat; Gemini counts everything, but Flash-Lite chat continues after you hit the cap.')]])}`
 }
-let capturedFaq=[]
+let capturedFaq=[],pendingFaq=[],deferFaq=false
 function guideQuestions(t,rows){
+ if(deferFaq){pendingFaq.push(...rows);return ''}
  capturedFaq=rows
  return `<section class="tg-faq"><h2>${t('常见问题','Common questions')}</h2>${rows.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
 }
