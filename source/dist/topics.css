@@ -202,3 +202,8 @@
 
 /* 1号审核2027-01-01: 模型名左对齐 */
 .tg-rates th[scope=row],.tg-rates th[scope=col]:nth-child(2){text-align:left}
+/* 2027-01-01 董事长: tool chip highlight readable, price below title not overflow */
+.tool-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#04231f;font-weight:700}
+.tool-chip[aria-pressed="true"]:hover{color:#04231f}
+.tool-card-head{flex-direction:column;align-items:flex-start;gap:8px}
+.tool-price-badge{align-self:flex-start;white-space:normal;max-width:100%;box-sizing:border-box}
