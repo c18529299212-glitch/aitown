@@ -13,5 +13,8 @@ function costAmount(n){
  return '$'+n.toLocaleString('en-US',{maximumFractionDigits:n<.01?7:n<10?5:3})
 }
 function providerExamples(models){
- return ['openai','anthropic','google','x-ai'].map(id=>models.find(m=>m.provider===id)).filter(Boolean)
+ // Flagship example per provider = its newest catalogue entry. The catalogue
+ // itself is price-sorted (P0-01), so first-match would pick the cheapest.
+ return ['openai','anthropic','google','x-ai'].map(id=>
+  models.filter(m=>m.provider===id).sort((a,b)=>(b.created||0)-(a.created||0))[0]).filter(Boolean)
 }
