@@ -36,7 +36,7 @@ aside>.ar-strip,.ar-strip+.box,.partner+.box,.partner{margin-top:20px}
 .st-inputs input{display:block;padding:10px 13px;font-size:1rem;color:var(--ink);background:#0b1016;border:1px solid #384755;border-radius:9px;margin-top:6px}
 .st-inputs input:focus{border-color:var(--accent)}
 .st-inputs output{font-size:1rem;color:var(--accent);margin:auto 0 8px}
-.read-page{width:min(92%,780px);margin:auto;overflow-wrap:anywhere}
+.read-page{width:min(1320px,92%);margin:auto;overflow-wrap:anywhere}
 .read-page .brand{font-size:1.35rem;color:var(--accent)}
 .read-page .head{padding:24px 0;border-bottom:1px solid var(--line)}
 .read-page article{padding:38px 0 80px}
@@ -238,3 +238,9 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 @media(max-width:1150px){.topic-page,.read-page{width:94%}}
 @media(max-width:650px){.topic-page,.read-page{width:93%}}
 @media(max-width:650px){.site-nav{gap:2px 11px}.site-nav a,.site-more summary{font-size:.88rem}}
+
+/* 1号审核: 内页顶部高度与首页76px对齐，版心1320不跳 */
+.site-head{min-height:76px;box-sizing:border-box}
+.topic-page,.read-page{width:min(1320px,92%)}
+@media(max-width:1150px){.topic-page,.read-page{width:94%}}
+@media(max-width:650px){.topic-page,.read-page{width:93%}.site-head{min-height:0}}
