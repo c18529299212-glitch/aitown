@@ -1,5 +1,90 @@
 [
  {
+  "id": "google-antigravity-gemini-newyear-2027",
+  "brand": "Google Antigravity",
+  "source": "leader",
+  "author": "Varun Mohan (@_mohansolo)",
+  "role": [
+   "Google Antigravity 负责人",
+   "Google Antigravity lead"
+  ],
+  "url": "https://x.com/_mohansolo/status/2139131737057951781",
+  "followUp": {
+   "date": "2027-01-01T22:54:51.000Z",
+   "url": "https://x.com/_mohansolo/status/2139133279643320395"
+  },
+  "kind": "notice",
+  "date": "2027-01-01T22:48:43.000Z",
+  "title": [
+   "新年第一重置：Antigravity 全部 Gemini 额度已重置",
+   "First reset of the year: all Gemini quota on Antigravity reset"
+  ],
+  "body": [
+   "北京时间 1 月 2 日 06:48（2027-01-01T22:48:43Z），Google Antigravity 负责人 Varun Mohan (@_mohansolo) 发帖：“Hi, I am Varun and I'm starting the year with a reset for all Gemini quota on Antigravity. 2026 had so many updates to the product but 2027 will make it seem like a slow year 😀”（以全部 Gemini 额度重置开启新年，并预告 2027 年更新会让 2026 年显得像慢年）。第三方观测站 SI Resets 将本轮记为 full、scope all，verification 仍为 provisional，并记录 06:54 北京时间的 follow-up 帖（内容未核到）。原帖未公布适用套餐、地区、额度窗口，也未说明每周刷新时间是否变化（与 12 月 28 日那轮不同，这次没提 weekly refresh）。",
+   "At 22:48:43 UTC on Jan 1 (06:48 Beijing time on Jan 2), Google Antigravity lead Varun Mohan (@_mohansolo) posted: “Hi, I am Varun and I'm starting the year with a reset for all Gemini quota on Antigravity. 2026 had so many updates to the product but 2027 will make it seem like a slow year 😀” Tracker SI Resets records this round as full with scope “all”, verification still provisional, plus a follow-up post six minutes later whose content we have not verified. The post names no eligible plans, regions or usage windows, and does not say whether the weekly refresh time changes (unlike the Dec 28 round, it does not mention weekly refresh)."
+  ],
+  "tip": [
+   "打开 Antigravity 用量页核对 Gemini 余额是否已回满；原帖仅涉及 Antigravity 内的 Gemini，未提 Gemini App、手动领取或截止时间。",
+   "Open the Antigravity usage page to check whether your Gemini balance is back to full; the post covers Gemini in Antigravity only, with no mention of the Gemini app, a manual claim or a deadline."
+  ],
+  "phase": [
+   "已落地 · 新年全量重置（北京时间1月2日 06:48）",
+   "Landed · New Year full reset (Jan 1, 22:48 UTC)"
+  ],
+  "calendar": {
+   "when": "2027-01-01T14:48:43-08:00",
+   "status": "confirmed",
+   "url": "https://x.com/_mohansolo/status/2139131737057951781",
+   "scope": [
+    "原帖称全部 Gemini 额度；套餐、地区、额度窗口及每周刷新是否变化未公布，观测站标 full/all、provisional",
+    "Post says all Gemini quota; plans, regions, windows and any weekly-refresh change unspecified; tracker labels full/all, provisional"
+   ],
+   "product": [
+    "Antigravity · Gemini",
+    "Antigravity · Gemini"
+   ]
+  },
+  "identity": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+  "timeline": [
+   [
+    [
+     "1月2日 06:48 北京时间",
+     "Varun Mohan 发帖宣布：以全部 Gemini 额度重置开启新年。"
+    ],
+    [
+     "预告",
+     "他称 2027 年更新会让 2026 年显得像慢年。"
+    ],
+    [
+     "范围",
+     "套餐、地区、额度窗口未公布；每周刷新是否变化未说明。"
+    ],
+    [
+     "核对",
+     "到 Antigravity 用量页确认余额。"
+    ]
+   ],
+   [
+    [
+     "Jan 1, 22:48 UTC",
+     "Varun Mohan posted: starting the year with a reset for all Gemini quota on Antigravity."
+    ],
+    [
+     "Teaser",
+     "He says 2027 updates will make 2026 seem like a slow year."
+    ],
+    [
+     "Scope",
+     "Plans, regions and windows unspecified; weekly-refresh change not stated."
+    ],
+    [
+     "Check",
+     "Verify your balance on the Antigravity usage page."
+    ]
+   ]
+  ]
+ },
+ {
   "id": "openai-tibo-newyear-2027-round-6",
   "brand": "OpenAI",
   "source": "leader",
