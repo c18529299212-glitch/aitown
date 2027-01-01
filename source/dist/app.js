@@ -282,7 +282,7 @@ function ranking(models,mini){
  const task=fullBoard?modelRoutes[page()]:'llm',media=fullBoard&&task!=='llm'
  const controls=fullBoard?modelSwitcher(task)+ratingTabs():''
  if(fullBoard&&ratingView!=='hf')return controls+ratingBoard(task)
- const title=icon(models?'models':'github')+(models?(mini?t('大模型趋势','Language models'):t('模型榜','Model charts')):t('GitHub 项目榜','GitHub charts'))
+ const title=icon(models?'models':'github')+(models?(mini?t('大模型趋势','Language models'):(media?t('模型榜 · ','Model charts · ')+taskName(task):t('模型榜 · 文本推理大模型','Model charts · Text & reasoning'))):t('GitHub 项目榜','GitHub charts'))
  const idx=models?'models':['trending','repos','launch','growth'][board]
  const disabled=d.reports.filter(r=>!r.ok&&(r.key===idx||idx==='growth'&&['repos','launch'].includes(r.key)))
  // Keep the selected route separate from the chart supplying rows and metrics.
@@ -426,7 +426,7 @@ if(typeof location.protocol==='string'&&/^https?:$/.test(location.protocol)){
  document.addEventListener('visibilitychange',checkUpdate)
 }
 const lanes=[
- ['trending','news','全球精选','Global picks'],
+ ['trending','news','全球热点','Global trending'],
  ['github','github','项目上升榜','GitHub Rising'],
  ['community','globe','社区热议','Community Buzz'],
  ['deals','clock','优惠与额度','AI Deals & Resets'],
@@ -674,7 +674,7 @@ function hfTop10(){
  const rows=[...(d.models||[])].sort((a,b)=>(b.downloads??-1)-(a.downloads??-1)||String(a.title).localeCompare(String(b.title),'en')).slice(0,10)
  if(!rows.length)return ranking(true,true)
  const snap=String(d.asof||'').slice(0,10)
- return '<section class="box ranking llms hf-top10"><div class="head"><h2>'+icon('models')+t('开源模型下载榜','Open models by downloads')+'</h2><a class="link" href="/'+t('zh','en')+'/models/">'+t('完整榜单','Full list')+'</a></div>'
+ return '<section class="box ranking llms hf-top10"><div class="head"><h2>'+icon('models')+t('开源模型下载榜','Open models by downloads')+'</h2><a class="link" href="#models">'+t('完整榜单','Full list')+'</a></div>'
  +'<p class="smallnote">'+t('Hugging Face 下载量 Top 10 · 快照 ','Hugging Face downloads Top 10 · Snapshot ')+esc(snap)+'</p>'
  +'<table class="hf-table"><thead><tr><th>#</th><th>'+t('模型','Model')+'</th><th>'+t('下载量','Downloads')+'</th></tr></thead><tbody>'
  +rows.map((x,i)=>'<tr><td class="hf-rank">'+(i+1)+'</td><td class="hf-name"><a '+link(x)+'>'+esc(x.title)+'</a></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+'</td></tr>').join('')
@@ -746,7 +746,7 @@ function render(){
  const stale=d.reports.filter(r=>!r.ok).length
  $('method').innerHTML=icon('info',16)+t('数据来源','Sources')+(stale?' · '+stale+t(' 项未更新',' stale'):'')
  const labels=navLabels()
- const realPaths={github:'github/',models:'models/',tools:'tools/',token:'token-counter/'}
+ const realPaths={tools:'tools/',token:'token-counter/'} // models/github stay in SPA shell like arena (subscriptions) so header never jumps
  const navLink=(id,label)=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="'+(realPaths[id]?'/'+(en?'en':'zh')+'/'+realPaths[id]:'#'+id)+'">'+(label||labels[id])+'</a>'
  const moreItems=[['pulse',labels.pulse],['editions',labels.editions],['resets',labels.resets],['token',labels.token],['topics',t('社区热议','Community')],['api',t('API 调用成本','API costs')]]
  const moreOpen=moreSections.includes(active())&&!q
