@@ -663,7 +663,9 @@ function homeHero(){
  const today=issue?'#editions/'+issue.key:'#editions'
  return '<section class="home-hero"><h1>'+t('给开发者和 AI 重度用户的早晚报','The twice-daily AI briefing for developers and power users')+'</h1>'
   +'<p>'+t('模型、价格、订阅额度、开源项目，5 分钟看完，每条带来源和我们的判断。','Models, pricing, subscription limits and open source — in 5 minutes, with sources and our take on every story.')+'</p>'
-  +'<div class="home-cta"><a class="cta-primary" href="#subscribe/briefing">'+t('免费订阅早晚报','Subscribe free')+'</a>'
+  // Header already has the free-subscribe button; hero CTA is the distinct
+  // usage-reset alert entry instead of a duplicate (2027-01-01 user).
+  +'<div class="home-cta"><a class="cta-primary" href="#subscribe/resets">'+t('额度重置提醒','Get reset alerts')+'</a>'
   +'<a class="cta-ghost" href="'+today+'">'+t('看今天这期','Read today\'s edition')+'</a></div>'
   +'<small>'+t('免费 · 随时退订 · 只发你选的分类','Free · Unsubscribe anytime · Only the topics you pick')+'</small></section>'
 }
