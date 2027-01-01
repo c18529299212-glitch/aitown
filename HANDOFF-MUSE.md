@@ -262,3 +262,12 @@
 - submit-tool 三档：免费排队 $0 / 创始包 $29（原价 $49 前 10 家）/ 发布周包 $49；只填网址+邮箱自动出中文草稿；排队数本页更新（当前 0）；精选徽章说明（收录审核非排名）。
 - 新增本周新工具栏目 /zh/weekly-tools/ 与 /en/weekly-tools/：每周二一批、可选周，第一批征集中。
 - 改动文件 source/worker/topics.mjs；构建+reader-test 通过（1289 URLs）。
+
+## P0 修复 6 项（2027-01-01 上线）
+- P0-01 榜单排序一致：API 价格榜按综合价（75% 输入 + 25% 输出）升序并新增综合价列；开源模型在 HF 趋势样本内按下载量降序；GitHub 今日趋势按今日新增星降序、高星/新项目按累计星降序；每榜标题下双语标注排序键+方向+快照日期+来源。渲染层（topics.mjs、app.js ranking）防御性排序，采集层（worker/collect.mjs、worker/arena.mjs）存盘即排序，`source/build.mjs` 构建断言六榜单调性（乱序构建直接失败，已实测拦截）。本次对 `dist/data.js` 只重排了 arena.models/models/trending 三个数组顺序（值未改，字节数不变），`dist/arena-data.js` 同步重排；providerExamples 改为取每家最新模型（旗舰），不受价格序影响。
+- P0-02 Tools 默认全部：根因是价格筛选 `all` 被误判为 $50+（只剩 Writesonic/Jasper）。已修单一筛选状态：默认无参显示 32/32（服务端 HTML 即带计数），All/清除按钮清分类+价格+搜索，筛选同步 URL（cat/price/q 可分享复现），空结果有清除按钮；展示分组改按筛选分类，Writesonic/Jasper 归「写作与营销」不再在 Coding & research 下。
+- P0-03 短地址 301 + 品牌 404：/github /models /tools /subscriptions /token-counter /community /about /advertise /usage-resets 及 /resets 别名（带/不带尾斜杠）301 到语言版（Accept-Language zh→/zh/，默认 en，query 透传，Vary 头）；/en/resets/、/zh/resets/ 同样 301。未知路径真 404 品牌页（搜索框走 /?q= 深链、热门专题、回首页、订阅 CTA，中英双版），API/静态文件类仍纯文本 404。逻辑在 worker/discover.mjs（shortRedirect/branded404），reader-entry.txt 与 worker/site.mjs 共用。
+- P0-04 首页首屏定位：可见唯一 H1「给开发者和 AI 重度用户的早晚报 / The twice-daily AI briefing…」+ 副文案 + 双 CTA（免费订阅早晚报→#subscribe/briefing 预选早晚报；看今天这期→最新一期）+ 免费小字；删去不可见旧 H1 与首页重复的订阅模块。1440×900 与 390×844 首屏均可见定位句、双 CTA 与头条标题。
+- P0-05 导航收敛：主导航 News | Models | GitHub | Subscriptions | Tools | More▾（More 收 Briefings/Usage resets/Token counter/Community/API costs/New this week/Advertise/About，键盘可达、Esc/点外关闭、子项当前页时 More 高亮）；桌面搜索收为图标、聚焦展开；导航禁止横滚（去掉 growth.css 的 overflow-x:auto，Subscribe free 标签桌面常显）；≤650px 汉堡展开全量。专题页 tg-tabs 改换行不截断。
+- P0-06 窄屏表格卡片化：≤768px 专题榜单表变卡片（排名右上、项目名一行、指标带标签行），数字列全局 nowrap+tabular-nums（榜单/Pulse/指标/价格），语言/许可证按词换行不逐字竖排；Arena 表原本已卡片化未动。
+- 验证：仓根 `node build.mjs` + `source/reader-test.mjs` 全过（1289 URLs，含新增 P0 回归断言段）；未跑 collect.mjs。线上 curl 实测：12 条短地址全 301 且 Location 正确、query 保留、zh Accept-Language 跳 /zh/，未知路径 404 品牌页；中英 models/github 榜单逐行单调（综合价 31 行升序、下载 30 行降序、今日趋势 16 行降序）；tools 中英均 32 卡 + 32/32 计数。截图用本地同一构建包（Chrome 无法直连公网，ERR_TUNNEL_CONNECTION_FAILED）在 1920/1440/1024/768/705/390 核对无横滚无截断。已知无关失败：reset-mail-test.mjs 的 sentToday 断言用真实日期 vs 固定测试日，2027-01-01 起必挂，非本次引入，待单独修。
