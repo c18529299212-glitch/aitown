@@ -343,7 +343,8 @@ function article(x){
   const high=Math.max(...reference.map(r=>r[metric]||0),1)
   const maxItem=reference.find(y=>y[metric]===high)
   const numbers=!model||x.lastSeen?[]:[x,maxItem].filter((y,i)=>y&&(!i||x.url!==y.url)&&y[metric]!=null)
-  content=(guide?.illustration?'<small class="art-caption">'+esc(guide.illustration)+'</small>':'')+bits(stats)+rankingGuideTiming(d,x,en).map(descLine).join('')+(guide?.snapshot?descLine(guide.snapshot):'')+(guide?guide.sections.map(y=>caption(...y)).join(''):caption(t('功能解析','How it works'),a.body))+
+  const purpose=(model||gh)?caption(gh?t('这个项目是干什么的','What this project does'):t('这个模型是干什么的','What this model does'),(guide?.intro||a.intro)+' '+t('用途分类：','Category: ')+a.label+t('。可用于','。Use it for ')+({code:t('写代码、补测试和解释报错','coding, tests and debugging'),reason:t('逻辑推理、数学和多步骤分析','reasoning, math and multi-step analysis'),agent:t('多步骤任务规划和工具调用','multi-step planning and tool use'),edge:t('在手机或边缘设备上本地运行','on-device and edge deployment'),general:t('对话问答、写作、总结和翻译','chat, writing, summarising and translation')}[a.category]||t('对话问答、写作、总结和翻译','chat, writing, summarising and translation'))+gh?t('。星数只反映热度，选用前请看下方许可证、维护状态和试用建议。','. Stars show popularity only. Check the licence, maintenance and test notes below before adopting it.'):t('。下载量和趋势分只反映热度，不代表能力，选用前请看下方许可与试用建议。','. Downloads and trend scores show popularity, not capability. Check the licence and test notes below before adopting it.')):''
+  content=purpose+(guide?.illustration?'<small class="art-caption">'+esc(guide.illustration)+'</small>':'')+bits(stats)+rankingGuideTiming(d,x,en).map(descLine).join('')+(guide?.snapshot?descLine(guide.snapshot):'')+(guide?guide.sections.map(y=>caption(...y)).join(''):caption(t('功能解析','How it works'),a.body))+
    '<div class="labels">'+[...new Set(tags)].map(y=>'<span class="chip">'+esc(y)+'</span>').join('')+'</div>'+
    (baseModel?descLine(t('基础模型 · ','Base model · ')+baseModel):'')+
    (model&&numbers.length?'<div class="comparison"><small>'+label+' · '+t('本榜最高值对比','Relative to the chart maximum')+'</small>'+numbers.map(y=>'<div><span>'+esc(y.title.split('/')[1])+'</span><b>'+num(y[metric])+'</b></div><div class="track"><i style="width:'+Math.min(100,y[metric]*100/high)+'%"></i></div>').join('')+'</div>':'')+
@@ -387,10 +388,10 @@ function article(x){
  }
  const jump=pub?'<button class="source-jump" data-jump-refs="1">'+t('原始链接','Sources')+' ↓</button>':''
  const published=all.includes(x)
- const back=window.history?.state?.fromBookmarks===page()?'<button class="link" data-back-saved="1">← '+t('我的收藏','Bookmarks')+'</button>':'<a class="link" href="#'+base+'">'+navLabels()[base]+'</a>'
+ const back=window.history?.state?.fromBookmarks===page()?'<button class="link" data-back-saved="1">← '+t('我的收藏','Bookmarks')+'</button>':(model||gh)?'<a class="back-board" href="#'+(model?'models':'github')+'">← '+(model?t('返回模型榜','Back to model charts'):t('返回 GitHub 榜','Back to GitHub charts'))+'</a>':'<a class="link" href="#'+base+'">'+navLabels()[base]+'</a>'
  const actionsTop=onServer()?readerActions(x,en,esc,jump,published):jump
  const refs='<div class="sources"><h2 id="refs" tabindex="-1">'+t('原始链接','Source links')+'</h2><div class="labels">'+sources+'</div></div>'
- return '<article class="reader box'+(report?' report':'')+'"><div class="head">'+back+'<div class="detail-actions">'+(published?articleLink(x):'')+pin(x)+'</div></div>'+actionsTop+masthead+((gh||report)?'<div class="photo">'+artwork(x)+'</div>':'')+content+promotionSlot('affiliate')+(pub?refs+trailFor(x,companion):refs+related(matches))+'</article>'
+ return '<article class="reader box'+(report?' report':'')+((model||gh)?' model-detail':'')+'"><div class="head">'+back+'<div class="detail-actions">'+(published?articleLink(x):'')+pin(x)+'</div></div>'+actionsTop+masthead+((gh||report)?'<div class="photo">'+artwork(x)+'</div>':'')+content+promotionSlot('affiliate')+(pub?refs+trailFor(x,companion):refs+related(matches))+((model||gh)?'<p class="back-board-row"><a class="back-board" href="#'+(model?'models':'github')+'">← '+(model?t('返回模型榜','Back to model charts'):t('返回 GitHub 榜','Back to GitHub charts'))+'</a></p>':'')+'</article>'
 }
 function topicsPage(mini=false){
  const patterns={Claude:/claude|anthropic|opus|sonnet/i,OpenAI:/openai|gpt|codex/i,Google:/google|gemini/i,Agents:/agents?|agentic|openclaw|skills?/i,DeepSeek:/deepseek/i}
@@ -1000,7 +1001,15 @@ document.addEventListener('click',e=>{
  else if(k.expandBoard!==undefined)boardExpanded=!boardExpanded
  else if(k.more)limit+=10
  else return
+ // 下载趋势/总榜切换时保持榜单板块位置不动（董事长反馈上移）
+ const anchorEl=k.desk==='rating'?document.querySelector('.ratings,.ranking.llms'):null
+ const anchorTop=anchorEl?anchorEl.getBoundingClientRect().top:null
  render()
+ if(anchorTop!==null){
+  const next=document.querySelector('.ratings,.ranking.llms')
+  if(next)window.scrollBy(0,next.getBoundingClientRect().top-anchorTop)
+  document.querySelector('[data-desk="rating"][data-key="'+ratingView+'"]')?.focus({preventScroll:true})
+ }
 })
 try{const deepQuery=new URL(location.href).searchParams.get('q');if(deepQuery)$('query').value=deepQuery}catch{}
 const initialView=window.history?.state?.reading
