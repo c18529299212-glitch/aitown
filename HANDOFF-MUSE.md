@@ -271,3 +271,12 @@
 - P0-05 导航收敛：主导航 News | Models | GitHub | Subscriptions | Tools | More▾（More 收 Briefings/Usage resets/Token counter/Community/API costs/New this week/Advertise/About，键盘可达、Esc/点外关闭、子项当前页时 More 高亮）；桌面搜索收为图标、聚焦展开；导航禁止横滚（去掉 growth.css 的 overflow-x:auto，Subscribe free 标签桌面常显）；≤650px 汉堡展开全量。专题页 tg-tabs 改换行不截断。
 - P0-06 窄屏表格卡片化：≤768px 专题榜单表变卡片（排名右上、项目名一行、指标带标签行），数字列全局 nowrap+tabular-nums（榜单/Pulse/指标/价格），语言/许可证按词换行不逐字竖排；Arena 表原本已卡片化未动。
 - 验证：仓根 `node build.mjs` + `source/reader-test.mjs` 全过（1289 URLs，含新增 P0 回归断言段）；未跑 collect.mjs。线上 curl 实测：12 条短地址全 301 且 Location 正确、query 保留、zh Accept-Language 跳 /zh/，未知路径 404 品牌页；中英 models/github 榜单逐行单调（综合价 31 行升序、下载 30 行降序、今日趋势 16 行降序）；tools 中英均 32 卡 + 32/32 计数。截图用本地同一构建包（Chrome 无法直连公网，ERR_TUNNEL_CONNECTION_FAILED）在 1920/1440/1024/768/705/390 核对无横滚无截断。已知无关失败：reset-mail-test.mjs 的 sentToday 断言用真实日期 vs 固定测试日，2027-01-01 起必挂，非本次引入，待单独修。
+
+## 首页 hero 缩小 + 日期/RSS/hreflang 修复（2027-01-01 晚，用户投诉）
+- 用户投诉 P0-04 hero 占满屏无内容、新闻日期过期（2026-12-28）。修复：`.home-hero` 改紧凑横条（H1 1.45rem 内、副文案同行、CTA 右置 38px、隐藏小字；移动端隐藏副文案），首屏直接见头条+最新快讯。桌面/390 手机截图验证（Muse 侧 workspace/browsers/check0101-home-fixed-*.png）。
+- 日期根因：`d.newsAsOf` 停在 2026-12-28，overlay 只更新 asof。`app.js` stamp 改取 newsAsOf 与最新一期 asof 的较大者，线上显示「新闻 2027-01-01 00:12 UTC」。
+- RSS：snapshotOnly 期次此前不写 pubDate，feed 首个时间停在 2026-12-28。`worker/discover.mjs` 改按期号日期写 pubDate（am 00:12Z / pm 12:08Z），线上 feed-zh 首条 Fri, 01 Jan 2027 00:12 GMT。
+- hreflang：根页 zh 此前指 `/?lang=zh`，改 `/zh/`、en 改 `/en/`（reader-assets.mjs + sitemap 同步），与 /zh/、/en/ 页互指一致。
+- www 仍不通（curl 000），需用户在 Cloudflare 加 www DNS 并绑定 Worker 路由，代码侧重定向已就绪。
+- 2027-01-01 晚报截至 20:15 北京时间未上线（/zh/edition/2027-01-01-pm 404），晚报 cron 约 20:08 应在运行中，出刊后自动覆盖。
+- 提交 fb22fdf/babc74c/3779f0d（skip ci）+ b58eebc 触发部署；build + reader-test 全过（1289 URLs）。
