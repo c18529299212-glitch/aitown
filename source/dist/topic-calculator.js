@@ -24,8 +24,10 @@
    bar.querySelector('i').style.width=100*(q.total||0)/max+'%'
    bar.querySelector('b').textContent=q.error||costAmount(q.total)
   }
-  rows.forEach((row,i)=>{
-   const q=quotes[i]
+  const tbody=rows[0]?.parentNode
+  ;[...rows].sort((x,y)=>{const a=quotes[x.dataset.index],b=quotes[y.dataset.index];return (a.error?Infinity:a.total)-(b.error?Infinity:b.total)}).forEach(row=>tbody.append(row))
+  rows.forEach(row=>{
+   const q=quotes[row.dataset.index]
    row.cells[1].textContent=costAmount(q.rate.input)
    row.cells[2].textContent=costAmount(q.rate.output)
    row.cells[3].textContent=q.error||costAmount(q.total)
