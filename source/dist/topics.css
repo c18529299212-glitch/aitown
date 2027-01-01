@@ -1,5 +1,5 @@
 /* Search landing pages keep the same dark palette as the reader. */
-.topic-page{width:min(92%,1010px);margin:auto;overflow-wrap:anywhere;--hint:#afbdce}
+.topic-page{width:min(1320px,92%);margin:auto;overflow-wrap:anywhere;--hint:#afbdce}
 .topic-page .head{padding:22px 0 18px;justify-content:flex-end;gap:24px}
 .topic-page .brand{margin-right:auto;font-size:1.45rem;letter-spacing:-.07em}
 .topic-page .brand:before{content:"";display:block;width:10px;height:20px;background:var(--accent);transform:skew(-27deg);margin:0 9px 0 5px;box-shadow:6px -6px 0 -3px var(--accent)}
@@ -199,3 +199,6 @@
 .topic-page,.read-page{width:min(1320px,92%);margin:auto}
 @media(max-width:1150px){.topic-page,.read-page{width:94%}}
 @media(max-width:650px){.topic-page,.read-page{width:93%}}
+
+/* 1号审核2027-01-01: 模型名左对齐 */
+.tg-rates th[scope=row],.tg-rates th[scope=col]:nth-child(2){text-align:left}
