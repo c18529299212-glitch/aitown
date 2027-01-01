@@ -299,3 +299,4 @@
 - 模型页模型名左对齐，HF表补点赞列（兑现summary承诺）。
 - 版心统一删topics.css 1010覆盖，growth.css内页.site-head min-height:76px与首页对齐。
 - build+reader-test全过1305 URLs。
+- 2号补充：900档(.read-page article/.reader)统一1320，.site-head height:76px，内页右侧加免费订阅pill与语言链接统一控件。
