@@ -237,3 +237,4 @@ html:not([data-sharing]) .reader-tools [data-copy],html:not([data-sharing=native
 .read-page article{max-width:900px}
 @media(max-width:1150px){.topic-page,.read-page{width:94%}}
 @media(max-width:650px){.topic-page,.read-page{width:93%}}
+@media(max-width:650px){.site-nav{gap:2px 11px}.site-nav a,.site-more summary{font-size:.88rem}}
