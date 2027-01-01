@@ -68,23 +68,39 @@ function topicPage(item,d,en){
 }
 
 
-function rankRows(rows,metric,fmt){
- return rows.map((x,j)=>`<tr><td>${j+1}</td><th scope="row"><a href="${markup(x.url)}" rel="noopener noreferrer" target="_blank">${markup(x.title)}</a>${x.desc?'<small>'+markup(x.desc)+'</small>':''}</th><td>${fmt(x[metric])}</td><td>${markup(x.lang||x.license||'')}</td></tr>`).join('')
+function rankRows(rows,metric,fmt,label,langLabel){
+ return rows.map((x,j)=>`<tr><td class="num" data-label="#">${j+1}</td><th scope="row"><a href="${markup(x.url)}" rel="noopener noreferrer" target="_blank">${markup(x.title)}</a>${x.desc?'<small>'+markup(x.desc)+'</small>':''}</th><td class="num" data-label="${markup(label)}">${x[metric]==null?'—':fmt(x[metric])}</td><td class="tg-lang" data-label="${markup(langLabel)}">${markup(x.lang||x.license||'—')}</td></tr>`).join('')
 }
+// Canonical ranking order (P0-01): every titled board is sorted by the metric
+// its title promises, missing metrics last. source/build.mjs asserts the
+// stored snapshot is already in this order, so a regression fails the build.
+const byMetricDesc=(metric,tie)=>[...(metric.rows||[])].sort((a,b)=>{
+ const av=a[metric.key],bv=b[metric.key]
+ if(av==null&&bv==null)return tie(a,b)
+ if(av==null)return 1
+ if(bv==null)return -1
+ return bv-av||tie(a,b)
+})
+const blendedPrice=m=>m.input*.75+m.output*.25
 function githubGuide({lang:t,d,prefix}){
  const num=v=>Number(v||0).toLocaleString('en-US')
- const table=(title,rows,metric,label)=>rows?.length?`<section><h2>${title}</h2><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('项目','Project')}</th><th scope="col">${label}</th><th scope="col">${t('语言/许可证','Language / license')}</th></tr></thead><tbody>${rankRows(rows.slice(0,30),metric,num)}</tbody></table></section>`:''
- return table(t('高星 AI 项目','Most-starred AI projects'),d.repos,'stars','Stars')
-  +table(t('今日趋势','Trending today'),d.trending,'today',t('今日新增星','Stars today'))
-  +table(t('近期新项目','New projects'),d.launch,'stars','Stars')
+ const snap=String(d.asof||'').slice(0,10)
+ const byStars=(a,b)=>(b.stars||0)-(a.stars||0)||String(a.title).localeCompare(String(b.title),'en')
+ const table=(title,rows,metric,label,note)=>rows?.length?`<section><h2>${title}</h2><p class="tg-sort-note">${note}</p><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('项目','Project')}</th><th scope="col">${label}</th><th scope="col">${t('语言/许可证','Language / license')}</th></tr></thead><tbody>${rankRows(rows.slice(0,30),metric,num,label,t('语言/许可证','Language / license'))}</tbody></table></section>`:''
+ return table(t('高星 AI 项目','Most-starred AI projects'),byMetricDesc({rows:d.repos,key:'stars'},byStars),'stars','Stars',
+   t('按累计 Stars 从高到低排序 · 快照 ','Sorted by total stars, high to low · Snapshot ')+snap+t(' · 来源：GitHub',' · Source: GitHub'))
+  +table(t('今日趋势','Trending today'),byMetricDesc({rows:d.trending,key:'today'},byStars),'today',t('今日新增星','Stars today'),
+   t('按今日新增 Stars 从高到低排序 · 快照 ','Sorted by stars gained today, high to low · Snapshot ')+snap+t(' · 来源：GitHub Trending',' · Source: GitHub Trending'))
+  +table(t('近期新项目','New projects'),byMetricDesc({rows:d.launch,key:'stars'},byStars),'stars','Stars',
+   t('按累计 Stars 从高到低排序 · 快照 ','Sorted by total stars, high to low · Snapshot ')+snap+t(' · 来源：GitHub',' · Source: GitHub'))
   +`<p class="tg-note">${t('数据为本站每日快照，星数以 GitHub 实时页面为准。交互版榜单（含 24 小时涨星）见','Daily snapshot; live star counts on GitHub. Interactive rankings with 24h star growth:')} <a href="/?lang=${t('zh','en')}#github">Aitown GitHub</a> · <a href="${prefix}tools/">${t('AI 工具目录','AI tools directory')}</a></p>`
 }
 function modelsGuide({lang:t,d,prefix}){
- const arena=(d.arena?.models||[]).slice(0,31)
+ const arena=[...(d.arena?.models||[])].sort((a,b)=>blendedPrice(a)-blendedPrice(b)||a.input-b.input||String(a.name).localeCompare(String(b.name),'en')).slice(0,31)
  const priceDate=String(d.arena?.asof||'').slice(0,10)
- const priceRows=arena.map((m,j)=>`<tr><td>${j+1}</td><th scope="row">${markup(m.name)}</th><td>${markup(costAmount(m.input))}</td><td>${markup(costAmount(m.output))}</td><td>${Number(m.context||0).toLocaleString('en-US')}</td></tr>`).join('')
+ const priceRows=arena.map((m,j)=>`<tr><td class="num" data-label="#">${j+1}</td><th scope="row">${markup(m.name)}</th><td class="num" data-label="${t('综合价','Blended')}">${markup(costAmount(blendedPrice(m)))}</td><td class="num" data-label="${t('输入','Input')}">${markup(costAmount(m.input))}</td><td class="num" data-label="${t('输出','Output')}">${markup(costAmount(m.output))}</td><td class="num" data-label="${t('上下文','Context')}">${Number(m.context||0).toLocaleString('en-US')}</td></tr>`).join('')
  const num=v=>Number(v||0).toLocaleString('en-US')
- const hf=(d.models||[]).slice(0,30)
+ const hf=byMetricDesc({rows:d.models,key:'downloads'},(a,b)=>String(a.title).localeCompare(String(b.title),'en')).slice(0,30)
  // Exact normalized-name matches only, same rule as the SPA board: never
  // attach another version's price to a Hugging Face listing.
  const priceKey=name=>String(name||'').replace(/\([^)]*\)/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
@@ -94,10 +110,10 @@ function modelsGuide({lang:t,d,prefix}){
   const m=prices.get(priceKey(String(x.title||'').split('/').at(-1)))
   const price=m?markup(costAmount(m.input))+' / '+markup(costAmount(m.output))
    :`<a href="${prefix}api-cost/">${t('查 API 价','API prices')} →</a>`
-  return `<tr><td>${j+1}</td><th scope="row"><a href="${markup(x.url)}" rel="noopener noreferrer" target="_blank">${markup(x.title)}</a>${x.desc?'<small>'+markup(x.desc)+'</small>':''}</th><td>${num(x.downloads)}</td><td class="tg-price">${price}</td><td>${markup(x.license||'')}</td></tr>`
+  return `<tr><td class="num" data-label="#">${j+1}</td><th scope="row"><a href="${markup(x.url)}" rel="noopener noreferrer" target="_blank">${markup(x.title)}</a>${x.desc?'<small>'+markup(x.desc)+'</small>':''}</th><td class="num" data-label="${t('下载量','Downloads')}">${x.downloads==null?'—':num(x.downloads)}</td><td class="tg-price num" data-label="${t('API 参考价 输入/输出 $/1M','API reference price in/out $/1M')}">${price}</td><td class="tg-lang" data-label="${t('许可证','License')}">${markup(x.license||'—')}</td></tr>`
  }).join('')
- return `<section><h2>${t('大模型 API 价格榜','LLM API price ranking')}</h2><p>${t('每百万 Token 美元单价，来自 OpenRouter 快照（','USD per million tokens, OpenRouter snapshot (')}${markup(priceDate)}${t('）。',' ).').replace(' ).',').')}</p><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('模型','Model')}</th><th scope="col">${t('输入','Input')}</th><th scope="col">${t('输出','Output')}</th><th scope="col">${t('上下文','Context')}</th></tr></thead><tbody>${priceRows}</tbody></table></section>`
-  +(hf.length?`<section><h2>${t('开源模型下载榜（Hugging Face）','Open models by downloads (Hugging Face)')}</h2><p>${t('API 参考价为输入/输出美元单价（$/百万 Token），来自 OpenRouter 快照（','API reference prices are input/output USD per 1M tokens from the OpenRouter snapshot (')}${markup(priceDate)}${t('）；未收录的模型请到 API 成本页查全部单价。',' ); models without a price link to the full API cost page.').replace(' );',');')}</p><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('模型','Model')}</th><th scope="col">${t('下载量','Downloads')}</th><th scope="col">${t('API 参考价 输入/输出 $/1M','API reference price in/out $/1M')}</th><th scope="col">${t('许可证','License')}</th></tr></thead><tbody>${hfRows}</tbody></table></section>`:'')
+ return `<section><h2>${t('大模型 API 价格榜','LLM API price ranking')}</h2><p class="tg-sort-note">${t('按综合 API 价格从低到高排序（综合价 = 75% 输入价 + 25% 输出价）· 价格核查于 ','Sorted by blended API price, low to high (blended = 75% input + 25% output) · Prices checked ')}${markup(priceDate)}${t(' · 来源：OpenRouter · 每百万 Token 美元单价',' · Source: OpenRouter · USD per million tokens')}</p><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('模型','Model')}</th><th scope="col">${t('综合价','Blended')}</th><th scope="col">${t('输入','Input')}</th><th scope="col">${t('输出','Output')}</th><th scope="col">${t('上下文','Context')}</th></tr></thead><tbody>${priceRows}</tbody></table></section>`
+  +(hf.length?`<section><h2>${t('开源模型下载榜（Hugging Face）','Open models by downloads (Hugging Face)')}</h2><p class="tg-sort-note">${t('按下载量从高到低排序（Hugging Face 文本生成趋势样本内）· 快照 ','Sorted by downloads, high to low (within the Hugging Face text-generation trending sample) · Snapshot ')}${markup(String(d.asof||'').slice(0,10))}${t(' · 来源：Hugging Face。API 参考价为输入/输出美元单价（$/百万 Token），来自 OpenRouter 快照（',' · Source: Hugging Face. API reference prices are input/output USD per 1M tokens from the OpenRouter snapshot (')}${markup(priceDate)}${t('）；未收录的模型请到 API 成本页查全部单价。',' ); models without a price link to the full API cost page.').replace(' );',');')}</p><table class="tg-rates"><thead><tr><th>#</th><th scope="col">${t('模型','Model')}</th><th scope="col">${t('下载量','Downloads')}</th><th scope="col">${t('API 参考价 输入/输出 $/1M','API reference price in/out $/1M')}</th><th scope="col">${t('许可证','License')}</th></tr></thead><tbody>${hfRows}</tbody></table></section>`:'')
   +`<p class="tg-note"><a href="${prefix}api-cost/">${t('API 成本计算器','API cost calculator')}</a> · <a href="${prefix}token-counter/">${t('Token 计数器','Token counter')}</a> · <a href="${prefix}subscriptions/">${t('订阅价格对比','Subscription prices')}</a></p>`
 }
 function communityGuide({lang:t,en,d,prefix}){
@@ -221,21 +237,23 @@ const toolCategories={
 function toolsGuide({lang:t,prefix}){
  const cats=[['all','全部','All'],['voice','语音','Voice'],['video','视频','Video'],['image','图像','Images'],['writing','写作','Writing'],['coding','编程','Coding'],['automation','自动化','Automation'],['research','研究与效率','Research & productivity']]
  const chips=cats.map(([key,zh,en],j)=>`<button type="button" class="tool-chip" data-cat="${key}" aria-pressed="${j===0}">${t(zh,en)}</button>`).join('')
+ const totalTools=toolDirectory.reduce((n,[,,tools])=>n+tools.length,0)
  const filter=`<section class="tg-panel tool-filter" id="tool-filter">
- <div class="tg-line"><h2>${t('找工具','Find a tool')}</h2><span id="tool-count" aria-live="polite"></span></div>
+ <div class="tg-line"><h2>${t('找工具','Find a tool')}</h2><span id="tool-count" aria-live="polite">${t('显示 '+totalTools+' / '+totalTools+' 个工具',totalTools+' of '+totalTools+' tools')}</span></div>
  <label class="tool-search">${t('搜索名称或用途','Search by name or use')}<input id="tool-search" type="search" placeholder="${t('如：配音、编程、会议、video','e.g. voiceover, coding, meetings, video')}"></label>
  <div class="tool-chips" role="group" aria-label="${t('分类筛选','Category filter')}">${chips}</div>
  <label class="tool-price">${t('价格区间（入门付费档，美元/月）','Price range (entry paid tier, USD/mo)')}<select id="tool-price">
   <option value="all">${t('全部价格','All prices')}</option><option value="0-10">$0–10</option><option value="10-20">$10–20</option><option value="20-50">$20–50</option><option value="50-9999">$50+</option></select></label>
- <p id="tool-empty" hidden>${t('没有符合条件的工具，换个关键词或清除筛选。','No tools match. Try another keyword or clear the filters.')}</p>
+ <p id="tool-empty" hidden>${t('没有符合条件的工具，换个关键词或清除筛选。','No tools match. Try another keyword or clear the filters.')} <button type="button" id="tool-clear">${t('清除筛选','Clear filters')}</button></p>
  </section>`
- const groups=toolDirectory.map(([gz,ge,tools])=>{
-  const cards=tools.map(([name,url,pz,pe,dz,de,fz,fe,aff])=>{
-   const cat=toolCategories[name]||'research'
+ const groupLabels={voice:['语音与音频','Voice & audio'],video:['视频','Video'],image:['图像','Images'],writing:['写作与营销','Writing & marketing'],coding:['编程','Coding'],automation:['自动化','Automation'],research:['研究与效率','Research & productivity']}
+ const flat=toolDirectory.flatMap(([gz,ge,tools])=>tools.map(tool=>({gz,ge,tool})))
+ const groups=Object.entries(groupLabels).map(([key,[gz,ge]])=>{
+  const cards=flat.filter(({tool})=>(toolCategories[tool[0]]||'research')===key).map(({gz:oz,ge:oe,tool:[name,url,pz,pe,dz,de,fz,fe,aff]})=>{
    const price=parseFloat((pe.match(/\$([\d.]+)/)||[])[1]||'0')
-   const search=(name+' '+dz+' '+de+' '+fz+' '+fe+' '+gz+' '+ge).toLowerCase()
-   return `<article class="tool-card" data-cat="${cat}" data-price="${price}" data-search="${markup(search)}"><div class="tool-card-head"><b>${name}</b><span class="tool-price-badge">${t(pz,pe)}</span></div><p class="tool-desc">${t(dz,de)}</p><p class="tool-fit"><span>${t('适合','Best for')}</span>${t(fz,fe)}</p><a class="tool-link" href="${url}" rel="${aff?'sponsored nofollow ':''}noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></article>`}).join('')
-  return `<section class="tool-group"><h2>${t(gz,ge)}</h2><div class="tool-grid">${cards}</div></section>`}).join('')
+   const search=(name+' '+dz+' '+de+' '+fz+' '+fe+' '+oz+' '+oe+' '+gz+' '+ge).toLowerCase()
+   return `<article class="tool-card" data-cat="${key}" data-price="${price}" data-search="${markup(search)}"><div class="tool-card-head"><b>${name}</b><span class="tool-price-badge">${t(pz,pe)}</span></div><p class="tool-desc">${t(dz,de)}</p><p class="tool-fit"><span>${t('适合','Best for')}</span>${t(fz,fe)}</p><a class="tool-link" href="${url}" rel="${aff?'sponsored nofollow ':''}noopener noreferrer" target="_blank">${t('官网','Official site')} ↗</a></article>`}).join('')
+  return cards?`<section class="tool-group" data-group="${key}"><h2>${t(gz,ge)}</h2><div class="tool-grid">${cards}</div></section>`:''}).join('')
  return filter+groups+`<section class="tg-faq"><h2>${t('说明','Notes')}</h2><p>${t('价格核查于 2027-01-01，为美元月付价（标注年付的除外），税费与地区价以官网为准。部分链接为返佣链接，你通过链接购买时我们可能获得佣金，不影响你的价格，也不影响收录与排序。工具厂商想收录或置顶，见','Prices checked 2027-01-01, USD monthly billing unless marked annual; taxes and regional pricing per the official site. Some links are affiliate links: we may earn a commission at no extra cost to you, without affecting listings or order. Vendors wanting a listing or highlight, see')} <a href="${prefix}submit-tool/">${t('提交工具','Submit a tool')}</a> · <a href="${prefix}advertise/">${t('广告合作','Advertise')}</a>。</p></section>`
 }
 function priceGuide({lang:t,prefix}){
