@@ -785,11 +785,11 @@ function render(){
  const navLink=(id,label)=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="'+(realPaths[id]?'/'+(en?'en':'zh')+'/'+realPaths[id]:'#'+id)+'">'+(label||labels[id])+'</a>'
  const moreItems=[['pulse',labels.pulse],['topics',t('社区热议','Community')]]
  const moreOpen=moreSections.includes(active())&&!q
- document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')+'<a href="/'+(en?'en':'zh')+'/api-cost/">'+t('API 成本计算','API costs')+'</a><a href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a><a href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
+ document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')+'<a class="nav-secondary" href="/'+(en?'en':'zh')+'/api-cost/">'+t('API 成本计算','API costs')+'</a><a class="nav-secondary" href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a><a class="nav-secondary" href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
   +'<div class="nav-more"><button type="button" id="moreNav" aria-haspopup="true" aria-expanded="false"'+(moreOpen?' class="on"':'')+'>'+t('更多','More')+'<span aria-hidden="true">▾</span></button>'
   +'<div class="nav-menu" id="moreMenu" hidden role="menu" aria-label="'+t('更多栏目','More sections')+'">'
   +moreItems.map(([id,label])=>navLink(id,label)).join('')
-  +'<a href="#discover/trending">'+t('全球热点','Global trending')+'</a>'
+  +'<a href="#discover/trending">'+t('全球热点','Global trending')+'</a><a class="nav-secondary-menu" href="/en/api-cost/">API costs</a><a class="nav-secondary-menu" href="/en/advertise/">Advertise</a><a class="nav-secondary-menu" href="/en/about/">About</a>'
   +'</div></div>'
  renderExtras(p,q)
  if(removedPin)pinNotice()
