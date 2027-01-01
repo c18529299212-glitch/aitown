@@ -80,7 +80,6 @@
 - 数据口径：官方原帖与第三方观测严格分开；同事件保持 ID；未证实过期归档保留；套餐/地区/额度窗口未公布就写未公布；观测站时间推测不得写成官方承诺；找不到原帖标观测/未证实，禁止编造。
 - 数据文件 `source/dist/reset-news.json`；改后跑 `node reset-calendar-test.mjs`、`node reset-feed.mjs`（在 `source/`），构建 + reader-test，推送部署，验证 https://aitown.work/en/usage-resets/ 。
 - **重置提醒邮件（2026-12-31 上线）：巡检不需要调用任何接口、也不需要鉴权密钥。** 照常把新预告/落地写进 `reset-news.json` 并部署即可：同事件保持同一 `id`，`calendar.status` 按 `announced`（预告）→ `started`（已启动）→ `confirmed`（已确认）推进（`banked` 为重置资格到账）；没有 calendar 时 `kind=notice` 按预告、`auto/manual` 按已启动处理，`boost/change`（加量/规则调整）不发提醒。Worker 每 15 分钟的 cron 对比打包内的 reset-news 与 D1 状态（`mail_kv` 的 `mail/v1/reset-state`），新事件或 phase 推进时自动给 topics 含 `resets` 的已确认订阅者发双语提醒（按订阅语言，带原文链接、额度页链接、退订删除链接）。防重复：事件 `id+phase` 只入队一次（phase 只进不退），订阅者行记录已发 key，Resend 幂等键兜底；首次上线时旧事件只做基线不群发，仅 24 小时内的新鲜事件会发；之后新补录的 7 天前历史事件也不发。限额保护 Resend 免费额度（100 封/天，确认信+日报+提醒共用）：提醒每轮最多 10 封、每天（UTC）最多 60 封，超限排队到下一轮/次日；单地址连续失败 3 次跳过，不堵队列。状态检查：https://aitown.work/api/mail/reset-status 返回 seeded/pending/sentToday/last（仅聚合，不含订阅者信息）。改提醒逻辑后跑 `node reset-mail-test.mjs`（在 `source/`，含 dry-run 断言，不真发信）。
-- **条目排版（2027-01-01 用户反馈改版）**：重置条目正文改时间线式——一个时间一行一句话，右侧配图（现有 art 按厂商映射，`reset-context.js` 的 `resetTimeline`/`resetArt`，样式在 `reset-calendar.css`，SPA 卡片与静态 `/usage-resets/` 共用）。新条目/更新条目时在 `reset-news.json` 给条目加 `timeline:[[[时间,中文句],...],[[time,English sentence],...]]`（时间写 PT 并注北京时间，范围/未公布单独一行）；没写 timeline 时渲染自动按 body 句子拆行兜底，但巡检应主动补 timeline。body 保留（邮件/RSS 用）。
 - 背景实例：2026-12-25~29 Tibo 圣诞连重置 5 波，第 5 轮称「近期最后一轮」；12-31 致歉并预告下一轮（「Tomorrow = Reset」→「5pm PST」），第六轮已于太平洋 12-31 17:00 落地、Tibo 17:10 PT 发帖确认新年全量重置（原帖 2138805081932001443，巡检时 X 直读 403，经 gpt-resets.com 回链转引核实），条目 `openai-tibo-newyear-2027-round-6` 已推进为 confirmed。
 
 ## 邮件订阅
@@ -234,3 +233,8 @@
 - **分工**：Muse 做内容/草稿/SEO/返佣换链/部署/周复盘；用户做账号发布确认、返佣申请身份提交、PartnerStack MFA（1/14 前）、www DNS、Creem/Premium 花钱决策。
 - Writesonic 返佣已提交待审（2027-01-01，浏览器预填+用户提交，状态 Pending）；Murf 待审；ElevenLabs 已上线。
 - Chrome for Testing + chrome-devtools-mcp 已装 Muse VM（`~/workspace/browsers/`，含 README 与本地转发代理），可截图查站、预填表单；身份/密码/验证码/提交仍须用户本人。
+
+## 文章扩写与写作标准（2027-01-01，用户反馈文章太简短）
+- 写作标准已写入早/晚报 cron：每条背景/发生了什么/关键数据/影响/明确观点结论；中文 body 420-650 字、why 120-180 字以「我们的判断：」结论；英文 bodyEn 1000-1400、whyEn 300-420 以 Our view: 结论；出刊前校验长度。
+- 扩写第 1 批上线：2027-01-01 早报 7 条、2026-12-31 早晚报 13 条、旧 10 期（12-22 至 12-29）全部条目，共 65 个 URL 扩写（中文正文约 400-650 字）。机制：`source/expand0101/expansions.json` + `edition.mjs` 的 applyExpansions 在 digest 最外层覆盖期号 items，并给文章页 translations 加 sections（详细解读+观点与结论）；资讯流卡片摘要保持短版以守核心快照 150KB gzip 上限。
+- 待扩写后续批次：资讯流/archive 中非期号文章（translations 约 160 条短摘要、其中 29 条已有 sections 长文；news+archive 共 423 条）按最近优先分批扩写，沿用 expansions.json 机制；只用原文事实分析，不编造。
