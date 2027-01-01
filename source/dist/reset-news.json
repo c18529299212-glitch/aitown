@@ -9,39 +9,39 @@
    "Head of Codex at OpenAI"
   ],
   "identity": "https://forum.openai.com/en/public/events/codex-is-for-everyone-why-codex-matters-beyond-code-fa40puy7wi",
-  "url": "https://x.com/thsottiaux/status/2138488687654748540",
-  "kind": "notice",
-  "date": "2026-12-31T04:13:28Z",
+  "url": "https://x.com/thsottiaux/status/2138805081932001443",
+  "kind": "auto",
+  "date": "2027-01-01T01:10:43Z",
   "guide": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
   "calendar": {
-   "status": "announced",
-   "when": "2026-12-31",
-   "estimated": true,
+   "status": "confirmed",
+   "when": "2026-12-31T17:00:00-08:00",
+   "estimated": false,
    "product": [
     "Codex",
     "Codex"
    ],
    "scope": [
-    "套餐、地区和额度窗口未公布",
-    "Plans, regions and usage windows unspecified"
+    "原帖称 full usage reset，未列套餐、地区和额度窗口；观测站标 scope all",
+    "Post says “full usage reset” with no plan, region or usage-window list; tracker labels scope “all”"
    ],
-   "url": "https://x.com/thsottiaux/status/2138488687654748540"
+   "url": "https://x.com/thsottiaux/status/2138805081932001443"
   },
   "title": [
-   "Tibo 致歉并明确确认：明天重置",
-   "Tibo apologizes, then confirms: “Tomorrow = Reset”"
+   "第六轮已落地：Tibo 送上新年全量重置",
+   "Round 6 landed: Tibo delivers a New Year full reset"
   ],
   "body": [
-   "北京时间 12 月 31 日 12:13（太平洋时间 12 月 30 日 20:13），Tibo 发长帖为 12 月密集发布和反复重置致歉，承认说“今年最后一轮”时其实已排了下一轮，并以“See you tomorrow”结尾。按他发帖时的太平洋日期，“明天”是太平洋时间 12 月 31 日（北京时间 12 月 31 日 16:00 至 1 月 1 日 16:00）。北京时间 13:36（太平洋时间 12 月 30 日 21:36）他又回复“Tomorrow = Reset”，把预告明确确认了一次。截至本轮巡检，尚无启动或完成确认，具体时刻、套餐、地区和额度窗口未公布。第三方追踪站给出的 2027-01-01T08:00Z 是太平洋 12 月 31 日结束的午夜边界推测，不是官方承诺，也不是 1 月 1 日白天。",
-   "At 12:13 Beijing time on Dec 31 (20:13 PST on Dec 30), Tibo apologized for December’s dense launches and repeated resets, admitted another reset was already scheduled when he called the previous one the last of the year, and closed with “See you tomorrow.” Counted from his Pacific posting date, “tomorrow” is Dec 31 Pacific time (16:00 Beijing time on Dec 31 to 16:00 on Jan 1). At 13:36 Beijing time (21:36 PST on Dec 30) he replied “Tomorrow = Reset,” explicitly reconfirming the preview. As of this check there is no start or completion confirmation, and no exact hour, plans, regions or usage windows have been named. A tracker’s 2027-01-01T08:00Z is an inferred end-of-Dec-31 Pacific midnight boundary, not an official promise and not daytime on Jan 1."
+   "预告已兑现。太平洋时间 12 月 30 日 20:13，Tibo 发长帖致歉，承认说“今年最后一轮”时其实已排了下一轮，以“See you tomorrow”结尾；21:36 又回复“Tomorrow = Reset”。太平洋时间 12 月 31 日 14:10，他只发了“5pm PST”（第三方追踪站转引原帖，本轮巡检未能直读 X 原帖）。太平洋时间 12 月 31 日 17:10（北京时间 1 月 1 日 09:10），他发帖祝欧洲和亚洲新年快乐，并写道“Enjoy a full usage reset to start the year in style.”。第三方观测站 gpt-resets.com 将本轮记为 2027-01-01T01:06Z 落地、full reset、scope all，并回链该原帖；reset-tracker.com 记为 01:10 UTC。官方原帖未列适用套餐、地区和额度窗口，个人到账以账户用量页为准。",
+   "The preview has landed. At 20:13 PST on Dec 30, Tibo apologized and admitted another reset was already scheduled when he called the previous one the last of the year, closing with “See you tomorrow”; at 21:36 he replied “Tomorrow = Reset.” At 14:10 PST on Dec 31 he posted only “5pm PST” (quoted by third-party trackers; this check could not read the X post directly). At 17:10 PST on Dec 31 (09:10 Beijing time on Jan 1), he wished Europe and Asia a happy new year and wrote, “Enjoy a full usage reset to start the year in style.” Tracker gpt-resets.com records the round as landed at 2027-01-01T01:06Z, a full reset with scope “all”, linking back to that post; reset-tracker.com records 01:10 UTC. The post names no eligible plans, regions or usage windows, so check your own usage page for delivery."
   ],
   "tip": [
-   "不要按推测时点安排任务。重置落地后到 Codex「设置 → 用量与计费」核对余额和刷新时间。",
-   "Do not schedule work around the estimated time. After it lands, check your balance and refresh time in Codex Settings → Usage & billing."
+   "到 Codex「设置 → 用量与计费」核对余额和刷新时间；自动重置无需领券。",
+   "Check your balance and refresh time in Codex Settings → Usage & billing; an automatic reset needs no claim."
   ],
   "phase": [
-   "预告已明确确认 · 太平洋 12 月 31 日，时刻待定",
-   "Announced and reconfirmed · Dec 31 Pacific, time unspecified"
+   "已落地 · 新年全量重置（太平洋 12 月 31 日 17:00）",
+   "Landed · New Year full reset (Dec 31, 17:00 PST)"
   ],
   "context": {
    "date": "2026-12-30T01:37:03Z",
@@ -50,7 +50,8 @@
   "followUp": {
    "date": "2026-12-31T05:36:44Z",
    "url": "https://x.com/thsottiaux/status/2138509638547222619"
-  }
+  },
+  "observer": "https://gpt-resets.com/resets/2027-01-01"
  },
  {
   "id": "openai-tibo-christmas-2026-round-5",
