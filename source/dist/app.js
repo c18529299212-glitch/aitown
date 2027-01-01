@@ -722,8 +722,10 @@ function render(){
  savedHeader()
  $('language').innerHTML=icon('globe',16)+t('EN','中文')
  const snapshotTime=at=>esc(at.slice(0,16).replace('T',' '))+' UTC'
- $('stamp').innerHTML=icon('clock',16)+(d.newsAsOf
-  ?t('新闻 ','News ')+snapshotTime(d.newsAsOf)+' · '+t('来源与榜单 ','Sources and rankings ')+snapshotTime(d.asof)
+ const latestEdition=(d.editions||[])[0]?.asof||''
+ const newsStamp=[d.newsAsOf,latestEdition].filter(Boolean).sort().at(-1)
+ $('stamp').innerHTML=icon('clock',16)+(newsStamp
+  ?t('新闻 ','News ')+snapshotTime(newsStamp)+' · '+t('来源与榜单 ','Sources and rankings ')+snapshotTime(d.asof)
   :t('数据快照 ','Snapshot ')+snapshotTime(d.asof))
  const stale=d.reports.filter(r=>!r.ok).length
  $('method').innerHTML=icon('info',16)+t('数据来源','Sources')+(stale?' · '+stale+t(' 项未更新',' stale'):'')
