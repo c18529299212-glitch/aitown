@@ -318,3 +318,8 @@
 - 2027-01-01 23:04 CST：语音模型去掉语音合成/语音转文字/音乐生成三个子分类标签，合并为一个语音模型榜，每条标注所属类别，简介说明含三类；下载趋势点击跳动改按钮锚定+高度锁定，所有模型分类共用 ratingTabs 一处修复。
 
 - 2027-01-01 23:07 CST：开源模型点击直达原站（HF趋势榜/首页Top10外链 target=_blank），每模型一两句简介（榜单pitch/Top10小字/评测榜展开/静态模型页）；选购指南已删确认。根页刷新闪烁根因：CSP script-src 'self' 拦截内联加 js 类脚本，fallback 未隐藏；改 noscript 包裹 SEO fallback，JS 浏览器永不渲染。
+
+## 2027-01-01 首页两榜换位+下载趋势不移位+导航统一
+- 首页右侧 GitHub 项目榜在上、开源模型下载榜在下（中英），app.js home() 顺序 resetStrip+ranking+hfTop10。
+- 下载趋势板块上移根因：.ratings margin-top:16px 而 .ranking 无，desk.css 加 .model-switch~.ranking{margin-top:16px}，实测点击前后板块 top 255.3125 不变（文本/视频/语音/图像四类）。
+- 导航逐个验证：SPA与静态页顶部同高77px、版心同宽、navLeft对齐（静态品牌改同SPA svg/字号，topics.css覆盖.head内边距）。
