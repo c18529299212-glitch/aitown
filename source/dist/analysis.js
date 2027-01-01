@@ -189,3 +189,14 @@ function paragraphs(text){
 function paragraphHtml(text,escape,cls){
  return paragraphs(text).map(p=>'<p'+(cls?' class="'+cls+'"':'')+'>'+escape(p)+'</p>').join('')
 }
+
+// Time display rule (2027-01-01 user): Chinese pages show Beijing time,
+// English pages show US Eastern time, always labeled — never bare UTC.
+function fmtStamp(iso,en){
+ const d=new Date(iso)
+ if(!Number.isFinite(+d))return String(iso||'').slice(0,16).replace('T',' ')
+ const tz=en?'America/New_York':'Asia/Shanghai'
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d)
+ const get=k=>parts.find(p=>p.type===k)?.value||''
+ return get('year')+'-'+get('month')+'-'+get('day')+' '+get('hour')+':'+get('minute')+(en?' ET':' 北京时间')
+}
