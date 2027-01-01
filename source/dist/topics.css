@@ -207,3 +207,6 @@
 .tool-chip[aria-pressed="true"]:hover{color:#04231f}
 .tool-card-head{flex-direction:column;align-items:flex-start;gap:8px}
 .tool-price-badge{align-self:flex-start;white-space:normal;max-width:100%;box-sizing:border-box}
+/* 导航统一: 覆盖.head内边距，与SPA同高 */
+.topic-page .site-head{height:77px;min-height:77px;padding:0;box-sizing:border-box}
+@media(max-width:920px){.topic-page .site-head{height:auto;min-height:76px;padding:10px 0}}
