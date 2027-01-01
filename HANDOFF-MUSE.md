@@ -243,3 +243,8 @@
 - 条目排版：一行一个时间一句话，右边配图（`resetTimeline` 在 `source/dist/reset-context.js`，样式 `.reset-entry/.reset-lines/.reset-art` 在 `reset-calendar.css`）。数据在 `reset-news.json` 的 `timeline` 字段（双语 [[时间,句子],...]），无 timeline 时自动按 body 句子拆行。
 - 三处渲染都必须走 resetTimeline：静态归档 `source/worker/topics.mjs`、SPA 卡片 `source/dist/desk.js`、日历组件 `source/dist/reset-calendar.js`（2027-01-01 补上，此前漏改导致页面顶部日历区仍是大段文字，用户截图指出）。以后改排版三处一起查，验证要看日历区截图不能只看归档区。
 - 配图改原帖截图（2027-01-01，用户反馈示意图与内容无关）：有 X 原帖的 17 条用官方嵌入页（platform.twitter.com/embed/Tweet.html?id=…&theme=dark）截图，统一裁 640×640 方图存 `source/dist/art/reset-shots/<entry-id>.jpg`，`reset-context.js` 的 `resetShots` 映射 entry→帖子ID，点击跳原帖，图注「原帖截图 · 点击看原帖」；右侧固定 300px、1:1，移动端单列居中 max 340px。无原帖的条目用额度指南图并标注「示意图 · 无原帖截图」。新条目巡检时同法补截图加映射。x.com 直达在本环境 403，嵌入页可达。
+
+## UI 优化（2027-01-01）
+- 应用 frontend-design + theme-factory（Tech Innovation 适配）：保留信号青绿身份色，在 `source/dist/subscriptions.css` 末尾加 UI polish 层（最后加载确保层叠）。
+- 改动：粘性毛玻璃顶栏、标题层级与 text-wrap、分区/卡片间距、卡片克制悬停上浮、订阅入口胶囊按钮、筛选/CTA 44px 触控、移动端节奏、reduced-motion。未改内容数据与功能，未跑 collect.mjs，未改 dist/data.js。
+- 验证：`node build.mjs` + `source/reader-test.mjs` 全过（1287 reader URLs）；提交 6600d62 部署后线上 subscriptions.css 含新层，桌面首页与移动端工具页截图核对正常（workspace/browsers/ui-polish-home.png、ui-polish-mobile-tools.png）。
