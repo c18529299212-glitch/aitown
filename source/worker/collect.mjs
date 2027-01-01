@@ -46,7 +46,8 @@ function trending(data){
   if(!title||!today||!count('stargazers'))continue
   items.push({title,url:'https://github.com/'+title,desc:clean(block.match(/<p\s[^>]*>([\s\S]*?)<\/p>/)?.[1]),today:Number(today.replaceAll(',','')),lang:clean(block.match(/itemprop="programmingLanguage">([^<]+)</)?.[1]),stars:count('stargazers'),forks:count('forks')})
  }
- return items
+ // P0-01: the board is titled by stars gained today, so store it that way.
+ return items.sort((a,b)=>b.today-a.today||b.stars-a.stars||a.title.localeCompare(b.title,'en'))
 }
 function models(data){
  return JSON.parse(data).filter(m=>validName(m.id)&&m.pipeline_tag==='text-generation').map(m=>{
@@ -54,7 +55,8 @@ function models(data){
   return {title:m.id,url:'https://huggingface.co/'+m.id,created:m.createdAt.slice(0,10),downloads:m.downloads,likes:m.likes,score:m.trendingScore,
    license:fields.find(t=>t.startsWith('license:'))?.slice(8),baseModel:fields.filter(t=>t.startsWith('base_model:')).map(t=>t.split(':').pop()).find(validName),library:m.library_name,
    tags:fields.filter(t=>/^(safetensors|transformers|gguf|.*[fp]\d+|moe|mixture-of-experts|reasoning|agentic-coding|tool-use|conversational|custom_code|code|math|distilled|text-generation)$/i.test(t)).slice(0,8)}
- })
+ // P0-01: sample is HF trending top 30; the downloads board orders it by downloads.
+ }).sort((a,b)=>(b.downloads??-1)-(a.downloads??-1)||a.title.localeCompare(b.title,'en'))
 }
 function community(data,now){
  return JSON.parse(data).hits.filter(x=>/^\d+$/.test(x.objectID)&&Date.parse(x.created_at)>=now-7*DAY&&x.points>0&&ai.test(x.title)).map(x=>({
