@@ -346,3 +346,10 @@ nav a{font-size:.95rem}
  .tool-price{grid-column:2}
  .tool-chips{grid-column:1/-1}
 }
+
+/* 董事长2027-01-02: 社区热议紧凑行/焦点卡缩小 */
+.chat{padding:9px 0;gap:12px}
+.chat h3{font-size:.98rem;line-height:1.4}
+.explore-feed .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.explore-feed .post .photo{aspect-ratio:2.6}
+.explore-feed .post .storytext{padding:13px}
