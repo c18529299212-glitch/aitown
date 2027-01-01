@@ -62,3 +62,59 @@ for(const [i,path] of urls.entries()){
  assert.ok(html.includes('<title>')&&!html.includes('>undefined<'),path)
 }
 console.log(urls.length,'reader URLs verified',live.news.length,'stories')
+
+// P0 regression checks (2027-01-01 fix list).
+{
+ const head=async p=>{const r=await get(p);return {status:r.status,loc:r.headers.get('location'),body:await r.text()}}
+ // P0-03 short addresses 301 to localized pages, query preserved; alias too.
+ for(const [from,to] of [['/github','/en/github/'],['/github/','/en/github/'],['/models/','/en/models/'],['/tools/','/en/tools/'],['/resets/','/en/usage-resets/'],['/en/resets/','/en/usage-resets/'],['/subscriptions','/en/subscriptions/'],['/token-counter','/en/token-counter/'],['/community','/en/community/'],['/about','/en/about/'],['/advertise','/en/advertise/'],['/usage-resets','/en/usage-resets/']]){
+  const r=await head(from);assert.equal(r.status,301,from);assert.equal(r.loc,to,from)
+ }
+ assert.equal((await head('/github?utm_source=x')).loc,'/en/github/?utm_source=x')
+ const zhRes=await site.fetch(new Request('https://aitown.work/github',{headers:{'accept-language':'zh-CN,zh;q=0.9'}}))
+ assert.equal(zhRes.headers.get('location'),'/zh/github/')
+ // Branded 404, real 404 status, no soft redirect.
+ const nf=await head('/definitely-not-a-page')
+ assert.equal(nf.status,404);assert.match(nf.body,/Aitown/);assert.match(nf.body,/wandered off/)
+ assert.match(nf.body,/\/en\/models\//);assert.match(nf.body,/name="q"/)
+ const nfZh=await head('/zh/definitely-not-a-page')
+ assert.equal(nfZh.status,404);assert.match(nfZh.body,/走丢了/)
+ // P0-01 sorted boards + sort-key labels, both languages.
+ const metricColumn=(html,label)=>{
+  const rows=[...html.matchAll(new RegExp('data-label="'+label+'">([^<]+)<','g'))].map(m=>Number(m[1].replace(/[^0-9.]/g,'')))
+  return rows
+ }
+ for(const locale of ['en','zh']){
+  const models=await (await get('/'+locale+'/models/')).text()
+  assert.match(models,locale==='en'?/Sorted by blended API price, low to high/:/按综合 API 价格从低到高排序/)
+  assert.match(models,locale==='en'?/Sorted by downloads, high to low/:/按下载量从高到低排序/)
+  const blended=metricColumn(models,locale==='en'?'Blended':'综合价')
+  assert.ok(blended.length>=20,'blended rows '+locale)
+  assert.ok(blended.every((v,i)=>!i||v>=blended[i-1]-1e-9),'blended ascending '+locale+' '+blended.join(','))
+  const downloads=metricColumn(models,locale==='en'?'Downloads':'下载量')
+  assert.ok(downloads.length>=20&&downloads.every((v,i)=>!i||v<=downloads[i-1]),'downloads descending '+locale)
+  const github=await (await get('/'+locale+'/github/')).text()
+  assert.match(github,locale==='en'?/Sorted by stars gained today, high to low/:/按今日新增 Stars 从高到低排序/)
+  const today=metricColumn(github,locale==='en'?'Stars today':'今日新增星')
+  assert.ok(today.length>=10&&today.every((v,i)=>!i||v<=today[i-1]),'trending descending '+locale+' '+today.join(','))
+ }
+ // P0-02 tools default count in server HTML and category placement.
+ for(const locale of ['en','zh']){
+  const tools=await (await get('/'+locale+'/tools/')).text()
+  assert.match(tools,locale==='en'?/32 of 32 tools/:/显示 32 \/ 32 个工具/)
+  assert.equal((tools.match(/class="tool-card"/g)||[]).length,32,'tool cards '+locale)
+  const writing=tools.slice(tools.indexOf('data-group="writing"'),tools.indexOf('data-group="coding"'))
+  assert.match(writing,/Writesonic/);assert.match(writing,/Jasper/)
+  const coding=tools.slice(tools.indexOf('data-group="coding"'),tools.indexOf('data-group="automation"'))
+  assert.doesNotMatch(coding,/Writesonic|Jasper/)
+  assert.match(tools,/id="tool-clear"/)
+ }
+ const toolsJs=await (await get('/tools-directory.js')).text()
+ assert.doesNotMatch(toolsJs,/hi>=9999\?p>50:p<=hi\)&&/)
+ assert.match(toolsJs,/allPrices/)
+ // P0-04/05 home hero + converged nav live in the SPA bundle.
+ const app=await (await get('/app.js')).text()
+ assert.match(app,/home-hero/);assert.match(app,/twice-daily AI briefing/)
+ assert.match(app,/moreNav/);assert.doesNotMatch(app,/rc-sr/)
+ console.log('P0 regression checks OK')
+}
