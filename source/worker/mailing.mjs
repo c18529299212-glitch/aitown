@@ -79,7 +79,7 @@ const signalistMail=(()=>{
   const edition=issue.key.slice(0,10)+' · '+(issue.key.endsWith('pm')?(en?'Evening':'晚报'):(en?'Morning':'早报'))
   const sections=issue.items.map(x=>{
    const link=source(x.url)
-   return '<section style="border-top:1px solid #374450;padding:20px 0"><small style="color:#aabbca">'+esc(x.source)+'</small><h2 style="font-size:20px;line-height:1.4;margin:6px 0">'+text(x,'title')+'</h2><p>'+text(x,'body')+'</p><p style="color:#b9d9df"><b>'+(en?'Why it matters':'为什么值得关注')+'</b><br>'+text(x,'why')+'</p>'+(link?anchor(link,en?'Original source':'查看原文'):'')+'</section>'
+   return '<section style="border-top:1px solid #374450;padding:20px 0"><small style="color:#aabbca">'+esc(x.source)+'</small><h2 style="font-size:20px;line-height:1.4;margin:6px 0">'+text(x,'title')+'</h2>'+paragraphHtml(text(x,'body'),v=>v)+'<div style="color:#b9d9df"><b>'+(en?'Why it matters':'为什么值得关注')+'</b>'+paragraphHtml(text(x,'why'),v=>v)+'</div>'+(link?anchor(link,en?'Original source':'查看原文'):'')+'</section>'
   }).join('')
   const footer=manage?anchor(esc(manage),en?'Unsubscribe and delete my data':'退订并删除我的订阅资料'):(en?'Preview only · no subscriber data':'预览版 · 不包含订阅者信息')
   return frame(lang,pick(issue,'title',lang),'<small>'+edition+'</small><p>'+text(issue,'lead')+'</p>'+sections+'<p style="background:#173239;padding:16px;border-radius:10px">'+text(issue,'takeaway')+'</p><p style="font-size:14px;color:#b4c2d0">'+footer+'</p>')
