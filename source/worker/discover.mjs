@@ -295,8 +295,7 @@ function discoveryPage(request,env,path,d){
   const body=topics.map(x=>'<a class="read-row" href="'+prefix+x.key+'">'+(x.key==='usage-resets/'?lang('查 ChatGPT、Codex 额度重置时间','Check ChatGPT and Codex reset times')+' · '+lang('看常规周期、临时重置进度与原帖。','See regular limits, temporary resets and source posts.'):x.title[+en])+'</a>').join('')+
    section(channel,issues,false,'briefings')+section(lang('最新报道','Headlines'),headlines,false,'headlines')+
    section(lang('更多报道','More stories'),d.news,true)+section(lang('历史报道','News archive'),(d.archive||[]).filter(x=>x.source),true)+section(lang('人物观点','Perspectives'),seed.voices,true)+
-   section(lang('GitHub 项目选读','Selected GitHub guides'),d.selectedProjects||[])+section(lang('往期项目选读','Past project guides'),archivedGuides,true)+section('GitHub',d.trending)+section(lang('高星项目','Most starred projects'),d.repos,true)+section(lang('近期项目','New projects'),d.launch,true)+
-   section(lang('大模型','Language models'),d.models)+modelTasks.slice(1).map(y=>section(lang(y[1],y[2]),seed.media.filter(x=>x.task===y[0]))).join('')
+   '' // 1号审核2027-01-01: 首页底部7板块裸链接已删，榜单走导航/模型页/GitHub页
   page={title:lang('AI 热点、模型榜与开源项目','AI news, model rankings and open source'),summary:homeSearchDesc,body:'<p>'+ lang('从早晚报看今天的变化，按需查模型、项目和用量限制。','Catch up on AI news, then check model rankings, projects and usage limits.')+'</p>'+body,stamp:d.asof}
  }
  const companion=companionReading(d,record)
