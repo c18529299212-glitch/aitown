@@ -282,7 +282,7 @@ function ranking(models,mini){
  const task=fullBoard?modelRoutes[page()]:'llm',media=fullBoard&&task!=='llm'
  const controls=fullBoard?modelSwitcher(task)+ratingTabs():''
  if(fullBoard&&ratingView!=='hf')return controls+ratingBoard(task)
- const title=icon(models?'models':'github')+(models?(mini?t('大模型趋势','Language models'):(media?t('模型榜 · ','Model charts · ')+taskName(task):t('模型榜 · 文本推理大模型','Model charts · Text & reasoning'))):t('GitHub 项目榜','GitHub charts'))
+ const title=icon(models?'models':'github')+(models?(mini?t('大模型趋势','Language models'):(media?t('模型榜 · ','Model charts · ')+(task==='audio'?t('语音模型','Speech models'):taskName(task)):t('模型榜 · 文本推理大模型','Model charts · Text & reasoning'))):t('GitHub 项目榜','GitHub charts'))
  const idx=models?'models':['trending','repos','launch','growth'][board]
  const disabled=d.reports.filter(r=>!r.ok&&(r.key===idx||idx==='growth'&&['repos','launch'].includes(r.key)))
  // Keep the selected route separate from the chart supplying rows and metrics.
@@ -1002,13 +1002,16 @@ document.addEventListener('click',e=>{
  else if(k.more)limit+=10
  else return
  // 下载趋势/总榜切换时保持榜单板块位置不动（董事长反馈上移）
- const anchorEl=k.desk==='rating'?document.querySelector('.ratings,.ranking.llms'):null
- const anchorTop=anchorEl?anchorEl.getBoundingClientRect().top:null
+ const anchorBtn=k.desk==='rating'?b:null
+ const anchorTop=anchorBtn?anchorBtn.getBoundingClientRect().top:null
+ const bodyEl=$('body'),prevMin=bodyEl.style.minHeight
+ if(anchorBtn)bodyEl.style.minHeight=bodyEl.offsetHeight+'px'
  render()
  if(anchorTop!==null){
-  const next=document.querySelector('.ratings,.ranking.llms')
+  const next=document.querySelector('[data-desk="rating"][data-key="'+ratingView+'"]')
   if(next)window.scrollBy(0,next.getBoundingClientRect().top-anchorTop)
-  document.querySelector('[data-desk="rating"][data-key="'+ratingView+'"]')?.focus({preventScroll:true})
+  next?.focus({preventScroll:true})
+  requestAnimationFrame(()=>{bodyEl.style.minHeight=prevMin})
  }
 })
 try{const deepQuery=new URL(location.href).searchParams.get('q');if(deepQuery)$('query').value=deepQuery}catch{}
