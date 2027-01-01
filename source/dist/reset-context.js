@@ -113,7 +113,7 @@ function quotaOverview(lang,events,now){
  return '<section class="quota-overview" aria-labelledby="quota-overview-title"><h2 id="quota-overview-title">'+t('近期重置进度','Recent reset updates')+'</h2>'+
   '<p>'+t('以下是有证据的临时重置与预告。个人常规刷新以账户用量页为准，公开来源仍有覆盖缺口。','These are temporary resets and announcements with source evidence. Check your usage page for your regular renewal; public source coverage is incomplete.')+'</p><div class="quota-overview-grid">'+
   '<div><h3>Codex</h3>'+
-  row(t('最新预告 · 1月1日','Latest preview · Jan 1'),'openai-tibo-newyear-2027-round-6',t('Tibo 12 月 31 日致歉并预告明天还有一轮，具体时刻待定','Tibo apologized Dec 31 and signaled one more round tomorrow; time unspecified'))+
+  row(t('第六轮 · 已落地','Round 6 · Landed'),'openai-tibo-newyear-2027-round-6',t('太平洋 12 月 31 日 17:00 新年全量重置，Tibo 17:10 发帖确认','New Year full reset Dec 31, 17:00 PST; Tibo confirmed at 17:10'))+
   row(t('第五轮 · 已落地','Round 5 · Landed'),'openai-tibo-christmas-2026-round-5',t('12 月 29 日 18:00 PT 前传播','Propagated by Dec 29, 18:00 PT'))+
   row(t('第四轮 · 已落地','Round 4 · Landed'),'openai-tibo-christmas-2026-round-4',t('12 月 28 日 16:00 PT 前启动','Started by Dec 28, 16:00 PT'))+
   row(t('第三轮 · 已落地','Round 3 · Landed'),'openai-tibo-christmas-2026-daily',t('12 月 27 日 16:00 PT 启动','Started Dec 27, 16:00 PT'))+
