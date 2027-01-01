@@ -107,7 +107,7 @@ reset-archive #archive summary::after { position:absolute; right:.25rem; top:50%
 .reset-lines time{font-weight:700;font-variant-numeric:tabular-nums;color:#72e7d5;white-space:nowrap}
 .reset-art{margin:0;width:300px}
 .reset-art figcaption{margin-top:.35rem;font-size:.78rem;opacity:.65;text-align:center}
-.reset-art img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+.reset-art img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:10px;border:1px solid rgba(255,255,255,.12)}
 @media(max-width:720px){
  .reset-entry{grid-template-columns:minmax(0,1fr)}
  .reset-art{width:min(340px,100%);margin:0 auto}
