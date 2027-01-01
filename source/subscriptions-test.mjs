@@ -146,7 +146,7 @@ function checkEntries(en,plain){
  assert(!render(en,{active:true,sort:'asc'}).includes('data-sp-to'))
  assert(serverBoard.outerHTML===active,locale+' guide activates the full interactive catalogue')
  const app=run('planPage()')
- assert(app.includes(active)&&app.includes('href="/'+locale+'/subscriptions/"'),locale+' in-app entry')
+ assert(app.includes(active)&&!app.includes('选购指南')&&!app.includes('Buying guide'),locale+' no buying-guide entry')
  // Dispatch the controls the board actually rendered. Page replacement and
  // focus are browser concerns. Only the resulting selection state matters here.
  const page=()=>context.subscriptionsUI.html(en)
