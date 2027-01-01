@@ -113,3 +113,9 @@ reset-archive #archive summary::after { position:absolute; right:.25rem; top:50%
  .reset-art{width:min(340px,100%);margin:0 auto}
  .reset-lines li{grid-template-columns:8.5em minmax(0,1fr);gap:.55rem}
 }
+
+/* 董事长2027-01-02: 每轮右侧原帖截图统一小图同尺寸 */
+.source-post .rc-zoom img,.source-post .reset-shot img{display:block;width:min(100%,300px);height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:8px}
+.source-post .reset-shot{display:block;margin:.6rem 0 0;text-decoration:none}
+.source-post .reset-shot span{display:block;margin-top:.35rem;font-size:.84rem;color:#b8d4e0}
+.reset-art{width:300px}
