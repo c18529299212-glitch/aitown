@@ -1470,7 +1470,7 @@ function storyStamp(data,x,en){
  const m=storyMoment(data,x)
  if(!m)return ''
  const label=m.type==='observation'?(en?'Observed':'观测'):m.type==='thread'?(en?'Discussion':'讨论'):m.type==='update'?(en?'Updated':'更新'):m.type==='feed'?(en?'Feed timestamp':'稿源时间'):(en?'Source':'原文')
- return label+' '+(m.date.length===10?m.date:new Date(m.at).toISOString().slice(0,16).replace('T',' ')+' UTC')
+ return label+' '+(m.date.length===10?m.date:fmtStamp(m.date,en))
 }
 // Match editorial clusters first, then specific products or a provider and topic.
 const readingProducts=[
