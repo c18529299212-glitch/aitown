@@ -194,3 +194,8 @@
    Generic link color otherwise makes the label invisible (2027-01-01). */
 .topic-page a.sub-cta,.read-page a.sub-cta{color:#04231e;background:#5cf3db;font-weight:700}
 .topic-page a.sub-cta:hover,.read-page a.sub-cta:hover{color:#04231e;background:#9bfde9}
+
+/* Unified page width with SPA home (2027-01-01 user: switching pages jumped) */
+.topic-page,.read-page{width:min(1320px,92%);margin:auto}
+@media(max-width:1150px){.topic-page,.read-page{width:94%}}
+@media(max-width:650px){.topic-page,.read-page{width:93%}}
