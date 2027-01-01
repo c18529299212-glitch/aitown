@@ -13,7 +13,13 @@ export function applyExpansions(data){
  for(const [url,e] of Object.entries(expansions)){
   const clean=url.split('#2026-')[0]
   const t=data.translations?.[clean]
-  if(t&&!t.sections?.length)t.sections=[{heading:'详细解读',headingEn:'In detail',body:e.body,bodyEn:e.bodyEn},{heading:'观点与结论',headingEn:'Our view',body:e.why,bodyEn:e.whyEn}]
+  if(!t)continue
+  // Homepage cards link to standalone news pages, which render translations
+  // sections. Replace short legacy sections with the expanded detailed body +
+  // explicit viewpoint so the first batch is visible there, not only in editions.
+  const existing=(t.sections||[]).reduce((n,s)=>n+(s.body||'').length,0)
+  if(existing<(e.body||'').length+(e.why||'').length)
+   t.sections=[{heading:'详细解读',headingEn:'In detail',body:e.body,bodyEn:e.bodyEn},{heading:'观点与结论',headingEn:'Our view',body:e.why,bodyEn:e.whyEn}]
  }
  return data
 }
