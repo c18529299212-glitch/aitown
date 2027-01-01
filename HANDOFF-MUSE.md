@@ -238,3 +238,7 @@
 - 写作标准已写入早/晚报 cron：每条背景/发生了什么/关键数据/影响/明确观点结论；中文 body 420-650 字、why 120-180 字以「我们的判断：」结论；英文 bodyEn 1000-1400、whyEn 300-420 以 Our view: 结论；出刊前校验长度。
 - 扩写第 1 批上线：2027-01-01 早报 7 条、2026-12-31 早晚报 13 条、旧 10 期（12-22 至 12-29）全部条目，共 65 个 URL 扩写（中文正文约 400-650 字）。机制：`source/expand0101/expansions.json` + `edition.mjs` 的 applyExpansions 在 digest 最外层覆盖期号 items，并给文章页 translations 加 sections（详细解读+观点与结论）；资讯流卡片摘要保持短版以守核心快照 150KB gzip 上限。
 - 待扩写后续批次：资讯流/archive 中非期号文章（translations 约 160 条短摘要、其中 29 条已有 sections 长文；news+archive 共 423 条）按最近优先分批扩写，沿用 expansions.json 机制；只用原文事实分析，不编造。
+
+## 重置页时间线排版（2027-01-01，用户反馈大段文字太乱）
+- 条目排版：一行一个时间一句话，右边配图（`resetTimeline` 在 `source/dist/reset-context.js`，样式 `.reset-entry/.reset-lines/.reset-art` 在 `reset-calendar.css`）。数据在 `reset-news.json` 的 `timeline` 字段（双语 [[时间,句子],...]），无 timeline 时自动按 body 句子拆行。
+- 三处渲染都必须走 resetTimeline：静态归档 `source/worker/topics.mjs`、SPA 卡片 `source/dist/desk.js`、日历组件 `source/dist/reset-calendar.js`（2027-01-01 补上，此前漏改导致页面顶部日历区仍是大段文字，用户截图指出）。以后改排版三处一起查，验证要看日历区截图不能只看归档区。
