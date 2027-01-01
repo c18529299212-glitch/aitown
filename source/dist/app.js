@@ -427,10 +427,11 @@ function initToolFilter(root){
  if(clear)clear.onclick=()=>{cat='all';if(search)search.value='';if(price)price.value='all';update()}
  update()
 }
+function communityRange(){const ds=community.map(x=>String(x.time||'').slice(0,10)).filter(Boolean).sort();return ds.length?ds[0]+' – '+ds.at(-1):''}
 function topicsPage(mini=false){
  const patterns={Claude:/claude|anthropic|opus|sonnet/i,OpenAI:/openai|gpt|codex/i,Google:/google|gemini/i,Agents:/agents?|agentic|openclaw|skills?/i,DeepSeek:/deepseek/i}
  const items=topic==='all'||mini?community:community.filter(x=>patterns[topic]?.test(x.title))
- return '<section class="box talk">'+sectionTitle(t('社区热议','Community'),mini?'topics':'')+descLine(t('Hacker News · 近七天 AI 讨论，按积分排列','Hacker News · AI conversations from the last 7 days, by points'))+
+ return '<section class="box talk">'+sectionTitle(t('社区热议','Community'),mini?'topics':'')+descLine(t('Hacker News · 数据范围 '+communityRange()+'（快照，按积分排列）','Hacker News · data range '+communityRange()+' (snapshot, by points)'))+
  (mini?'':chips('topic',[['all',t('全部','All')],...Object.keys(patterns).map(k=>[k,k])],topic))+
  (items.length?items.slice(0,mini?6:limit*2).map((x,i)=>'<div class="chat"><span class="rank '+(i<3?'hot':'')+'">'+String(i+1).padStart(2,'0')+'</span><a class="flex" '+link(x)+'><h3>'+title(x)+'</h3><div class="meta">'+date(x)+' · '+num(x.comments)+t(' 条评论',' comments')+'</div></a><span class="points">'+num(x.points)+'<small>'+t('积分','pts')+'</small></span>'+(mini?'':pin(x))+'</div>').join(''):empty())+
  (!mini&&items.length>limit*2?'<button class="more" data-more="1">'+t('加载更多','Show more')+'</button>':'')+'</section>'
@@ -526,7 +527,7 @@ function explore(key){
  const notes={
   trending:[t('按时效、国际影响和编辑核查排序。','Selected for timeliness and relevance to readers worldwide.')],
   github:[t('从 GitHub 全语言日榜选编，按榜示今日新增星数排序。','Selections from GitHub Trending, ordered by stars added today as reported by GitHub.'),'github',t('完整榜单','Full chart')],
-  community:[t('综合近七天 Hacker News 帖子的时间和积分，区分投稿观点和原始证据。','Recent Hacker News discussions, weighted by age and points. Opinions belong to their authors.'),'topics',t('全部讨论','All discussions')],
+  community:[t('Hacker News 讨论快照（数据范围见社区页），按时间和积分排序，区分投稿观点和原始证据。','Hacker News discussion snapshot (range labeled on the community page), weighted by age and points. Opinions belong to their authors.'),'topics',t('全部讨论','All discussions')],
   deals:[t('优惠受地区和账户资格限制。请在额度页查看当前状态及截止时间。','Eligibility varies by region and account. Check the live status and deadlines on the usage page.'),'resets',t('检查额度消息','Check usage updates')],
   china:[t('关注海外开发者能用到的中国模型、开源软件和研究。','Research, models and tools from China with applications beyond the domestic market.'),'home',t('回到首页','Back to news')]
  }
