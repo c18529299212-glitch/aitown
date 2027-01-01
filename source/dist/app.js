@@ -231,7 +231,7 @@ function info(x){
  const caution=base?t(base.caution,base.cautionEn):t('分类由公开元数据推断。核实许可证、资源要求和权限后再试用。','Category inferred from metadata. Check licensing, permissions and resource needs.')
  return {category:cat,label,intro,body,example,caution}
 }
-const primarySections=['home','models','github','arena','tools','editions','resets','token']
+const primarySections=['home','models','github','arena','tools','editions','resets']
 const moreSections=['pulse','topics','api']
 const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),tools:t('AI 工具','AI Tools'),token:t('Token 计数','Token counter'),subscribe:t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
 const families={arena:'arena',latest:'home',discover:'home',subscribe:'subscribe',pulse:'pulse',editions:'editions',project:'github',models:'models',model:'models',voice:'home',topic:'topics',story:'home',voices:'home',companies:'home',api:'arena'}
@@ -782,9 +782,9 @@ function render(){
  const labels=navLabels()
  const realPaths={token:'token-counter/'} // models/github/tools stay in SPA shell like arena so header never jumps
  const navLink=(id,label)=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="'+(realPaths[id]?'/'+(en?'en':'zh')+'/'+realPaths[id]:'#'+id)+'">'+(label||labels[id])+'</a>'
- const moreItems=[['pulse',labels.pulse],['topics',t('社区热议','Community')],['api',t('API 调用成本','API costs')]]
+ const moreItems=[['pulse',labels.pulse],['topics',t('社区热议','Community')]]
  const moreOpen=moreSections.includes(active())&&!q
- document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')<a href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a><a href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
+ document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')+'<a href="/'+(en?'en':'zh')+'/api-cost/">'+t('API 成本计算','API costs')+'</a><a href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a><a href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
   +'<div class="nav-more"><button type="button" id="moreNav" aria-haspopup="true" aria-expanded="false"'+(moreOpen?' class="on"':'')+'>'+t('更多','More')+'<span aria-hidden="true">▾</span></button>'
   +'<div class="nav-menu" id="moreMenu" hidden role="menu" aria-label="'+t('更多栏目','More sections')+'">'
   +moreItems.map(([id,label])=>navLink(id,label)).join('')
