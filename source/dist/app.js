@@ -233,10 +233,10 @@ function info(x){
  return {category:cat,label,intro,body,example,caution}
 }
 const primarySections=['home','models','github','arena','tools','editions','resets']
-const moreSections=['pulse','topics','api']
+const moreSections=['pulse','topics','api','trending']
 const navLabels=()=>({home:t('AI 热点','News'),pulse:t('七日热榜','7-day Pulse'),editions:t('早晚报','Briefings'),github:'GitHub',models:t('模型榜','Models'),arena:t('订阅对比','Subscriptions'),resets:t('额度重置','Usage resets'),topics:t('社区热议','Community'),tools:t('AI 工具','AI Tools'),token:t('Token 计数','Token counter'),subscribe:t('邮件订阅','Subscribe'),studio:t('运营中心','Studio')})
 const families={arena:'arena',latest:'home',discover:'home',subscribe:'subscribe',pulse:'pulse',editions:'editions',project:'github',models:'models',model:'models',voice:'home',topic:'topics',story:'home',voices:'home',companies:'home',api:'arena'}
-const active=()=>families[page().split('/')[0]]||page()
+const active=()=>page()==='discover/trending'?'trending':families[page().split('/')[0]]||page()
 const empty=()=>'<div class="empty">'+t('这里暂时没有内容','No matching entries')+'</div>'
 const descLine=s=>'<p class="smallnote">'+esc(s)+'</p>'
 function item(x,i,mini=false,max=0,field=''){
@@ -794,7 +794,7 @@ function render(){
  document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')+'<a class="nav-secondary" href="/'+(en?'en':'zh')+'/api-cost/">'+t('API 成本计算','API costs')+'</a><a class="nav-secondary" href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a><a class="nav-secondary" href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
   +'<div class="nav-more"><button type="button" id="moreNav" aria-haspopup="true" aria-expanded="false"'+(moreOpen?' class="on"':'')+'>'+t('更多','More')+'<span aria-hidden="true">▾</span></button>'
   +'<div class="nav-menu" id="moreMenu" hidden role="menu" aria-label="'+t('更多栏目','More sections')+'">'
-   +moreItems.map(([id,label])=>navLink(id,label)).join('')+'<a href="#discover/trending">'+t('全球热点','Global trending')+'</a>'+navLink('topics',t('社区热议','Community'))
+   +moreItems.map(([id,label])=>navLink(id,label)).join('')+'<a '+(active()==='trending'?'class="on" aria-current="page" ':'')+'href="#discover/trending">'+t('全球热点','Global trending')+'</a>'+navLink('topics',t('社区热议','Community'))
   +'</div></div>'
  renderExtras(p,q)
  if(removedPin)pinNotice()
