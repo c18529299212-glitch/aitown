@@ -4,6 +4,7 @@ import {addPm1231} from './pm1231/edition.mjs'
 import {addAm0101} from './am0101/edition.mjs'
 import {addPm0101} from './pm0101/edition.mjs'
 import {addAm0102} from './am0102/edition.mjs'
+import {addFocus0102} from './focus0102/edition.mjs'
 import {applyExpansions} from './expand0101/edition.mjs'
 import {addStandalone1229} from './standalone-1229/edition.mjs'
 import {readFileSync as readPmFixture} from "node:fs"
@@ -192,7 +193,7 @@ function supplementPublished(d){
  }
  d.news.unshift(...additions)
  annotateCosts(d)
- const issue=addAm0102(addPm0101(addAm0101(addPm1231(addAm1231(addPm1229(addStandalone1229(addDawn(addNight(overseas(addAfternoon(middaySources(addMorning(noteSources(addEvening(addNoonGuides(applyEdits(editEnglish(d))))))))))))))))))
+ const issue=addFocus0102(addAm0102(addPm0101(addAm0101(addPm1231(addAm1231(addPm1229(addStandalone1229(addDawn(addNight(overseas(addAfternoon(middaySources(addMorning(noteSources(addEvening(addNoonGuides(applyEdits(editEnglish(d)))))))))))))))))))
  const copy=JSON.parse(readPmFixture(new URL('./articles-1229.json',import.meta.url)))
  for(const [url,[slug,zh,en]] of Object.entries(copy)){
   const row=issue.news.find(x=>x.url===url),t=issue.translations[url]
