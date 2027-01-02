@@ -1322,6 +1322,9 @@ const am0102Plates=new Map([["https://www.morningstar.com/news/pr-newswire/20270
 for(const [path,alt] of am0102Plates.values())compactCovers.set(path,alt)
 for(const [url,[path,alt]] of am0102Plates)eveningCovers.set(url,[path,alt])
 issuePlates.set('2027-01-02-am',am0102Plates.values().next().value[0])
+const focus0102Plates=new Map([["https://x.com/_mohansolo/status/2139131737057951781",["/art/news/focus-0102-gemini-reset.jpg",["深色台面上笔记本电脑旁悬浮发光四角星棱镜，黄铜重置表盘与薄荷绿玻璃额度砖在旁。","A glowing four-point star prism floats beside a laptop on a dark desk, with a brass reset dial and mint glass quota tiles."]]]])
+for(const [path,alt] of focus0102Plates.values())compactCovers.set(path,alt)
+for(const [url,[path,alt]] of focus0102Plates)eveningCovers.set(url,[path,alt])
 // Deep-history plate refresh (2026-12-31): dark-desk still-life replacements for
 // the oldest edition-page artwork. Old files stay in place; only mappings move.
 const histimgPlates=new Map([
