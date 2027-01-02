@@ -443,3 +443,5 @@ html[lang=en] .bar nav>a.nav-secondary{display:none!important}
 html[lang=en] .nav-secondary-menu{display:flex!important}
 .bar nav{flex-wrap:nowrap}
 @media(max-width:1180px){.bar{padding-top:0!important;padding-bottom:0!important}.bar .brand,.bar .actions{height:44px;align-items:center}}
+
+#method{white-space:nowrap;flex:0 0 auto}.intro-links{flex:0 0 auto}
