@@ -1,0 +1,48 @@
+[
+ {
+  "row": {
+   "url": "https://x.com/_mohansolo/status/2139131737057951781",
+   "time": "2027-01-01T22:48:43+00:00",
+   "channel": "x",
+   "source": "Varun Mohan · X",
+   "id": "antigravity-gemini-reset-0102",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "Google Antigravity resets all Gemini quota to start 2027, announced Jan 1 22:48 UTC",
+   "summary": "Antigravity lead Varun Mohan announced a full Gemini quota reset; plans, regions and windows were not specified."
+  },
+  "translation": {
+   "original": "Google Antigravity resets all Gemini quota to start 2027, announced Jan 1 22:48 UTC",
+   "title": "谷歌 Antigravity 新年重置：全部 Gemini 额度已重置，北京时间 1 月 2 日 06:48 宣布",
+   "titleEn": "Google Antigravity resets all Gemini quota to start 2027, announced Jan 1 22:48 UTC",
+   "summary": "Antigravity 负责人 Varun Mohan 宣布全部 Gemini 额度重置开启新年；适用套餐、地区与额度窗口未公布，核对方法见正文。",
+   "summaryEn": "Antigravity lead Varun Mohan announced a full Gemini quota reset to start the year; eligible plans, regions and windows were not specified.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "北京时间 1 月 2 日 06:48（1 月 1 日 22:48 UTC），Google Antigravity 负责人 Varun Mohan 发帖宣布：以全部 Gemini 额度重置开启新年，并预告 2027 年的更新会让 2026 年显得像慢年。6 分钟后他又发了一条跟进帖，内容尚未核到。\n\n这是新年第二天落地的第二轮大厂重置：Codex 第六轮全量重置北京时间 1 月 1 日 09:00 生效，约 21 小时 48 分钟后 Antigravity 跟进。第三方观测站 SI Resets 将本轮记为 full、范围 all，核实状态仍为 provisional（待确认）。\n\n未公布的比公布的多：适用套餐、地区、额度窗口都没写，每周刷新时间是否变化也没说明——与 12 月 28 日那轮不同，这次没提 weekly refresh。原帖只涉及 Antigravity 内的 Gemini，未提 Gemini App、手动领取或截止时间。",
+     "bodyEn": "At 22:48 UTC on January 1 (06:48 Beijing time on January 2), Google Antigravity lead Varun Mohan posted that the year starts with a reset for all Gemini quota on Antigravity, adding that 2027 updates will make 2026 seem like a slow year. A follow-up post followed six minutes later; its content has not been verified.\n\nIt is the second major reset in two days: Codex round six took effect at 09:00 Beijing time on January 1, and Antigravity followed about 21 hours 48 minutes later. Tracker SI Resets records this round as full with scope all, verification still provisional.\n\nWhat is missing matters: no eligible plans, regions or usage windows were named, and there is no word on whether the weekly refresh time changes, unlike the December 28 round. The post covers Gemini inside Antigravity only, with no mention of the Gemini app, a manual claim or a deadline."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "Our view",
+     "body": "我们的判断：先到 Antigravity 用量页核对 Gemini 余额是否回满，再安排重活；套餐与窗口未公布前，不要把「全部」理解成所有账号无条件到账。额度重置已成大厂新年标配，预告节奏值得盯。",
+     "bodyEn": "Our view: check the Antigravity usage page to confirm your Gemini balance is back to full before scheduling heavy work. Until plans and windows are specified, do not read all as unconditional for every account. New Year resets are now a big-lab ritual worth tracking."
+    }
+   ],
+   "links": [
+    [
+     "https://x.com/_mohansolo/status/2139131737057951781",
+     "Varun Mohan 原帖",
+     "Original post"
+    ],
+    [
+     "https://aitown.work/zh/usage-resets/",
+     "额度重置日历",
+     "Usage resets"
+    ]
+   ]
+  }
+ }
+]
