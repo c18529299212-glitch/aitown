@@ -443,3 +443,4 @@ html,body{overflow-x:clip}
 @media(max-width:1180px){.bar{padding-top:0!important;padding-bottom:0!important}.bar .brand,.bar .actions{height:44px;align-items:center}}
 
 #method{white-space:nowrap;flex:0 0 auto}.intro-links{flex:0 0 auto}
+.bar nav>a.on,#moreNav.on{box-shadow:none!important;text-decoration:underline!important;text-decoration-color:var(--accent,#5cf3db)!important;text-decoration-thickness:2px!important;text-underline-offset:6px!important}
