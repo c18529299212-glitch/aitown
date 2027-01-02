@@ -74,7 +74,7 @@ const dailyEditions = (() => {
       Array.from(dates,([date,pair])=>'<div class="ed-day"><time datetime="'+date+'">'+date+'</time><div>'+
         ['am','pm'].map(slot=>{
           const entry=pair[slot]
-          if(!entry) return ''
+          if(!entry) return '<span class="ed-slot-empty ed-'+slot+'" aria-hidden="true"></span>'
           return '<a class="ed-'+slot+'" href="'+slug(entry)+'" title="'+words(entry,'title')+'" aria-label="'+date+' '+label(entry)+' · '+words(entry,'title')+'"'+
             (entry.key===selected?.key?' aria-current="page"':'')+'>'+solar(entry)+label(entry)+'</a>'
         }).join('')+'</div></div>').join('')+'</div></aside>'
