@@ -24,7 +24,7 @@ const textRatings=[
 [122,"Qwen3.8-27B","Alibaba","Apache 2.0","1,435± 4","104 – 138","https://arena.ai/leaderboard/chat/text/models/qwen3.8-27b-at81"],
 [304,"Granite 4.1 8B","IBM","Apache 2.0","1,304± 10","282 – 318","https://arena.ai/leaderboard/chat/text/models/granite-4.1-8b-6pkw"]
 ]
-let ratingView='all',boardExpanded=false
+let ratingView=location.hash==='#models/downloads'?'hf':'all',boardExpanded=false
 // API reference prices from the OpenRouter snapshot in the arena catalogue.
 // Exact normalized-name matches only: a different version must never inherit a price.
 const priceKey=name=>String(name||'').replace(/\([^)]*\)/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
