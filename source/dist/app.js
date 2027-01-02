@@ -712,8 +712,14 @@ function hfTop10(){
  return '<section class="box ranking llms hf-top10"><div class="head"><h2>'+icon('models')+t('开源模型下载榜','Open models by downloads')+'</h2><a class="link" href="#models/downloads">'+t('完整榜单','Full list')+'</a></div>'
  +'<p class="smallnote">'+t('Hugging Face 下载量 Top 10 · 快照 ','Hugging Face downloads Top 10 · Snapshot ')+esc(snap)+'</p>'
  +'<table class="hf-table"><thead><tr><th>#</th><th>'+t('模型','Model')+'</th><th>'+t('下载量','Downloads')+'</th></tr></thead><tbody>'
- +rows.map((x,i)=>'<tr><td class="hf-rank">'+(i+1)+'</td><td class="hf-name"><a href="#'+esc(route(x))+'" title="'+t('查看详情','View details')+'">'+esc(x.title)+'</a><small class="hf-intro">'+esc(info(x).intro)+'</small></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+'</td></tr>').join('')
+ +rows.map((x,i)=>{const share=rows[0]?.downloads?Math.max(2,Math.round(100*(x.downloads||0)/rows[0].downloads)):0;return '<tr class="'+(i<3?'hf-top':'')+'"><td class="hf-rank"><span class="hf-medal m'+(i+1)+'">'+(i+1)+'</span></td><td class="hf-name"><a href="#'+esc(route(x))+'" title="'+t('查看详情','View details')+'">'+esc(x.title)+'</a><small class="hf-intro">'+esc(info(x).intro)+'</small><span class="hf-bar" aria-hidden="true"><i style="width:'+share+'%"></i></span></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+(x.likes!=null?'<small class="hf-likes">♥ '+num(x.likes)+'</small>':'')+'</td></tr>'}).join('')
  +'</tbody></table></section>'
+}
+function toolsStrip(){
+ const picks=[['ElevenLabs',t('AI 配音与语音克隆','AI voice and cloning'),'https://try.elevenlabs.io/829eqazsby4o'],['Murf',t('视频配音工作室','Voiceover studio'),'https://murf.ai'],['n8n',t('自动化工作流','Workflow automation'),'https://n8n.io']]
+ return '<section class="box tools-strip"><div class="head"><h2>'+icon('spark')+t('AI 工具精选','Featured AI tools')+'</h2><a class="link" href="#tools">'+t('全部工具','All tools')+'</a></div>'
+ +picks.map(([n,d,u])=>'<a class="tool-pick" href="'+u+'" target="_blank" rel="noopener sponsored"><span class="tool-avatar">'+esc(n[0])+'</span><span class="tool-meta"><b>'+esc(n)+'</b><small>'+esc(d)+'</small></span><span class="tool-go">↗</span></a>').join('')
+ +'<p class="smallnote">'+t('部分链接含推广，价格以官网为准。','Some links are sponsored; check official pricing.')+'</p></section>'
 }
 function home(){
  const wire=latestItems(),latest=wire.slice(0,1)
@@ -726,7 +732,7 @@ function home(){
  // pulse/rate strips, source filter tabs and repeated story lists removed.
  return homeHero()+'<div class="grid"><div class="home-main">'+feature()+timeline(latest)+editionStrip()+
  '<section class="feed home-news"><div class="head"><h2><span class="hot">'+icon('news')+'</span>'+t('更多资讯','More stories')+'</h2></div>'+'<div class="cards">'+storyCards(stories.slice(0,8))+'</div></section></div><aside class="home-side">'+
- resetStrip()+ranking(false,true)+hfTop10()+planStrip()+promotionSlot('sponsor')+'</aside></div>'
+ resetStrip()+ranking(false,true)+hfTop10()+toolsStrip()+planStrip()+promotionSlot('sponsor')+'</aside></div>'
 }
 // The first-paint snapshot (data.js) is partial: article bodies, older
 // summaries, the archive and full guides arrive in data-extra.json after
