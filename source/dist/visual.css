@@ -462,3 +462,20 @@ html,body{overflow-x:clip}
 .home-side .little .pitch{line-height:1.5!important;-webkit-line-clamp:2!important}
 .home-side .ranking .listing.little a{grid-template-columns:26px 52px minmax(0,1fr) 90px!important}
 .home-side .little .metric{min-width:90px!important;padding-right:18px;box-sizing:border-box}
+
+/* 2027-01-02: 下载榜元素+右栏填补,中英文同规则 */
+.hf-medal{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1b2836;color:#9fb3c8;font-weight:700;font-size:.8rem}
+.hf-medal.m1{background:linear-gradient(135deg,#f6d365,#d99a2b);color:#231a05}
+.hf-medal.m2{background:linear-gradient(135deg,#e8eef4,#9fb3c8);color:#16202b}
+.hf-medal.m3{background:linear-gradient(135deg,#e0a878,#a96a3f);color:#241207}
+.hf-bar{display:block;height:4px;border-radius:2px;background:#1b2836;margin-top:5px;overflow:hidden}
+.hf-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#54e6ce,#9483ff)}
+.hf-likes{display:block;color:#8fa3b8;font-size:.78rem;margin-top:2px}
+.hf-top .hf-name a{font-weight:700}
+.tools-strip .tool-pick{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid #1e2b3a;text-decoration:none;color:inherit}
+.tools-strip .tool-pick:hover{background:#12202e}
+.tool-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#123a3a,#2a2350);color:#5cf3db;font-weight:800;flex:0 0 auto}
+.tool-meta{flex:1;min-width:0;display:grid;gap:1px}
+.tool-meta small{color:#9fb3c8}
+.tool-go{color:#54e6ce}
+@media(max-width:1100px){.home-side>.tools-strip{order:7}}
