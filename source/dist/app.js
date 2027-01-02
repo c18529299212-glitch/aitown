@@ -976,7 +976,7 @@ document.addEventListener('click',e=>{
  if(moreButton){
   const menu=$('moreMenu'),open=menu.hidden
   menu.hidden=!open
-  if(open){const r=moreButton.getBoundingClientRect();menu.style.top=(r.bottom+8)+'px';menu.style.left=Math.max(12,Math.min(r.left,innerWidth-232))+'px';menu.style.right='auto'}
+  if(open){const r=moreButton.getBoundingClientRect();menu.style.top=(r.bottom+8)+'px';menu.style.left=Math.max(12,Math.min(r.left,innerWidth-232))+'px';menu.style.right='auto';const dx=menu.getBoundingClientRect().x-Math.max(12,Math.min(r.left,innerWidth-232));if(dx)menu.style.left=(parseFloat(menu.style.left)-dx)+'px'}
   moreButton.setAttribute('aria-expanded',String(open))
   return
  }
