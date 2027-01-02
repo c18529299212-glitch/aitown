@@ -164,3 +164,11 @@ html{scroll-padding-top:96px}
  .ed-banner:has(.ed-photo) :is(h1,p){max-width:100%}
  .ed-banner:has(.ed-photo):before{background:linear-gradient(180deg,rgba(5,12,18,.88),rgba(5,12,18,.72))}
 }
+
+/* 2027-01-02: 往期早晚报固定早/晚两列槽位，今日只有早报时按钮留在早报侧（左列），不跑到晚报侧；中英文同规则 */
+.ed-day>div{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:3px}
+.ed-day>div>a,.ed-day>div>.ed-slot-empty{grid-column:auto}
+.ed-day>div>.ed-am{grid-column:1}
+.ed-day>div>.ed-pm{grid-column:2}
+.ed-slot-empty{display:block;min-width:58px}
+:lang(en) .ed-slot-empty{min-width:82px}
