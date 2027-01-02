@@ -45,12 +45,12 @@ const all=[...liveItems,...(d.archive||[]).filter(x=>!currentURLs.has(entryKey(x
 const facets={models:'all',github:'all'}
 let topic='all',sortModel=0
 let pins=[],en=true,slide=0,feed=0,board=location.hash==='#github/24h'?3:0,limit=8
+if(location.hash==='#models/downloads')sortModel=1
 try{en=localStorage.lang!=='zh';pins=pinStore().filter(x=>pinRecord(x)&&!excludedNews(x))}catch{}
 const preferredLanguage=new URL(location.href||'https://aitown.work').searchParams.get('lang')
 if(['en','zh'].includes(preferredLanguage)){
  en=preferredLanguage==='en'
  try{
-  localStorage.lang=preferredLanguage
   const clean=new URL(location.href)
   clean.searchParams.delete('lang')
   history.replaceState(history.state,'',clean.pathname+clean.search+clean.hash)
@@ -68,7 +68,7 @@ const link=x=>'href="#'+esc(route(x))+'"'
 const sourceDate=x=>String(x||'').slice(0,10)
 const date=x=>x.standalone?readerDateline(d,x,en):x.checked?t('核对 ','Checked ')+x.checked:oversightStory(x,en)?.published||articleDay(d,x)
 const num=x=>x==null?'—':x.toLocaleString('en-US')
-const page=()=>location.hash==='#github/24h'?'github':location.hash.slice(1)||'home'
+const page=()=>location.hash==='#github/24h'?'github':location.hash==='#models/downloads'?'models':location.hash.slice(1)||'home'
 const pin=x=>'<button class="pin '+(pins.some(y=>entryKey(y)===entryKey(x))?'on':'')+'" data-pin="'+esc(entryKey(x))+'" aria-label="'+t('切换收藏','Toggle bookmark')+'" aria-pressed="'+pins.some(y=>entryKey(y)===entryKey(x))+'">'+icon('saved')+'</button>'
 const tabs=(type,items,index)=>'<div class="filters">'+items.map((s,i)=>'<button data-'+type+'="'+i+'" aria-pressed="'+(i===index)+'" class="'+(i===index?'on':'')+'">'+s+'</button>').join('')+'</div>'
 
@@ -709,7 +709,7 @@ function hfTop10(){
  const rows=[...(d.models||[])].sort((a,b)=>(b.downloads??-1)-(a.downloads??-1)||String(a.title).localeCompare(String(b.title),'en')).slice(0,10)
  if(!rows.length)return ranking(true,true)
  const snap=String(d.asof||'').slice(0,10)
- return '<section class="box ranking llms hf-top10"><div class="head"><h2>'+icon('models')+t('开源模型下载榜','Open models by downloads')+'</h2><a class="link" href="#models">'+t('完整榜单','Full list')+'</a></div>'
+ return '<section class="box ranking llms hf-top10"><div class="head"><h2>'+icon('models')+t('开源模型下载榜','Open models by downloads')+'</h2><a class="link" href="#models/downloads">'+t('完整榜单','Full list')+'</a></div>'
  +'<p class="smallnote">'+t('Hugging Face 下载量 Top 10 · 快照 ','Hugging Face downloads Top 10 · Snapshot ')+esc(snap)+'</p>'
  +'<table class="hf-table"><thead><tr><th>#</th><th>'+t('模型','Model')+'</th><th>'+t('下载量','Downloads')+'</th></tr></thead><tbody>'
  +rows.map((x,i)=>'<tr><td class="hf-rank">'+(i+1)+'</td><td class="hf-name"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" title="'+t('去原站','Open original site')+'">'+esc(x.title)+'</a><small class="hf-intro">'+esc(info(x).intro)+'</small></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+'</td></tr>').join('')
@@ -783,13 +783,12 @@ function render(){
  const labels=navLabels()
  const realPaths={token:'token-counter/'} // models/github/tools stay in SPA shell like arena so header never jumps
  const navLink=(id,label)=>'<a '+(active()===id&&!q?'class="on" aria-current="page"':'')+' href="'+(realPaths[id]?'/'+(en?'en':'zh')+'/'+realPaths[id]:'#'+id)+'">'+(label||labels[id])+'</a>'
- const moreItems=[['pulse',labels.pulse],['topics',t('社区热议','Community')]]
+ const moreItems=[['pulse',labels.pulse]]
  const moreOpen=moreSections.includes(active())&&!q
  document.querySelector('nav').innerHTML=primarySections.map(id=>navLink(id)).join('')+'<a class="nav-secondary" href="/'+(en?'en':'zh')+'/api-cost/">'+t('API 成本计算','API costs')+'</a><a class="nav-secondary" href="/'+(en?'en':'zh')+'/advertise/">'+t('广告合作','Advertise')+'</a><a class="nav-secondary" href="/'+(en?'en':'zh')+'/about/">'+t('关于','About')+'</a>'
   +'<div class="nav-more"><button type="button" id="moreNav" aria-haspopup="true" aria-expanded="false"'+(moreOpen?' class="on"':'')+'>'+t('更多','More')+'<span aria-hidden="true">▾</span></button>'
   +'<div class="nav-menu" id="moreMenu" hidden role="menu" aria-label="'+t('更多栏目','More sections')+'">'
-  +moreItems.map(([id,label])=>navLink(id,label)).join('')
-  +'<a href="#discover/trending">'+t('全球热点','Global trending')+'</a><a class="nav-secondary-menu" href="/en/api-cost/">API costs</a><a class="nav-secondary-menu" href="/en/advertise/">Advertise</a><a class="nav-secondary-menu" href="/en/about/">About</a>'
+   +moreItems.map(([id,label])=>navLink(id,label)).join('')+'<a href="#discover/trending">'+t('全球热点','Global trending')+'</a>'+navLink('topics',t('社区热议','Community'))+'<a class="nav-secondary-menu" href="/en/api-cost/">API costs</a><a class="nav-secondary-menu" href="/en/advertise/">Advertise</a><a class="nav-secondary-menu" href="/en/about/">About</a>'
   +'</div></div>'
  renderExtras(p,q)
  if(removedPin)pinNotice()
@@ -917,7 +916,7 @@ function openRating(){
  target.querySelector('summary').focus({preventScroll:true})
  target.scrollIntoView({block:'center'})
 }
-let fromBookmarks=''
+let fromBookmarks='',explicitModels=false
 function go(){
  if(fromBookmarks&&fromBookmarks===page()&&window.history)history.replaceState({...history.state,fromBookmarks},'')
  fromBookmarks=''
@@ -942,6 +941,9 @@ function go(){
   Object.assign(facets,saved.facets)
   if(saved.pulse)signalPulse.restore(saved.pulse)
  }
+ if(location.hash==='#models/downloads'){ratingView='hf';sortModel=1}
+ else if(location.hash==='#models'&&explicitModels){ratingView='all';sortModel=0}
+ explicitModels=false
  render()
  if(fromViews)document.querySelector('.news-views [aria-current]')?.focus?.({preventScroll:true})
  window.scrollTo(0,saved?.y??0)
@@ -974,6 +976,7 @@ document.addEventListener('click',e=>{
  if(moreButton){
   const menu=$('moreMenu'),open=menu.hidden
   menu.hidden=!open
+  if(open){const r=moreButton.getBoundingClientRect();menu.style.top=(r.bottom+8)+'px';menu.style.left=Math.max(12,Math.min(r.left,innerWidth-232))+'px';menu.style.right='auto'}
   moreButton.setAttribute('aria-expanded',String(open))
   return
  }
@@ -993,6 +996,7 @@ document.addEventListener('click',e=>{
   }
   if(anchor.dataset?.provider){newsCompany=anchor.dataset.provider;newsFilter='all'}
   const same=anchor.hash===location.hash
+  if(anchor.hash==='#models')explicitModels=true
   if(!same)rememberView()
   if(anchor.closest?.('#savedList'))fromBookmarks=anchor.hash.slice(1)
   if(anchor.dataset?.ratingName){
@@ -1024,7 +1028,7 @@ document.addEventListener('click',e=>{
  }
  else if(k.feed!==undefined){feed=+k.feed;limit=8}
  else if(k.facet){facets[page()==='models'?'models':'github']=k.facet;boardExpanded=false}
- else if(k.sortmodel!==undefined){sortModel=+k.sortmodel;boardExpanded=false}
+ else if(k.sortmodel!==undefined){sortModel=+k.sortmodel;boardExpanded=false;if(page()==='models'&&window.history)history.replaceState(history.state,'',sortModel===1?'#models/downloads':'#models')}
  else if(k.desk){deskAction(k)}
  else if(k.topic){topic=k.topic;limit=8}
  else if(k.slide!==undefined){changeSlide(+k.slide,true);return}
