@@ -1,0 +1,282 @@
+[
+ {
+  "row": {
+   "url": "https://www.morningstar.com/news/pr-newswire/20270101sf28496/introducing-apodex-flash-10-the-first-foundation-model-of-2027-born-in-silicon-valley-and-built-for-scientific-discovery",
+   "time": "2027-01-01T00:00:00+00:00",
+   "channel": "prnewswire",
+   "source": "Apodex · PR Newswire",
+   "id": "apodex-flash-1-0",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "Apodex Flash 1.0 launches: 200B science model at $0.15 per million input tokens, scores predate RL",
+   "summary": "Apodex opened its science-model API on January 1 with DeepSeek comparisons; which version was tested is in the full text."
+  },
+  "translation": {
+   "original": "Apodex Flash 1.0 launches: 200B science model at $0.15 per million input tokens, scores predate RL",
+   "title": "Apodex Flash 1.0 上线：200B 科研模型 API 输入 0.15 美元/百万 token，分数是强化学习前旧版",
+   "titleEn": "Apodex Flash 1.0 launches: 200B science model at $0.15 per million input tokens, scores predate RL",
+   "summary": "Apodex 1 月 1 日开放科研模型 API 并公布与 DeepSeek 对照的分数与价格；哪版模型被测、哪些数字不能当现行成绩，见正文。",
+   "summaryEn": "Apodex opened its science-model API on January 1 with DeepSeek comparisons; which version was tested is in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "1 月 1 日，Apodex 在加州红木城宣布 Apodex Flash 1.0 通过其 API 向支持地区开放，输入 0.15 美元、缓存 0.003 美元、输出 0.60 美元每百万 token，全天同价。官方披露称这是 200B 总参数的混合专家模型，解码时每 token 约激活 7B，即激活比例约 3.5%；公司称 9 个月组建 100 多人团队、自建 GPU 集群从零训练。\n\n第三方实测须看版本：Artificial Analysis 测的是强化学习前旧版，结果由 Apodex 转述。旧版 FrontierPhysics 得 4.00%，在公司挑选的 6 个配置中最高，高于 DeepSeek V4.1 Flash 1214 Max 的 3.10% 与 1017 Max 的 1.13%；但综合指数只有 31.00，低于 1214 Max 的 39.57，也略低于 1017 Max 的 31.37。Terminal-Bench 4.1 为 43.00% vs 1017 Max 的 32.32%，却低于 1214 Max 的 55.56%；AutomationBench 74.00% vs 75.77%、FrontierCode 2.0 27.00% vs 28.40%，两项都输给较新的 DeepSeek。\n\n价格也是厂商自报：0.15/0.003/0.60 美元与 DeepSeek 12 月 29 日 V4.1 Flash 牌价逐项相同。现行版已完成强化学习，与被测旧版不同；技术报告、现行分数、上下文与地区清单未公布。",
+     "bodyEn": "On January 1 in Redwood City, Apodex opened Apodex Flash 1.0 through its API in supported regions, priced at $0.15 per million uncached input tokens, $0.003 cached and $0.60 output, flat around the clock with no peak surcharge. The official announcement describes a 200B-parameter mixture of experts activating about 7B parameters per token, roughly 3.5%; the company says 100-plus staff built it from scratch in nine months on its own GPU cluster.\n\nThe third-party test basis needs care: Artificial Analysis tested an earlier version after supervised fine-tuning and before reinforcement learning, and Apodex reports those preliminary results itself. That version scored 4.00% on FrontierPhysics, highest among six configurations the company selected, above DeepSeek V4.1 Flash 1214 Max at 3.10% and 1017 Max at 1.13%; yet its intelligence index was 31.00, below 1214 Max at 39.57 and slightly below 1017 Max at 31.37. Terminal-Bench 4.1 was 43.00% versus 32.32% and 55.56%; AutomationBench 74.00% versus 75.77% and FrontierCode 27.00% versus 28.40% trail the newer DeepSeek.\n\nPricing is a vendor claim matching DeepSeek's December 29 V4.1 Flash rates item for item. Reinforcement learning is complete, meaning the shipped API model is not the tested version; the technical report, current-version scores, context length, rate limits and supported-region list remain unpublished."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：同价 0.15/0.60 美元下，Flash 1.0 只在 FrontierPhysics 以 4.00% 对 3.10% 占优，综合分 31.00 对 39.57 落后，适合小额试科研流程、不适合按现行成绩采购。未公布现行版分数、技术报告、上下文与地区清单。",
+     "bodyEn": "Our view: at the same $0.15/$0.60 price, Flash 1.0 leads only on FrontierPhysics, 4.00% to 3.10%, while trailing 31.00 to 39.57 on the index, so trial it cheaply for research workflows rather than buying on current scores. Current-version scores, the technical report, context length and regions are unpublished."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://github.com/openai/math/blob/main/history.md",
+   "time": "2026-12-31T22:34:00+00:00",
+   "channel": "github",
+   "source": "OpenAI · GitHub",
+   "id": "openai-grand-riemann-389",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "OpenAI posts 39 papers claiming a Grand Riemann proof: 19,125 pages, only 11 with Lean formalization",
+   "summary": "OpenAI added a full mathematics series to its public repository at year-end; the formalized versus unchecked split is in the full text."
+  },
+  "translation": {
+   "original": "OpenAI posts 39 papers claiming a Grand Riemann proof: 19,125 pages, only 11 with Lean formalization",
+   "title": "OpenAI 12 月 31 日放出 39 篇稿件宣称证明大黎曼猜想：19,125 页，仅 11 项有 Lean 形式化",
+   "titleEn": "OpenAI posts 39 papers claiming a Grand Riemann proof: 19,125 pages, only 11 with Lean formalization",
+   "summary": "OpenAI 年末在公开仓库新增一整套数学稿件并作出重大宣称；已形式化与未核验的比例见正文。",
+   "summaryEn": "OpenAI added a full mathematics series to its public repository at year-end; the formalized versus unchecked split is in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "12 月 31 日 22:34 UTC，OpenAI 在公开仓库 openai/math 合入《算术张量曲线》系列，任何人可下载阅读，但没有产品或 API 同步开放。官方仓库记录显示该系列共 39 篇、合计 19,125 页，由 29 篇编号论文与 10 篇附属稿件组成，稿件日期为 12 月 30 日；OpenAI 宣称其证明了数域上 GL(n) 酉尖点表示的大黎曼猜想与广义 Ramanujan 猜想，并给出全局 Langlands 群及互反性，应用还包括强 Artin 猜想与 Bloch–Kato 猜想。\n\n核验进度与宣称规模差距很大。媒体统计与仓库目录对照显示，39 篇中只有 11 篇对应 Lean 形式化陈述，覆盖论文 I 至 VIII 与 XI 至 XIII，其余 28 篇没有可机检的形式陈述；即形式化覆盖约 28%，未覆盖约 72%。整个仓库现列 821 篇稿件、386 个系列，OpenAI 自称约 42% 的顶层结果有 Lean 形式化，并明确把材料称为原始研究数据而非打磨过的论文，提醒未形式化结果可能有问题。12 月 31 日同批共新增 55 篇，39 篇的张量曲线占约 71%。\n\n对照历史节点：11 月 20 日已有原黎曼猜想被证明并形式验证的公开宣称，12 月 12 日 OpenAI 又宣称数域版本；这次把范围扩到自守 L 函数族。截至 1 月 1 日，独立数学家对这 39 篇的公开评审、同行评议结论、Lean 陈述与论文定理是否完全等价，均未公布；OpenAI 也未公布生成模型名称、算力消耗与人类作者分工。",
+     "bodyEn": "At 22:34 UTC on December 31, OpenAI merged The arithmetic tensor curve series into its public openai/math repository for anyone to download, with no product or API release attached. The official repository history lists 39 papers totaling 19,125 pages, 29 numbered plus 10 companions dated December 30; OpenAI claims proofs of the Grand Riemann Hypothesis and generalized Ramanujan conjecture for unitary cuspidal representations of GL(n) over number fields, a global Langlands group, and applications including strong Artin and Bloch-Kato.\n\nVerification lags the claim by a wide margin. Media tallies find Lean statements for only 11 of 39 papers (I-VIII, XI-XIII), leaving 28, about 72%, without a machine-checkable statement. The repository lists 821 manuscripts in 386 families, about 42% of top-line results formalized; OpenAI calls it raw research data and warns unformalized results could contain issues. This series is 39 of 55 papers added that day.\n\nA proof of the original hypothesis was claimed November 20 and a number-field version December 12; this widens scope to automorphic L-functions. As of January 1, no independent expert review of the 39 papers, peer-review outcome, or confirmation that the Lean statements match the paper theorems in full has been published; OpenAI also has not named the generating model, compute used, or human authorship split."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：39 篇、19,125 页的宣称目前只有 11 篇、约 28% 有 Lean 陈述，28 篇无机检入口，现阶段只能记为重大宣称、不能记为已证定理。未公布独立评审、陈述等价性核对、生成模型名称、算力消耗与人类分工，引用时必须标注为宣称。",
+     "bodyEn": "Our view: only 11 of 39 papers, about 28%, carry Lean statements across 19,125 pages, leaving 28 with no machine-checkable entry point, so this is a major claim, not yet an established theorem. Independent review, statement-equivalence checks, the model name and compute used are unpublished."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://security.plaud.ai/notice",
+   "time": "2026-12-31T00:00:00+00:00",
+   "channel": "plaud",
+   "source": "Plaud 官方公告",
+   "id": "plaud-aws-breach-2026",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "Plaud discloses AWS storage breach: found December 15, recordings accessed, affected count unpublished",
+   "summary": "Plaud confirms some customer files were accessed and is emailing users in stages; timeline, remedy and checks are in the full text."
+  },
+  "translation": {
+   "original": "Plaud discloses AWS storage breach: found December 15, recordings accessed, affected count unpublished",
+   "title": "Plaud 披露 AWS 存储入侵：12 月 15 日发现、16 天后确认录音与转写被访问，受影响人数未公布",
+   "titleEn": "Plaud discloses AWS storage breach: found December 15, recordings accessed, affected count unpublished",
+   "summary": "Plaud 官方公告确认部分客户文件被未授权访问并分批发邮件通知；时间线、补偿与自查方法见正文。",
+   "summaryEn": "Plaud confirms some customer files were accessed and is emailing users in stages; timeline, remedy and checks are in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "12 月 31 日，AI 录音厂商 Plaud 在官方安全页披露：其 AWS 云存储一部分在 12 月 15 日被发现有未授权活动，12 月 31 日才确认部分客户工作区的录音、转写稿与 AI 摘要已被未授权者访问；所有 Plaud 用户都应查收通知邮件，受影响者获 90 天免费会员。官方披露称发现后即关闭访问、报警并聘请独立安全专家，专家确认入侵已被修复，设备本身安全、全球运营未中断，至今无证据显示数据被滥用。\n\n时间差是这起事件最具体的数字：从 12 月 15 日发现到 12 月 31 日确认受影响文件，中间隔了 16 天。Plaud 称这段时间用于逐一核对受影响客户与信息类型；通知邮件分批发送，没收到邮件不等于未受影响，团队版由管理员接收通知。登录后页面目前仍不显示具体哪些文件被访问，逐文件清单承诺日后在应用内提供，但没有给出日期。补偿口径为 Starter 升 Pro 90 天、Pro 与 Unlimited 延长 90 天、Team 工作区延长 90 天；退款仍按原政策。\n\n与同周两起隐私事件对照，Anthropic 误发的是聊天标题、OpenAI 上传的是 Git diff，Plaud 涉及的是会议录音原声与全文转写，敏感度更高一档。官方未公布受影响客户数、文件数、国家分布、入侵入口与最早入侵时间，也未说明录音是否被下载外传；用户能做的只有认准 no-reply@plaud.ai 与 security.plaud.ai、开启两步验证，并对索要密码或验证码的消息保持警惕，官方明确不会索要这两样。",
+     "bodyEn": "On December 31, AI recorder maker Plaud disclosed on its official security page that unauthorized activity in part of its AWS cloud storage was discovered on December 15, and that on December 31 it confirmed recordings, transcriptions and AI summaries from a subset of customer workspaces had been accessed; affected users receive 90 free days. Plaud says access was shut down, law enforcement notified, experts confirmed remediation, devices are secure, and no misuse is evidenced.\n\nThe gap is 16 days, December 15 to December 31. Emails go out in stages, so no email yet does not mean unaffected; Team workspaces hear via administrators. The signed-in page still does not show which files were accessed, with per-file details promised in the app later but no date given. Remedy is 90 days of Pro or extension across Starter, Pro, Unlimited and Team; refunds follow standard policy.\n\nVersus Anthropic's chat titles and OpenAI's Git diffs this week, raw meeting audio and full transcripts are a more sensitive tier. Plaud has not published the affected customer count, file count, countries, entry vector or earliest intrusion time, nor whether recordings were downloaded; users should trust only no-reply@plaud.ai and security.plaud.ai and enable two-step verification."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：16 天才确认、90 天会员补偿，对照录音原声被访问的敏感度明显偏轻；在逐文件清单公布前，企业用户应按最坏情况盘点 12 月 15 日前上传的会议。未公布受影响人数、文件数、国家分布、入侵入口与最早入侵时间，也未说明录音是否被下载外传。",
+     "bodyEn": "Our view: 16 days to confirm and 90 free days is light against raw recordings being accessed; until per-file lists arrive, business users should inventory meetings uploaded before December 15 on a worst-case basis. Affected counts, file totals, entry vector and earliest intrusion time are unpublished."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://prod.chosunbiz.com/en/en-industry/2027/01/01/JBFRMTPJNVB27JFZNHKVZX53GE/",
+   "time": "2027-01-01T06:37:00+00:00",
+   "channel": "chosunbiz",
+   "source": "Chosun Biz",
+   "id": "tesla-optimus-gen3-demo",
+   "kind": "media",
+   "checked": "2027-01-02",
+   "title": "Tesla shows Optimus Gen 3: 2m39s autonomy claim, two robots play soccer, outside deliveries aimed at late 2027",
+   "summary": "Tesla released a third-generation humanoid demo stressing zero teleoperation; contents, schedule shifts and gaps are in the full text."
+  },
+  "translation": {
+   "original": "Tesla shows Optimus Gen 3: 2m39s autonomy claim, two robots play soccer, outside deliveries aimed at late 2027",
+   "title": "特斯拉放出 Optimus Gen 3 视频：2 分 39 秒全自主宣称、双机踢足球，对外交付瞄准 2027 年底",
+   "titleEn": "Tesla shows Optimus Gen 3: 2m39s autonomy claim, two robots play soccer, outside deliveries aimed at late 2027",
+   "summary": "特斯拉年末发布第三代人形机器人演示并强调零遥控；演示内容、时间表变化与未公布项见正文。",
+   "summaryEn": "Tesla released a third-generation humanoid demo stressing zero teleoperation; contents, schedule shifts and gaps are in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "12 月 31 日美国时间，特斯拉在 X 与 YouTube 放出 Optimus Gen 3 演示视频，普通消费者仍买不到，对外交付目标被媒体报道为 2027 年底。主视频长 2 分 39 秒，另有一段 3 分 04 秒的完整足球对局；画面包括两台机器人在户外人工草皮一对一踢球、运球防守射门甚至穿裆过人，两台合力搬三人沙发、五指拧入粗螺纹螺栓、货架分拣，以及红球掉落后机器人调整站位拾起。厂商自报口径是全部动作自主完成、零遥控，只靠机身摄像头与机载 AI 计算，训练未用外部传感器。\n\n规格数字主要来自媒体转述：每只手自由度从 Gen 2 的 11 个翻倍到 22 个，驱动电机上移前臂、肌腱传动；AI 负责人称最新训练检查点可连续踢球 1 小时以上。时间对照更能说明进度：Gen 2 于 2023 年 12 月亮相，Gen 3 隔了约 3 年；媒体称 Gen 3 原计划 2026 年一季度亮相、对外交付原定 2026 年下半年，现推迟到 2027 年底，等于交付目标后移约 1 年。特斯拉已在弗里蒙特原 Model S 与 Model X 产线开始初期生产，媒体称马斯克曾瞄准周产约 2 万台。\n\n证据边界必须分清：自主宣称来自特斯拉自家视频与帖文，剪辑片段不是工厂试运行，外部无法仅凭视频核验零遥控。视频声明机器人尚不出售、外观与性能可能变化；售价、整机规格、续航、载荷、量产爬坡曲线与外部客户名单均未公布。此前马斯克曾想象约 2 万美元零售价，那不是本次官方定价。",
+     "bodyEn": "On December 31 US time, Tesla posted Optimus Gen 3 demonstration videos on X and YouTube; consumers still cannot buy one, and media report outside deliveries targeted for the end of 2027. The main video runs 2 minutes 39 seconds, with a separate 3 minute 4 second full soccer match; scenes include one-on-one soccer on outdoor turf, two robots carrying a sofa, fingers driving a bolt, shelf sorting, and picking up a dropped red ball. The vendor claim is full autonomy with zero teleoperation, using only onboard cameras and compute, with no external sensors in training.\n\nMedia report hand degrees of freedom doubling from 11 to 22 with forearm motors and tendon drive; Tesla's AI head claims over an hour of continuous soccer. Gen 2 debuted December 2023; media say Gen 3 slipped from Q1 2026 and deliveries from late 2026 to late 2027, about a year. Initial Fremont production uses former Model S/X lines.\n\nThe autonomy claim rests on Tesla's own edited video, not a factory trial, and cannot be verified from footage. The video states the robot is not for sale and features may change; price, full specifications, battery life, payload, production ramp and outside customers are unpublished. The roughly $20,000 retail figure Musk once imagined is not an official price from this release."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：22 自由度手与 1 小时连续踢球是真进步，但交付从 2026 年下半年推到 2027 年底、且零遥控只有厂商自报，现阶段按演示而非产品估值。未公布售价、整机规格、续航、载荷、量产爬坡曲线与外部客户名单，视频声明外观与性能可能变化。",
+     "bodyEn": "Our view: 22-DoF hands and an hour of continuous soccer are real progress, but deliveries slipped from late 2026 to late 2027 and zero teleoperation is vendor-reported only, so value this as a demo, not a product. Price, battery, payload, ramp curve and customers are unpublished."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/text",
+   "time": "2027-01-01T00:00:00+00:00",
+   "channel": "congress",
+   "source": "Congress.gov · S.6088",
+   "id": "us-export-controls-act-2027",
+   "kind": "media",
+   "checked": "2027-01-02",
+   "title": "US chip export law takes effect January 1: civil penalties up to $1.2M or 4x value, 10-year window",
+   "summary": "The Export Controls Modernization Act became law without a signature, with penalties now and cloud rules later; dates and deadlines are in the full text."
+  },
+  "translation": {
+   "original": "US chip export law takes effect January 1: civil penalties up to $1.2M or 4x value, 10-year window",
+   "title": "美国芯片出口管制法元旦成法：民事罚上限涨到 120 万美元或交易额 4 倍，追诉期 10 年",
+   "titleEn": "US chip export law takes effect January 1: civil penalties up to $1.2M or 4x value, 10-year window",
+   "summary": "出口管制现代化法在总统未签署下到期成法，罚则与云访问规则分阶段落地；生效日口径与后续期限见正文。",
+   "summaryEn": "The Export Controls Modernization Act became law without a signature, with penalties now and cloud rules later; dates and deadlines are in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "1 月 1 日，美国《2026 年出口管制现代化法》S.6088 在总统未签署、未否决下按宪法 10 天规则成法，美联社与 CBS 均如此报道；出口商即日起面对新罚则，云端租用芯片的细则则要等商务部后续制定。立法数字很整齐：参议院 12 月 20 日一致同意、众议院 12 月 21 日以 331 比 0 通过并同日呈交总统，特朗普 12 月 27 日称不签但放行。官方文本把先进 AI 芯片对华等受关注国家的许可拒绝写进成文法，行政裁量被国会设定的下限收窄，覆盖还扩到远程与云访问、盟友的芯片制造设备供应商。\n\n罚则对照最具体：民事罚款上限从原法 30 万美元、经通胀调整约 37.4 万美元，涨到每起违规 120 万美元，固定部分约翻 3.2 倍；与交易额挂钩部分从 2 倍涨到 4 倍，两者取高。政府追诉期从 5 年延长到 10 年。后续期限按成法日推算：云访问许可规则 60 天内、约 3 月 2 日公布，关键制芯设备清单 90 天、约 4 月 1 日，设备及维保管制 150 天、约 5 月 31 日，出口数据中心芯片的防转移核验机制 1 年内、约 2028 年 1 月 1 日到位。\n\n不确定性集中在生效日与执法：个别媒体把成法日算作 1 月 2 日，与美联社口径差 1 天；截至 1 月 1 日，官方 Public Law 编号与联邦公报成法通知尚未见公开核实。法案文本是官方披露，成法时点是媒体统计口径，商务部如何执行云访问许可、盟友设备清单包含哪些型号，均未公布。",
+     "bodyEn": "On January 1, the US Export Controls Modernization Act of 2026, S.6088, became law under the constitutional ten-day rule without a presidential signature or veto, as AP and CBS reported; exporters face new penalties now; cloud rules await Commerce drafting. Senate consent came December 20, House passage 331 to 0 on December 21, and Trump said December 27 he would not sign but would let it proceed. The text codifies license denial for advanced AI chips to China and other countries of concern, extending to cloud access and allied equipment suppliers.\n\nThe civil cap rises from $300,000, about $374,000 adjusted, to $1.2 million per violation, about 3.2x; the value component doubles from 2x to 4x, whichever is greater. The government window to bring a case extends from five years to ten. Deadlines: cloud rules in 60 days (about March 2), equipment list in 90 (April 1), equipment controls in 150 (May 31), anti-diversion checks in one year (January 1, 2028).\n\nSome outlets count enactment as January 2, a day later than AP; no Public Law number or Federal Register notice was verified by January 1. The bill text is official disclosure, the enactment moment is media reporting, and how Commerce will run cloud-access licensing or which allied equipment models are listed remains unpublished."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：罚上限 120 万美元或 4 倍交易额、追诉 10 年即刻生效，云规则 60 天后才落地，合规预算应先按罚则、再盯 3 月细则。未公布 Public Law 编号、云许可口径与设备清单，生效日还有 1 天口径差。",
+     "bodyEn": "Our view: the $1.2M or 4x penalty cap and 10-year window bite now, while cloud rules land in 60 days, so budget compliance to the penalties first and watch March rulemaking. The Public Law number, cloud licensing scope and equipment list are unpublished, and the effective date carries a one-day reporting gap."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://arxiv.org/html/2612.49085",
+   "time": "2026-12-30T00:00:00+00:00",
+   "channel": "arxiv",
+   "source": "Microsoft Research · arXiv",
+   "id": "microsoft-trellis-3",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "Microsoft TRELLIS.3 paper and code out: 3.88B unified 3D model wins 599 of 700, weights pending",
+   "summary": "Microsoft Research published a unified 3D generation model with code out and weights withheld; scale and limits are in the full text."
+  },
+  "translation": {
+   "original": "Microsoft TRELLIS.3 paper and code out: 3.88B unified 3D model wins 599 of 700, weights pending",
+   "title": "微软 TRELLIS.3 论文与代码公开：3.88B 参数统一 3D 生成，人类偏好 599/700，权重待批未放",
+   "titleEn": "Microsoft TRELLIS.3 paper and code out: 3.88B unified 3D model wins 599 of 700, weights pending",
+   "summary": "微软研究院年末公开统一 3D 生成模型，代码已放、权重未放；参数、训练规模与可用边界见正文。",
+   "summaryEn": "Microsoft Research published a unified 3D generation model with code out and weights withheld; scale and limits are in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "12 月 30 日，微软研究院与清华、科大合作的 TRELLIS.3 论文提交 arXiv，推理代码已在 GitHub 以 MIT 许可公开，但预训练权重释放尚待批准，外部团队现在还跑不起来。官方论文口径：3.88B 参数稀疏扩散 Transformer 加 2.43B 冻结骨干，输入最多 8 张同物体参考图加文本提示，输出几何分辨率最高 2048 立方；同一套权重覆盖整形生成、表面精修、局部编辑、场景外扩与单部件合成，架构去掉 3D VAE，直接在显式表面位移场上做流匹配，16 立方体素块划分网格。\n\n训练与评测均为作者自报：941,275 个资产、16 张 B200 训练 700,000 步；210 个案例宣称最佳，人类偏好 700 场赢 599 场（85.6%），负 66、平 35。对照条件并不对等：竞品分辨率被限制在 1536 立方，TRELLIS.3 用 2048 立方，细部占优；基准、竞品配置与评分人群都是作者自选。运行需 Linux、Python 3.12 与 BF16 英伟达 GPU，还依赖 3 个辅助模型，其中 RMBG-2.0 仅限非商业。\n\n可用性边界写得很清楚：公开代码只含形状生成推理，不含演示中的编辑、场景与部件工作流，训练代码列为待办；生成形状无颜色与材质，作者自承材料与速度是下一步。微软定性为纯研究、无商业意图。权重批准时间、商用许可、推理速度与显存占用均未公布。",
+     "bodyEn": "On December 30, Microsoft Research with Tsinghua and USTC submitted the TRELLIS.3 paper to arXiv; inference code is public on GitHub under MIT, but pretrained weights await approval, so outside teams cannot run it yet. Official paper figures: a 3.88B-parameter sparse diffusion Transformer plus 2.43B frozen backbone parameters, up to eight reference images of one object plus a text prompt, geometry output up to 2048 cubed, one weight set for generation, refinement, local editing, outpainting and part synthesis, with no 3D VAE.\n\nAuthor-reported: 941,275 assets, 16 B200 GPUs, 700,000 steps, 210 cases, and 599 wins in 700 human comparisons (85.6%), 66 losses, 35 ties. Conditions were not equal: rivals were capped at 1536 cubed while TRELLIS.3 ran at 2048 cubed, favoring its fine detail, and the benchmark, rival configurations and rater pool are the authors' own. It needs Linux, Python 3.12, a BF16 Nvidia GPU and three auxiliary models, one non-commercial only.\n\nPublic code covers generation inference only, not demo editing workflows; training code is a to-do and shapes lack color or material. Microsoft calls it pure research with no commercial intent. Weight approval timing, commercial licensing, inference speed and memory use are unpublished."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：599/700 的偏好胜率建立在 2048 对 1536 的分辨率差上，且权重未放、代码只含生成推理，现阶段是论文加脚手架、不是可部署工具。未公布权重批准时间、商用许可、推理速度与显存占用，生成形状也尚无颜色与材质可用。",
+     "bodyEn": "Our view: the 599-of-700 preference win rests partly on a 2048 versus 1536 resolution gap, and with weights withheld and code limited to generation inference, this is a paper plus scaffold, not a deployable tool. Weight approval timing, commercial terms, inference speed and memory use are unpublished, and shapes lack color and material."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://www.nist.gov/news-events/news/2026/12/accelerating-cryptographic-algorithm-transition-timelines",
+   "time": "2026-12-30T00:00:00+00:00",
+   "channel": "nist",
+   "source": "NIST 官方",
+   "id": "nist-p256-ed25519-deprecated",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "Five US agencies accelerate crypto migration: P-256 and Ed25519 deprecated now, disallowed after 2027, browsers cut trust March 15",
+   "summary": "NIST pulled small-curve cryptography deadlines sharply forward, and certificate cutoffs land before federal ones; dates and scope are in the full text."
+  },
+  "translation": {
+   "original": "Five US agencies accelerate crypto migration: P-256 and Ed25519 deprecated now, disallowed after 2027, browsers cut trust March 15",
+   "title": "五家美国机构加速加密迁移：P-256 与 Ed25519 即刻弃用、2027 年底禁用，浏览器 3 月 15 日先断信任",
+   "titleEn": "Five US agencies accelerate crypto migration: P-256 and Ed25519 deprecated now, disallowed after 2027, browsers cut trust March 15",
+   "summary": "NIST 年末把小曲线加密时间表大幅提前，网站证书的实际死线比联邦期限更早；各日期与适用范围见正文。",
+   "summaryEn": "NIST pulled small-curve cryptography deadlines sharply forward, and certificate cutoffs land before federal ones; dates and scope are in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "12 月 30 日，ODNI、ONCD、NSA、CISA 与 NIST 五家美国机构发布联合声明，NIST 同步加速加密算法迁移时间表：384 位以下椭圆曲线、包括 P-256 与 Ed25519 即刻列为弃用，2027 年 12 月 31 日之后禁用，仅保留验签与为已保护信息重算密钥的遗留用途。官方称前沿 AI 实验室数学发现构成风险，迁移目标为 ML-KEM、ML-DSA、SLH-DSA；有限域 Diffie-Hellman 与 MQV 已禁用。RSA 与 P-384 以上 2028 年底后弃用，2032 年底后普遍禁用。\n\n网站实际死线比联邦期限早约 9 个半月。厂商与媒体口径显示：苹果 1 月 15 日起不许其根计划内 CA 用 P-256 密钥签发网站证书，Cloudflare 计划同日完成托管证书换发 P-384，微软 Windows 2 月 23 日移除 P-256 根证书信任，Chrome、Edge、Firefox 与苹果 3 月 15 日起阻断含 P-256 CA 的公开证书链；同日新公开证书最长有效期降到 100 天，Let's Encrypt 默认有效期 2 月 10 日从 90 天降到 64 天。3 月死线管 CA 密钥，不是叶子证书密钥。\n\n适用范围要分清：NIST 日期正式约束美国联邦系统与遵循 NIST 标准的产品，不是全球法律；但浏览器根计划是全球生效的事实标准，站长不分国别都要查证书链。声明未公布 AI 发现细节、攻击成本与中间里程碑；后量子性能需厂商自测。",
+     "bodyEn": "On December 30, five US agencies, ODNI, ONCD, NSA, CISA and NIST, issued a joint statement as NIST accelerated its cryptographic transition timelines: elliptic curves under 384 bits, including P-256 and Ed25519, are deprecated now and disallowed after December 31, 2027, except legacy signature verification and key recomputation for already-protected information. Officially, frontier AI labs' mathematical discoveries threaten traditional public-key crypto; targets are ML-KEM, ML-DSA and SLH-DSA. RSA and P-384-plus deprecate after 2028, with general disallowance after 2032.\n\nFor ordinary websites the practical deadline lands about nine and a half months before the federal one. Apple bars P-256 CA signing from January 15, Cloudflare reissues managed certs to P-384 that day, Windows drops P-256 roots February 23, and Chrome, Edge, Firefox and Apple block P-256 CA chains March 15, when maximum certificate life falls to 100 days. The March cutoff governs the CA key, not a site's own leaf key.\n\nNIST dates bind federal systems, not the world by law, but browser root programs are a global de facto standard. The statement does not publish the AI labs' findings, attack cost or time estimates, nor yearly milestones after P-384; post-quantum performance and compatibility data remain for each vendor to measure."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：联邦禁用在 2027 年底，但浏览器 3 月 15 日断 P-256 CA 信任，站长实际窗口只有约 10 周，先查证书链再谈后量子迁移。未公布 AI 实验室发现细节、攻击成本与时间估计，也未给 P-384 之后逐年中间里程碑。",
+     "bodyEn": "Our view: federal disallowance sits at end-2027, but browsers cut P-256 CA trust on March 15, leaving site owners about ten weeks, so audit certificate chains before planning post-quantum migration. The AI labs' findings, attack costs, time estimates and interim milestones after P-384 are unpublished."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://kuai123.top/news/tencent-hunyuan-hy3-shutdown-20261230",
+   "time": "2026-12-31T00:00:00+00:00",
+   "channel": "kuai123",
+   "source": "腾讯云公告 · 媒体整理",
+   "id": "tencent-hy4-discount-extended",
+   "kind": "media",
+   "checked": "2027-01-02",
+   "title": "Tencent extends Hy4 half price to March 31: effectively 3/9 yuan per million tokens, five old models retired December 30",
+   "summary": "Hy4's discount, due to end at New Year, was extended while old-model retirements already took effect; prices and migration risks are in the full text."
+  },
+  "translation": {
+   "original": "Tencent extends Hy4 half price to March 31: effectively 3/9 yuan per million tokens, five old models retired December 30",
+   "title": "腾讯混元 Hy4 五折延长到 3 月 31 日：实际 3/9 元每百万 token，5 款旧模型 12 月 30 日已下线",
+   "titleEn": "Tencent extends Hy4 half price to March 31: effectively 3/9 yuan per million tokens, five old models retired December 30",
+   "summary": "原定元旦恢复刊例价的 Hy4 折扣被延长，旧模型下线则已生效；价格对照与迁移风险见正文。",
+   "summaryEn": "Hy4's discount, due to end at New Year, was extended while old-model retirements already took effect; prices and migration risks are in the full text.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "12 月 31 日更新的腾讯云 TokenHub 价格文档显示，混元旗舰 Hy4 的五折结算延长到 2027 年 3 月 31 日 23:59，个人与按量付费用户 1 月起继续按折后价付费，而不是原先预期的元旦恢复刊例价。官方价格口径：Hy4 刊例输入 6 元、输出 18 元、缓存命中 0.3 元每百万 token，五折后实际 3 元、9 元、0.15 元；轻量档 hy4-flash 为输入 0.5 元、输出 2 元、缓存命中 0.02 元。两者对照，Hy4 折后输入价仍是 flash 的 6 倍、输出价 4.5 倍；若按刊例价算，输入价差达 12 倍。\n\n另一条已生效的变更是旧模型下线：腾讯云公告称 TokenHub、ADP 与 CloudBase 的 5 款旧混元模型已于 12 月 30 日 0 点下线，包括 hy3 与 4 款视觉、角色模型；只有 hy3 符合条件时自动切换到 hy4-flash 并按新价计费，另外 4 款不自动切换，代码里保留旧参数继续调用会报错。公告提醒可能数秒超时、输出效果可能不同；普通聊天用户不受影响，要动手的是自接 API 者。\n\n来源口径须标注：价格与下线细节来自腾讯云官方公告与价格文档，经媒体整理转述，Aitown 未在腾讯云控制台实测账单。公告未列 5 款旧模型的原单价，因此迁移涨跌无法直接计算；Hy4 五折 3 月 31 日之后是否再延长、flash 档后续是否调价，均未公布。1 至 3 月可按 3/9 元预算，长期仍按 6/18 元留余量。",
+     "bodyEn": "Tencent Cloud's TokenHub pricing document, updated December 31, extends Hunyuan flagship Hy4's half-price settlement to 23:59 on March 31, 2027, so users keep discounted rates rather than reverting to list at New Year. Official prices: Hy4 lists at 6 yuan input, 18 output and 0.3 cache-hit per million tokens, effectively 3, 9 and 0.15 at half price; the light hy4-flash tier is 0.5 input, 2 output and 0.02 cache-hit. Even discounted, Hy4 input costs six times flash and output 4.5 times; at list price the input gap reaches twelve times.\n\nThe other change already took effect: Tencent Cloud announced five old Hunyuan models across TokenHub, ADP and CloudBase retired at midnight on December 30, including hy3 plus four vision and role models; only hy3 auto-switches to hy4-flash where eligible, billed at new rates, while the other four do not switch and calls keeping old parameters will error. Timeouts and output differences are possible; ordinary chat users are unaffected, API integrators must act.\n\nPrices come from Tencent Cloud's official notice via media summary; Aitown has not verified console billing. The notice omits the five retired models' old prices, so migration cost changes cannot be computed directly; whether the Hy4 discount extends past March 31 or flash pricing changes is unpublished. Budget January to March at 3/9 yuan, but keep long-term plans at the 6/18 list price."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：五折延长 3 个月让 Hy4 实际 3/9 元可用到 3 月底，但仍是 flash 的 6 倍输入价，轻活继续用 0.5/2 元的 flash 更划算。未公布 5 款旧模型原单价，迁移涨跌算不出来；3 月 31 日后是否再延长也未公布，长期预算按刊例价。",
+     "bodyEn": "Our view: three more months at half price keeps Hy4 at an effective 3/9 yuan through March, still six times flash on input, so light work belongs on 0.5/2 yuan flash. The five retired models' old prices and any extension past March 31 are unpublished; long-term budgets should use list price."
+    }
+   ],
+   "links": []
+  }
+ }
+]
