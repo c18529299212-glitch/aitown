@@ -414,3 +414,12 @@ html[lang=en] .bar nav>a,html[lang=en] #moreNav,html[lang=en] .site-nav>a,html[l
 .home-side .little .pitch{line-height:1.5!important;-webkit-line-clamp:2!important}
 .home-side .ranking .listing.little a{grid-template-columns:26px 52px minmax(0,1fr) 90px!important}
 .home-side .little .metric{min-width:90px!important;padding-right:18px;box-sizing:border-box}
+
+/* 董事长2027-01-02: 5分钟订阅卡压缩上下空白不占位置,中英文同规则 */
+section.sub-module.box{margin:10px 0;padding:10px 16px;gap:6px 16px}
+section.sub-module.box h2{margin:0 0 2px;font-size:1rem;line-height:1.35}
+section.sub-module.box p{line-height:1.45}
+section.sub-module.box .sub-cta{padding:9px 18px}
+.ed-layout>section.sub-module.box{margin:-12px 0}
+.topic-page section.sub-module.box{margin-top:14px}
+@media(max-width:650px){section.sub-module.box{padding:9px 14px;margin:8px 0}.ed-layout>section.sub-module.box{margin:-8px 0}}
