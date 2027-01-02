@@ -59,7 +59,7 @@ const dailyEditions = (() => {
     return '<section class="ed-strip ed-'+period(current)+'" aria-label="'+t('早晚报','Daily briefings')+'">'+
       '<div class="ed-quick">'+choices.map(i=>'<a href="'+slug(i)+'">'+label(i)+' · '+day(i).slice(5)+'</a>').join('')+'<a href="#subscribe">RSS</a></div><div class="ed-strip-header"><strong>'+icon('read',18)+t('AI 早晚报','Daily briefings')+'</strong>'+
       (choices.length>1?tabs(choices,current):'<span class="ed-single">'+solar(current)+label(current)+'</span>')+
-      '<a class="ed-rss" href="#subscribe" aria-label="'+t('订阅早晚报 RSS','Follow briefings by RSS')+'">RSS</a><a class="ed-browse" href="#editions">'+t('全部期刊','All issues')+'</a></div>'+
+      '<a class="ed-rss" href="#subscribe" aria-label="'+t('订阅早晚报 RSS','Follow briefings by RSS')+'">RSS</a><a class="ed-browse" href="#editions">'+t('全部期刊','All issues')+'</a><a class="ed-subscribe" href="#subscribe">'+t('免费订阅','Subscribe free')+'</a></div>'+
       '<a class="ed-coverline" href="'+slug(current)+'" aria-live="polite"><span class="ed-miniart">'+scene(current,true)+'</span>'+
       '<span class="ed-covertext"><span class="ed-editiondate">'+stamp(current,true)+' · '+label(current)+'</span>'+
       '<b>'+words(current,'title')+'</b></span></a></section>'
