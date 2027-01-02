@@ -375,3 +375,23 @@ html[lang=en] .nav-secondary-menu{display:flex!important}
 .bar nav,.site-nav{flex-wrap:nowrap}
 @media(max-width:1180px){.bar,.site-head{padding-top:0!important;padding-bottom:0!important}.bar .brand,.site-head .brand,.bar .actions,.site-actions{height:44px;align-items:center}}
 @media(max-width:1180px){.bar,.site-head{row-gap:0!important}}
+
+/* AT-20270102100505: unified header, dropdown escapes nav scroll clipping */
+.bar,.site-head{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:0}
+.bar nav>a,#moreNav,.site-nav>a,.site-more>summary{letter-spacing:0!important}
+.site-more{position:relative;padding:0!important;margin:0!important}
+.site-more[open]{padding:0!important}
+.site-more>summary{height:100%!important;padding:0!important;box-sizing:border-box}
+.site-more>summary::after,.site-more[open]>summary::after{content:none!important}
+.topic-page .site-more[open]{padding-bottom:0!important}
+.topic-page .site-more[open]>summary{padding-bottom:0!important}
+.nav-menu,.site-menu{box-sizing:border-box;position:fixed!important;top:83px;right:max(12px,calc((100vw - 1320px)/2));left:auto;width:220px;min-width:220px;max-height:calc(100vh - 96px);overflow:auto;z-index:200;padding:8px;background:#0d141d;border:1px solid var(--line,#22303d);border-radius:12px;box-shadow:0 16px 40px #000a}
+.nav-menu a,.site-menu a{display:flex!important;align-items:center;min-height:44px;padding:9px 12px!important;border-radius:8px;font-size:.95rem!important;font-weight:550!important;line-height:1.2;white-space:nowrap}
+@media(max-width:1180px){.nav-menu,.site-menu{top:100px}}
+@media(max-width:650px){.nav-menu,.site-menu{top:94px;right:12px;width:min(220px,calc(100vw - 24px));min-width:0}}
+.topic-page .site-more>summary::after,.topic-page .site-more[open]>summary::after{content:none!important;display:none!important}
+#moreNav span{font-size:.8rem!important;color:inherit;opacity:.85;line-height:1}
+.site-more>summary{font-size:.95rem!important}
+
+.nav-menu a.on,.site-menu a.on{box-shadow:none!important;text-decoration:none!important}
+.bar nav>a.on,.site-nav>a.on{box-shadow:inset 0 -2px var(--accent,#5cf3db)!important;overflow:hidden}
