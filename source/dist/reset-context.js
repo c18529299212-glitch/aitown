@@ -102,7 +102,7 @@ function resetTimeline(r,lang,escape){
  const art=shot?'/art/reset-shots/'+r.id+'.jpg':(resetArt[r.brand]||['/art/guide-usage-resets-zh.jpg','/art/guide-usage-resets-en.jpg'])[i]
  const alt=shot?(lang==='zh'?'原帖截图':'Original post screenshot'):(lang==='zh'?'额度重置示意图':'Usage reset illustration')
  const caption=shot?(lang==='zh'?'原帖截图 · 点击看原帖':'Original post · tap to view'):(lang==='zh'?'示意图 · 无原帖截图':'Illustration · no original post screenshot')
- const img='<img loading="lazy" width="640" height="640" src="'+escape(art)+'" alt="'+escape(alt)+'">'
+ const img='<img class="'+(shot?'reset-shot-img':'reset-illustration-img')+'" loading="lazy" width="640" height="'+(shot?640:336)+'" src="'+escape(art)+'" alt="'+escape(alt)+'">'
  const media=shot?'<a href="https://x.com/i/status/'+shot+'" target="_blank" rel="noopener noreferrer">'+img+'</a>':img
  return '<div class="reset-entry"><ol class="reset-lines">'+items+'</ol>'+
   '<figure class="reset-art">'+media+'<figcaption>'+escape(caption)+'</figcaption></figure></div>'
