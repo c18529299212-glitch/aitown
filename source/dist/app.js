@@ -544,7 +544,7 @@ function latestItems(){
  for(const e of signalPulse.index())for(const x of e.matches)groups.set(x.url,e.key)
  const seen=new Set(),cutoff=Date.parse(d.asof),routes=new Set(all.map(route))
  const key=x=>[groups.get(x.url),x.original||x.url,x.url].filter(Boolean).map(v=>v.replace(/\/$/,''))
- for(const x of covers)key(x).forEach(k=>seen.add(k))
+ // Wire is chronological: homepage covers (e.g. Gemini reset) must also appear in 最新快讯/Latest.
  return d.news.map(x=>({x,m:storyMoment(d,x)}))
   .filter(({x,m})=>!previousExportBillCoverage(x)&&m&&(x.standalone||m.at<=cutoff)&&m.at>cutoff-7*86400000&&
     (x.standalone||x.kind!=='community'||(x.original&&discoveries.community.includes(x)))&&
