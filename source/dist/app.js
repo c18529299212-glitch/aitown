@@ -712,7 +712,7 @@ function hfTop10(){
  return '<section class="box ranking llms hf-top10"><div class="head"><h2>'+icon('models')+t('开源模型下载榜','Open models by downloads')+'</h2><a class="link" href="#models/downloads">'+t('完整榜单','Full list')+'</a></div>'
  +'<p class="smallnote">'+t('Hugging Face 下载量 Top 10 · 快照 ','Hugging Face downloads Top 10 · Snapshot ')+esc(snap)+'</p>'
  +'<table class="hf-table"><thead><tr><th>#</th><th>'+t('模型','Model')+'</th><th>'+t('下载量','Downloads')+'</th></tr></thead><tbody>'
- +rows.map((x,i)=>'<tr><td class="hf-rank">'+(i+1)+'</td><td class="hf-name"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" title="'+t('去原站','Open original site')+'">'+esc(x.title)+'</a><small class="hf-intro">'+esc(info(x).intro)+'</small></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+'</td></tr>').join('')
+ +rows.map((x,i)=>'<tr><td class="hf-rank">'+(i+1)+'</td><td class="hf-name"><a href="#'+esc(route(x))+'" title="'+t('查看详情','View details')+'">'+esc(x.title)+'</a><small class="hf-intro">'+esc(info(x).intro)+'</small></td><td class="hf-num">'+(x.downloads==null?'—':num(x.downloads))+'</td></tr>').join('')
  +'</tbody></table></section>'
 }
 function home(){
