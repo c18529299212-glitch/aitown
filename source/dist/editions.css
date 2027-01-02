@@ -189,3 +189,6 @@ html{scroll-padding-top:96px}
  .ed-miniart{width:64px}
  .ed-subscribe{min-height:30px;padding:4px 11px;font-size:.84rem}
 }
+/* 2027-01-02: all-issues + subscribe buttons vertically centered, not top-aligned; zh/en */
+.ed-strip-header{align-items:center}
+.ed-browse,.ed-subscribe,.ed-rss{align-self:center;margin-top:0;margin-bottom:0}
