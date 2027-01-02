@@ -234,3 +234,12 @@
 .comm-row{margin:8px 0;line-height:1.5}
 @media(max-width:1180px){.topic-page .site-head{height:auto;min-height:77px;padding:0!important}.topic-page .site-head .brand,.topic-page .site-actions{height:44px;align-items:center}}
 @media(max-width:1180px){.topic-page .site-head{row-gap:0!important}}
+
+/* 董事长2027-01-02: AI工具页空白紧凑+提交工具按钮突出,中英文同规则 */
+.weekly-strip{padding:10px 16px!important;margin:0 0 10px}
+.weekly-submit-row{margin:8px 0 2px!important}
+.weekly-submit{display:inline-block;padding:9px 18px;border-radius:10px;background:var(--accent,#5cf3db);color:#06241f!important;font-weight:700;text-decoration:none}
+.tool-group{margin:14px 0}
+.tool-group>h2{margin:0 0 10px}
+.tool-grid{gap:12px}
+.tool-card{gap:8px;padding:14px}
