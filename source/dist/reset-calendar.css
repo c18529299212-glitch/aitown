@@ -119,3 +119,6 @@ reset-archive #archive summary::after { position:absolute; right:.25rem; top:50%
 .source-post .reset-shot{display:block;margin:.6rem 0 0;text-decoration:none}
 .source-post .reset-shot span{display:block;margin-top:.35rem;font-size:.84rem;color:#b8d4e0}
 .reset-art{width:300px}
+
+/* Illustration fallback is 1200x630: show complete, no square crop/blank (zh+en) */
+.reset-art img.reset-illustration-img{aspect-ratio:1200/630;object-fit:contain;object-position:center;background:#07111f}
