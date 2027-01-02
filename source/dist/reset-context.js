@@ -65,6 +65,7 @@ function quotaDetails(row,lang,escape,calendar=false){
 // Entries may carry timeline:[[ [timeZh,textZh],... ],[ [timeEn,textEn],... ]];
 // without it, body sentences become lines so patrol updates stay readable.
 const resetShots={
+ 'google-antigravity-gemini-newyear-2027':'2139131737057951781',
  'openai-tibo-newyear-2027-round-6':'2138805081932001443',
  'openai-tibo-christmas-2026-round-5':'2138086935554113935',
  'openai-tibo-christmas-2026-round-4':'2137685978311720999',
@@ -167,6 +168,7 @@ function quotaOverview(lang,events,now){
   row(t('第三轮 · 已落地','Round 3 · Landed'),'openai-tibo-christmas-2026-daily',t('12 月 27 日 16:00 PT 启动','Started Dec 27, 16:00 PT'))+
   '</div>'+
   '<div><h3>Antigravity · Gemini</h3>'+
+  row(t('新年重置 · 已落地','New Year reset · Landed'),'google-antigravity-gemini-newyear-2027',t('1 月 1 日 14:48 PT（北京 1 月 2 日 06:48）发帖称全部 Gemini 额度已重置，套餐与周刷新未说明','Posted Jan 1, 14:48 PT (Jan 2, 06:48 Beijing): all Gemini quota reset; plans and weekly refresh unspecified'))+
   row(t('启动声明','Launch report'),'google-antigravity-gemini-dec28-2026',t('12 月 28 日 13:11:06 PT（北京 29 日 05:11:06）发帖称正在重置。实际开始与完成时间未知，周刷新不变。','Posted Dec 28 at 13:11:06 PT (Dec 29, 05:11:06 Beijing). The reset was described as underway. Start and completion times unknown. Weekly schedule unchanged.'))+
   row(t('此前已确认 · 24日','Prior confirmed · Dec 24'),'google-antigravity-gemini-holiday-2026',t('12 月 24 日 14:54 PT 官方展示确认，到账时点未知','Official confirmation shown Dec 24, 14:54 PT. Rollout time unspecified.'))+
   '<p>'+t('原每周周期不变。下次临时重置未核实。','Weekly schedule stays in place. No further temporary reset verified.')+'</p>'+
@@ -449,6 +451,17 @@ const announcementGroups=[
   "product": "Antigravity · Gemini",
   "cards": [
    {
+    "key": "google-antigravity-gemini-newyear-2027",
+    "author": "Varun Mohan",
+    "user": "_mohansolo",
+    "url": "https://x.com/_mohansolo/status/2139131737057951781",
+    "posted": "2027-01-01T22:48:43+00:00",
+    "quote": "Hi, I am Varun and I'm starting the year with a reset for all Gemini quota on Antigravity. 2026 had so many updates to the product but 2027 will make it seem like a slow year 😀",
+    "status": ["新年重置 · 已落地","New Year reset · Landed"],
+    "when": ["1/1 14:48 PT · 北京 1/2 06:48","Jan 1 14:48 PT · Jan 2 06:48 Beijing"],
+    "copy": ["Varun 称以全部 Gemini 额度重置开启新年。套餐、地区、额度窗口及每周刷新是否变化未公布。","All Gemini quota on Antigravity reset to start the year. Plans, regions, windows and any weekly-refresh change unspecified."]
+   },
+   {
     "key": "google-antigravity-gemini-dec28-2026",
     "author": "Varun Mohan",
     "user": "_mohansolo",
@@ -538,7 +551,7 @@ function announcementStream(lang,esc,now=Date.now()){
    const status=c.status[i]
    const images=resetProof(c,lang,esc).match(/<button[\s\S]*?<\/button>/g)||[]
    const shot=resetShots[c.key]?'<a class="reset-shot" href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="640" height="640" src="/art/reset-shots/'+esc(c.key)+'.jpg" alt="'+t('原帖截图','Original post screenshot')+'"><span>'+t('原帖截图 · 点击看原帖','Original post · tap to view')+'</span></a>':''
-   const gallery=images.length?images[0]+(images[1]?'<details><summary>'+t('查看同一回复的上下文','Show the reply in context')+'</summary>'+images[1]+'</details>':''):shot
+   const gallery=shot?shot+(images[1]?'<details><summary>'+t('查看同一回复的上下文','Show the reply in context')+'</summary>'+images[1]+'</details>':''):(images.length?images[0]:'')
    const official=c.key==='claude-holiday-boost-2026'?'<a class="post-rule" target="_blank" rel="noopener noreferrer" href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">'+t('活动规则 ↗','Offer terms ↗')+'</a>':''
    return '<article class="post-pair" data-event="'+esc(c.key)+'"><div class="post-event"><strong>'+esc(status)+'</strong><time>'+esc(c.when[i])+'</time><p>'+esc(c.copy[i])+'</p>'+official+'</div>'+
     '<div class="source-post"><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.author)+' · @'+esc(c.user)+' ↗</a>'+
