@@ -423,3 +423,21 @@ section.sub-module.box .sub-cta{padding:9px 18px}
 .ed-layout>section.sub-module.box{margin:-12px 0}
 .topic-page section.sub-module.box{margin-top:14px}
 @media(max-width:650px){section.sub-module.box{padding:9px 14px;margin:8px 0}.ed-layout>section.sub-module.box{margin:-8px 0}}
+
+/* 董事长2027-01-02: AI工具页空白紧凑+提交工具按钮突出,中英文同规则 */
+.weekly-strip{padding:10px 16px!important;margin:0 0 10px}
+.weekly-submit-row{margin:8px 0 2px!important}
+.weekly-submit{display:inline-block;padding:9px 18px;border-radius:10px;background:var(--accent,#5cf3db);color:#06241f!important;font-weight:700;text-decoration:none}
+.weekly-submit:hover{background:#9bfde9}
+.tool-filter{padding:12px 16px;margin-bottom:10px}
+@media(min-width:761px){
+ .tool-filter{grid-template-rows:auto auto auto}
+ .tool-filter .tg-line{grid-row:1}
+ .tool-search{grid-row:2}
+ .tool-price{grid-row:2}
+ .tool-chips{grid-row:3;margin:4px 0 0}
+}
+.tool-group{margin:14px 0}
+.tool-group>h2{margin:0 0 10px}
+.tool-grid{gap:12px}
+.tool-card{gap:8px;padding:14px}
