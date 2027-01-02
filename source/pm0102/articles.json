@@ -1,0 +1,247 @@
+[
+ {
+  "row": {
+   "url": "https://www.reuters.com/legal/litigation/incoming-us-house-speaker-jeffries-urges-ai-pause-ft-reports-2027-01-01/",
+   "time": "2027-01-01T00:00:00+00:00",
+   "channel": "reuters",
+   "source": "Reuters · FT 访谈转述",
+   "id": "jeffries-ai-pause-2027",
+   "kind": "media",
+   "checked": "2027-01-02",
+   "title": "Incoming Speaker Jeffries urges AI pause: Congress flips Jan 3, five CEOs testify Feb 9",
+   "summary": "Jeffries said on Jan 1 that advanced model development should slow and pause; no duration, definition or bill text is out yet."
+  },
+  "translation": {
+   "original": "Incoming Speaker Jeffries urges AI pause: Congress flips Jan 3, five CEOs testify Feb 9",
+   "title": "候任议长 Jeffries 呼吁暂停先进 AI 开发：1 月 3 日接管国会，2 月 9 日五家 CEO 听证",
+   "titleEn": "Incoming Speaker Jeffries urges AI pause: Congress flips Jan 3, five CEOs testify Feb 9",
+   "summary": "Jeffries 1 月 1 日受访称应放慢并暂停先进模型开发；暂停时长、模型定义与法案文本均未公布，先看票数与听证安排。",
+   "summaryEn": "Jeffries said on Jan 1 that advanced model development should slow and pause; no duration, definition or bill text is out yet.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "1 月 1 日，候任众议院议长 Hakeem Jeffries 在《金融时报》访谈中呼吁放慢并暂停先进 AI 模型开发，直到美国民众与人类安全被放在中心；Reuters 同日转述，这是媒体报道，不是已生效禁令，也没有法案文本。1 月 3 日中午第 120 届国会宣誓，民主党接管参众两院，Jeffries 预计当选议长，当选门槛 218 票。\n\n票数决定暂停能走多远。媒体统计众议院民主党约 259–260 席对共和党 175 席，高出 218 票门槛 41–42 票，众议院可单党通过法案；参议院民主党阵营 56 席对 44 席，其中 54 名民主党加 2 名独立议员，仍比克服冗长辩论通常需要的 60 票少 4 票。立场也在升级：2026 年 12 月 Jeffries 只支持强制独立安全测试与禁止 AI 监控，1 月 1 日进一步提出暂停开发。\n\n下一步是听证：众议院能源与商业委员会计划 2 月 9 日听取 5 名 CEO 作证，名单为 Altman、Amodei、Musk、Pichai 与 Zuckerberg，多家转述称 5 人同意自愿出席、无需传票；Reuters 原文只写「下月」，具体日期来自 FT/AP 转述。暂停覆盖哪些模型、算力或能力阈值、时长与豁免条件，全部未公布。",
+     "bodyEn": "On January 1, incoming House Speaker Hakeem Jeffries told the Financial Times that advanced AI development should slow and pause until safety comes first; Reuters reported it the same day. This is interview language, not an enacted ban; no bill text exists. The 120th Congress is sworn in at noon on January 3, Democrats take both chambers, and Jeffries is expected to win the speakership, which needs 218 votes.\n\nVote counts decide how far a pause could go. Media tallies put House Democrats at about 259-260 seats to 175 Republicans, 41-42 votes above the 218 threshold, so the House can pass bills on party lines; the Senate Democratic caucus holds 56 seats to 44, 54 Democrats plus 2 independents, still 4 short of the 60 votes usually needed to end a filibuster. His position also escalated: in December 2026 Jeffries backed mandatory independent safety testing and a ban on AI surveillance, and on January 1 he moved to pausing development itself.\n\nNext comes a hearing: the House Energy and Commerce Committee plans to hear five CEOs on February 9 - Altman, Amodei, Musk, Pichai and Zuckerberg - who reports say agreed to appear voluntarily without subpoenas; Reuters itself wrote only 'next month', with the date from FT/AP accounts. Which models a pause would cover, any compute or capability threshold, its duration and exemptions all remain unpublished."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：259–260 席对 218 票门槛说明众议院能过暂停法案，参议院 56 对 60 票说明它大概率卡在参议院；2 月 9 日五家 CEO 听证才是可核节点。未公布暂停时长、模型定义、阈值与法案文本，这些缺口决定暂停是口号还是可执行法案。",
+     "bodyEn": "Our view: 259-260 House seats against a 218-vote threshold mean a pause bill can pass the House, while 56 Senate seats against 60 mean it likely stalls there; the Feb 9 five-CEO hearing is the verifiable checkpoint. Duration, model definition, thresholds and bill text are unpublished."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/",
+   "time": "2026-12-31T00:00:00+00:00",
+   "channel": "npcobserver",
+   "source": "全国人大常委会草案 · NPC Observer 转载",
+   "id": "china-ai-law-draft-2027",
+   "kind": "media",
+   "checked": "2027-01-02",
+   "title": "China AI law draft open for comment to Jan 29: 81 articles, fines to 10M yuan, AI destruction clause",
+   "summary": "The draft published Dec 31 is not yet in force; three fine tiers, a 30-day shutdown notice and a blank effective date are what to check now."
+  },
+  "translation": {
+   "original": "China AI law draft open for comment to Jan 29: 81 articles, fines to 10M yuan, AI destruction clause",
+   "title": "中国 AI 法草案征求意见至 1 月 29 日：6 章 81 条，单位最高罚 1000 万元、可责令销毁 AI",
+   "titleEn": "China AI law draft open for comment to Jan 29: 81 articles, fines to 10M yuan, AI destruction clause",
+   "summary": "12 月 31 日公布的草案仍未生效；三档罚则、30 天停服公告与施行日期留空，是企业现在要核对的三件事。",
+   "summaryEn": "The draft published Dec 31 is not yet in force; three fine tiers, a 30-day shutdown notice and a blank effective date are what to check now.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "2026 年 12 月 31 日，全国人大常委会公布《人工智能法（草案）》全文并公开征求意见，截止 2027 年 1 月 29 日，可经中国人大网提交；这是官方披露的草案文本，尚未生效，罚则均为拟处罚。草案共 6 章 81 条，12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议，此前已由国务院常务会议讨论通过，司法部部长贺荣受国务院委托作说明。\n\n罚则分三档（第 75 条）：特定安全保障义务违规拒不改正或情节严重，单位最高罚 50 万元；造成严重后果罚 50 万–200 万元；情节特别严重罚 200 万–1000 万元，直接责任人员对应最高 10 万、20 万与 100 万元，单位最高额是个人最高额的 10 倍。特别严重时还可责令删除数据、暂停业务、停业整顿、关闭网站或应用、关闭或者销毁人工智能、吊销许可证。非法侵入或窃取 AI 系统数据情节特别严重者，个人最高 15 日拘留并可罚 100 万元，单位最高罚 200 万元。\n\n运营门槛同样具体：关键人工智能停止提供服务须提前 30 天向社会公告（第 57 条），与本次约 30 天的征求意见窗口同长。草案自 2023 年列入立法计划、酝酿近 4 年，但第 81 条施行日期留空，二审时间与「关键人工智能」认定清单未公布，也无官方英文译本。",
+     "bodyEn": "On December 31, 2026, China's National People's Congress Standing Committee published the full draft AI Law, open for comment until January 29, 2027 via the NPC website; officially disclosed draft text, not yet in force, so penalties are proposed, not current. It runs 6 chapters, 81 articles, first read December 28 at the 14th NPC Standing Committee's 26th session after State Council approval; Justice Minister He Rong presented it.\n\nFines come in three tiers under Article 75: units face up to 500,000 yuan for uncorrected/serious safety breaches, 500,000-2 million for serious consequences, and 2-10 million for especially serious cases; individuals cap at 100,000, 200,000 and 1 million yuan - a 10x unit-to-personal maximum. Especially serious cases can also bring data deletion, suspension, site/app shutdown, closing or destroying the AI, and license revocation. Especially serious illegal invasion/theft of AI data means up to 15 days' detention plus 1 million yuan (individuals) / 2 million yuan (units).\n\nKey AI services must announce shutdowns 30 days ahead (Article 57), matching this roughly 30-day comment window. The draft has been in legislative plans since 2023, nearly four years, but Article 81 leaves the effective date blank; second-reading timing, the 'key AI' designation list and any official English translation remain unpublished."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：1000 万元单位上限对 100 万元个人上限、加上可销毁 AI，说明草案把责任压在机构与系统本身；1 月 29 日前提交意见是唯一确定窗口。未公布施行日期、二审时间与关键 AI 清单，企业只能先按 81 条草案文本逐项自查。",
+     "bodyEn": "Our view: a 10 million yuan unit cap against 1 million for individuals, plus AI destruction, puts liability on institutions and the system itself; comment by Jan 29 is the only fixed window. Effective date, second reading and the key-AI list are unpublished, so the Jan 29 comment window is the only dated lever available now."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm",
+   "time": "2026-12-30T00:00:00+00:00",
+   "channel": "techtimes",
+   "source": "NYT 调查报道 · TechTimes 汇总双方说法",
+   "id": "spacex-claude-distillation",
+   "kind": "media",
+   "checked": "2027-01-02",
+   "title": "NYT: SpaceX trained Grok on Claude examples, 100k of 1M target; Musk calls share microscopic",
+   "summary": "Distillation, bans and audit rights come from NYT's unnamed sources; Musk disputes who cut access. Both sides' numbers, separated."
+  },
+  "translation": {
+   "original": "NYT: SpaceX trained Grok on Claude examples, 100k of 1M target; Musk calls share microscopic",
+   "title": "NYT：SpaceX 用 Claude 例子训 Grok，目标 100 万条停在 10 万条；Musk 称占比微乎其微",
+   "titleEn": "NYT: SpaceX trained Grok on Claude examples, 100k of 1M target; Musk calls share microscopic",
+   "summary": "蒸馏、封禁与审计权来自 NYT 匿名信源，Musk 公开反驳「谁切断谁」；双方数字与未证实项分开看。",
+   "summaryEn": "Distillation, bans and audit rights come from NYT's unnamed sources; Musk disputes who cut access. Both sides' numbers, separated.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "2026 年 12 月 30 日，《纽约时报》援引十余名现任与前任 SpaceX 员工及内部备忘录报道，SpaceX 工程师用 Claude 训练 Grok 超过一年，甚至把 Claude 回答上传进训练数据；Anthropic 拒绝置评，SpaceX 与 Tesla 未回应。一个项目原计划收集 100 万条编码例子，实际约 10 万条，仅 10%，参与者数百人，2026 年 11 月关闭。\n\nNYT 时间线：2026 年 1 月 Anthropic 切断 xAI 经 Cursor 的访问，部分工程师改用个人账号与第三方服务；10 月 Musk 称 Grok Bot 会把部分任务转给 Claude；11 月 Anthropic 高层投诉后，SpaceX 与 Tesla 内部通知访问立即禁用。Tesla 与部分 SpaceX 员工数日后恢复，参与训练者被永久切断，Anthropic 获审计权。Anthropic 公开商用条款 D.4 禁止用服务训练竞品模型，这是官方文本，但双方实际合同未公开。\n\nMusk 12 月 30 日在 X 反驳（厂商自报）：Grok 训练量约 130 万亿 token，Claude 例子「微乎其微」，且是他本人因数据污染争议切断使用、不是对方切断；他未否认用过 Claude 例子。第三方推算 10 万条约 500 亿 token、占 130 万亿约 0.04%，此为推算非公布数。数据进入预训练还是后训练、审计范围与 Tesla 长期协议，均未证实。",
+     "bodyEn": "On December 30, 2026, the New York Times, citing 10+ current/former SpaceX employees and internal memos, reported engineers used Claude to train Grok for over a year, even uploading Claude answers into training data (media reporting; Anthropic declined comment, SpaceX/Tesla did not respond). One project targeted 1 million Claude coding examples, stopped at about 100,000 (10%), involved hundreds, and closed in November 2026.\n\nReported timeline: January 2026, Anthropic cut xAI's Cursor access; some engineers used personal accounts/third-party services. October, Musk said Grok Bot routes some tasks to Claude. November, after Anthropic complained, SpaceX/Tesla disabled access at once; Tesla and some SpaceX staff regained it within days, Grok trainers were cut permanently, and Anthropic gained audit rights. Anthropic's public terms D.4 bar training competing models - official text; the actual contract is undisclosed.\n\nMusk replied on X December 30 (vendor claim): Grok trained on about 130 trillion tokens, Claude examples were 'microscopic', and he cut Anthropic use over tainted-data disputes rather than being cut; he did not deny using them. A third-party estimate puts 100,000 examples near 50 billion tokens, about 0.04% of 130 trillion - an estimate, not published. Pretraining vs post-training entry, audit scope and a claimed Tesla long-term deal remain unverified."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：10 万对 100 万条、永久切断对数日恢复，说明争议核心是合同与审计权而非占比；0.04% 是第三方推算，不能替任何一方结案。未公布数据进入的训练阶段、合同条款与审计范围，这三项不公开，10 万条例子到底进了哪一阶段就无法定案。",
+     "bodyEn": "Our view: 100k against a 1M target and permanent bans against days-long suspensions make this a contract and audit fight, not a share fight; the 0.04% is a third-party estimate. Training stage, contract terms and audit scope are unpublished, so neither side's account can be closed on the numbers released so far."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://chinaaiwire.com/news/minimax-m4-open-weights-countdown",
+   "time": "2027-01-01T00:00:00+00:00",
+   "channel": "chinaaiwire",
+   "source": "China AI Wire · MiniMax 定价页核对",
+   "id": "minimax-m4-weights-eta",
+   "kind": "media",
+   "checked": "2027-01-02",
+   "title": "MiniMax M4 weights ETA Jan 5 midnight Beijing: 2.74T parameters, API input $0.80",
+   "summary": "The countdown is an ETA, not a promise, and weights were still not downloadable on Jan 2; license, precision and size are unpublished."
+  },
+  "translation": {
+   "original": "MiniMax M4 weights ETA Jan 5 midnight Beijing: 2.74T parameters, API input $0.80",
+   "title": "MiniMax M4 权重倒计时指向 1 月 5 日零点（北京）：2.74T 参数，API 输入 0.80 美元",
+   "titleEn": "MiniMax M4 weights ETA Jan 5 midnight Beijing: 2.74T parameters, API input $0.80",
+   "summary": "倒计时是 ETA 不是承诺，权重截至 1 月 2 日仍不可下载；许可证、精度与文件大小都未公布。",
+   "summaryEn": "The countdown is an ETA, not a promise, and weights were still not downloadable on Jan 2; license, precision and size are unpublished.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "2027 年 1 月 1 日报道显示，Hugging Face 上 MiniMaxAI/MiniMax-M4 占位页倒计时指向 1 月 4 日 16:00 UTC，即北京时间 1 月 5 日零点开放权重；页面明示这是当前 ETA、近似估计可变动，截至 1 月 2 日权重仍不可下载。现在能用的只有 API：MiniMax 官方定价页 1 月 2 日核对，M4 输入 0.80 美元、输出 3.10 美元、缓存读 0.05 美元每百万 token。\n\n规格为厂商自报：M4 总参数 2.74T、每 token 激活 66B，激活占比约 2.4%，上下文 1M token，原生多模态 MoE，2026 年 12 月 3 日以 API 上线，权重当时因内部与第三方安全评估未放。价格对比同页可核：上一代 M3 五折后 0.30/1.20 美元，M4 输入约为其 2.7 倍、输出 2.6 倍；M3.1-Flash 为 0.15/0.60 美元，M4 输入价是其 5.3 倍；M4-Highspeed 1.60/6.20 美元恰为标准版 2 倍，美国托管版 1.20/4.65 美元贵 50%。\n\n部署门槛是第三方推算：按参数量估 BF16 约 5.5TB、FP8 约 2.7TB、4-bit 约 1.4TB，尚不含 1M 上下文 KV cache；12 月 31 日已有 212 人登记等待通知。技术报告称其在华为 Ascend 950DT 达 1589 tps/芯片，属厂商自报未见独立复测。许可证、发布精度、文件大小与安全评估是否完成，均未公布。",
+     "bodyEn": "January 1, 2027 reporting shows MiniMaxAI/MiniMax-M4's Hugging Face placeholder counting down to January 4, 16:00 UTC (midnight January 5 Beijing) for open weights - labeled a current ETA/approximate estimate that can move; on January 2 weights were still not downloadable. Only the API works now: MiniMax's official pricing page (checked January 2) lists $0.80 input, $3.10 output, $0.05 cache-read per million tokens.\n\nSpecs are vendor-reported: 2.74T total parameters with 66B active per token, about 2.4%, a 1M-token context and native multimodal MoE, launched via API on December 3, 2026, with weights held for internal and third-party safety evaluation. Same-page price comparisons: the prior M3 at half price is $0.30/$1.20, so M4 input is about 2.7x and output 2.6x; M3.1-Flash is $0.15/$0.60, making M4 input 5.3x; M4-Highspeed at $1.60/$6.20 is exactly 2x standard, and US-hosted at $1.20/$4.65 costs 50% more.\n\nDeployment size is a third-party estimate from parameter count: roughly 5.5TB in BF16, 2.7TB in FP8 and 1.4TB at 4-bit, excluding KV cache for 1M context; 212 people had registered for launch notice by December 31. The technical report claims 1,589 tokens per second per chip on Huawei Ascend 950DT, vendor-reported without independent retesting. License, release precision, file size and whether safety evaluation is complete remain unpublished."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：0.80/3.10 美元对 M3 的 0.30/1.20，权重若如期在 1 月 5 日零点放出，省的是 API 账、付的是约 2.7TB 起的存储与推理成本。未公布许可证、精度、文件大小，ETA 也可能滑动。",
+     "bodyEn": "Our view: at $0.80/$3.10 against M3's $0.30/$1.20, weights landing Jan 5 midnight would trade API bills for roughly 2.7TB-plus of storage and inference cost. License, precision and file size are unpublished, and the ETA can slip, so the Jan 5 date should be treated as a checkpoint to verify, not a deployment commitment."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://aistudio.google.com/docs/pricing",
+   "time": "2027-01-01T00:00:00+00:00",
+   "channel": "google",
+   "source": "Google Gemini API 定价页",
+   "id": "gemini-flash-price-double",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "Gemini 3.8/3.6 Flash doubles Jan 1: input $0.75 to $1.50, Gemini 4 cache-write fee Jan 12",
+   "summary": "This is a pre-announced promo expiry, not a surprise hike; the Jan 12 cache-write fee covers Gemini 4 only, not Flash."
+  },
+  "translation": {
+   "original": "Gemini 3.8/3.6 Flash doubles Jan 1: input $0.75 to $1.50, Gemini 4 cache-write fee Jan 12",
+   "title": "Gemini 3.8/3.6 Flash 1 月 1 日翻倍：输入 0.75 涨到 1.50 美元，1 月 12 日 Gemini 4 加缓存写入费",
+   "titleEn": "Gemini 3.8/3.6 Flash doubles Jan 1: input $0.75 to $1.50, Gemini 4 cache-write fee Jan 12",
+   "summary": "这是预先公布的优惠价到期，不是临时涨价；1 月 12 日的缓存写入费只针对 Gemini 4，不含 Flash。",
+   "summaryEn": "This is a pre-announced promo expiry, not a surprise hike; the Jan 12 cache-write fee covers Gemini 4 only, not Flash.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "2027 年 1 月 1 日起，Google Gemini 3.8 Flash 与上一代 3.6 Flash 的 API 优惠价到期翻倍，官方定价页 1 月 2 日核对：Standard 付费档输入每百万 token 从 0.75 美元涨到 1.50 美元，输出（含 thinking）从 3.75 美元涨到 7.50 美元，两款同价、同日调价。免费档仍免费，消费级 Gemini 订阅不受影响；定价页此前已标注 12 月 31 日截止，属预先公布的到期。\n\n同步翻倍的不止输入输出：缓存读取 0.075 涨到 0.15 美元，缓存存储 0.50 涨到 1.00 美元每百万 token 每小时；Batch 与 Flex 输入 0.375 涨到 0.75、输出 1.875 涨到 3.75 美元；Priority 输入 1.35 涨到 2.70、输出 6.75 涨到 13.50 美元。对比上，涨价后 Flash 的 1.50/7.50 美元与 Gemini 4 入门档 Helium/Hydrogen 同价，但缓存读取 0.15 美元是其 0.075 美元的 2 倍，长上下文重复调用时差距放大。\n\n第二刀在 1 月 12 日：所有 Gemini 4 模型缓存写入按基础输入价 1.25 倍收费，换取缓存读取 0.05 倍即 95% 折扣与默认至少 5 分钟 TTL，可提前关闭写入；注意这只针对 Gemini 4，3.8/3.6 Flash 不适用。Google 未说明优惠到期原因、未承诺新价有效期，企业与 Vertex 渠道折扣不在此页。",
+     "bodyEn": "From January 1, 2027, promotional API pricing for Google's Gemini 3.8 Flash and prior-generation 3.6 Flash expired and doubled, per the official pricing page checked January 2: Standard paid input rose from $0.75 to $1.50 per million tokens and output, including thinking, from $3.75 to $7.50, both models at the same price on the same day. The free tier stays free and consumer Gemini subscriptions are unaffected; the page had long marked December 31 as the cutoff, so this is a pre-announced expiry.\n\nMore than input and output doubled: cache reads rose $0.075 to $0.15, cache storage $0.50 to $1.00 per million tokens per hour; Batch and Flex input $0.375 to $0.75 and output $1.875 to $3.75; Priority input $1.35 to $2.70 and output $6.75 to $13.50. In comparison, post-hike Flash at $1.50/$7.50 matches Gemini 4 entry tiers Helium and Hydrogen, but its $0.15 cache read is 2x their $0.075, a gap that widens on repeated long-context calls.\n\nA second change lands January 12: all Gemini 4 models charge cache writes at 1.25x base input price, in exchange for cache reads at 0.05x, a 95% discount, and a default TTL of at least 5 minutes, with writes switchable off in advance; this covers Gemini 4 only, not 3.8/3.6 Flash. Google gave no reason for the promo expiry, no validity promise for new prices, and enterprise or Vertex discounts are not on this page."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：1.50/7.50 美元让 Flash 与 Gemini 4 入门档同价、缓存读却贵 2 倍，重复长上下文负载应先算缓存账再选档；1 月 12 日前把 Gemini 4 缓存写入开关核一遍。未公布新价有效期与企业折扣。",
+     "bodyEn": "Our view: $1.50/$7.50 puts Flash level with Gemini 4 entry tiers while cache reads cost 2x, so repeated long-context loads should price the cache first; check Gemini 4 cache-write settings before Jan 12. New-price validity and enterprise discounts are unpublished, so budgets built on the old $0.75 input rate need re-pricing now."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+   "time": "2027-01-01T00:00:00+00:00",
+   "channel": "huggingface",
+   "source": "Arcee · Hugging Face 模型卡",
+   "id": "arcee-neo-open-weights",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "Arcee releases Neo open weights Jan 1: Flash 426B, Lite 206B, both base models",
+   "summary": "Both offer 512K context under OpenMDW-1.1 for direct download; no benchmark scores or hosted API, post-training timing unpublished."
+  },
+  "translation": {
+   "original": "Arcee releases Neo open weights Jan 1: Flash 426B, Lite 206B, both base models",
+   "title": "Arcee 1 月 1 日放出 Neo 开源权重：Flash 426B 参数、Lite 206B，均为基座模型未微调",
+   "titleEn": "Arcee releases Neo open weights Jan 1: Flash 426B, Lite 206B, both base models",
+   "summary": "两款 512K 上下文、OpenMDW-1.1 许可可直接下载；没有基准分数与托管 API，后训练版时间未公布。",
+   "summaryEn": "Both offer 512K context under OpenMDW-1.1 for direct download; no benchmark scores or hosted API, post-training timing unpublished.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "2027 年 1 月 1 日，Arcee 在 Hugging Face 放出 Neo-Flash-Base 与 Neo-Lite-Base 两款开源权重，512K 上下文、OpenMDW-1.1 许可，任何人可直接下载；数字来自厂商官方模型卡，属厂商自报，无独立评测。Flash 总参数 426B、每 token 激活 7.04B，计入层循环权重激活 13.19B；Lite 总参数 206B、激活 4.07B。两款均为基座模型，未做指令微调。\n\n对比最反常的是训练量：Flash 参数约为 Lite 的 2.07 倍，训练 token 却只有 18T 对 Lite 的 65T，约为其三分之一；Arcee 称 65T 是公开开源模型中最大 token 预算。Flash 用约 19 天、2016 张 GB300（28 个 NVL72 机架）训完，中间 24 层跑 3 次，有效深度从 48 层扩到 96 层；专家路由 Flash 为 576 选 4，Lite 为 512 选 4。下载体积 BF16 约 852GB 对 413GB，预打包版约 340GB 对 215GB。\n\n可用范围要说清：上下文同为 524288 token，但没有托管推理 API、没有公布标准基准分数，后训练版与技术报告日期未公布。想直接当聊天模型用的团队，拿到的是需要自己后训练的基座；只做续写、分类或领域微调的团队，今天就能下载 215GB 起的预打包版开工。",
+     "bodyEn": "On January 1, 2027, Arcee released Neo-Flash-Base and Neo-Lite-Base open weights on Hugging Face, both with 512K context under the OpenMDW-1.1 license for anyone to download; figures come from official model cards, vendor-reported with no independent evaluation. Flash totals 426B parameters with 7.04B active per token, 13.19B counting looped-layer weights; Lite totals 206B with 4.07B active. Both are base models without instruction tuning.\n\nThe oddest comparison is training volume: Flash has about 2.07x Lite's parameters but trained on 18T tokens against Lite's 65T, roughly one third; Arcee calls 65T the largest token budget among public open models. Flash trained in about 19 days on 2,016 GB300 GPUs, 28 NVL72 racks, running its middle 24 layers three times to stretch effective depth from 48 to 96 layers; expert routing is 576-choose-4 for Flash against 512-choose-4 for Lite. Downloads run about 852GB versus 413GB in BF16, or roughly 340GB versus 215GB prepacked.\n\nAvailability needs care: context is 524,288 tokens for both, but there is no hosted inference API, no published standard benchmark scores, and no date for post-trained versions or a technical report. Teams wanting a chat model today get a base needing their own post-training; teams doing completion, classification or domain fine-tuning can start now from the 215GB prepacked download."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：426B 对 206B 参数、18T 对 65T token，Flash 赌的是层循环省训练、Lite 赌的是堆 token；无分数无 API 前，只适合有后训练能力的团队下载试。未公布基准、后训练版与技术报告时间。",
+     "bodyEn": "Our view: 426B versus 206B parameters on 18T versus 65T tokens means Flash bets on looped layers saving training while Lite bets on token volume; without scores or an API, only teams able to post-train should download. Benchmarks and post-trained timing are unpublished, so any adoption decision today rests on the 426B/206B specs alone."
+    }
+   ],
+   "links": []
+  }
+ },
+ {
+  "row": {
+   "url": "https://www.anthropic.com/conjectures#how-to-apply",
+   "time": "2026-12-17T00:00:00+00:00",
+   "channel": "anthropic",
+   "source": "Anthropic 官方资助页",
+   "id": "claude-conjectures-review",
+   "kind": "company",
+   "checked": "2027-01-02",
+   "title": "Claude Conjectures review starts first week of January: 270 biology conjectures, $120k cash plus $100k credits each",
+   "summary": "The Dec 17 program enters review; the $100M cap is not money paid out, and six-month publication gates follow-on funding."
+  },
+  "translation": {
+   "original": "Claude Conjectures review starts first week of January: 270 biology conjectures, $120k cash plus $100k credits each",
+   "title": "Claude Conjectures 1 月首周开始评审：270 条生物学猜想，每项目 12 万美元现金加 10 万额度",
+   "titleEn": "Claude Conjectures review starts first week of January: 270 biology conjectures, $120k cash plus $100k credits each",
+   "summary": "12 月 17 日发布的资助进入评审期；上限 1 亿美元不是已拨付，6 个月公开是追加资助前提而非硬期限。",
+   "summaryEn": "The Dec 17 program enters review; the $100M cap is not money paid out, and six-month publication gates follow-on funding.",
+   "sections": [
+    {
+     "heading": "详细解读",
+     "headingEn": "In detail",
+     "body": "2026 年 12 月 17 日 Anthropic 发布 Claude Conjectures 开放目录，2027 年 1 月第一周开始评审资助申请，申请无固定截止；资格限大学与非营利机构研究者，须机构批准并持有 Claude Enterprise 或 Team 权限。目录共 270 条生物学猜想，筛选漏斗按官方与媒体转述约为 230 万条计算线索、约 6 万条人工复核、270 条公开，入选率约 0.012%。\n\n钱的口径须分开：资助池上限 1 亿美元，是上限不是已全额拨付；每条猜想只资助 1 个项目，每项目首期 12 万美元现金（含至多 2 万美元间接费用）加 10 万美元 Claude 额度，名义合计 22 万美元。若 270 条全被领取，首期现金约 3240 万美元、含额度约 5940 万美元，均低于 1 亿美元上限，差额应为后续追加但官方未明说。270 条中 4 条已有初步实验支持、约 18 条在测，媒体称目前可申请的是 248 条。\n\n公开要求是条件不是硬期限：受资助方被要求 6 个月内公开结果，包括阴性结果，论文、预印本或公开数据集均可，公开进度是申请追加资助的前提。预印本未经同行评审。未公布项包括 1 亿美元上限是否含 Claude 额度、追加资助金额与标准、已收到与已批准申请数。",
+     "bodyEn": "Anthropic published the Claude Conjectures catalog December 17, 2026; grant review begins the first week of January 2027, no fixed deadline. Eligibility: university/nonprofit researchers with institutional approval and Claude Enterprise or Team access. The 270 biology conjectures were filtered, per official/media accounts, from about 2.3 million leads via roughly 60,000 human reviews - a selection rate near 0.012%.\n\nMoney terms: the $100 million pool is a cap, not money paid out; each conjecture funds 1 project at $120,000 cash (including up to $20,000 indirect) plus $100,000 Claude credits, $220,000 nominal. All 270 claimed would total about $32.4 million cash, $59.4 million with credits - below the cap, the gap presumably for follow-ons, though Anthropic does not say so. Four have preliminary support, about 18 are being tested; media report 248 open.\n\nPublication is a condition, not a hard deadline: publish results, including negative ones, within 6 months (paper, preprint or dataset); progress gates follow-on funding. The preprint is not peer-reviewed. Unpublished: whether the $100 million cap includes credits, follow-on sizes/criteria, and application/approval counts."
+    },
+    {
+     "heading": "观点与结论",
+     "headingEn": "View and conclusion",
+     "body": "我们的判断：270 条对 230 万条线索、22 万美元对 1 亿美元上限，说明这是小额多点验证而非大额押注；248 条可申请，实验室现在就能对号。未公布上限口径、追加标准与已批准数，248 条可申请对 270 条总量的占用进度因此无从核对。",
+     "bodyEn": "Our view: 270 conjectures from 2.3 million leads and $220k per project against a $100M cap make this many small validations, not big bets; 248 remain claimable now. Cap scope, follow-on criteria and approvals are unpublished, so how fast the 248 open conjectures are being claimed cannot yet be verified."
+    }
+   ],
+   "links": []
+  }
+ }
+]
