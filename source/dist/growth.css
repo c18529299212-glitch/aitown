@@ -393,3 +393,5 @@ html[lang=en] .bar nav>a,html[lang=en] #moreNav,html[lang=en] .site-nav>a,html[l
 .site-more>summary{font-size:.95rem!important}
 .nav-menu a.on,.site-menu a.on{box-shadow:none!important;text-decoration:none!important}
 .bar nav>a.on,.site-nav>a.on{box-shadow:inset 0 -2px var(--accent,#5cf3db)!important;overflow:hidden}
+/* 董事长: 导航下划线贴近文字,不贴页头底部 */
+.bar nav>a.on,.site-nav>a.on,#moreNav.on,.site-more>summary.on{box-shadow:none!important;text-decoration:underline!important;text-decoration-color:var(--accent,#5cf3db)!important;text-decoration-thickness:2px!important;text-underline-offset:6px!important}
