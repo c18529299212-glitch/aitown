@@ -172,3 +172,20 @@ html{scroll-padding-top:96px}
 .ed-day>div>.ed-pm{grid-column:2}
 .ed-slot-empty{display:block;min-width:58px}
 :lang(en) .ed-slot-empty{min-width:82px}
+
+/* 2027-01-02: homepage briefing card compact + subscribe button; zh/en same */
+.ed-strip{margin-top:12px;padding:10px 14px 11px}
+.ed-strip-header{gap:12px;flex-wrap:wrap}
+.ed-strip-header strong{font-size:1rem}
+.ed-rss{min-height:0}
+.ed-browse{margin-left:auto}
+.ed-subscribe{display:inline-flex;align-items:center;min-height:32px;padding:5px 13px;border-radius:999px;background:var(--accent);color:#04231d;font-size:.875rem;font-weight:650;white-space:nowrap}
+.ed-subscribe:hover{filter:brightness(1.08)}
+.ed-coverline{gap:12px;margin-top:8px}
+.ed-miniart{width:84px}
+.ed-covertext b{font-size:1rem;line-height:1.4}
+@media(max-width:650px){
+ .ed-strip{padding:9px 12px 10px;margin-top:10px}
+ .ed-miniart{width:64px}
+ .ed-subscribe{min-height:30px;padding:4px 11px;font-size:.84rem}
+}
