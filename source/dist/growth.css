@@ -408,3 +408,9 @@ html[lang=en] .bar nav>a,html[lang=en] #moreNav,html[lang=en] .site-nav>a,html[l
 .home-side .hf-table th,.home-side .hf-table td{padding:5px 6px}
 .home-side .ranking .listing.little a{grid-template-columns:26px 52px minmax(0,1fr) 72px!important}
 .home-side .little .metric{min-width:72px!important}
+
+/* 董事长2027-01-02: 首页GitHub榜宽松一点,星星往左,中英文同规则 */
+.home-side .little a{padding:12px 0!important;gap:7px 12px!important}
+.home-side .little .pitch{line-height:1.5!important;-webkit-line-clamp:2!important}
+.home-side .ranking .listing.little a{grid-template-columns:26px 52px minmax(0,1fr) 90px!important}
+.home-side .little .metric{min-width:90px!important;padding-right:18px;box-sizing:border-box}
